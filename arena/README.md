@@ -1,0 +1,60 @@
+# Zero Arena
+
+A native macOS app to watch Knotrail Zero play Connect Four, play against it, and look inside it. Everything runs on this Mac. Rust owns the rules, the players and the search; Swift only draws what Rust reports.
+
+```sh
+arena/build.sh                          # tests, then target/Zero Arena.app
+open "target/Zero Arena.app"
+```
+
+It needs macOS 14, Rust and Xcode 15 or later.
+
+## Pages
+
+| Page | What it is for |
+|---|---|
+| **Match** | Any two of: you, a learned generation, conventional search. The search tree, the visits and the expected moves are shown while a player thinks. The strip below goes back to any move, and play can go on from there |
+| **Evolution** | The position of the match in front of all ten generations of a training run |
+| **Laboratory** | One position, two futures: the player with everything it learned, and the same player without the terms you switch off |
+
+What is drawn is the search that chooses the move, not an illustration of it. A test compares its choice with the player that was measured in the [report](../REPORT.md).
+
+## Moments
+
+The Laboratory begins with positions where one learned term decides: with it the player keeps a won or drawn position, without it the player gives that away. The exact solver judges both moves; no player may see it. `zero moments` finds them, and each happens with 100, 200, 500 and 1,000 simulations.
+
+**They are chosen examples.** Over all positions looked at, taking out one term gives the value away only slightly more often than it saves it. The numbers are in the report. A moment shows that a term causes a choice, not that every term is good.
+
+## Keys
+
+| Key | Action |
+|---|---|
+| Space | Play or pause |
+| Return | One move |
+| ← → | One move back or forward |
+| ⌘← ⌘→ | Start or end of the match |
+| ⌘I | Inspect this position in the Laboratory |
+| ⌘T, ⇧⌘P | Laboratory: let both think, play both on |
+| ⌘R, ⇧⌘R | Laboratory: rewind both, restore all terms |
+| ⇧⌘F | Recording layout: only the match |
+| ⌘1 ⌘2 ⌘3 | Pages |
+| ⌘N ⌘O ⌘S | New, open, save match |
+
+A saved match (`.zeromatch`, JSON) holds the players, the seed, the moves and every thought, so it is shown again without computing. Its moves are checked against the rules when it is opened.
+
+## Parts
+
+| Folder | Contents |
+|---|---|
+| `bridge/` | Rust static library with a C interface that answers in JSON |
+| `Interop/` | The C header |
+| `ZeroArena/Engine/` | Swift side of that interface, the players, every number that is a choice (`Tuning.swift`) |
+| `ZeroArena/Match/` | State of a match, a recording and the Laboratory |
+| `ZeroArena/Views/` | Drawing. `Theme.swift` holds every colour |
+| `Players/` | Ten generations of three training runs, and the moments |
+
+`ZeroArena --snapshots FOLDER` writes a picture of every page without opening a window, to check the layout.
+
+## Not there yet
+
+Export to video, tournaments, other games, and other programs as opponents.

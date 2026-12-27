@@ -2,7 +2,12 @@
 
 Can the learning loop of AlphaGo Zero be built without a neural network?
 
-A research project of 27 December 2026. It plays games against itself, searches with Monte Carlo tree search, and learns an evaluation that is a small graph of generic operations. No neural network, no human games, and no tactic written by hand. The learned evaluation is stored in [Knotrail](https://github.com/chrishayuk/knotrail) v0.8.0 as published revisions, and Knotrail can run it.
+It has two aims:
+
+- **Make strong players that learn as AlphaZero does, without a neural network.** Self-play, search and learned judgement, with everything that was learned open to inspection.
+- **Prove the Knotrail engine.** Zero is a consumer of [Knotrail](https://github.com/chrishayuk/knotrail) with a workload unlike any other: it uses only the public interface, checks every result bit for bit, and measures where the engine should improve.
+
+A research project begun on 27 December 2026. It plays games against itself, searches with Monte Carlo tree search, and learns an evaluation that is a small graph of generic operations. No neural network, no human games, and no tactic written by hand. The learned evaluation is stored in Knotrail v0.8.0 as published revisions, and Knotrail can run it.
 
 **This is an experiment, not a library.** Results, failures and limits are in [REPORT.md](REPORT.md). In short: on tic-tac-toe and Connect Four the loop works and the learned graph makes search need far fewer simulations, but it does not yet make search an order of magnitude cheaper in processor time.
 
@@ -17,18 +22,21 @@ A research project of 27 December 2026. It plays games against itself, searches 
 | `src/selfplay.rs` | Self-play, the only source of experience | No |
 | `src/arena.rs` | Matches with processor time per move | No |
 | `src/solve.rs` | Ground truth: full solution of tic-tac-toe, late Connect Four positions | A measuring instrument, never shown to the learner |
-| `src/knot.rs` | The evaluation and a search as Knotrail graphs | No |
-| `src/bin/zero.rs` | The experiments | |
+| `src/plan.rs` | A prepared plan: the Knotrail graph read once, then run fast | No |
+| `src/knot/` | The evaluation and a search as Knotrail graphs. `names.rs` holds every label and number of the format | No |
+| `src/bin/zero/` | The experiments, one file each | |
+| `src/bin/perf/` | ZERO-PERF, the benchmarks of the engine | |
+| `arena/` | [Zero Arena](arena/README.md), a macOS app to watch, play and look inside | |
 
 ## Run it
 
 ```sh
-scripts/check.sh                                  # build and all tests
+scripts/check.sh                                  # build, all tests, file sizes; --arena adds the app
 cargo run --release --bin zero -- truth           # ZERO-001, tic-tac-toe against its solution
 cargo run --release --bin zero -- learn --game tic-tac-toe --seed 1
 cargo run --release --bin zero -- learn --game connect-four --seed 1 --generations 10 --games 2000 --sims 300 --out work/c4-1
 scripts/evaluate.sh work/c4-1 c4-seed-1           # arena, solved positions, ladder, ablation, Knotrail
-scripts/perf.sh NAME [KNOTRAIL_CHECKOUT]          # ZERO-PERF, three benchmarks of the engine
+scripts/perf.sh NAME [KNOTRAIL_CHECKOUT]          # ZERO-PERF, benchmarks of the engine
 ```
 
 Every run is deterministic for a seed, whatever the number of threads. Processor times are not.

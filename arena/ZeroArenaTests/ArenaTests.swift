@@ -1,0 +1,96 @@
+import XCTest
+
+@testable import ZeroArena
+
+final class ArenaTests: XCTestCase {
+  func testTheBoardComesFromRust() throws {
+    let start = try Engine.board("")
+    XCTAssertEqual(start.cells.count, BoardShape.columns * BoardShape.rows)
+    XCTAssertEqual(start.legal, Array(0..<BoardShape.columns))
+    let won = try Engine.board("0101010")
+    XCTAssertEqual([won.winner, won.line.count], [1, 4])
+    XCTAssertThrowsError(try Engine.board("01010101"))
+  }
+  /// The first generations of a run may have learned nothing that was kept.
+  func testEveryGenerationLoadsAndTheLastKnowsSomething() throws {
+    for seed in Tuning.seeds {
+      let sizes = try (1...Tuning.generations).map {
+        try XCTUnwrap(Catalogue.model(of: .zero(seed: seed, generation: $0))).terms.count
+      }
+      XCTAssertGreaterThan(try XCTUnwrap(sizes.last), sizes[0])
+    }
+  }
+  func testPicturesAddUpToTheBudget() {
+    for budget in [1, 7, 48, 100, 301, 10_000] {
+      let parts = MatchModel.parts(of: budget)
+      XCTAssertEqual(parts.reduce(0, +), budget)
+      XCTAssertFalse(parts.contains(0))
+    }
+  }
+  func testAnExplanationAddsUpAndATermCanBeSwitchedOff() throws {
+    let model = try XCTUnwrap(Catalogue.model(of: Catalogue.latest))
+    let whole = try model.explain("3342", without: [])
+    XCTAssertEqual(whole.raw, whole.terms.reduce(whole.bias) { $0 + $1.part }, accuracy: 1e-12)
+    let term = try XCTUnwrap(whole.terms.first { $0.part != 0 })
+    let less = try model.explain("3342", without: [term.id])
+    XCTAssertEqual(whole.raw - less.raw, term.part, accuracy: 1e-12)
+    XCTAssertTrue(try model.prove("3342", without: [term.id]).same)
+  }
+  @MainActor func testAMatchComesBackFromItsFileAndADamagedOneIsRefused() throws {
+    let match = Snapshots.match(plies: 6)
+    XCTAssertEqual(match.moves.count, 6)
+    let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: file) }
+    try match.write(to: file)
+    XCTAssertEqual(try Recording.read(from: file), match)
+    var damaged = match
+    damaged.moves += "9"
+    try damaged.write(to: file)
+    XCTAssertThrowsError(try Recording.read(from: file))
+  }
+  @MainActor func testAMatchPlaysToItsEndAndCanBranch() async throws {
+    let quick = Contender(mind: Catalogue.latest, simulations: 20)
+    let match = MatchModel(quick, Contender(mind: .playouts, simulations: 20))
+    match.speed = 1_000
+    match.start()
+    for _ in 0..<2_000 where match.isRunning { try await Task.sleep(for: .milliseconds(20)) }
+    XCTAssertTrue(match.board.over)
+    XCTAssertNil(match.failure)
+    match.look(at: 3)
+    let kept = match.shownMoves
+    match.branchHere()
+    XCTAssertEqual(match.recording.moves, kept)
+    XCTAssertEqual(match.recording.thoughts.count, 3)
+  }
+  func testTheTreeKeepsBranchesInsideAndMarksTheExpectedLine() throws {
+    let thought = try SearchRun(model: nil, without: [], moves: "", seed: 1).step(500)
+    let size = CGSize(width: 300, height: 200)
+    let spots = SearchTreeView.layout(thought, in: size)
+    XCTAssertEqual(spots.count, thought.tree.count)
+    XCTAssertTrue(spots.allSatisfy { CGRect(origin: .zero, size: size).contains($0.point) })
+    XCTAssertEqual(spots.filter(\.isExpected).count, thought.tree.filter { thought.line.hasPrefix($0.path) }.count)
+  }
+  /// Every moment that the app offers must happen on this machine.
+  func testEveryMomentHappens() throws {
+    let moments = Moment.all()
+    XCTAssertFalse(moments.isEmpty)
+    for moment in moments {
+      let exact = try Engine.exact(moment.moves)
+      func value(_ move: Int) throws -> Int { try XCTUnwrap(exact.first { $0.move == move }?.value) }
+      XCTAssertEqual(try value(moment.good), moment.goodValue)
+      XCTAssertEqual(try value(moment.bad), moment.badValue)
+      for budget in [100, Tuning.usualBudget, 1_000] {
+        let whole = try choice(moment, without: [], budget)
+        let less = try choice(moment, without: [moment.term], budget)
+        XCTAssertEqual(try value(whole), moment.goodValue)
+        XCTAssertLessThan(try value(less), moment.goodValue)
+        if budget == Tuning.usualBudget { XCTAssertEqual([whole, less], [moment.good, moment.bad]) }
+      }
+    }
+  }
+  private func choice(_ moment: Moment, without: Set<Int>, _ budget: Int) throws -> Int {
+    let mind = Contender.Mind.zero(seed: moment.seed, generation: Tuning.generations)
+    let model = try XCTUnwrap(Catalogue.model(of: mind))
+    return try SearchRun(model: model, without: without, moves: moment.moves, seed: 1).step(budget).best
+  }
+}
