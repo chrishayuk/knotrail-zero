@@ -15,6 +15,7 @@ use crate::selfplay::{self_play, Play, Sample};
 use crate::teach::{self, Lesson};
 use std::collections::BTreeMap;
 use std::path::Path;
+use std::time::{Duration, Instant};
 
 /// One game in so many is held out.
 const HELD_OUT: u32 = 10;
@@ -140,6 +141,8 @@ pub struct Step {
     /// The last step of its generation.
     pub ends: bool,
     pub told: Vec<String>,
+    /// What it took to publish the step.
+    pub storing: Duration,
 }
 
 pub struct Cycle {
@@ -265,9 +268,12 @@ impl Cycle {
             accepted: false,
             ends: at.part == self.setup.last_part(),
             told: vec![],
+            storing: Duration::ZERO,
         };
         let Some(candidate) = candidate else {
+            let start = Instant::now();
             self.book.pass(&at, &told[0])?;
+            step.storing = start.elapsed();
             step.told = told;
             self.at = at;
             return Ok(step);
@@ -288,12 +294,14 @@ impl Cycle {
             gate.show()
         );
         let why = format!("generation {}: {what}{end}", at.generation);
+        let start = Instant::now();
         if step.accepted {
             self.book.accept(&candidate, &at, &why)?;
             self.mind = candidate;
         } else {
             self.book.reject(&candidate, &at, &why)?;
         }
+        step.storing = start.elapsed();
         told[0] = format!("{} | {end}", told[0]);
         step.told = told;
         self.at = at;

@@ -5,16 +5,26 @@ use knotrail::compute::*;
 /// than times. 0 where the system does not tell.
 pub fn instructions() -> u64 {
     #[cfg(target_os = "macos")]
-    {
-        let mut info: libc::rusage_info_v4 = unsafe { std::mem::zeroed() };
-        let out = &mut info as *mut _ as *mut libc::rusage_info_t;
-        if unsafe { libc::proc_pid_rusage(std::process::id() as i32, libc::RUSAGE_INFO_V4, out) }
-            == 0
-        {
-            return info.ri_instructions;
-        }
-    }
+    return usage().map_or(0, |u| u.ri_instructions);
+    #[cfg(not(target_os = "macos"))]
     0
+}
+/// Bytes of memory this process has now, and had at its peak.
+pub fn footprint() -> (u64, u64) {
+    #[cfg(target_os = "macos")]
+    return usage().map_or((0, 0), |u| {
+        (u.ri_phys_footprint, u.ri_lifetime_max_phys_footprint)
+    });
+    #[cfg(not(target_os = "macos"))]
+    (0, 0)
+}
+#[cfg(target_os = "macos")]
+fn usage() -> Option<libc::rusage_info_v4> {
+    let mut info: libc::rusage_info_v4 = unsafe { std::mem::zeroed() };
+    let out = &mut info as *mut _ as *mut libc::rusage_info_t;
+    let told =
+        unsafe { libc::proc_pid_rusage(std::process::id() as i32, libc::RUSAGE_INFO_V4, out) };
+    (told == 0).then_some(info)
 }
 #[derive(Default)]
 pub struct Tally {

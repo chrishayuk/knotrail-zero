@@ -410,6 +410,18 @@ Can a prepared run be explained only when somebody asks? The plan ran 224 positi
 
 **Why it works here, and may not elsewhere.** The operations are pure, there is one tick, no use reads an earlier one, all inputs are kept, and the commit is still there. A region that reads its own past needs that past, or a receipt for it. A commit that was compacted away cannot be explained. The name is a plain digest: it finds damage and mistakes, not somebody who alters a receipt and names it again. And a plan that computes something wrong is found only when its run is explained.
 
+### ZERO-PERF-006: the baseline of our own evaluator
+
+The engine's owner asks each consumer to qualify the engine on its normal work. For the search that is: score all legal moves of a position, none of them played, then play one. The positions were recorded before any run, with fixed seeds (`bench/positions-224.txt` and `bench/positions-2240.txt`, consecutive positions of random games). `scripts/baseline.sh` measures the evaluator on them as the search uses it. Every score was compared with the model's definition, bit for bit.
+
+| Training run | Terms | Microseconds per move tried, 224 and 2,240 positions | Instructions, 224 and 2,240 | KiB of the compiled model |
+|---:|---:|---:|---:|---:|
+| 1 | 60 | 0.30, 0.27 | 2,994, 2,978 | 736, 688 |
+| 2 | 134 | 0.58, 0.70 | 6,429, 6,408 | 1,472, 1,456 |
+| 3 | 100 | 0.38, 0.46 | 4,343, 4,330 | 1,024, 928 |
+
+The played moves are included. The machine was busy, so the instructions are the firmer figure. The engine has not been measured on this yet.
+
 ### PR 136 and `main`
 
 - **PR 136 at `2778fe4`,** the engine's own form of the proposed change, against `main` at `702758b`: 24 to 33% fewer instructions in 001, 27 to 32% in 002. All counts and values are the same.
@@ -495,7 +507,7 @@ Before this, the loop kept its state in memory and wrote text files. A copy was 
 - **A step is one commit on main.** It holds what was learned and how far the loop has come, together. A rejected candidate is the tip of a branch of its own, and main then notes the step.
 - **The games are not stored.** They follow from the player and the setup, so they are played again after a stop. That costs up to three generations of self-play.
 - **Same results as before.** With and without a policy, three generations of 300 games gave the old loop's text files byte for byte.
-- **It goes on after a kill.** The same run was killed 26 times with `kill -9` at random moments, with another number of threads, and ended at the same commit as the run without a stop. A test does the same at every step by opening the file again. Loss of power was not tried.
+- **It goes on after a kill.** The same run was killed 26 times with `kill -9` at random moments, with another number of threads, and ended at the same commit as the run without a stop. A test does the same at every step by opening the file again. Another stops a rejection on purpose at both of its gaps, between branch and candidate and between candidate and main. Loss of power was not tried.
 - **Another setup is refused,** so two experiments cannot mix in one file.
 - **Knotrail's own run agreed** with the compiled player on all 99 positions and 663 scores of moves compared, bit for bit.
 - **What this does not show.** The search still computes with the compiled evaluator. There, Knotrail is a store and not the runtime.

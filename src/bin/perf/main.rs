@@ -7,6 +7,8 @@
 //!     perf storage [SIMS] [SAVES]    what the bytes of ZERO-PERF-003 are
 //!     perf sparse [SIMS] [SAVES]     the same, giving only what differs
 //!     perf checkpoint [SIMS] [SAVES] ZERO-PERF-003, saving a growing search
+//!     perf record COUNT SEED FILE    choose positions for ZERO-PERF-006
+//!     perf trials FILE MODEL         all moves of recorded positions, our evaluator
 //!     perf spin MODEL MODE SECONDS   one mode of 001 in a loop, for a profiler
 //!
 //! Times are processor time of the calling thread. Every value is compared with
@@ -16,6 +18,7 @@ mod least;
 mod meter;
 mod observe;
 mod probe;
+mod recorded;
 mod replay;
 mod setup;
 mod storage;
@@ -24,6 +27,7 @@ use checkpoint::checkpoint;
 use meter::head;
 use observe::{observe, plain, MODES};
 use probe::probe;
+use recorded::{record, trials, trials_head};
 use replay::replay;
 use setup::{games, setup};
 use std::time::Instant;
@@ -59,6 +63,11 @@ fn main() {
             replay(&x, &games(&x.game, number(2, 10)));
             let _ = std::fs::remove_dir_all(&x.dir);
         }
+        Some("record") => record(number(1, 224), number(2, 1) as u64, &args[3]),
+        Some("trials") => {
+            trials_head();
+            trials(&args[2], &args[1]);
+        }
         Some("sparse") => sparse(number(1, 10_000) as u32, number(2, 3)),
         Some("storage") => storage(number(1, 10_000) as u32, number(2, 3)),
         Some("checkpoint") => checkpoint(number(1, 10_000) as u32, number(2, 3)),
@@ -71,6 +80,8 @@ fn main() {
             }
             let _ = std::fs::remove_dir_all(&x.dir);
         }
-        _ => eprintln!("usage: perf observe|probe|views|replay|checkpoint|storage|sparse|spin"),
+        _ => eprintln!(
+            "usage: perf observe|probe|views|replay|checkpoint|storage|sparse|record|trials|spin"
+        ),
     }
 }

@@ -1,0 +1,10 @@
+20:19  up 1 day, 11 mins, 1 user, load averages: 30.37 33.39 39.66
+| positions from | terms | positions | moves tried | name of all scores | us per move tried, the played move included | instructions per move tried, the played move included | us per position, median | slowest | KiB for the compiled model | KiB of the process at its peak |
+|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| bench/positions-224.txt | 60 | 224 | 1532 | 02c4bc014f9e9445 | 0.299 | 2994 | 1.92 | 4.25 | 736 | 2160 |
+| bench/positions-224.txt | 134 | 224 | 1532 | e4f9cc9511a703c7 | 0.583 | 6429 | 3.71 | 7.67 | 1472 | 2976 |
+| bench/positions-224.txt | 100 | 224 | 1532 | 8b483b6d21f3d6d2 | 0.383 | 4343 | 2.58 | 5.46 | 1024 | 2464 |
+| bench/positions-2240.txt | 60 | 2240 | 15278 | e250ed9bbc9ad133 | 0.274 | 2978 | 1.67 | 3.83 | 688 | 2272 |
+| bench/positions-2240.txt | 134 | 2240 | 15278 | 923961a637de266e | 0.704 | 6408 | 4.42 | 9.21 | 1456 | 3136 |
+| bench/positions-2240.txt | 100 | 2240 | 15278 | 333a6075c9d8afd1 | 0.464 | 4330 | 2.88 | 6.12 | 928 | 2576 |
+20:19  up 1 day, 11 mins, 1 user, load averages: 32.47 33.53 39.39

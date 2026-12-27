@@ -77,18 +77,34 @@ fn report(s: &Setup, mind: &Mind, generation: u32, all: Option<&HashMap<State, i
         against(&Player::Greedy(Arc::new(mind.model.compile(game))), 98)
     );
 }
+/// Everything that lies in the folder under the repository's name: the
+/// database, its log and packs.
+fn bytes(cycle: &Cycle) -> u64 {
+    let file = &cycle.book.file;
+    let name = file.file_name().unwrap().to_string_lossy();
+    let folder = std::fs::read_dir(file.parent().unwrap()).unwrap();
+    folder
+        .flatten()
+        .filter(|f| f.file_name().to_string_lossy().starts_with(&*name))
+        .map(|f| f.metadata().map_or(0, |m| m.len()))
+        .sum()
+}
 /// ZERO-002 and 014: self-play, revision, qualification, generation after
 /// generation. The state is a Knotrail repository. If it is there already, the
 /// loop goes on from its last finished step.
 pub fn learn_loop(args: &[String]) {
+    let start = std::time::Instant::now();
     let mut cycle = cycle_of(args);
+    let opened = start.elapsed();
     let small = cycle.setup.game == TTT;
     let generations: u32 = arg(args, "generations", if small { 6 } else { 8 });
     let all = small.then(|| solve_all(&cycle.setup.game));
     let start = std::time::Instant::now();
     println!(
-        "{}: {} generations finished, {} asked for",
+        "{}: opened in {:.1} ms with {} bytes, {} generations finished, {} asked for",
         cycle.book.file.display(),
+        1e3 * opened.as_secs_f64(),
+        bytes(&cycle),
         cycle.at.generation,
         generations
     );
@@ -98,6 +114,11 @@ pub fn learn_loop(args: &[String]) {
         for line in &step.told {
             println!("{line}");
         }
+        println!(
+            "    stored in {:.1} ms, the repository has {} bytes",
+            1e3 * step.storing.as_secs_f64(),
+            bytes(&cycle)
+        );
         if step.ends {
             report(&cycle.setup, &cycle.mind, step.generation, all.as_ref());
             println!("    {:.0} s so far", start.elapsed().as_secs_f64());

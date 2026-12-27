@@ -40,6 +40,7 @@ cargo run --release --bin zero -- truth           # ZERO-001, tic-tac-toe agains
 cargo run --release --bin zero -- learn --game tic-tac-toe --seed 1
 cargo run --release --bin zero -- learn --game connect-four --seed 1 --generations 10 --games 2000 --sims 300 --out work/c4-1
 cargo run --release --bin zero -- learn --policy --game connect-four --seed 1 --generations 10 --games 2000 --sims 300 --out work/closed-1  # ZERO-014
+scripts/baseline.sh > results/perf-baseline.txt      # ZERO-PERF-006, our evaluator on recorded positions
 scripts/evaluate.sh work/c4-1 c4-seed-1 6 --seed 1 --games 2000 --sims 300  # arena, solved positions, ladder, ablation, Knotrail
 cargo run --release --bin zero -- learn-policy --game connect-four --model bench/c4-seed-1.model --games 4000 --out work/policy.txt
 cargo run --release --bin zero -- every-exploration --game connect-four --model bench/c4-seed-1.model --policy bench/c4-seed-1.policy  # equal processor time

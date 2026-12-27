@@ -28,6 +28,9 @@ fn progress_edit(p: &Progress) -> Result<Edit, String> {
     ];
     Ok(Edit::PutNode(LEARNING, body(label::LEARNING, &props)?))
 }
+fn rejected_branch(p: &Progress) -> String {
+    format!("{REJECTED}/{}/{}", p.generation, p.part)
+}
 impl Evaluator {
     /// How far the loop was at a commit. None before it began.
     pub fn progress(&self, commit: Pin) -> Result<Option<Progress>, String> {
@@ -57,8 +60,13 @@ impl Evaluator {
     }
     /// A finished step whose candidate was rejected. It is published on its
     /// own branch, and then the step is noted on main. Stopped in between, the
-    /// step is done again and finds the branch.
+    /// step is done again and finds what is there.
     pub fn reject(&mut self, mind: &Mind, progress: &Progress, why: &str) -> Result<Pin, String> {
+        self.set_aside(mind, progress, why)?;
+        self.pass(progress, why)
+    }
+    /// Publish a rejected candidate on its own branch.
+    fn set_aside(&mut self, mind: &Mind, progress: &Progress, why: &str) -> Result<(), String> {
         check(&mind.model)?;
         // The numbers that the candidate takes are free again afterwards: a
         // loop that is opened again does not know of them.
@@ -66,7 +74,7 @@ impl Evaluator {
         let edits = self.edits(&mind.model, Some(&mind.policy), why)?;
         self.next = next_id;
         let next = commit(&self.store, &[self.tip], &edits).map_err(say)?;
-        let branch = format!("{REJECTED}/{}/{}", progress.generation, progress.part);
+        let branch = rejected_branch(progress);
         let held = self.repository.head(&branch).map_err(say)?;
         if held != Some(next.pin()) {
             if held.is_none() {
@@ -78,7 +86,7 @@ impl Evaluator {
                 .map_err(say)?;
         }
         next.admit(&mut self.store).map_err(say)?;
-        self.pass(progress, why)
+        Ok(())
     }
     /// What was rejected, with the generation and the part.
     pub fn rejected(&self) -> Result<Vec<(u32, u32, Pin)>, String> {
@@ -95,5 +103,55 @@ impl Evaluator {
         }
         out.sort();
         Ok(out)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::game::C4;
+    use crate::model::Model;
+    use std::path::PathBuf;
+
+    fn file(name: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("zero-learning-{}-{name}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        d.join("e.knotrail")
+    }
+    /// A rejection that was stopped at either of its two gaps and done again
+    /// ends as one that was not stopped.
+    #[test]
+    fn a_rejection_stopped_half_way_is_completed() {
+        let model = Model::from_text(include_str!("../../bench/c4-seed-1.model")).unwrap();
+        let mind = Mind {
+            model,
+            ..Mind::default()
+        };
+        let at = Progress {
+            setup: "a test".into(),
+            generation: 1,
+            part: 0,
+        };
+        let run = |name: &str, stop: &dyn Fn(&mut Evaluator)| {
+            let path = file(name);
+            let mut e = Evaluator::create(&path, &C4).unwrap();
+            stop(&mut e);
+            drop(e);
+            let mut e = Evaluator::open(&path).unwrap();
+            e.reject(&mind, &at, "worse").unwrap();
+            drop(e);
+            let e = Evaluator::open(&path).unwrap();
+            assert_eq!(e.progress(e.tip).unwrap().unwrap(), at);
+            (e.tip, e.rejected().unwrap())
+        };
+        let whole = run("whole", &|_| ());
+        assert_eq!(whole.1.len(), 1);
+        let empty_branch = run("branch", &|e| {
+            e.repository.branch(&rejected_branch(&at), BRANCH).unwrap();
+        });
+        assert_eq!(empty_branch, whole);
+        let not_noted = run("published", &|e| e.set_aside(&mind, &at, "worse").unwrap());
+        assert_eq!(not_noted, whole);
     }
 }
