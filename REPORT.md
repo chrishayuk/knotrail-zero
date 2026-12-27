@@ -434,7 +434,7 @@ AlphaGo Zero's network gives a value and a policy. Until now the learner had onl
 - **It helps:** better in 8 of 9 matches, not at 1,000 simulations in run 2. Not every single one is beyond the margin.
 - **It found threats by itself.** Among its terms are "three of theirs in a row with the gap at this cell" and the same for its own stones. Nobody gave it a line or a threat.
 - **It does not replace the look at each move.** A player with value and policy that does not value every move first is cheaper and weaker (0.41 to 0.48).
-- The policy was taught once, after the learning loop. It is not part of the loop yet, and it is not stored in Knotrail yet.
+- Here the policy was taught once, after the learning loop. ZERO-014 puts it into the loop.
 
 ## ZERO-011: equal processor time
 
@@ -460,6 +460,33 @@ The match: the player with value and policy, with nothing tuned, against playout
 - **The time is not equal to the last percent.** The learned player used from 1% less to 6% more than its opponent.
 - **Not counted: the time spent on learning.** And the openings come from the same 2,401 as before.
 - **The goal of ten times less search for equal strength is still not met.** 1,000 learned simulations hold their own against 3,000 to 5,100 playouts.
+
+## ZERO-014: the policy inside the learning loop
+
+**The loop is closed and works. It did not make the player stronger.**
+
+`zero learn --policy` revises the evaluation and then the policy in every generation. Each has a gate of 100 games of its own, and the next games of self-play use what was accepted. Without the option the loop writes the same files as before, byte for byte. Settings are those of the first runs: 10 generations, 2,000 games each, 300 simulations. The policy may grow by 32 terms in a generation.
+
+Closed loop against the player of ZERO-011 (evaluation from the first loop, policy taught afterwards), equal simulations, 800 games, points of the closed loop, ±0.03:
+
+| Simulations | Run 1 | Run 2 | Run 3 |
+|---:|---:|---:|---:|
+| 100 | 0.509 | 0.477 | 0.575 |
+| 300 | 0.504 | 0.452 | 0.584 |
+| 1,000 | 0.522 | 0.495 | 0.544 |
+| Evaluations alone, 100, 300 and 1,000 | 0.545, 0.522, 0.522 | 0.436, 0.430, 0.436 | 0.526, 0.509, 0.535 |
+
+At equal processor time against conventional search, with the settings and match seeds of ZERO-011:
+
+| | Run 1 | Run 2 | Run 3 |
+|---|---:|---:|---:|
+| Policy taught afterwards, mean of 8 matches | 0.592 | 0.550 | 0.529 |
+| Closed loop, mean of 8 matches | 0.545 | 0.566 | 0.514 |
+
+- **Better in one run, level in one, a little worse in one** at equal simulations. At equal time it is ahead of conventional search in 23 of 24 matches, beyond the margin in 13.
+- **It had less to learn from.** The older policy had another 4,000 games at 600 simulations. The closed loop did without them, so the comparison is not of equal experience.
+- **The gate is too coarse for the policy.** 100 games have a margin of 0.09, and most revisions gain less. Several that predicted held-out games better were rejected at 0.47 to 0.495, and others were accepted at 0.50.
+- **Knotrail holds both.** A policy is part of the graph: a term holds its weight, and every place where it can fit is an occurrence that tests its cells. An accepted revision of either is a published commit, a rejected one a private trial. In a small run Knotrail's session gave the compiled policy's score in all 5,857 moves compared, bit for bit. Commits of an evaluation alone kept their identities.
 
 ## ZERO-010: one learned term decides
 

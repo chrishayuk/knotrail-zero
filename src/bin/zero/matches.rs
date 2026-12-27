@@ -108,7 +108,7 @@ pub fn ladder(args: &[String]) {
     let sims = arg(args, "sims", 300);
     let dir: String = arg(args, "dir", String::new());
     let opening = opening_of(&game);
-    let frozen = Arc::new(load(&format!("{dir}/gen-1.model")).compile(&game));
+    let frozen = load_mind(&format!("{dir}/gen-1.model")).player(&game, sims);
     println!("| generation | terms | against generation 1, frozen | against playouts, {sims} simulations each | against playouts with 10 times the simulations |");
     println!("|---:|---:|---:|---:|---:|");
     for g in 1.. {
@@ -116,17 +116,14 @@ pub fn ladder(args: &[String]) {
         if !std::path::Path::new(&path).exists() {
             break;
         }
-        let model = Arc::new(load(&path).compile(&game));
-        let me = Player::learned(sims, Kind::Lookahead, &model);
-        let a = play_match(
-            &game,
-            &me,
-            &Player::learned(sims, Kind::Lookahead, &frozen),
-            pairs,
-            opening,
-            40 + g,
-            threads,
-        );
+        let mind = load_mind(&path);
+        // What has learned nothing yet still plays with its empty evaluation.
+        let me = if mind.model.terms.is_empty() {
+            Player::learned(sims, Kind::Lookahead, &Arc::new(mind.model.compile(&game)))
+        } else {
+            mind.player(&game, sims)
+        };
+        let a = play_match(&game, &me, &frozen, pairs, opening, 40 + g, threads);
         let b = play_match(
             &game,
             &me,
@@ -147,7 +144,7 @@ pub fn ladder(args: &[String]) {
         );
         println!(
             "| {g} | {} | {} | {} | {} |",
-            model.terms(),
+            mind.model.terms.len(),
             a.show(),
             b.show(),
             c.show()

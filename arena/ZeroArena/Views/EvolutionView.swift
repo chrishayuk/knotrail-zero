@@ -8,6 +8,8 @@ struct EvolutionView: View {
   @State private var seed = Tuning.seeds[0]
   @State private var exact: [ExactMove] = []
   @State private var rows: [Row] = []
+  private let strengths = Strength.all()
+  private static let chartHeight: CGFloat = 270
 
   private struct Question: Hashable {
     var moves: String
@@ -30,10 +32,14 @@ struct EvolutionView: View {
           .font(.system(size: 13)).foregroundStyle(Theme.quiet)
       }
       .panel().frame(maxWidth: 560)
-      ScrollView {
-        VStack(spacing: 8) { ForEach(rows) { row($0) } }
+      VStack(spacing: Theme.gap) {
+        ScrollView {
+          VStack(spacing: 2) { ForEach(rows) { row($0) } }
+        }
+        .panel()
+        StrengthChart(points: strengths.filter { $0.seed == seed })
+          .frame(height: Self.chartHeight).panel()
       }
-      .panel()
     }
     .task(id: Question(moves: moves, seed: seed)) {
       let asked = Question(moves: moves, seed: seed)
@@ -71,10 +77,10 @@ struct EvolutionView: View {
         ForEach(0..<BoardShape.columns, id: \.self) { column in
           let visits = row.thought?.moves.first { $0.move == column }?.visits ?? 0
           RoundedRectangle(cornerRadius: 3).fill(row.thought?.best == column ? colour : .white.opacity(0.2))
-            .frame(width: 22, height: 4 + 34 * Double(visits) / Double(Tuning.usualBudget))
+            .frame(width: 22, height: 4 + 26 * Double(visits) / Double(Tuning.usualBudget))
         }
       }
-      .frame(height: 40, alignment: .bottom)
+      .frame(height: 32, alignment: .bottom)
       Spacer()
       if let value, let best {
         Image(systemName: value == best ? "checkmark" : "xmark").foregroundStyle(value == best ? Theme.good : Theme.bad)
@@ -86,6 +92,6 @@ struct EvolutionView: View {
           Contender(mind: .zero(seed: seed, generation: Tuning.generations)))
       }
     }
-    .padding(.vertical, 4)
+    .padding(.vertical, 2)
   }
 }

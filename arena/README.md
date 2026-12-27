@@ -14,7 +14,7 @@ It needs macOS 14, Rust and Xcode 15 or later.
 | Page | What it is for |
 |---|---|
 | **Match** | Any two of: you, a learned generation, the last generation with a learned move policy (the strongest), conventional search. The search tree, the visits and the expected moves are shown while a player thinks. The strip below goes back to any move, and play can go on from there |
-| **Evolution** | The position of the match in front of all ten generations of a training run |
+| **Evolution** | The position of the match in front of all ten generations of a training run, and how strong each generation is (`Players/strength.txt`, measured by `zero ladder`) |
 | **Laboratory** | One position, two futures: the player with everything it learned, and the same player without the terms you switch off |
 
 What is drawn is the search that chooses the move, not an illustration of it. A test compares its choice with the player that was measured in the [report](../REPORT.md).

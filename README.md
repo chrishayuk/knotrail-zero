@@ -21,6 +21,7 @@ A research project begun on 27 December 2026. It plays games against itself, sea
 | `src/learn.rs` | Fits weights, grows templates by beam search, keeps what held-out games confirm | No |
 | `src/policy.rs` | The learned move policy: which moves deserve a look | No |
 | `src/teach.rs` | Teaches the policy from the searches of self-play | No |
+| `src/mind.rs` | What a player has learned, evaluation and policy together | No |
 | `src/selfplay.rs` | Self-play, the only source of experience | No |
 | `src/arena.rs` | Matches with processor time per move | No |
 | `src/solve.rs` | Ground truth: full solution of tic-tac-toe, late Connect Four positions | A measuring instrument, never shown to the learner |
@@ -37,6 +38,7 @@ scripts/check.sh                                  # build, all tests, file sizes
 cargo run --release --bin zero -- truth           # ZERO-001, tic-tac-toe against its solution
 cargo run --release --bin zero -- learn --game tic-tac-toe --seed 1
 cargo run --release --bin zero -- learn --game connect-four --seed 1 --generations 10 --games 2000 --sims 300 --out work/c4-1
+cargo run --release --bin zero -- learn --policy --game connect-four --seed 1 --generations 10 --games 2000 --sims 300 --out work/closed-1  # ZERO-014
 scripts/evaluate.sh work/c4-1 c4-seed-1           # arena, solved positions, ladder, ablation, Knotrail
 cargo run --release --bin zero -- learn-policy --game connect-four --model bench/c4-seed-1.model --games 4000 --out work/policy.txt
 cargo run --release --bin zero -- every-exploration --game connect-four --model bench/c4-seed-1.model --policy bench/c4-seed-1.policy  # equal processor time

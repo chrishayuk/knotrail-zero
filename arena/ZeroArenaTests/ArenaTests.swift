@@ -72,6 +72,12 @@ final class ArenaTests: XCTestCase {
     XCTAssertEqual(spots.filter(\.isExpected).count, thought.tree.filter { thought.line.hasPrefix($0.path) }.count)
   }
   /// Every moment that the app offers must happen on this machine.
+  func testEveryGenerationHasAMeasuredStrength() {
+    let all = Strength.all()
+    XCTAssertEqual(all.map(\.id), Tuning.seeds.flatMap { seed in (1...Tuning.generations).map { "\(seed)-\($0)" } })
+    XCTAssertTrue(all.allSatisfy { (0...1).contains($0.points) && $0.margin > 0 })
+    XCTAssertNil(Strength(line: "1 2 much 0.1"))
+  }
   func testEveryMomentHappens() throws {
     let moments = Moment.all()
     XCTAssertFalse(moments.isEmpty)
