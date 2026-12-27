@@ -8,6 +8,7 @@ pub mod learn;
 pub mod mcts;
 pub mod model;
 pub mod par;
+pub mod plan;
 pub mod rng;
 pub mod selfplay;
 pub mod solve;

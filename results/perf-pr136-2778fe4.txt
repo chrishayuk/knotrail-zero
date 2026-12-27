@@ -1,0 +1,111 @@
+engine: 2778fe432487cde9addfb8d114f154fcb8925b29, files changed since: 0
+17:10  up 21:02, 1 user, load averages: 21.82 17.39 20.34
+## ZERO-PERF-001, seed 1
+graph: 1701 occurrences, 8521 uses
+| mode | positions | cells changed | least work | examined | ran | us per position | us per operation examined | thousand instructions per position |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| observe-mover | 223 | 13.7 | 1015.1 | 1043.4 | 160.3 | 13580.1 | 13.02 | 58065 |
+| observe-fixed | 223 | 1.8 | 222.4 | 262.6 | 55.0 | 3041.2 | 11.58 | 14886 |
+| observe-fixed-traced | 223 | 1.8 | 222.4 | 1700.0 | 55.0 | 22535.9 | 13.26 | 112597 |
+| intervene | 223 | 1.8 | 222.4 | 316.7 | 160.4 | 4706.0 | 14.86 | 22822 |
+| intervene-demand | 223 | 1.8 | 222.4 | 266.1 | 137.6 | 7661.1 | 28.79 | 35872 |
+compiled evaluator: 1.80 us per position
+## ZERO-PERF-001, seed 2
+graph: 3508 occurrences, 18391 uses
+| mode | positions | cells changed | least work | examined | ran | us per position | us per operation examined | thousand instructions per position |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| observe-mover | 223 | 13.7 | 2255.6 | 2283.9 | 354.9 | 34544.9 | 15.13 | 135806 |
+| observe-fixed | 223 | 1.8 | 489.1 | 529.3 | 113.7 | 7890.9 | 14.91 | 34258 |
+| observe-fixed-traced | 223 | 1.8 | 489.1 | 3507.0 | 113.7 | 47912.3 | 13.66 | 250635 |
+| intervene | 223 | 1.8 | 489.1 | 704.7 | 343.4 | 10246.3 | 14.54 | 54148 |
+| intervene-demand | 223 | 1.8 | 489.1 | 595.0 | 295.7 | 14427.7 | 24.25 | 82877 |
+compiled evaluator: 3.30 us per position
+## ZERO-PERF-001, seed 3
+graph: 2459 occurrences, 13147 uses
+| mode | positions | cells changed | least work | examined | ran | us per position | us per operation examined | thousand instructions per position |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| observe-mover | 223 | 13.7 | 1506.4 | 1534.7 | 237.6 | 18625.4 | 12.14 | 90703 |
+| observe-fixed | 223 | 1.8 | 331.0 | 371.2 | 71.3 | 4334.0 | 11.68 | 22463 |
+| observe-fixed-traced | 223 | 1.8 | 331.0 | 2458.0 | 71.3 | 31324.7 | 12.74 | 175827 |
+| intervene | 223 | 1.8 | 331.0 | 475.3 | 206.7 | 5934.2 | 12.49 | 34841 |
+| intervene-demand | 223 | 1.8 | 331.0 | 410.4 | 186.7 | 8931.7 | 21.76 | 56237 |
+compiled evaluator: 2.02 us per position
+## ZERO-PERF-002, seed 1
+graph: 1701 occurrences, 8521 uses
+| history before | moves tried | least work | examined | ran | us per move tried | us per move made | thousand instructions per move tried |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 537 | 179.4 | 179.4 | 92.1 | 2326.6 | 2093.2 | 14099 |
+| 100 | 537 | 179.4 | 179.4 | 48.9 | 2186.8 | 1818.7 | 12898 |
+| 1000 | 537 | 179.4 | 179.4 | 48.9 | 2314.5 | 1943.9 | 13654 |
+## ZERO-PERF-003
+| way | verify | save | positions | new | rewritten the same | edits | open ms | make edits ms | commit ms | publish ms | wall ms | file MB | read back |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| everything | OnRead | 1 | 9906 | 9906 | 0 | 19813 | 3 | 42 | 109 | 108 | 301 | 18.3 | equal |
+| everything | OnRead | 2 | 19764 | 9858 | 4783 | 39529 | 12 | 86 | 2765 | 147 | 3044 | 53.2 | equal |
+| everything | OnRead | 3 | 29591 | 9827 | 11520 | 59183 | 25 | 146 | 6454 | 264 | 7157 | 103.8 | equal |
+| everything | Now | 1 | 9906 | 9906 | 0 | 19813 | 4 | 54 | 135 | 151 | 353 | 18.3 | equal |
+| everything | Now | 2 | 19764 | 9858 | 4783 | 39529 | 31 | 111 | 524 | 186 | 877 | 53.2 | equal |
+| everything | Now | 3 | 29591 | 9827 | 11520 | 59183 | 83 | 151 | 970 | 260 | 1979 | 103.8 | equal |
+| changed | OnRead | 1 | 9906 | 9906 | 0 | 19813 | 3 | 55 | 129 | 149 | 400 | 18.3 | equal |
+| changed | OnRead | 2 | 19764 | 9858 | 4783 | 29963 | 10 | 98 | 1917 | 170 | 2406 | 49.1 | equal |
+| changed | OnRead | 3 | 29591 | 9827 | 11520 | 36143 | 46 | 174 | 3029 | 241 | 7514 | 89.7 | equal |
+| changed | Now | 1 | 9906 | 9906 | 0 | 19813 | 3 | 52 | 132 | 116 | 496 | 18.3 | equal |
+| changed | Now | 2 | 19764 | 9858 | 4783 | 29963 | 22 | 95 | 355 | 132 | 758 | 49.1 | equal |
+| changed | Now | 3 | 29591 | 9827 | 11520 | 36143 | 78 | 173 | 554 | 217 | 1630 | 89.7 | equal |
+| everything, new file | OnRead | 1 | 9906 | 9906 | 0 | 19813 | 4 | 55 | 129 | 148 | 648 | 18.3 | equal |
+| everything, new file | OnRead | 2 | 19764 | 19764 | 0 | 39529 | 3 | 110 | 265 | 252 | 1072 | 36.5 | equal |
+| everything, new file | OnRead | 3 | 29591 | 29591 | 0 | 59183 | 3 | 163 | 383 | 318 | 1228 | 54.5 | equal |
+| save | positions | new | changed | directory KB | edits KB | chunks KB | other KB | chunks | all KB | the same graph alone, chunks KB |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 9906 | 9906 | 0 | 340 | 8602 | 9354 | 0.2 | 7084 | 18296 | 9354 |
+| 2 | 19764 | 9858 | 3783 | 517 | 17147 | 17167 | 0.2 | 10760 | 34831 | 18654 |
+| 3 | 29591 | 9827 | 5971 | 653 | 25597 | 24314 | 0.2 | 13598 | 50564 | 27838 |
+## ZERO-PERF-004, seed 1
+graph: 1701 occurrences, 8521 uses
+plan: prepared in 5.33 ms, first run 0.014 ms, 163488 bytes, 15309 bytes for each state
+224 positions, 1482 moves tried
+| question | way | least work | examined | us | thousand instructions |
+|---|---|---:|---:|---:|---:|
+| the next position | Knotrail, seen by the player to move | 1015.1 | 1043.4 | 12847.046 | 58094.40 |
+| the next position | Knotrail, both sides kept | 454.6 | 663.9 | 9605.897 | 46986.48 |
+| the next position | plan, seen by the player to move | 1016.8 | 1045.1 | 24.396 | 145.38 |
+| the next position | plan, both sides kept | 454.6 | 454.6 | 11.668 | 61.58 |
+| the next position | written by hand, everything again | - | - | 1.510 | 11.39 |
+| a move tried | Knotrail, a probe on the other side | 183.5 | 183.5 | 2713.875 | 14247.15 |
+| a move tried | plan, on the other side | 183.5 | 183.5 | 3.009 | 25.01 |
+| a move tried | written by hand, as in the search, with counting the position first | - | - | 0.818 | 6.02 |
+| a move tried | written by hand, everything again | - | - | 1.553 | 11.40 |
+| one name for a whole run | SHA-256 of the commit and the identity of every cell | - | - | 1.060 | 2.46 |
+## ZERO-PERF-004, seed 2
+graph: 3508 occurrences, 18391 uses
+plan: prepared in 9.53 ms, first run 0.022 ms, 346980 bytes, 31572 bytes for each state
+224 positions, 1482 moves tried
+| question | way | least work | examined | us | thousand instructions |
+|---|---|---:|---:|---:|---:|
+| the next position | Knotrail, seen by the player to move | 2255.6 | 2283.9 | 30990.091 | 135623.42 |
+| the next position | Knotrail, both sides kept | 999.6 | 1479.0 | 22709.573 | 111685.88 |
+| the next position | plan, seen by the player to move | 2259.1 | 2287.3 | 63.705 | 322.06 |
+| the next position | plan, both sides kept | 999.6 | 999.6 | 30.328 | 134.84 |
+| the next position | written by hand, everything again | - | - | 3.466 | 24.41 |
+| a move tried | Knotrail, a probe on the other side | 407.1 | 407.1 | 6939.742 | 33259.12 |
+| a move tried | plan, on the other side | 407.1 | 407.1 | 8.226 | 54.10 |
+| a move tried | written by hand, as in the search, with counting the position first | - | - | 2.187 | 12.90 |
+| a move tried | written by hand, everything again | - | - | 3.889 | 24.45 |
+| one name for a whole run | SHA-256 of the commit and the identity of every cell | - | - | 1.173 | 2.47 |
+## ZERO-PERF-004, seed 3
+graph: 2459 occurrences, 13147 uses
+plan: prepared in 7.84 ms, first run 0.029 ms, 246288 bytes, 22131 bytes for each state
+224 positions, 1482 moves tried
+| question | way | least work | examined | us | thousand instructions |
+|---|---|---:|---:|---:|---:|
+| the next position | Knotrail, seen by the player to move | 1506.4 | 1534.7 | 21416.175 | 90758.92 |
+| the next position | Knotrail, both sides kept | 676.8 | 997.8 | 15209.544 | 71807.41 |
+| the next position | plan, seen by the player to move | 1508.9 | 1537.1 | 45.295 | 210.47 |
+| the next position | plan, both sides kept | 676.8 | 676.8 | 20.027 | 87.40 |
+| the next position | written by hand, everything again | - | - | 2.373 | 17.22 |
+| a move tried | Knotrail, a probe on the other side | 277.3 | 277.3 | 4449.790 | 21886.34 |
+| a move tried | plan, on the other side | 277.3 | 277.3 | 4.483 | 35.21 |
+| a move tried | written by hand, as in the search, with counting the position first | - | - | 1.384 | 9.12 |
+| a move tried | written by hand, everything again | - | - | 2.482 | 17.23 |
+| one name for a whole run | SHA-256 of the commit and the identity of every cell | - | - | 1.231 | 2.46 |
+17:17  up 21:09, 1 user, load averages: 61.71 48.54 34.03

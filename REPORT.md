@@ -340,12 +340,53 @@ Three saves of 10,000 more simulations each, v0.8.0, processor time of the commi
 | `Verify::Now` | 104 ms | 417 ms | 774 ms | 103.8 |
 
 - **Most of the jump was the verify mode that this project chose.** `OnRead` hashes a chunk each time it is read, and a commit after another one looks up every key it changes. `save_search` now uses `Verify::Now`.
-- **Growth is not only new positions.** Of 9,906 positions 5,123 had changed by the second save, since a visit changes every position on its way.
-- **A commit also holds its edits,** so a save writes what changed twice, as edits and as chunks. How the bytes divide was not measured.
+- **Each save writes everything about twice.** A commit holds its edits as well as the chunks of the graph, and they are of like size:
 
-### `main` against v0.8.0
+| Save | Positions | New | Changed since the last save | Edits, MB | Chunks, MB | Directory, MB | The same graph alone, chunks, MB |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 9,906 | 9,906 | | 8.6 | 9.4 | 0.3 | 9.4 |
+| 2 | 19,764 | 9,858 | 3,783 | 17.1 | 17.2 | 0.5 | 18.7 |
+| 3 | 29,591 | 9,827 | 5,971 | 25.6 | 24.3 | 0.7 | 27.8 |
 
-At `702758b` all counts, values and file sizes are the same as in v0.8.0. Instructions are 1 to 4% more.
+- **Chunks: 87 to 92% of the graph is written again** at saves 2 and 3. A visit changes every position on its way, and one changed position rewrites the chunk that holds it.
+- **Edits: this project gives every position again,** changed or not. Leaving out the unchanged ones gives the same graph and a file of 89.7 MB after three saves, not 103.8.
+
+### ZERO-PERF-004: both sides kept, and a plan prepared once
+
+Two ideas on the same learned model, with nothing trained again. `src/plan.rs` is an experiment outside Knotrail.
+
+- **Both sides kept.** The model sees the board from the player to move. One state is held for each player, so a move changes one cell in both. To judge a move that is only tried, one of them is enough: the one of the player who would be next.
+- **A plan.** The graph of a commit is read once into dense arrays: operations in an order that puts inputs first, their uses, their readers, and declarations already decoded. A state is one number for each operation. It follows a change through the readers, stops where values stay the same, and takes back from a list.
+
+Every legal move tried and taken back, 1,482 moves, thousand instructions a move, v0.8.0:
+
+| | Seed 1 | Seed 2 | Seed 3 |
+|---|---:|---:|---:|
+| Operations examined, in Knotrail and in the plan alike, which is the least | 183.5 | 407.1 | 277.3 |
+| Knotrail, a probe | 20,356 | 48,012 | 31,658 |
+| Knotrail with PR 136 | 14,247 | 33,259 | 21,886 |
+| The plan | 25.0 | 54.0 | 35.2 |
+| Written by hand, as the search does it | 6.0 | 12.9 | 9.1 |
+| One SHA-256 over the commit and all 42 cells | 2.5 | 2.4 | 2.5 |
+
+- **Keeping both sides works and needs no training.** Seen by the player to move, a step takes 76.5 million instructions on seed 1. A move tried on the kept other side takes 20.4 million, with the same bits.
+- **Moving on to the next position gains only 11 to 13% in Knotrail,** since both sides must follow, one correction at a time. In the plan it gains 58%.
+- **The plan takes 1 part in 800 to 900 of the instructions of a probe.** Same graph, same operations examined, same bits. In the quietest run a move took 1.7, 6.7 and 3.8 µs, where the probe took 2.1, 6.8 and 3.5 ms. So the graph's structure is not what costs milliseconds.
+- **Preparing took 2.5 to 7 ms** and 160 to 350 KB, once for each commit. A state takes 15 to 32 KB.
+- **By hand it is still 4 times cheaper.** The search already uses that, so the plan does not make the player stronger at equal time.
+
+**What the plan leaves out,** and a session does: causes and provenance, remembered and shared results, ticks and evidence, waiting, choice of inputs, budgets, refusals and saving. It also knows the five kinds of operation of this project, where Knotrail calls the consumer. So 800 is not a speed that Knotrail could have as it is.
+
+**Naming could be done for a whole run.** A session names each result by a hash. One name for the commit and all inputs takes about 2,500 instructions, a tenth of the plan's run on seed 1. That leaves out hashing each cell's value. What would be given up is the cause of each operation inside. Whether that is acceptable is a question for the engine.
+
+Every operation, not only the output, was compared with the Knotrail session at all 224 positions for both sides. At the 1,482 tried moves the output was compared.
+
+### PR 136 and `main`
+
+- **PR 136 at `2778fe4`,** the engine's own form of the proposed change, against `main` at `702758b`: 24 to 33% fewer instructions in 001, 27 to 32% in 002. All counts and values are the same.
+- **`main` at `702758b` against v0.8.0:** same counts, values and file sizes, 1 to 3% more instructions.
+
+These three runs were made under a load of 20 to 107. Two of them ran at the same time.
 
 ## What an independent review found
 
