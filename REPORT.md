@@ -223,15 +223,19 @@ A diagnostic outside the loop. The same learner was given the exact value of 4,0
 | Self-play, 24 generations, 3 seeds | | 0.927 to 0.931 | 0.742 to 0.754 | 0.987 to 0.990 |
 | Self-play with 400 simulations a move, 3 seeds | | 0.913 to 0.925 | 0.696 to 0.716 | |
 | Self-play with values proved by the search, 5 seeds | 44 to 160 | 0.910 to 0.945 | 0.694 to 0.749 | 0.979 to 0.988 |
+| Self-play, a random move 3 times as often (0.3), 5 seeds | | 0.903 to 0.948 | 0.681 to 0.770 | 0.988 to 0.997 |
+| Self-play, a random move 6 times as often (0.6), 5 seeds | | 0.923 to 0.949 | 0.688 to 0.746 | 0.993 to 0.997 |
 | Exact values, only for positions self-play visits | 337 | 0.958 | 0.814 | 0.993 |
 | Exact values of all positions | 198 | 0.987 | 0.889 | 1.000 |
 
 - **The form can hold much more than self-play put into it.** With exact values the same kind of graph plays every one of the 4,520 positions right with 50 simulations, and 98.7% with none.
 - **More search for the targets, or three times the experience, closes little of the gap.**
 - **Which positions are visited matters more than how exact the targets are.** Self-play from playouts visits 2,874 of the 4,520 positions. With exact values for those only, the player with search stays at 99.3%, where self-play already is. Without search it reaches 95.8%, which is about half of the way from self-play to the ceiling.
+- **Wider self-play helps, as that predicts.** With a random move in 30% of turns, where it was 10%, the mean with search goes from 0.989 to 0.993, and to 0.995 at 60%. Without search it goes from 0.920 to 0.937 and 0.936. Nine of the ten runs beat the mean of the five before. The rates 0.3 and 0.6 were the only two tried, and were tried after seeing the diagnosis. The measure counts all positions equally, which favours a player that has seen odd ones.
 - **Proved values did not help.** The search can prove a position won, drawn or lost from its moves, and the learner then gets that value in place of a game's result. Mean without search 0.923 against 0.920, and with search 0.984 against 0.989. A test holds every proved value of tic-tac-toe to the solution. This is off by default, and a stored search does not carry proofs.
 - The rates with exact values are mostly on positions that were learned from, so they measure what the form can represent, not what it generalises to. The held-out error was 0.107 against 0.062.
-- **This was not done for Connect Four,** where no complete solution is at hand.
+- **On Connect Four the same change did nothing in one run.** Seed 1 with a random move in 15% of turns, where it was 3%: 0.645, 0.370 and 0.420 against playouts with 1, 10 and 10 times the simulations at 300, 300 and 1,000 (±0.09), where the seed had 0.66, 0.41 and 0.42. One seed and one rate, so it shows no gain and rules little out.
+- **The ceiling was not measured for Connect Four,** where no complete solution is at hand.
 
 ## Knotrail as the substrate
 
@@ -259,6 +263,28 @@ A diagnostic outside the loop. The same learner was given the exact value of 4,0
 3. **`revert` works only directly after the commit it undoes** in this shape, because every install declares the output again.
 4. **Notes are not keyed by commit,** so the commit is written into the text of the note.
 5. **Floats must be finite,** so other values are stored as their bits.
+
+## Knotrail under this workload
+
+A note that arrived during the run lists where Knotrail Zero should press on the engine. This is what the run measured for each, and what it did not. Game rules, the search and the learner are all outside Knotrail, and the search here is the conventional Rust implementation to compare against.
+
+| Capability | What this run did | What it found |
+|---|---|---|
+| Incremental execution | One session tick per position, all cells observed | 77 to 89% of occurrences examined per position, 10 to 17% ran. The hand-written evaluator runs only the tests on the changed cell |
+| Speculative execution, millions of futures | Not in Knotrail. The search holds its tree in memory | In memory: about 1 µs a playout simulation step, 3 to 5 µs a learned evaluation. A session: 16 to 36 ms a position. The gap is about 4 orders of magnitude |
+| Transposition handling | In the search, by the position itself | 42% fewer positions stored on tic-tac-toe, same play. Knotrail took no part |
+| Historical revisions | One published commit per accepted generation, a private one per rejected candidate | Works. 10 generations of a 134-term model are 3.6 MB |
+| Checkpointing | A search stored as a graph and continued in a second process | Exact. 1.8 KB a position, 0.8 s for 9,906 positions, and 7.8 s and three times the file for the next 9,858 |
+| Ephemeral against durable | The split was made by hand: search in memory, learned model in Knotrail | The engine has no cheap place for short-lived state that I found |
+| Computational substitution | A cheaper model in place of the learned one, qualified by play | Negative result. Knotrail's own substitution was not used |
+| Determinism | Every run repeats for its seed. Knotrail's execution equals the compiled evaluator bit for bit | Held at 2,057 positions over four models |
+| Concurrency | Threads in the harness only | Not tested in Knotrail |
+| Compaction and discarded branches | Not tested | The file growth on the second save of a search says it will matter |
+| Resource budgets | Simulations counted by the search. `spent()` read for the tables | Not tested as a limit |
+
+**The cost of the graph abstraction, stated once:** as the definition and the history of a learned evaluation it costs megabytes and milliseconds, and it is worth that. As the thing a search runs or lives in, it is about 10,000 times too slow today, and a search needs it to be within about 10 times.
+
+**The first thing I would ask of the engine** is finding 1 below: a tick that costs in proportion to what changed, when the whole state is observed each tick. Nothing here needs game knowledge in the core.
 
 ## What an independent review found
 

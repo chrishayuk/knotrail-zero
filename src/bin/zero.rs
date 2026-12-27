@@ -127,7 +127,7 @@ fn learn_loop(args: &[String]) {
     // AlphaGo Zero, stalls in a game that good players draw.
     let bar: f64 = arg(args, "gate", 0.5);
     let all = if small { Some(solve_all(&game)) } else { None };
-    let play = Play { games, sims, kind: Kind::Rollout, warm: if small { 3 } else { 8 }, wander: if small { 0.1 } else { 0.03 }, threads, prove: args.iter().any(|a| a == "--prove") };
+    let play = Play { games, sims, kind: Kind::Rollout, warm: if small { 3 } else { 8 }, wander: arg(args, "wander", if small { 0.1 } else { 0.03 }), threads, prove: args.iter().any(|a| a == "--prove") };
     say(format!("game {} seed {seed} generations {generations} games {games} simulations {sims} span {} cells {} gate {bar}{}", game.name, cfg.span, cfg.cells, if play.prove { " with proved values" } else { "" }));
     let mut model = Model::default();
     let mut data: Vec<Vec<Sample>> = vec![];
