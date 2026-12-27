@@ -1,0 +1,12 @@
+| save | given | edits | uses given | of these new or changed | directory KB | edits KB | chunks KB | all KB |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | everything | 19813 | 68649 | 68649 | 340 | 8602 | 9354 | 18296 |
+| 1 | what differs | 19813 | 68649 | 68649 | 340 | 8602 | 9354 | 18296 |
+| 1 | what differs, use by use | 19813 | 68649 | 68649 | 340 | 8602 | 9354 | 18296 |
+| 2 | everything | 39529 | 136835 | 82451 | 517 | 17147 | 17167 | 34831 |
+| 2 | what differs | 28581 | 103753 | 82451 | 517 | 12881 | 17167 | 30565 |
+| 2 | what differs, use by use | 37765 | 82451 | 82451 | 517 | 10466 | 17167 | 28150 |
+| 3 | everything | 59183 | 204187 | 87421 | 653 | 25597 | 24314 | 50564 |
+| 3 | what differs | 33815 | 124621 | 87421 | 653 | 15421 | 24314 | 40387 |
+| 3 | what differs, use by use | 45695 | 87421 | 87421 | 653 | 11210 | 24314 | 36176 |
+all saves: everything 103.7 MB, what differs 89.2 MB, use by use 82.6 MB, the same graph after each

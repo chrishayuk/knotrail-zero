@@ -41,6 +41,7 @@ perf=$target/release/perf
   echo "## ZERO-PERF-003"
   $perf checkpoint 10000 3
   $perf storage 10000 3
+  $perf sparse 10000 3
   for seed in 1 2 3; do
     echo "## ZERO-PERF-004, seed $seed"
     $perf views bench/c4-seed-$seed.model 10

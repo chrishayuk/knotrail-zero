@@ -348,8 +348,16 @@ Three saves of 10,000 more simulations each, v0.8.0, processor time of the commi
 | 2 | 19,764 | 9,858 | 3,783 | 17.1 | 17.2 | 0.5 | 18.7 |
 | 3 | 29,591 | 9,827 | 5,971 | 25.6 | 24.3 | 0.7 | 27.8 |
 
-- **Chunks: 87 to 92% of the graph is written again** at saves 2 and 3. A visit changes every position on its way, and one changed position rewrites the chunk that holds it.
-- **Edits: this project gives every position again,** changed or not. Leaving out the unchanged ones gives the same graph and a file of 89.7 MB after three saves, not 103.8.
+- **Chunks: a save writes as much as 87 to 92% of the whole graph,** and this includes the positions that are new. Taking off what the new ones add to the graph alone, 7.9 MB of the 9.4 MB that were there before are written again at save 2, and 15.1 of 18.7 MB at save 3. That is about 84 and 81%. Of the uses that were there before, 21 and 15% had changed. A visit changes every position on its way, and one change rewrites the chunk that holds it.
+- **Edits: this project gives every position again,** changed or not. What goes away if it does not, with the same graph after each save (`perf sparse`):
+
+| Given | Edits at save 2, MB | Edits at save 3, MB | Chunks at save 2 and 3, MB | Whole save 2 and 3, MB |
+|---|---:|---:|---:|---:|
+| Everything | 17.1 | 25.6 | 17.2, 24.3 | 34.8, 50.6 |
+| Occurrences and rows that differ | 12.9 | 15.4 | 17.2, 24.3 | 30.6, 40.4 |
+| The same, and in a kept row only the uses that differ | 10.5 | 11.2 | 17.2, 24.3 | 28.2, 36.2 |
+
+So 19 and 28% of a later save is this project's doing, all of it in the edits. The chunks stay the same to the byte. `save_search` still gives everything.
 
 ### ZERO-PERF-004: both sides kept, and a plan prepared once
 

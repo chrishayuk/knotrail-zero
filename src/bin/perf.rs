@@ -5,6 +5,7 @@
 //!     perf views MODEL [GAMES]       ZERO-PERF-004, both sides kept, and a prepared plan
 //!     perf replay MODEL [GAMES]      explanations made afterwards from a receipt
 //!     perf storage [SIMS] [SAVES]    what the bytes of ZERO-PERF-003 are
+//!     perf sparse [SIMS] [SAVES]     the same, giving only what differs
 //!     perf checkpoint [SIMS] [SAVES] ZERO-PERF-003, saving a growing search
 //!     perf spin MODEL MODE SECONDS   one mode of 001 in a loop, for a profiler
 //!
@@ -675,6 +676,83 @@ fn storage(sims: u32, saves: usize) {
     }
 }
 /// Save a search that goes on, in different ways.
+/// How much of a save goes away if only what differs from the last save is
+/// given. Three histories of the same search, each on its own store.
+fn sparse(sims: u32, saves: usize) {
+    println!("| save | given | edits | uses given | of these new or changed | directory KB | edits KB | chunks KB | all KB |");
+    println!("|---:|---|---:|---:|---:|---:|---:|---:|---:|");
+    let mut search = Search::new(C4, C4.start(), Leaf::Rollout, Config::new(sims), Rng::new(1));
+    let mut stores = [Store::new(), Store::new(), Store::new()];
+    let mut tips = [None; 3];
+    let mut sums = [0usize; 3];
+    let mut had = 0;
+    let key = |e: &Edit| match e {
+        Edit::PutNode(id, _) => (0u8, *id),
+        Edit::SetRow(id, _) => (1, *id),
+        _ => panic!("an edit that a growing search does not make"),
+    };
+    let mut last: std::collections::HashMap<(u8, Id2), String> = Default::default();
+    let mut uses: std::collections::HashMap<Id2, String> = Default::default();
+    for save in 1..=saves {
+        for _ in 0..sims {
+            search.simulate();
+        }
+        let dump = search.dump();
+        let all = search_edits(&dump, had).unwrap();
+        had = dump.nodes.len() as u64;
+        let text: std::collections::HashMap<_, _> = all.iter().map(|e| (key(e), format!("{e:?}"))).collect();
+        let some: Vec<Edit> = all.iter().filter(|e| last.get(&key(e)) != Some(&text[&key(e)])).cloned().collect();
+        // A row that keeps its uses can be corrected use by use.
+        let mut fine = vec![];
+        for e in &some {
+            match e {
+                Edit::SetRow(owner, row) if last.contains_key(&(1, *owner)) && row.iter().all(|u| uses.contains_key(&u.id)) => {
+                    fine.extend(row.iter().filter(|u| uses[&u.id] != format!("{u:?}")).cloned().map(Edit::ReplaceEdge));
+                }
+                _ => fine.push(e.clone()),
+            }
+        }
+        let mut states = vec![];
+        for (i, (name, edits)) in [("everything", &all), ("what differs", &some), ("what differs, use by use", &fine)].into_iter().enumerate() {
+            let next = commit(&stores[i], tips[i].as_slice(), edits).unwrap();
+            let segment = next.segment().bytes();
+            let word = |at: usize| u64::from_le_bytes(segment[at..at + 8].try_into().unwrap()) as usize;
+            let (mut x, mut t) = (0, 0);
+            for k in 0..word(8) {
+                let (offset, len) = (word(64 + 48 * k), word(72 + 48 * k).next_multiple_of(8));
+                match segment[offset + 4] {
+                    b'X' => x += len,
+                    b'T' => t += len,
+                    _ => {}
+                }
+            }
+            let (mut given, mut changed) = (0, 0);
+            for e in edits {
+                let row = match e {
+                    Edit::SetRow(_, row) => &row[..],
+                    Edit::ReplaceEdge(u) => std::slice::from_ref(u),
+                    _ => &[],
+                };
+                given += row.len();
+                changed += row.iter().filter(|u| uses.get(&u.id) != Some(&format!("{u:?}"))).count();
+            }
+            sums[i] += segment.len();
+            let kb = |b: usize| b as f64 / 1e3;
+            println!("| {save} | {name} | {} | {given} | {changed} | {:.0} | {:.0} | {:.0} | {:.0} |", edits.len(), kb(32 + 48 * word(8)), kb(x), kb(t), kb(segment.len()));
+            let pin = next.admit(&mut stores[i]).unwrap();
+            states.push(Graph::open(&stores[i], pin).unwrap().state());
+            tips[i] = Some(pin);
+        }
+        assert!(states.iter().all(|s| *s == states[0]), "leaving out what is the same gives another graph");
+        last = text;
+        for e in &all {
+            if let Edit::SetRow(_, row) = e {
+                uses.extend(row.iter().map(|u| (u.id, format!("{u:?}"))));
+            }
+        }
+    }
+    println!("all saves: everything {:.1} MB, what differs {:.1} MB, use by use {:.1} MB, the same graph after each", sums[0] as f64 / 1e6, sums[1] as f64 / 1e6, sums[2] as f64 / 1e6);
+}
 fn checkpoint(sims: u32, saves: usize) {
     println!("| way | verify | save | positions | new | rewritten the same | edits | open ms | make edits ms | commit ms | publish ms | wall ms | file MB | read back |");
     println!("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|");
@@ -786,6 +864,7 @@ fn main() {
             replay(&x, &games(&x.game, number(2, 10)));
             let _ = std::fs::remove_dir_all(&x.dir);
         }
+        Some("sparse") => sparse(number(1, 10_000) as u32, number(2, 3)),
         Some("storage") => storage(number(1, 10_000) as u32, number(2, 3)),
         Some("checkpoint") => checkpoint(number(1, 10_000) as u32, number(2, 3)),
         Some("spin") => {
@@ -797,6 +876,6 @@ fn main() {
             }
             let _ = std::fs::remove_dir_all(&x.dir);
         }
-        _ => eprintln!("usage: perf observe|probe|views|replay|checkpoint|storage|spin"),
+        _ => eprintln!("usage: perf observe|probe|views|replay|checkpoint|storage|sparse|spin"),
     }
 }
