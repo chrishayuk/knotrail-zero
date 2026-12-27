@@ -14,7 +14,9 @@ const FIRST_PLY: usize = 6;
 const LAST_PLY: usize = 30;
 /// From here on the solver is asked. Earlier it seldom ends within its limit.
 const SOLVED_PLY: u32 = 16;
-const GAME_SEED: u64 = 616_161;
+/// The positions of the two sets come from different games.
+const OPEN_SEED: u64 = 616_161;
+const SEALED_SEED: u64 = 919_191;
 /// Games tried for a level before it is left with fewer positions.
 const BATCH: u64 = 500;
 const BATCHES: u64 = 80;
@@ -26,6 +28,15 @@ const ANSWER_STREAM: u64 = 5;
 const AT_ONCE: u32 = 1;
 const BY_THREAT: u32 = 3;
 const PREPARED: u32 = 5;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Set {
+    /// For experiments: ways of learning are chosen by looking at it.
+    Open,
+    /// For the claim at the end. Nothing may be chosen by its results, and
+    /// every look at it is noted in REPORT.md.
+    Sealed,
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Level {
@@ -153,8 +164,12 @@ fn classify(game: &Game, s: &State) -> Option<(Level, Vec<u8>)> {
     }
     None
 }
-fn task(game: &Game, i: u64, limit: u64, is_wanted: &[bool]) -> Option<Task> {
-    let s = weak_position(game, FIRST_PLY..LAST_PLY, GAME_SEED, i)?;
+fn task(game: &Game, set: Set, i: u64, limit: u64, is_wanted: &[bool]) -> Option<Task> {
+    let seed = match set {
+        Set::Open => OPEN_SEED,
+        Set::Sealed => SEALED_SEED,
+    };
+    let s = weak_position(game, FIRST_PLY..LAST_PLY, seed, i)?;
     let moves = game.moves(&s).n as usize;
     let (level, right) = match classify(game, &s) {
         Some(found) => found,
@@ -184,14 +199,16 @@ fn task(game: &Game, i: u64, limit: u64, is_wanted: &[bool]) -> Option<Task> {
 
 /// So many different positions of each level, or as many as were found.
 /// `limit` bounds the solver, in nodes for a position.
-pub fn tasks(game: &Game, each: usize, limit: u64, threads: usize) -> Vec<Task> {
+pub fn tasks(game: &Game, set: Set, each: usize, limit: u64, threads: usize) -> Vec<Task> {
     let mut out: Vec<Task> = vec![];
     let mut seen = std::collections::HashSet::new();
     let mut count = [0; Level::ALL.len()];
     for batch in 0..BATCHES {
         let tries: Vec<u64> = (batch * BATCH..(batch + 1) * BATCH).collect();
         let is_wanted = count.map(|n| n < each);
-        for t in par::map(&tries, threads, |_, &i| task(game, i, limit, &is_wanted)) {
+        for t in par::map(&tries, threads, |_, &i| {
+            task(game, set, i, limit, &is_wanted)
+        }) {
             let Some(t) = t else { continue };
             let n = &mut count[t.level as usize];
             if *n < each && seen.insert(t.s) {
@@ -328,7 +345,7 @@ mod tests {
     /// The solver, which knows nothing of levels, agrees with every one.
     #[test]
     fn the_solver_agrees_with_the_levels() {
-        let all = tasks(&C4, 12, LIMIT, 4);
+        let all = tasks(&C4, Set::Open, 12, LIMIT, 4);
         for level in Level::ALL {
             assert!(all.iter().any(|t| t.level == level), "{level:?}");
         }
@@ -358,9 +375,11 @@ mod tests {
         }
         assert!(checked > all.len() / 2);
         // The same tasks and answers on any number of threads.
-        let again = tasks(&C4, 12, LIMIT, 1);
+        let again = tasks(&C4, Set::Open, 12, LIMIT, 1);
         let states = |x: &[Task]| x.iter().map(|t| (t.s, t.right.clone())).collect::<Vec<_>>();
         assert_eq!(states(&all), states(&again));
+        // The sealed set shares no game with the open one.
+        assert_ne!(states(&all), states(&tasks(&C4, Set::Sealed, 12, LIMIT, 4)));
         let weak = Player::rollout(30);
         assert_eq!(
             masters(&C4, &weak, &all, LIMIT, 4),

@@ -41,6 +41,8 @@ pub enum Gate {
     /// So many pairs at most. The first look comes after a sixteenth of them,
     /// and each look after that at twice as many.
     Adaptive { pairs: usize },
+    /// No games: every candidate replaces the holder, as in AlphaZero.
+    Always,
 }
 impl Gate {
     pub fn judge(
@@ -50,6 +52,7 @@ impl Gate {
         holder: &Player,
     ) -> (Score, Verdict) {
         match *self {
+            Gate::Always => (Score::default(), Verdict::Accepted),
             Gate::Fixed { pairs, bar } => {
                 let score = fixture.play(candidate, holder, 0..pairs);
                 let verdict = if score.points() >= bar {

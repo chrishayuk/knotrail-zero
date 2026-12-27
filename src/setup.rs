@@ -1,5 +1,7 @@
 //! Everything that decides how a learning loop goes, and how that is stored.
 use crate::game::{Game, TTT};
+use crate::mcts::Noise;
+use crate::starts::Kind;
 use crate::{learn, teach};
 use std::fmt::Debug;
 
@@ -18,6 +20,8 @@ const POLICY_ROUNDS: usize = 4;
 pub struct Variant {
     /// The adaptive gate with so many pairs at most, and not the fixed one.
     pub adaptive: Option<usize>,
+    /// No gate at all: every candidate is accepted. It wins over `adaptive`.
+    pub ungated: bool,
     /// Generations of games that a revision learns from.
     pub window: u32,
     /// Share of the games of self-play that are against an earlier holder.
@@ -25,14 +29,20 @@ pub struct Variant {
     /// Other random numbers from a generation on: that generation and the
     /// seed. For histories that leave the first one there.
     pub reseed: Option<(u32, u64)>,
+    /// Games that do not begin at the empty board: where, and what share.
+    pub starts: Option<(Kind, f64)>,
+    pub noise: Option<Noise>,
 }
 impl Default for Variant {
     fn default() -> Variant {
         Variant {
             adaptive: None,
+            ungated: false,
             window: WINDOW,
             past: 0.0,
             reseed: None,
+            starts: None,
+            noise: None,
         }
     }
 }
@@ -143,6 +153,15 @@ impl Setup {
         }
         if variant.past != usual.past {
             put("variant.past", &variant.past);
+        }
+        if variant.ungated {
+            put("variant.ungated", &true);
+        }
+        if let Some(starts) = variant.starts {
+            put("variant.starts", &starts);
+        }
+        if let Some(noise) = variant.noise {
+            put("variant.noise", &(noise.share, noise.alpha));
         }
         if let Some(reseed) = variant.reseed {
             put("variant.reseed", &reseed);
@@ -274,7 +293,7 @@ mod tests {
         let later = setup.text().replace(&version, "rules 999\n");
         assert!(!setup.is_stored_as(&later));
         // Every kind of change gives another text, and none is the first text.
-        let changes: [fn(&mut Setup); 7] = [
+        let changes: [fn(&mut Setup); 10] = [
             |s| s.wander = 0.04,
             |s| s.value.beam += 1,
             |s| s.policy = None,
@@ -282,6 +301,14 @@ mod tests {
             |s| s.variant.window = 10,
             |s| s.variant.past = 0.25,
             |s| s.variant.reseed = Some((2, 5)),
+            |s| s.variant.ungated = true,
+            |s| s.variant.starts = Some((Kind::Mixed, 0.5)),
+            |s| {
+                s.variant.noise = Some(Noise {
+                    share: 0.25,
+                    alpha: 1.0,
+                })
+            },
         ];
         for change in changes {
             let mut other = setup.clone();

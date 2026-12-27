@@ -1,7 +1,7 @@
 //! Self-play: the only source of experience.
 use crate::arena::Kind;
 use crate::game::{Game, Moves, State};
-use crate::mcts::{Config, Search};
+use crate::mcts::{Config, Noise, Search};
 use crate::model::Compiled;
 use crate::policy::CompiledPolicy;
 use crate::rng::Rng;
@@ -58,6 +58,7 @@ pub struct Play {
     pub threads: usize,
     /// Let the search prove values, and learn from every proved position.
     pub prove: bool,
+    pub noise: Option<Noise>,
 }
 
 /// The earlier player of this game, if it has one, and whether it moves at the
@@ -72,10 +73,14 @@ fn opponent<'a>(past: &Past<'a>, seed: u64, i: u64) -> Option<(Side<'a>, usize)>
 
 /// Games of `me` against itself, and some against earlier players. Only the
 /// positions that `me` searched are kept.
+///
+/// The first games begin at `starts`, one each, and the others at the empty
+/// board.
 pub fn self_play(
     game: &Game,
     me: Side,
     past: Past,
+    starts: &[State],
     play: &Play,
     seed: u64,
     first_game: u32,
@@ -91,7 +96,7 @@ pub fn self_play(
                 }
                 let mut rng = Rng::of(seed, 3, i as u64);
                 let other = opponent(&past, seed, i as u64);
-                let mut s = game.start();
+                let mut s = starts.get(i).copied().unwrap_or(game.start());
                 let mut seen: Vec<Sample> = vec![];
                 let mut mine: Vec<bool> = vec![];
                 let mut extra: Vec<Sample> = vec![];
@@ -111,6 +116,7 @@ pub fn self_play(
                         leaf,
                         Config {
                             prove: play.prove,
+                            noise: play.noise,
                             ..Config::new(play.sims)
                         },
                         Rng(rng.draw()),
@@ -207,6 +213,7 @@ mod tests {
         wander: 0.1,
         threads: 3,
         prove: false,
+        noise: None,
     };
     const ME: Side = Side {
         kind: Kind::Rollout,
@@ -221,8 +228,8 @@ mod tests {
         };
         // The earlier player is the same one here, so the games are the same
         // and only half of the positions are kept.
-        let all = self_play(&TTT, ME, Past::NONE, &PLAY, 5, 0);
-        let kept = self_play(&TTT, ME, past, &PLAY, 5, 0);
+        let all = self_play(&TTT, ME, Past::NONE, &[], &PLAY, 5, 0);
+        let kept = self_play(&TTT, ME, past, &[], &PLAY, 5, 0);
         assert!(!kept.is_empty() && kept.len() < all.len());
         for s in &kept {
             let same = all.iter().find(|a| (a.game, a.s) == (s.game, s.s)).unwrap();
@@ -238,6 +245,29 @@ mod tests {
         }
         // Without a share nothing changes.
         let none = Past { share: 0.0, ..past };
-        assert_eq!(self_play(&TTT, ME, none, &PLAY, 5, 0).len(), all.len());
+        assert_eq!(self_play(&TTT, ME, none, &[], &PLAY, 5, 0).len(), all.len());
+    }
+    #[test]
+    fn games_begin_where_they_are_told_and_keep_their_results() {
+        let start = [0, 4, 8].iter().fold(TTT.start(), |s, &m| TTT.play(&s, m));
+        let some = self_play(&TTT, ME, Past::NONE, &[start; 5], &PLAY, 5, 0);
+        let all = self_play(&TTT, ME, Past::NONE, &[], &PLAY, 5, 0);
+        let first = |x: &[Sample], game: u32| x.iter().find(|s| s.game == game).unwrap().s;
+        for game in 0..PLAY.games as u32 {
+            let wanted = if game < 5 { start } else { TTT.start() };
+            assert_eq!(first(&some, game), wanted);
+        }
+        // Results alternate between the sides, whoever begins.
+        for w in some.windows(2).filter(|w| w[0].game == w[1].game) {
+            assert_eq!(w[0].z, -w[1].z);
+        }
+        // The other games are those that were played without any starts.
+        let rest = |x: &[Sample]| -> Vec<(u32, State)> {
+            x.iter()
+                .filter(|s| s.game >= 5)
+                .map(|s| (s.game, s.s))
+                .collect()
+        };
+        assert_eq!(rest(&some), rest(&all));
     }
 }

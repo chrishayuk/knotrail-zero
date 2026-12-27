@@ -14,6 +14,7 @@ use crate::mind::Mind;
 use crate::rng::Rng;
 use crate::selfplay::{self_play, Past, Play, Sample, Side};
 use crate::setup::Setup;
+use crate::starts::starts;
 use crate::teach::{self, Lesson};
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -168,7 +169,7 @@ impl Cycle {
         let s = &self.setup;
         let me = Compiled::of(&s.game, mind);
         let mut earlier = vec![];
-        if s.variant.past > 0.0 {
+        if s.variant.past > 0.0 || s.variant.starts.is_some() {
             let all = self.generations()?;
             let learned = all.range(..generation).map(|m| m.1);
             earlier.extend(
@@ -182,6 +183,15 @@ impl Cycle {
             players: &players,
             share: s.variant.past,
         };
+        let seed = s.seed_at(generation) * PLAY_SEEDS + generation as u64;
+        let begun = match s.variant.starts {
+            Some((kind, share)) => {
+                let models: Vec<_> = earlier.iter().map(|m| &m.model).collect();
+                let count = (share * s.games as f64).round() as usize;
+                starts(&s.game, kind, &models, count, seed)
+            }
+            None => vec![],
+        };
         let play = Play {
             games: s.games,
             sims: s.sims,
@@ -189,13 +199,15 @@ impl Cycle {
             wander: s.wander,
             threads: s.threads,
             prove: s.prove,
+            noise: s.variant.noise,
         };
         Ok(self_play(
             &s.game,
             me.side(),
             past,
+            &begun,
             &play,
-            s.seed_at(generation) * PLAY_SEEDS + generation as u64,
+            seed,
             generation * s.games as u32,
         ))
     }
@@ -282,6 +294,7 @@ impl Cycle {
             POLICY_GATE_SEEDS
         };
         let gate = match s.variant.adaptive {
+            _ if s.variant.ungated => Gate::Always,
             Some(pairs) => Gate::Adaptive { pairs },
             None => Gate::Fixed {
                 pairs: s.pairs,

@@ -25,13 +25,14 @@ pub fn learn_policy(args: &[String]) {
         wander: 0.05,
         threads,
         prove: false,
+        noise: None,
     };
     let me = Side {
         kind: Kind::Lookahead,
         model: Some(&model),
         policy: None,
     };
-    let samples = self_play(&game, me, Past::NONE, &play, LESSON_SEED + seed, 0);
+    let samples = self_play(&game, me, Past::NONE, &[], &play, LESSON_SEED + seed, 0);
     let (train, hold) = (
         lessons(&game, &samples, false),
         lessons(&game, &samples, true),

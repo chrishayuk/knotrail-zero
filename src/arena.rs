@@ -222,6 +222,9 @@ impl Score {
         1000.0 * self.cpu[who] / self.moves[who].max(1) as f64
     }
     pub fn show(&self) -> String {
+        if self.games() == 0 {
+            return "no games".into();
+        }
         format!(
             "{:.3} ±{:.3} (+{} ={} -{})",
             self.points(),

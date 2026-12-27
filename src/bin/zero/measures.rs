@@ -10,7 +10,7 @@ use knotrail_zero::exam::{answers, questions, SOLVER_NODES};
 use knotrail_zero::learn::loss;
 use knotrail_zero::mind::Mind;
 use knotrail_zero::policy::Policy;
-use knotrail_zero::tactics::{masters, tasks, Answer, Level, Task};
+use knotrail_zero::tactics::{masters, tasks, Answer, Level, Set, Task};
 use std::sync::Arc;
 
 /// Simulations of the opponent for one of the player.
@@ -71,7 +71,13 @@ pub fn ladder_of_tactics(args: &[String]) {
     let threads = arg(args, "threads", 8);
     let sims = arg(args, "sims", 300);
     let limit = arg(args, "limit", SOLVER_NODES);
-    let all = tasks(game, arg(args, "each", 300), limit, threads);
+    let set = if args.iter().any(|a| a == "--sealed") {
+        println!("THE SEALED SET. Note this look in REPORT.md.");
+        Set::Sealed
+    } else {
+        Set::Open
+    };
+    let all = tasks(game, set, arg(args, "each", 300), limit, threads);
     println!("| level | positions | a random move |");
     println!("|---|---:|---:|");
     for level in Level::ALL {

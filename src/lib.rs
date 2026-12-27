@@ -18,5 +18,6 @@ pub mod rng;
 pub mod selfplay;
 pub mod setup;
 pub mod solve;
+pub mod starts;
 pub mod tactics;
 pub mod teach;

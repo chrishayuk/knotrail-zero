@@ -68,6 +68,18 @@ pub struct Config {
     /// one move leads to a lost one, and has the best value of its moves once
     /// all of them are proved. A proved position is not searched again.
     pub prove: bool,
+    /// Noise in the chances of the moves from the root, as in AlphaZero, so
+    /// that self-play looks at moves its policy thinks little of.
+    pub noise: Option<Noise>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Noise {
+    /// What part of the chances is noise.
+    pub share: f64,
+    /// Concentration of the Dirichlet distribution: small numbers give nearly
+    /// everything to one move, large ones the same to each.
+    pub alpha: f64,
 }
 impl Config {
     pub fn new(sims: u32) -> Config {
@@ -78,6 +90,7 @@ impl Config {
             tau: 0.5,
             doubt: 0.2,
             prove: false,
+            noise: None,
         }
     }
 }
@@ -291,8 +304,16 @@ impl<'a> Search<'a> {
             *c = e.prior;
         }
         softmax(chance);
-        for (c, e) in chance.iter().zip(edges) {
+        for (c, e) in chance.iter().zip(edges.iter_mut()) {
             e.prior = *c;
+        }
+        if let (0, Some(noise)) = (at, self.cfg.noise) {
+            let mut draws = [0.0; Moves::MOST];
+            let draws = &mut draws[..edges.len()];
+            self.rng.dirichlet(noise.alpha, draws);
+            for (d, e) in draws.iter().zip(edges) {
+                e.prior = (1.0 - noise.share) * e.prior + noise.share * d;
+            }
         }
     }
     fn select(&mut self, at: u32) -> u32 {
