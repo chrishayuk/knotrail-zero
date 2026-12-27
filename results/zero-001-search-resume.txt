@@ -1,0 +1,15 @@
+## one process, 20000 simulations
+searched: 20000 more simulations in 0.02 s
+simulations 20000 positions 19764 best move (3, 0.20583086453002963) fingerprint 378756d20e6fcf3b
+## first process: 10000 simulations, then saved to Knotrail
+searched: 10000 more simulations in 0.01 s
+saved: commit e4b72c7c8b78 in 0.76 s, file 18350080 bytes
+read back equal: true
+simulations 10000 positions 9906 best move (3, 0.23356643356643356) fingerprint 94e3b2f4e46d6bdd
+## second process: loaded from Knotrail, 10000 more, saved again
+loaded: 10000 simulations, 9906 positions, 0.06 s
+searched: 10000 more simulations in 0.02 s
+saved: commit e0fb76bc9781 in 7.77 s, file 53219328 bytes
+read back equal: true
+simulations 20000 positions 19764 best move (3, 0.20583086453002963) fingerprint 378756d20e6fcf3b
+-rw-r--r--@ 1 christopherhay  staff  53219328 27 Dec 15:45 work/search.knotrail

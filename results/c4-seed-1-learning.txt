@@ -1,0 +1,105 @@
+game connect-four seed 1 generations 10 games 2000 simulations 300 span 4 cells 6 gate 0.5
+generation 0: 50487 positions from playouts alone, 5 s
+generation 1: train 45473 hold 5014 | held-out error 0.3944 -> fitted 0.3875 -> grown 0.3390 | +22 terms in 4 rounds, -0 | 22 terms | against the holder 0.630 ±0.090 (+59 =8 -33) | ACCEPTED
+    new 0.0785 theirs|empty@(0,0) theirs|empty@(1,0) theirs@(2,0) theirs|empty@(3,0) theirs|empty@(0,2) mine|theirs|empty@(1,3)
+    new 0.0663 theirs|empty@(0,0) theirs@(1,0) theirs|empty@(2,0) theirs|empty@(-1,2) theirs|empty@(-1,3)
+    new 0.0638 theirs|off@(0,0) theirs@(0,1) theirs|empty@(1,2) theirs|empty@(-2,3) theirs|empty@(-1,3)
+    new 0.0658 theirs|off@(0,0) theirs|empty@(-2,1) theirs|empty@(-1,1) theirs@(0,1) theirs|empty@(-2,3) theirs|empty@(1,3)
+    new 0.0622 theirs@(0,0) theirs|empty@(0,1) theirs|empty@(1,1) theirs|empty@(-2,2) mine|theirs|empty@(1,3)
+    new 0.0610 theirs|off@(0,0) theirs@(0,1) theirs|empty@(-1,2) theirs|empty@(-2,3) theirs|empty@(1,3)
+    new 0.0560 mine|theirs|off@(0,0) mine|empty@(-1,1) mine|empty@(0,1) mine|empty@(1,1) mine|empty@(-2,3)
+    new 0.0588 mine|theirs|empty@(0,0) mine|theirs|off@(1,0) mine|empty@(0,1) mine|empty@(1,1) mine|empty@(2,1) mine|empty@(-1,3)
+    new 0.0513 mine|off@(0,0) mine|theirs|empty@(1,1) mine|theirs|empty@(-2,2) mine|empty@(-1,3) mine|empty@(1,3)
+    new 0.0483 mine|theirs|off@(0,0) mine|empty@(0,1) mine|empty@(1,1) mine|empty@(-2,3)
+    new 0.0479 mine|theirs|off@(0,0) mine|empty@(-1,1) mine|empty@(-2,3) mine|empty@(1,3)
+    new 0.0530 mine|off@(0,0) mine|theirs|empty@(-2,1) mine|theirs|empty@(1,1) mine|empty@(-1,2) mine|empty@(-1,3) mine|empty@(1,3)
+    new 0.0278 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(1,2) theirs|empty|off@(2,3)
+    new 0.0219 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) empty|off@(1,3)
+    new 0.0218 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(2,3)
+    new 0.0211 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(2,2)
+    new 0.0219 theirs|off@(0,0) theirs|empty@(3,1) theirs|empty@(0,2) theirs|empty@(1,2) theirs|empty|off@(3,3)
+    new 0.0207 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) empty|off@(3,3)
+    new 0.0109 empty@(0,0) theirs@(1,0) theirs@(3,1) theirs|empty@(3,3)
+    new 0.0111 theirs@(0,0) mine|empty@(1,0) theirs@(2,1) theirs|empty@(2,2) theirs|empty@(-1,3)
+    new 0.0116 empty@(0,0) theirs@(1,0) mine|empty@(2,0) theirs|empty@(1,1) theirs@(3,1) empty@(0,3)
+    new 0.0111 mine|theirs|off@(0,0) mine|empty@(-2,1) mine@(-1,1) mine|empty@(0,1) mine|empty@(1,1) mine|empty@(-2,3)
+    against playouts with 300 simulations: with search 0.640 ±0.127 (+30 =4 -16), without search 0.060 ±0.066 (+3 =0 -47)
+    60449 new positions, 22 s so far
+generation 2: train 99808 hold 11128 | held-out error 0.3313 -> fitted 0.3284 -> grown 0.3265 | +6 terms in 1 rounds, -0 | 28 terms | against the holder 0.465 ±0.092 (+41 =11 -48) | rejected
+    new 0.0150 mine@(0,0) theirs|off@(2,2) theirs|empty@(0,3) theirs|empty@(1,3) theirs|off@(2,3) theirs|empty@(3,3)
+    new 0.0144 mine@(0,0) theirs@(0,1) theirs|off@(2,1) theirs|empty|off@(-1,3) theirs|empty@(0,3) theirs|empty|off@(1,3)
+    new 0.0135 mine@(0,0) theirs|off@(2,2) theirs|empty|off@(-1,3) theirs|empty@(0,3) theirs|off@(2,3)
+    new 0.0142 mine@(0,0) mine|theirs@(1,0) theirs|empty|off@(-1,2) theirs|off@(2,2) theirs|empty@(0,3) theirs|off@(2,3)
+    new 0.0140 mine@(0,0) theirs@(0,1) theirs|off@(2,2) theirs|empty|off@(-1,3) theirs|empty@(0,3) theirs|off@(2,3)
+    new 0.0132 mine@(0,0) theirs|off@(2,2) theirs|empty@(0,3) theirs|off@(2,3) theirs|empty@(3,3)
+    against playouts with 300 simulations: with search 0.620 ±0.135 (+31 =0 -19), without search 0.020 ±0.039 (+1 =0 -49)
+    61489 new positions, 39 s so far
+generation 3: train 155258 hold 17167 | held-out error 0.3400 -> fitted 0.3343 -> grown 0.3284 | +6 terms in 1 rounds, -0 | 28 terms | against the holder 0.520 ±0.097 (+51 =2 -47) | ACCEPTED
+    new 0.0152 theirs@(0,0) theirs|empty@(0,1) theirs|empty@(-1,2) theirs@(0,2) empty@(-3,3) mine|empty@(-1,3)
+    new 0.0144 empty@(0,0) theirs@(3,0) empty@(0,1) mine|theirs@(3,1) off@(0,2)
+    new 0.0130 empty@(0,0) theirs@(3,0) empty@(0,1) off@(0,2)
+    new 0.0142 theirs@(0,0) theirs@(1,0) mine|empty@(2,0) mine|empty@(-1,1) empty@(2,1) theirs|empty|off@(0,2)
+    new 0.0141 theirs|off@(0,0) theirs@(-1,1) theirs@(0,1) empty@(1,2) theirs|empty|off@(-1,3) theirs|empty|off@(0,3)
+    new 0.0133 mine|empty@(0,0) theirs|empty@(1,0) theirs@(3,0) empty@(0,1) off@(0,2)
+    against playouts with 300 simulations: with search 0.550 ±0.134 (+26 =3 -21), without search 0.040 ±0.054 (+2 =0 -48)
+    61098 new positions, 58 s so far
+generation 4: train 164866 hold 18170 | held-out error 0.3286 -> fitted 0.3277 -> grown 0.3173 | +12 terms in 2 rounds, -0 | 40 terms | against the holder 0.515 ±0.093 (+47 =9 -44) | ACCEPTED
+    new 0.0328 theirs|empty@(0,0) theirs|off@(1,0) mine|theirs|off@(2,0) theirs|off@(3,0) off@(0,1)
+    new 0.0334 theirs|empty@(0,0) mine|theirs|off@(2,0) mine|off@(3,0) mine|theirs|empty@(0,1) mine|empty|off@(1,1) off@(0,2)
+    new 0.0331 mine|empty@(0,0) theirs|off@(-3,1) mine|theirs|off@(-2,1) theirs|off@(-1,1) theirs|empty@(0,1) off@(0,2)
+    new 0.0301 theirs|off@(0,0) mine|theirs|off@(1,0) theirs|off@(2,0) theirs|empty@(3,0) off@(3,1)
+    new 0.0276 theirs|off@(0,0) theirs|off@(2,0) theirs|empty@(3,0) off@(3,1)
+    new 0.0305 mine|theirs|off@(0,0) theirs|off@(1,0) theirs|empty@(-2,2) theirs|off@(-1,2) theirs|off@(1,2) off@(-2,3)
+    new 0.0156 mine|empty|off@(0,0) theirs|empty|off@(1,0) theirs@(2,0) mine|empty|off@(0,1) mine|empty@(3,3)
+    new 0.0138 mine|off@(0,0) mine|off@(2,0) mine|empty|off@(0,1) mine|theirs|off@(2,1) off@(-1,3) mine|empty@(2,3)
+    new 0.0138 mine|off@(0,0) mine|empty|off@(-2,1) mine|empty|off@(-1,1) mine|theirs|off@(0,1) off@(-3,3) mine|empty@(0,3)
+    new 0.0137 mine|theirs|off@(0,0) mine|off@(2,0) mine|empty|off@(1,1) mine|theirs|off@(2,1) off@(-1,3) mine|empty@(2,3)
+    new 0.0125 empty|off@(0,0) mine|off@(1,0) mine|theirs|off@(1,1) off@(-2,3) mine|empty@(1,3)
+    new 0.0124 theirs|empty|off@(0,0) theirs@(1,0) empty|off@(-1,1) mine|empty|off@(0,3) mine|empty@(2,3)
+    against playouts with 300 simulations: with search 0.630 ±0.129 (+30 =3 -17), without search 0.060 ±0.066 (+3 =0 -47)
+    60774 new positions, 92 s so far
+generation 5: train 165276 hold 18085 | held-out error 0.3226 -> fitted 0.3238 -> grown 0.3238 | +0 terms in 0 rounds, -0 | 40 terms | against the holder 0.425 ±0.094 (+40 =5 -55) | rejected
+    against playouts with 300 simulations: with search 0.510 ±0.137 (+25 =1 -24), without search 0.060 ±0.066 (+3 =0 -47)
+    61238 new positions, 119 s so far
+generation 6: train 164922 hold 18188 | held-out error 0.3204 -> fitted 0.3203 -> grown 0.3170 | +6 terms in 1 rounds, -0 | 46 terms | against the holder 0.480 ±0.094 (+44 =8 -48) | rejected
+    new 0.0210 off@(0,0) mine|theirs|off@(-1,1) mine|empty@(0,1) theirs|off@(-2,2) theirs|empty@(0,2) mine|theirs|off@(-3,3)
+    new 0.0194 off@(0,0) mine|theirs|off@(-1,1) mine|empty@(0,1) theirs|off@(-2,2) theirs|empty@(0,2)
+    new 0.0191 off@(0,0) mine@(-1,1) mine|empty@(0,1) mine|theirs|off@(1,1) theirs|off@(-2,2)
+    new 0.0191 off@(0,0) mine|empty@(0,1) mine@(1,1) mine|theirs@(2,1) theirs|off@(3,2)
+    new 0.0181 off@(0,0) mine@(-1,1) mine|empty@(0,1) mine|theirs|off@(1,1) theirs|off@(-2,2) mine|theirs@(0,2)
+    new 0.0156 off@(0,0) mine|empty@(0,1) theirs|off@(-2,2) mine|theirs|off@(-3,3)
+    against playouts with 300 simulations: with search 0.590 ±0.135 (+29 =1 -20), without search 0.020 ±0.039 (+1 =0 -49)
+    61069 new positions, 152 s so far
+generation 7: train 165049 hold 18032 | held-out error 0.3263 -> fitted 0.3240 -> grown 0.3125 | +20 terms in 4 rounds, -0 | 60 terms | against the holder 0.555 ±0.093 (+51 =9 -40) | ACCEPTED
+    new 0.0216 off@(0,0) mine|theirs@(-1,1) mine@(0,1) theirs|off@(-3,2) theirs|empty@(-2,2) mine|off@(-3,3)
+    new 0.0202 off@(0,0) mine|off@(-3,1) mine@(0,1) theirs|off@(-3,2) theirs|empty@(-2,2) mine|empty|off@(-3,3)
+    new 0.0138 mine|off@(0,0) theirs|empty|off@(0,1) theirs|off@(2,1) theirs|empty@(0,2) mine|off@(2,3) mine|off@(3,3)
+    new 0.0124 theirs|off@(0,0) mine|off@(0,1) mine|theirs|off@(-1,2) theirs|empty|off@(0,2) theirs|off@(2,2) theirs|empty@(0,3)
+    new 0.0122 mine|off@(0,0) theirs|empty|off@(0,1) theirs|off@(2,1) theirs|empty@(0,2) theirs|empty|off@(3,2) mine|off@(3,3)
+    new 0.0121 mine|empty|off@(0,0) mine|off@(1,1) off@(-2,2) theirs|off@(1,2) theirs|empty@(-1,3) theirs|off@(1,3)
+    new 0.0120 theirs|off@(0,0) mine|off@(0,1) theirs|off@(0,2) theirs|off@(2,2) theirs|empty@(0,3) theirs|empty|off@(3,3)
+    new 0.0114 off@(0,0) mine|off@(1,0) theirs|empty@(1,1) theirs|off@(3,1) mine|theirs|off@(3,2)
+    new 0.0121 theirs|empty|off@(0,0) off@(1,0) mine|empty@(-2,1) mine|theirs|off@(1,2) mine|off@(-2,3) theirs|empty|off@(0,3)
+    new 0.0119 mine|empty@(0,0) mine|theirs|empty@(1,0) off@(3,0) mine|off@(0,1) mine|off@(0,2) theirs|off@(1,3)
+    new 0.0116 theirs|empty|off@(0,0) off@(2,0) mine|empty@(-1,1) mine|theirs|off@(2,2) mine|off@(-1,3) theirs|empty|off@(1,3)
+    new 0.0110 theirs|empty|off@(0,0) off@(1,0) mine|empty@(-2,1) mine|theirs|empty@(0,1) mine|off@(-2,3) mine|theirs|off@(1,3)
+    new 0.0109 mine|empty@(0,0) theirs|off@(-3,1) theirs|empty|off@(-1,2) mine|off@(0,2) theirs|off@(-3,3) mine|theirs|off@(0,3)
+    new 0.0106 theirs|empty|off@(0,0) off@(1,0) mine|empty@(-2,1) mine|off@(-2,3) theirs|empty|off@(-1,3) mine|theirs|off@(1,3)
+    new 0.0099 off@(0,0) off@(-3,1) theirs|off@(-1,1) mine|empty@(0,1) mine|theirs|off@(-2,2) mine|empty@(0,3)
+    new 0.0097 mine@(0,0) mine@(-3,1) theirs@(-2,1) mine@(-1,1) mine|empty@(-3,3) theirs|empty@(-2,3)
+    new 0.0086 mine|theirs@(0,0) mine|theirs|off@(1,0) mine|empty@(0,1) mine@(2,2) mine|empty@(-1,3) mine|empty@(2,3)
+    new 0.0084 off@(0,0) off@(-3,1) mine|theirs|off@(-1,1) mine|empty@(0,1) mine|off@(-2,3) mine|empty|off@(-1,3)
+    new 0.0079 off@(0,0) off@(-3,1) theirs|off@(-1,1) mine|empty@(0,1) mine|empty@(0,3)
+    new 0.0079 theirs|empty@(0,0) mine@(2,0) mine|empty@(-1,1) mine|empty@(2,1) mine|empty@(-1,3)
+    against playouts with 300 simulations: with search 0.700 ±0.127 (+35 =0 -15), without search 0.040 ±0.054 (+2 =0 -48)
+    61321 new positions, 192 s so far
+generation 8: train 165659 hold 17969 | held-out error 0.3079 -> fitted 0.3086 -> grown 0.3086 | +0 terms in 0 rounds, -0 | 60 terms | against the holder 0.555 ±0.094 (+52 =7 -41) | ACCEPTED
+    against playouts with 300 simulations: with search 0.630 ±0.129 (+30 =3 -17), without search 0.000 ±0.000 (+0 =0 -50)
+    61374 new positions, 230 s so far
+generation 9: train 165769 hold 17995 | held-out error 0.2981 -> fitted 0.2988 -> grown 0.2988 | +0 terms in 0 rounds, -0 | 60 terms | against the holder 0.575 ±0.093 (+54 =7 -39) | ACCEPTED
+    against playouts with 300 simulations: with search 0.740 ±0.118 (+36 =2 -12), without search 0.020 ±0.039 (+1 =0 -49)
+    60998 new positions, 270 s so far
+generation 10: train 165435 hold 18258 | held-out error 0.2954 -> fitted 0.2952 -> grown 0.2952 | +0 terms in 0 rounds, -0 | 60 terms | against the holder 0.485 ±0.091 (+42 =13 -45) | rejected
+    against playouts with 300 simulations: with search 0.640 ±0.133 (+32 =0 -18), without search 0.080 ±0.075 (+4 =0 -46)
+    60944 new positions, 310 s so far
+done: 60 terms, 310 s

@@ -1,0 +1,22 @@
+generation 1: published f78ede0feee5 (24 terms, 0.00 s)
+generation 2: candidate 5fe2843f9d5a tried in private and not published (runs: true); 0.485 ±0.073 (+26 =45 -29) | rejected
+generation 3: published 6678eaa6c124 (48 terms, 0.00 s)
+generation 4: published 93e0b36a6624 (72 terms, 0.00 s)
+generation 5: published 2922e0b74407 (78 terms, 0.00 s)
+generation 6: candidate 44b0a8f02968 tried in private and not published (runs: true); 0.495 ±0.079 (+32 =35 -33) | rejected
+generation 7: published 1289bf2d6357 (100 terms, 0.00 s)
+generation 8: published aeb130aedf69 (112 terms, 0.00 s)
+published 6, private 2; after reopening the tip is the same: true; the model read from the graph equals the learner's: true
+graph at the tip: 437 occurrences, 1684 uses; file 610304 bytes
+  e4bfea206ac4 created for tic-tac-toe
+  f78ede0feee5 generation 1: 24 terms, against the holder 0.600 ±0.071 (+38 =44 -18) | ACCEPTED
+  6678eaa6c124 generation 3: 48 terms, against the holder 0.500 ±0.078 (+32 =36 -32) | ACCEPTED
+  93e0b36a6624 generation 4: 72 terms, against the holder 0.500 ±0.077 (+31 =38 -31) | ACCEPTED
+  2922e0b74407 generation 5: 78 terms, against the holder 0.500 ±0.083 (+36 =28 -36) | ACCEPTED
+  1289bf2d6357 generation 7: 100 terms, against the holder 0.510 ±0.077 (+32 =38 -30) | ACCEPTED
+  aeb130aedf69 generation 8: 112 terms, against the holder 0.505 ±0.077 (+31 =39 -30) | ACCEPTED
+run by Knotrail over 773 positions of random games: 773 equal the compiled evaluator bit for bit
+operations per position: examined 388.6, ran 71.6, of 437 occurrences
+time per position: Knotrail session 3906.4 us, compiled 1.59 us
+removed term 72 ( # /ame/t M): commit 68fe1d8e67fe, 111 terms
+restored: commit 2060a1267ca0, equal to the model before: true

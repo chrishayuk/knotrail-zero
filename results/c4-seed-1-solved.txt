@@ -1,0 +1,18 @@
+312 positions solved of 800 tried (limit 20000000 nodes); for the player to move 173 won, 24 drawn, 115 lost
+learned value: right class (won, drawn, lost) 0.4647; right side on the 288 decided positions 0.7326
+| player | moves that keep the value |
+|---|---:|
+| random | 0.6987 |
+| learned, no search | 0.8237 |
+| playouts 100 | 0.9038 |
+| playouts 1000 | 0.9423 |
+| playouts 10000 | 0.9744 |
+| learned 30 | 0.9423 |
+| learned 100 | 0.9327 |
+| learned 300 | 0.9455 |
+| learned 1000 | 0.9487 |
+| learned with playouts 30 | 0.9423 |
+| learned with playouts 100 | 0.9423 |
+| learned with playouts 300 | 0.9455 |
+| learned with playouts 1000 | 0.9583 |
+| learned with playouts 10000 | 0.9744 |

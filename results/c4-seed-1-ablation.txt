@@ -1,0 +1,19 @@
+held-out positions 5937, error of the whole model 0.32571, 60 terms
+removing one term raises the error for 50 terms and lowers it for 10
+| removed | weight | generation | error rises by | points against the whole model, 300 simulations each | no search, against the solution |
+|---|---:|---:|---:|---:|---:|
+| `   #/cfcT/   M` | -0.3444 | 4 | +0.10644 | 0.606 ±0.099 (+43 =11 -26) | - |
+| `#   /Tc c/    /  fc` | -0.2524 | 4 | +0.06792 | 0.581 ±0.103 (+43 =7 -30) | - |
+| `T  d/c c /a   /c   ` | +0.0483 | 7 | +0.04421 | 0.362 ±0.099 (+25 =8 -47) | - |
+| `#  M/    /   f/  9a` | +0.0385 | 4 | +0.04337 | 0.344 ±0.096 (+22 =11 -47) | - |
+| `#  M/    /  bf/ f a` | -0.0326 | 4 | +0.03592 | 0.487 ±0.105 (+36 =6 -38) | - |
+| `#   /7b  /T fa` | +0.1041 | 4 | +0.03520 | 0.350 ±0.102 (+26 =4 -50) | - |
+| `#   /e   /MT t` | -0.0313 | 3 | -0.00124 | 0.475 ±0.102 (+33 =10 -37) | - |
+| `MT  /    /mtm /   m` | +0.2390 | 7 | -0.00079 | 0.494 ±0.103 (+35 =9 -36) | - |
+
+| removed | terms | error rises by | points against the whole model |
+|---|---:|---:|---:|
+| all of generation 1 | 22 | +0.03602 | 0.275 ±0.093 (+19 =6 -55) |
+| all of generation 3 | 6 | +0.00331 | 0.519 ±0.105 (+38 =7 -35) |
+| all of generation 4 | 12 | +0.06583 | 0.500 ±0.104 (+36 =8 -36) |
+| all of generation 7 | 20 | +0.01656 | 0.469 ±0.107 (+36 =3 -41) |

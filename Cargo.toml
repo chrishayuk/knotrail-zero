@@ -1,0 +1,15 @@
+[package]
+name = "knotrail-zero"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+knotrail = { git = "https://github.com/chrishayuk/knotrail", tag = "v0.8.0", default-features = false, features = ["compute", "ordered2", "sqlite"] }
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
+debug = false

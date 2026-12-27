@@ -1,0 +1,21 @@
+held-out positions 6360, error of the whole model 0.32049, 134 terms
+removing one term raises the error for 107 terms and lowers it for 27
+| removed | weight | generation | error rises by | points against the whole model, 300 simulations each | no search, against the solution |
+|---|---:|---:|---:|---:|---:|
+| `  f/   /   /7 T` | +0.1118 | 2 | +0.92413 | 0.113 ±0.065 (+7 =4 -69) | - |
+| `d  f/    / 7  /7  T` | -0.1072 | 2 | +0.42190 | 0.550 ±0.103 (+40 =8 -32) | - |
+| ` T  /    /  f /dc d` | -0.0545 | 6 | +0.37967 | 0.463 ±0.102 (+32 =10 -38) | - |
+| `d  f/    /    /7  T` | +0.0480 | 2 | +0.21434 | 0.212 ±0.081 (+12 =10 -58) | - |
+| `   M/    /c  f/c da` | -0.0398 | 6 | +0.18154 | 0.469 ±0.103 (+33 =9 -38) | - |
+| `c  T/c   /    / 9 c` | +0.0475 | 5 | +0.14714 | 0.294 ±0.096 (+21 =5 -54) | - |
+| `   f/ M  /  et/7  T` | -0.0699 | 8 | -0.00164 | 0.450 ±0.105 (+33 =6 -41) | - |
+| `s   /  M /mb c/#   ` | +0.0338 | 10 | -0.00138 | 0.481 ±0.106 (+36 =5 -39) | - |
+
+| removed | terms | error rises by | points against the whole model |
+|---|---:|---:|---:|
+| all of generation 2 | 21 | +0.47390 | 0.113 ±0.067 (+8 =2 -70) |
+| all of generation 4 | 23 | +0.60629 | 0.456 ±0.106 (+34 =5 -41) |
+| all of generation 5 | 18 | +0.11539 | 0.306 ±0.096 (+21 =7 -52) |
+| all of generation 6 | 24 | +0.04727 | 0.338 ±0.099 (+24 =6 -50) |
+| all of generation 8 | 24 | +0.63460 | 0.394 ±0.104 (+29 =5 -46) |
+| all of generation 10 | 24 | +0.01763 | 0.512 ±0.101 (+35 =12 -33) |

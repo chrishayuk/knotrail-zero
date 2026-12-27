@@ -1,0 +1,15 @@
+positions: 5478 reachable, 4520 not finished
+for the player to move: 2836 won, 1052 drawn, 632 lost; the start is 0
+a random move keeps the value in 0.5797 of positions
+| simulations | shared | moves that keep the value | positions stored, mean | playout moves, mean | ms per position |
+|---:|---|---:|---:|---:|---:|
+| 25 | tree | 4301 of 4520 (0.9515) | 12.6 | 21 | 0.007 |
+| 25 | graph | 4301 of 4520 (0.9515) | 12.5 | 21 | 0.007 |
+| 100 | tree | 4461 of 4520 (0.9869) | 25.4 | 39 | 0.018 |
+| 100 | graph | 4456 of 4520 (0.9858) | 23.7 | 37 | 0.016 |
+| 400 | tree | 4510 of 4520 (0.9978) | 42.2 | 61 | 0.053 |
+| 400 | graph | 4513 of 4520 (0.9985) | 34.3 | 51 | 0.053 |
+| 1600 | tree | 4520 of 4520 (1.0000) | 59.6 | 83 | 0.187 |
+| 1600 | graph | 4520 of 4520 (1.0000) | 40.4 | 59 | 0.186 |
+| 6400 | tree | 4520 of 4520 (1.0000) | 73.2 | 97 | 0.714 |
+| 6400 | graph | 4520 of 4520 (1.0000) | 42.5 | 61 | 0.710 |

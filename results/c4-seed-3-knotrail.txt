@@ -1,0 +1,24 @@
+generation 1: published 401061f36d33 (22 terms, 0.01 s)
+generation 2: published a52157432383 (46 terms, 0.01 s)
+generation 3: published 08e72e228b47 (46 terms, 0.00 s)
+generation 4: candidate 0dfe0aea6f79 tried in private and not published (runs: true); 0.470 ±0.095 (+44 =6 -50) | rejected
+generation 5: candidate 7a67675d8398 tried in private and not published (runs: true); 0.485 ±0.095 (+46 =5 -49) | rejected
+generation 6: candidate 8125c050360b tried in private and not published (runs: true); 0.445 ±0.095 (+42 =5 -53) | rejected
+generation 7: published fba9285d1fff (70 terms, 0.10 s)
+generation 8: published 48b7dffa9590 (82 terms, 0.06 s)
+generation 9: candidate 2041e333c77c tried in private and not published (runs: true); 0.495 ±0.095 (+46 =7 -47) | rejected
+generation 10: published 4fa6073c4f2d (100 terms, 0.04 s)
+published 6, private 4; after reopening the tip is the same: true; the model read from the graph equals the learner's: true
+graph at the tip: 2459 occurrences, 13147 uses; file 2588672 bytes
+  83cd36e84e19 created for connect-four
+  401061f36d33 generation 1: 22 terms, against the holder 0.610 ±0.093 (+58 =6 -36) | ACCEPTED
+  a52157432383 generation 2: 46 terms, against the holder 0.560 ±0.094 (+53 =6 -41) | ACCEPTED
+  08e72e228b47 generation 3: 46 terms, against the holder 0.555 ±0.096 (+54 =3 -43) | ACCEPTED
+  fba9285d1fff generation 7: 70 terms, against the holder 0.560 ±0.093 (+52 =8 -40) | ACCEPTED
+  48b7dffa9590 generation 8: 82 terms, against the holder 0.530 ±0.096 (+51 =4 -45) | ACCEPTED
+  4fa6073c4f2d generation 10: 100 terms, against the holder 0.535 ±0.092 (+48 =11 -41) | ACCEPTED
+run by Knotrail over 428 positions of random games: 428 equal the compiled evaluator bit for bit
+operations per position: examined 1904.0, ran 246.4, of 2459 occurrences
+time per position: Knotrail session 24034.1 us, compiled 3.67 us
+removed term 45 ( T#/   / 7 /#  ): commit 8af0b9715648, 99 terms
+restored: commit 8d9ef5b67edd, equal to the model before: true

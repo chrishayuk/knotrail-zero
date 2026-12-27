@@ -1,0 +1,13 @@
+//! Knotrail Zero: self-play, search and a learned evaluation that is a graph,
+//! with no neural network, no human games and no tactics written by hand.
+pub mod arena;
+pub mod dump;
+pub mod game;
+pub mod knot;
+pub mod learn;
+pub mod mcts;
+pub mod model;
+pub mod par;
+pub mod rng;
+pub mod selfplay;
+pub mod solve;

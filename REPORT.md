@@ -1,0 +1,297 @@
+# Knotrail Zero: first results
+
+27 December 2026, one autonomous run of two hours (14:54 to 16:54 GMT). Everything here was built and measured in that run, on a machine that was doing much other work (load average 120 to 190 on 16 cores).
+
+## Summary
+
+**The loop works. The headline result does not hold yet.**
+
+The question was whether the learning loop of AlphaGo Zero can be built without a neural network: self-play, tree search, a learned evaluation, and qualification of every revision. It can, on tic-tac-toe and Connect Four, with one learner that knows neither game.
+
+The result that would have been convincing was a learned graph that matches pure search with ten times less search, the cost of the graph included. Measured on Connect Four over three training seeds:
+
+| Question | Answer |
+|---|---|
+| Does the learned graph help search at equal simulations? | **Yes.** 0.807, 0.667 and 0.608 of the points against pure playouts at 100, 300 and 1,000 simulations each (±0.05, 300 games each) |
+| Equal strength with 10 times fewer simulations? | **Not quite.** 0.428, 0.435 and 0.458 (±0.055). Equal strength is at about 5 times fewer |
+| Equal strength with 10 times less processor time? | **No.** One learned simulation costs as much as 7 to 9 playout simulations, so at equal processor time the two are about level |
+| Does the learned graph play without search? | **No.** 0.033 of the points against playouts with 300 simulations |
+| Does it keep improving with experience? | **Weakly.** Most of the gain comes with the first accepted generation |
+| Is the learned computation inspectable and revisable in Knotrail? | **Yes.** Every accepted generation is a published revision, rejected ones are private trials, a term can be removed and restored, and Knotrail's own execution of the graph equals the fast evaluator bit for bit |
+| Can Knotrail run the graph inside the search? | **No.** A session takes 16 to 36 ms per Connect Four position, the compiled evaluator 2.6 to 4.8 µs |
+
+So experience made search narrower, and it did not make reasoning cheaper. The limit is the form of the learned value, which the last section discusses.
+
+## What was built
+
+A separate repository, `knotrail-zero`, that uses the released Knotrail v0.8.0 from outside. About 3,600 lines of Rust and 13 tests. Nothing in the Knotrail repository was changed.
+
+| Part | What it is |
+|---|---|
+| Games | One implementation of "k in a row" on a board, with or without gravity. Tic-tac-toe and Connect Four are two settings of it. Checked against 5,478 positions and 255,168 games of tic-tac-toe, and the known counts of Connect Four positions to 8 moves |
+| Search | Monte Carlo tree search. A leaf is valued by a random playout, by the learned value, or by the learned value after each move, which also orders the moves. Positions reached by different orders of moves can be shared |
+| Learned evaluation | `tanh(bias + sum of weight × matches)`. A term is a template of up to 6 cells within a 4 by 4 window. Each cell accepts a set of contents: mine, theirs, empty, off the board. The template is tried at every place, and its matches are counted |
+| Learner | Fits weights with Adam. Grows templates by a beam search that adds one cell at a time and scores a candidate by how much of the remaining error it would explain. A round of growth is kept only if the error on held-out games falls |
+| Qualification | A candidate plays the holder. It replaces the holder unless it scores less than half the points |
+| Ground truth | Tic-tac-toe is solved completely. Late Connect Four positions are solved by alpha-beta. The learner never sees either |
+| Knotrail | The evaluation is an ordered2 graph of cells, matches, terms and an output. A search can be stored as a graph too |
+
+**What "zero" means here.** The learner is given the rules, and for each cell whether it is mine, theirs, empty or off the board. It is given no line, no threat, no centre, no notion of gravity. Two things are built in and are not learned: a template is tried at every place on the board, and it fits in a 4 by 4 window. The same learner, with the same settings, ran on both games.
+
+## ZERO-001: tic-tac-toe against its solution
+
+There are 5,478 positions, and 4,520 of them are not finished. For the player to move 2,836 are won, 1,052 drawn and 632 lost. The start is a draw. A random move keeps the value of the position in 58.0% of them.
+
+Pure search with playouts, judged at every one of the 4,520 positions:
+
+| simulations | shared | moves that keep the value | positions stored, mean | playout moves, mean | ms per position |
+|---:|---|---:|---:|---:|---:|
+| 25 | tree | 4301 of 4520 (0.9515) | 12.6 | 21 | 0.007 |
+| 25 | graph | 4301 of 4520 (0.9515) | 12.5 | 21 | 0.007 |
+| 100 | tree | 4461 of 4520 (0.9869) | 25.4 | 39 | 0.018 |
+| 100 | graph | 4456 of 4520 (0.9858) | 23.7 | 37 | 0.016 |
+| 400 | tree | 4510 of 4520 (0.9978) | 42.2 | 61 | 0.053 |
+| 400 | graph | 4513 of 4520 (0.9985) | 34.3 | 51 | 0.053 |
+| 1600 | tree | 4520 of 4520 (1.0000) | 59.6 | 83 | 0.187 |
+| 1600 | graph | 4520 of 4520 (1.0000) | 40.4 | 59 | 0.186 |
+| 6400 | tree | 4520 of 4520 (1.0000) | 73.2 | 97 | 0.714 |
+| 6400 | graph | 4520 of 4520 (1.0000) | 42.5 | 61 | 0.710 |
+
+- **Sharing positions does not change how well the search plays.** It stores 42% fewer positions at 6,400 simulations and takes the same time.
+- **From 1,600 simulations on, every move is right.**
+
+**A search can stop and go on.** A search of Connect Four ran 10,000 simulations, was stored in a Knotrail repository, and was loaded by a second process that ran 10,000 more. The result equals an uninterrupted search of 20,000 in every position, count and sum (fingerprint `378756d20e6fcf3b` for both). A test holds this in memory for both games, shared or not.
+
+**Storing it is expensive.** The search itself took 0.02 s. Storing 9,906 positions took 0.8 s and 18 MB. Storing the 19,764 positions of the continued search as a second commit took 7.8 s and brought the file to 53 MB.
+
+## ZERO-002: learning tic-tac-toe by self-play
+
+Five seeds, 8 generations of 600 games, 50 simulations a move. Generation 0 plays with random playouts only. Share of the 4,520 positions in which the move keeps the value:
+
+| Seed | Learned graph, no search, generation 1 | Generation 8 | Learned graph with 50 simulations, generation 8 | Value in the right class (won, drawn, lost) |
+|---:|---:|---:|---:|---:|
+| 1 | 0.872 | 0.905 | 0.989 | 0.659 |
+| 2 | 0.860 | 0.892 | 0.987 | 0.583 |
+| 3 | 0.861 | 0.916 | 0.988 | 0.713 |
+| 4 | 0.872 | 0.960 | 0.994 | 0.814 |
+| 5 | 0.861 | 0.926 | 0.986 | 0.718 |
+| Random move | 0.580 | | | |
+| Playouts, 50 simulations | | | 0.971 | |
+
+- **Without any search the learned graph picks a right move in 89 to 96% of all positions.** A random move does in 58%.
+- **With search it is better than playouts at the same budget in every seed,** 98.6 to 99.4% against 97.1%.
+- **It never reaches 100%, and the search result does not improve after generation 1.** Later generations improve only the player without search.
+
+## ZERO-003: what it found, and what happens without it
+
+**Some discoveries are readable.** In the first Connect Four generation of seed 1 the learner found a row of four cells that are mine or empty with one of them mine, weight +0.126, and the same for the opponent, weight −0.148: a four that is still open. Each has two more cells around it. The heaviest term of seed 2, weight +1.07, is `emmM` on the bottom row: empty, mine, mine, then mine or empty. On tic-tac-toe an early run found "mine, empty, mine" and "empty, mine, mine" in a line, which is a win in one.
+
+**Most are not.** A typical term mixes sets such as "theirs or off the board" over six cells. The learned models are lists of 60 to 134 such terms. They can be inspected, but I would not call them understood. The lists are in `results/*-model.txt`, and the README says how to read them.
+
+Removing one term and playing the result against the whole model, 300 simulations each, 80 games each, Connect Four:
+
+| Seed | Largest loss from one term | Other single terms | First accepted generation removed |
+|---:|---:|---|---:|
+| 1 | 0.344 ±0.096 | 0.350 to 0.606 | 0.275 ±0.093 |
+| 2 | 0.113 ±0.065 | 0.212 to 0.550 | 0.113 ±0.067 |
+| 3 | 0.269 ±0.092 | 0.338 to 0.575 | 0.450 ±0.106 |
+
+- **Single discoveries carry real weight.** Without one term of seed 2 the player scores 0.113 against itself.
+- **Some terms may hurt.** Removing the heaviest term of seed 1 gave 0.606 ±0.099. That is one match and needs repeating before anything is concluded.
+- On tic-tac-toe, removing the term that matters most takes the player to 0.441 ±0.063 over 144 games from all 72 openings.
+- Weights were not fitted again after a removal, so this measures the term in the model as it stands.
+
+## ZERO-004: Connect Four
+
+Three seeds, 10 generations of 2,000 games, 300 simulations a move, about 60,000 positions a generation. 6, 7 and 6 of the 10 candidates were accepted. The models have 60, 134 and 100 terms. Training took 5 to 9 minutes each on 5 threads.
+
+### Against two fixed opponents
+
+Points out of 1, with a 95% interval and the number of games. The learned rows pool the three seeds. "learned N" searches with the learned value of every move from a leaf. "learned leaf" values only the leaf. "learned with playouts" averages the learned value with one playout.
+
+| player | against playouts 300 | against playouts 3000 | ms per move |
+|---|---:|---:|---:|
+| random | 0.000 ±0.000 (100) | 0.000 ±0.000 (100) | 0.000 |
+| playouts 30 | 0.015 ±0.022 (100) | 0.030 ±0.033 (100) | 0.022 |
+| playouts 100 | 0.250 ±0.084 (100) | 0.065 ±0.047 (100) | 0.063 |
+| playouts 300 | 0.480 ±0.093 (100) | 0.155 ±0.067 (100) | 0.178 |
+| playouts 1000 | 0.785 ±0.079 (100) | 0.280 ±0.086 (100) | 0.600 |
+| playouts 3000 | 0.735 ±0.085 (100) | 0.535 ±0.095 (100) | 1.883 |
+| playouts 10000 | 0.855 ±0.068 (100) | 0.650 ±0.089 (100) | 6.868 |
+| playouts 30000 | 0.905 ±0.055 (100) | 0.745 ±0.079 (100) | 23.232 |
+| learned, no search | 0.033 ±0.020 (300) | 0.028 ±0.018 (300) | 0.014 |
+| learned 10 | 0.465 ±0.055 (300) | 0.285 ±0.049 (300) | 0.064 |
+| learned 30 | 0.543 ±0.055 (300) | 0.243 ±0.047 (300) | 0.174 |
+| learned 100 | 0.573 ±0.055 (300) | 0.292 ±0.049 (300) | 0.515 |
+| learned 300 | 0.678 ±0.052 (300) | 0.440 ±0.054 (300) | 1.392 |
+| learned 1000 | 0.747 ±0.047 (300) | 0.475 ±0.055 (300) | 4.264 |
+| learned 3000 | 0.830 ±0.041 (300) | 0.603 ±0.054 (300) | 11.810 |
+| learned leaf 100 | 0.485 ±0.056 (300) | 0.318 ±0.051 (300) | 0.193 |
+| learned leaf 300 | 0.548 ±0.054 (300) | 0.325 ±0.051 (300) | 0.550 |
+| learned leaf 1000 | 0.625 ±0.054 (300) | 0.297 ±0.050 (300) | 1.771 |
+| learned leaf 3000 | 0.693 ±0.051 (300) | 0.442 ±0.055 (300) | 5.087 |
+| learned with playouts 30 | 0.452 ±0.055 (300) | 0.160 ±0.040 (300) | 0.180 |
+| learned with playouts 100 | 0.613 ±0.054 (300) | 0.282 ±0.050 (300) | 0.532 |
+| learned with playouts 300 | 0.700 ±0.051 (300) | 0.412 ±0.053 (300) | 1.463 |
+| learned with playouts 1000 | 0.818 ±0.042 (300) | 0.492 ±0.055 (300) | 4.543 |
+| learned with playouts 3000 | 0.860 ±0.038 (300) | 0.713 ±0.050 (300) | 12.502 |
+| learned with playouts 10000 | 0.910 ±0.031 (300) | 0.788 ±0.045 (300) | 37.542 |
+
+The time column comes from separate matches on a loaded machine, so use the next table for costs.
+
+### Head to head, with the cost of both sides
+
+Both players are timed in the same games on the same threads. 300 games a row, all three seeds.
+
+| learned | playouts | times the simulations | points of the learned player | per seed | learned ms per move | playouts ms per move | times the processor time |
+|---|---|---:|---:|---|---:|---:|---:|
+| learned 100 | playouts 100 | 1 | 0.807 ±0.043 (300) | 0.71, 0.88, 0.83 | 0.530 | 0.060 | 0.11 |
+| learned 100 | playouts 300 | 3 | 0.593 ±0.054 (300) | 0.57, 0.65, 0.56 | 0.511 | 0.172 | 0.34 |
+| learned 100 | playouts 1000 | 10 | 0.428 ±0.055 (300) | 0.43, 0.48, 0.37 | 0.504 | 0.572 | 1.13 |
+| learned 100 | playouts 3000 | 30 | 0.342 ±0.052 (300) | 0.32, 0.37, 0.34 | 0.515 | 1.828 | 3.55 |
+| learned 300 | playouts 300 | 1 | 0.667 ±0.051 (300) | 0.66, 0.73, 0.61 | 1.400 | 0.172 | 0.12 |
+| learned 300 | playouts 900 | 3 | 0.555 ±0.055 (300) | 0.56, 0.59, 0.52 | 1.382 | 0.515 | 0.37 |
+| learned 300 | playouts 3000 | 10 | 0.435 ±0.054 (300) | 0.41, 0.47, 0.42 | 1.394 | 1.828 | 1.31 |
+| learned 300 | playouts 9000 | 30 | 0.328 ±0.051 (300) | 0.32, 0.40, 0.28 | 1.428 | 5.935 | 4.16 |
+| learned 1000 | playouts 1000 | 1 | 0.608 ±0.054 (300) | 0.56, 0.69, 0.58 | 4.191 | 0.575 | 0.14 |
+| learned 1000 | playouts 3000 | 3 | 0.557 ±0.055 (300) | 0.54, 0.56, 0.58 | 4.182 | 1.841 | 0.44 |
+| learned 1000 | playouts 10000 | 10 | 0.458 ±0.055 (300) | 0.42, 0.48, 0.47 | 4.265 | 6.651 | 1.56 |
+| learned 1000 | playouts 30000 | 30 | 0.333 ±0.051 (300) | 0.30, 0.36, 0.34 | 4.232 | 22.034 | 5.21 |
+| learned with playouts 100 | playouts 100 | 1 | 0.823 ±0.042 (300) | 0.81, 0.83, 0.82 | 0.541 | 0.058 | 0.11 |
+| learned with playouts 100 | playouts 300 | 3 | 0.565 ±0.055 (300) | 0.57, 0.58, 0.54 | 0.514 | 0.169 | 0.33 |
+| learned with playouts 100 | playouts 1000 | 10 | 0.400 ±0.053 (300) | 0.41, 0.41, 0.39 | 0.521 | 0.575 | 1.10 |
+| learned with playouts 100 | playouts 3000 | 30 | 0.295 ±0.050 (300) | 0.28, 0.28, 0.33 | 0.541 | 1.826 | 3.38 |
+| learned with playouts 300 | playouts 300 | 1 | 0.703 ±0.051 (300) | 0.67, 0.74, 0.69 | 1.477 | 0.172 | 0.12 |
+| learned with playouts 300 | playouts 900 | 3 | 0.558 ±0.054 (300) | 0.54, 0.60, 0.54 | 1.418 | 0.513 | 0.36 |
+| learned with playouts 300 | playouts 3000 | 10 | 0.407 ±0.054 (300) | 0.40, 0.46, 0.37 | 1.446 | 1.811 | 1.25 |
+| learned with playouts 300 | playouts 9000 | 30 | 0.302 ±0.050 (300) | 0.28, 0.35, 0.27 | 1.485 | 5.868 | 3.95 |
+| learned with playouts 1000 | playouts 1000 | 1 | 0.635 ±0.053 (300) | 0.66, 0.66, 0.58 | 4.366 | 0.575 | 0.13 |
+| learned with playouts 1000 | playouts 3000 | 3 | 0.582 ±0.054 (300) | 0.57, 0.59, 0.58 | 4.344 | 1.817 | 0.42 |
+| learned with playouts 1000 | playouts 10000 | 10 | 0.463 ±0.055 (300) | 0.41, 0.51, 0.47 | 4.421 | 6.616 | 1.50 |
+| learned with playouts 1000 | playouts 30000 | 30 | 0.305 ±0.049 (300) | 0.29, 0.37, 0.25 | 4.444 | 22.365 | 5.03 |
+
+- **At equal simulations the learned player wins,** in all nine seed and budget combinations.
+- **At 10 times fewer simulations it is a little behind,** 0.43 to 0.46. Two of the three intervals exclude 0.5.
+- **In processor time there is no gain.** Where playouts get 3 times the simulations they use about 0.4 of the learned player's time and lose. Where they get 10 times they use 1.1 to 1.6 times the time and win. The crossing is near equal time.
+- **Adding a playout to the learned value changes little head to head.** At large budgets it has the highest scores in the table above, 0.713 and 0.788 against playouts 3,000, and also the highest cost.
+- At the very smallest budget the learned graph is ahead for its cost: with 10 simulations (0.06 ms a move) it scores 0.465 and 0.285, where playouts at the same cost (100 simulations) score 0.250 and 0.065. That advantage is gone by 0.5 ms a move.
+
+### Against exact play
+
+312 positions from 14 to 29 moves into a game were solved exactly, with every move from them. Share of positions in which a player's move keeps the value:
+
+| Player | Seed 1 | Seed 2 | Seed 3 |
+|---|---:|---:|---:|
+| Random | 0.699 | | |
+| Learned, no search | 0.824 | 0.827 | 0.805 |
+| Playouts 100 | 0.904 | | |
+| Playouts 1,000 | 0.942 | | |
+| Playouts 10,000 | 0.974 | | |
+| Learned 30 | 0.942 | 0.936 | 0.926 |
+| Learned 300 | 0.946 | 0.962 | 0.946 |
+| Learned 1,000 | 0.949 | 0.958 | 0.962 |
+| Learned with playouts 10,000 | 0.974 | 0.978 | 0.974 |
+
+- **30 learned simulations do about what 1,000 playout simulations do.**
+- **Then it levels off.** 1,000 learned simulations are no match for 10,000 playouts. A search that trusts a biased value cannot search its way out of the bias.
+- The learned value alone names the winning side in 71 to 73% of the 288 decided positions. Always naming the commoner side gives 60%.
+
+### A frozen learner against one that goes on
+
+Each generation against generation 1 of its own seed, frozen, 80 games:
+
+| Seed | Generation 3 | Generation 6 | Generation 10 | Generation 10 against playouts with 10 times the simulations |
+|---:|---:|---:|---:|---:|
+| 1 | 0.544 | 0.556 | 0.700 ±0.097 | 0.312 (generation 1: 0.362) |
+| 3 | 0.588 | 0.613 | 0.613 ±0.102 | 0.381 (generation 1: 0.250) |
+
+In seed 2 the first candidate was rejected, so its generation 1 is the empty model, and later generations score 0.67 to 0.91 against it. Against playouts with 10 times the simulations seed 2 goes from 0.175 at generation 2 to between 0.37 and 0.49 from generation 6 on.
+
+**Going on helps, but weakly and unevenly.** Seed 1 beats its frozen self clearly only at generation 10 and gains nothing against playouts.
+
+### A cheaper graph in place of the learned one
+
+One attempt at substitution: remove the terms that are missed least for the tests they cost, fit again, and qualify against the whole model. **It found nothing.** With the held-out error allowed to rise by 2%, 59 of the 60 terms of seed 1 stayed, and that model scored 0.427 ±0.066 against the whole one. This simple pruning finds no slack.
+
+## Knotrail as the substrate
+
+| | Tic-tac-toe, seed 1 | Connect Four, seeds 1 to 3 |
+|---|---:|---:|
+| Accepted generations, each a published commit | 6 | 6, 7, 6 |
+| Rejected candidates, each a private commit that was run and never published | 2 | 4, 3, 4 |
+| Model read back from a reopened file equals the learner's | yes | yes |
+| Positions at which Knotrail's execution equals the compiled evaluator bit for bit | 773 of 773 | 428 of 428 each |
+| Occurrences in the graph | 437 | 1,701 to 3,508 |
+| Examined per position | 389 | 1,305 to 2,773 |
+| Ran per position | 72 | 166 to 368 |
+| Time per position, Knotrail session | 3.9 ms | 16 to 36 ms |
+| Time per position, compiled | 1.6 µs | 2.6 to 4.8 µs |
+| Remove the heaviest term, then restore it with `revert` | equal to before | equal to before |
+
+**What this shows.** The learned computation is a versioned, executable object. Its history says which generation was accepted against what score. A candidate can be tried without being published. The graph is the definition, and a fast evaluator compiled from it is held to the same bits.
+
+**What it does not show.** Knotrail does not run the evaluation inside the search. A session is four orders of magnitude slower than the compiled form. The incremental look-ahead that made the search cheaper (only the tests that look at the changed cell run again, same bits, about 1.8 times faster on a trial model) is written by hand in the evaluator.
+
+### Findings for the engine
+
+1. **Every observed input seeds work at every tick, changed or not.** A position is one tick, and every cell is observed. 77 to 89% of all occurrences are examined at each position, though one stone changed. Stopping early brought that from 378 to 368 in a small case. An application that observes a full state each tick gets little from incremental execution today.
+2. **A search stored as a graph costs about 1.8 KB a position,** and saving again grew the file threefold for twice the positions.
+3. **`revert` works only directly after the commit it undoes** in this shape, because every install declares the output again.
+4. **Notes are not keyed by commit,** so the commit is written into the text of the note.
+5. **Floats must be finite,** so other values are stored as their bits.
+
+## What an independent review found
+
+A second agent read the code for defects that would make a result wrong. It found no error of sign or attribution, and checked the solver's bounds, the timing and the match bookkeeping. It did find these, and the first two changed what is reported:
+
+| Finding | What was done |
+|---|---|
+| Two learned players never draw a random number, so a match of "100 games" was at most 98 distinct games, with repeats | Fixed. Every game of a match now starts from a different opening: 2,401 four-move openings on Connect Four, 72 two-move openings on tic-tac-toe. Everything was run again |
+| The gate accepted at 0.500, which is close to a coin flip | Kept, and said here. A bar of 55% was tried and stalls on tic-tac-toe, which good players draw. The gate protects against clear regressions and does not certify an improvement. Improvement is measured against playouts |
+| Held-out games are never trained on, but the same positions occur in both sets | Open. It matters most on tic-tac-toe, where nearly every position is in both |
+| The interval assumes independent games, and is 0 when all results are equal | Open |
+| The solved positions are those the solver could finish, and come from weak play | Open. All players get the same positions |
+
+## Defects found on the way
+
+| Defect | Fix | Test |
+|---|---|---|
+| Two positions got the same key in the search table, and the run stopped (seed 2 of the first runs) | The table is keyed by the position itself | No test of its own |
+| A fit of the weights left the held-out error at 1.35 where it had been 0.32, in every generation from 7 on (seed 2). The gate rejected all four candidates | A fit that ends worse than it began is thrown away and tried again with smaller steps | `a_fit_never_ends_worse_than_it_began`. I did not run it against the old code |
+| The first learner grew templates one cell at a time from the model only, and learned nothing on Connect Four | Beam search over templates | None |
+
+## Limits
+
+- **Settings were chosen during the run** by looking at Connect Four results, and were not fixed in advance: the beam, the penalty for size, and the rule against templates that say the same.
+- **One training run a seed.** The first complete set of runs, before the fixes above, gave similar numbers and is not reported.
+- **Processor times were measured on a busy machine.** The ratios in the head-to-head table are the most reliable.
+- **Small games.** Nothing here says how this does on Othello, chess or Go.
+- **Not done:** the search comparison (SEARCH-001 and 002), other games, learning to search, and any link to QLM's acquisition code. The learner here is its own.
+
+## Where this leaves the idea
+
+**The loop is not the problem.** Self-play, search, revision, qualification and a versioned graph all work together, and the cost of a generation is minutes.
+
+**The value is the problem.** It is a weighted count of local patterns. That is enough to order moves, which is why search needs five times fewer simulations. It is not enough to judge a position, which is why the player without search loses and why more learned simulations stop helping. AlphaGo Zero's network is a deep composition, and this is one layer.
+
+What I would try next, in this order:
+
+1. **Depth.** Let a term be computed from other terms, so that the learner can build "a threat that the opponent cannot answer" out of threats. This is where QLM's acquisition of guarded computations would be tested on a problem with an objective score.
+2. **A cheaper graph.** Carry the counts down the tree, so that a simulation costs a few hundred tests, not thousands. The factor of 7 to 9 in cost is what stands between "fewer simulations" and "less time".
+3. **A real gate.** More games, or a sequential test, and positions held out by state.
+4. **Sparse observation in Knotrail,** so that the engine and not hand-written code does the incremental work.
+5. Only then a larger game.
+
+## Run it again
+
+```sh
+scripts/check.sh
+cargo run --release --bin zero -- truth
+for s in 1 2 3 4 5; do cargo run --release --bin zero -- learn --game tic-tac-toe --seed $s --generations 8 --out work/ttt-$s; done
+for s in 1 2 3; do
+  cargo run --release --bin zero -- learn --game connect-four --seed $s --generations 10 --games 2000 --sims 300 --out work/c4-$s
+  scripts/evaluate.sh work/c4-$s c4-seed-$s
+done
+```
+
+The outputs of this run are in `results/`. A run is deterministic for its seed. Times are not.

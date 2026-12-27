@@ -1,0 +1,4 @@
+whole model: 60 terms, 1597 tests per evaluation, error on the judging half 0.31480, allowed to rise by 0.02
+smaller model: 59 terms, 1585 tests per evaluation, error on the judging half 0.31944
+smaller against whole, 300 simulations each: 0.427 ±0.066 (+78 =15 -107) | ms per move 0.910 against 0.909
+against playouts with 3000 simulations: smaller 0.357 ±0.065 (+68 =7 -125) at 0.945 ms, whole 0.360 ±0.065 (+69 =6 -125) at 0.955 ms, playouts 1.827 ms

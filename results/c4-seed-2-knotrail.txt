@@ -1,0 +1,25 @@
+generation 1: candidate bd5a1851e4e6 tried in private and not published (runs: true); 0.490 ±0.096 (+47 =4 -49) | rejected
+generation 2: published 8be5a4144ff1 (21 terms, 0.01 s)
+generation 3: candidate 92ae68153054 tried in private and not published (runs: true); 0.475 ±0.094 (+44 =7 -49) | rejected
+generation 4: published 84de727199ab (44 terms, 0.01 s)
+generation 5: published 79d86dd5a4c2 (62 terms, 0.02 s)
+generation 6: published 1c4bf2577d1e (86 terms, 0.01 s)
+generation 7: candidate 4cebfd9f4941 tried in private and not published (runs: true); 0.495 ±0.096 (+47 =5 -48) | rejected
+generation 8: published 9d7b3a41d7bb (110 terms, 0.01 s)
+generation 9: published 43fc250e5e67 (110 terms, 0.00 s)
+generation 10: published 097023d689dd (134 terms, 0.06 s)
+published 7, private 3; after reopening the tip is the same: true; the model read from the graph equals the learner's: true
+graph at the tip: 3508 occurrences, 18391 uses; file 3620864 bytes
+  83cd36e84e19 created for connect-four
+  8be5a4144ff1 generation 2: 21 terms, against the holder 0.615 ±0.094 (+60 =3 -37) | ACCEPTED
+  84de727199ab generation 4: 44 terms, against the holder 0.570 ±0.093 (+53 =8 -39) | ACCEPTED
+  79d86dd5a4c2 generation 5: 62 terms, against the holder 0.515 ±0.094 (+48 =7 -45) | ACCEPTED
+  1c4bf2577d1e generation 6: 86 terms, against the holder 0.540 ±0.095 (+51 =6 -43) | ACCEPTED
+  9d7b3a41d7bb generation 8: 110 terms, against the holder 0.630 ±0.090 (+59 =8 -33) | ACCEPTED
+  43fc250e5e67 generation 9: 110 terms, against the holder 0.570 ±0.093 (+53 =8 -39) | ACCEPTED
+  097023d689dd generation 10: 134 terms, against the holder 0.515 ±0.092 (+46 =11 -43) | ACCEPTED
+run by Knotrail over 428 positions of random games: 428 equal the compiled evaluator bit for bit
+operations per position: examined 2772.5, ran 367.9, of 3508 occurrences
+time per position: Knotrail session 36327.6 us, compiled 4.84 us
+removed term 116 (e   /    /emmM/   #): commit c709a752b823, 133 terms
+restored: commit b881f768b85c, equal to the model before: true
