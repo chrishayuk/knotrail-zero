@@ -53,10 +53,14 @@ pub struct Config {
     pub share: bool,
     /// Temperature of the prior from looking ahead.
     pub tau: f64,
+    /// Prove values where the search has seen enough: a position is won if
+    /// one move leads to a lost one, and has the best value of its moves once
+    /// all of them are proved. A proved position is not searched again.
+    pub prove: bool,
 }
 impl Config {
     pub fn new(sims: u32) -> Config {
-        Config { sims, c: 1.4, share: true, tau: 0.5 }
+        Config { sims, c: 1.4, share: true, tau: 0.5, prove: false }
     }
 }
 
@@ -74,8 +78,11 @@ struct Node {
     path: u64,
     n: u32,
     terminal: Option<f64>,
+    /// 1, 0 or -1 once proved, UNKNOWN before.
+    proved: i8,
     edges: Vec<Edge>,
 }
+const UNKNOWN: i8 = 2;
 
 pub struct Search<'a> {
     pub game: Game,
@@ -106,7 +113,8 @@ impl<'a> Search<'a> {
             return i;
         }
         let i = self.nodes.len() as u32;
-        self.nodes.push(Node { state, path, n: 0, terminal: self.game.outcome(&state), edges: vec![] });
+        let terminal = self.game.outcome(&state);
+        self.nodes.push(Node { state, path, n: 0, terminal, proved: terminal.map(|v| v as i8).unwrap_or(UNKNOWN), edges: vec![] });
         self.index.insert(key, i);
         i
     }
@@ -216,6 +224,10 @@ impl<'a> Search<'a> {
                 value = v;
                 break;
             }
+            if self.cfg.prove && self.nodes[at as usize].proved != UNKNOWN {
+                value = self.nodes[at as usize].proved as f64;
+                break;
+            }
             if self.nodes[at as usize].edges.is_empty() {
                 value = self.expand(at);
                 break;
@@ -243,7 +255,43 @@ impl<'a> Search<'a> {
             edge.n += 1;
             edge.w += value;
         }
+        if self.cfg.prove {
+            for k in (0..self.trail.len()).rev() {
+                if !self.try_prove(self.trail[k].0) {
+                    break;
+                }
+            }
+        }
         self.sims += 1;
+    }
+    /// Prove a position from its moves, if they allow it.
+    fn try_prove(&mut self, at: u32) -> bool {
+        let node = &self.nodes[at as usize];
+        if node.proved != UNKNOWN {
+            return true;
+        }
+        let (mut all, mut best) = (!node.edges.is_empty(), -1i8);
+        for e in &node.edges {
+            let p = if e.child == NONE { UNKNOWN } else { self.nodes[e.child as usize].proved };
+            if p == UNKNOWN {
+                all = false;
+            } else {
+                best = best.max(-p);
+            }
+        }
+        if best == 1 || all {
+            self.nodes[at as usize].proved = best;
+            return true;
+        }
+        false
+    }
+    /// The proved value of the root, if there is one.
+    pub fn root_proved(&self) -> Option<f64> {
+        (self.nodes[0].proved != UNKNOWN).then(|| self.nodes[0].proved as f64)
+    }
+    /// Every unfinished position below the root whose value was proved.
+    pub fn proved(&self) -> Vec<(State, f64)> {
+        self.nodes[1..].iter().filter(|n| n.terminal.is_none() && n.proved != UNKNOWN).map(|n| (n.state, n.proved as f64)).collect()
     }
     /// Search until the configured number of simulations has been done in all.
     pub fn run(&mut self) {

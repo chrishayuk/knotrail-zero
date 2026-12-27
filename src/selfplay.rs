@@ -15,6 +15,8 @@ pub struct Sample {
     pub z: f64,
     pub q: f64,
     pub game: u32,
+    /// The value was proved by the search, so z and q are both that value.
+    pub exact: bool,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -27,6 +29,8 @@ pub struct Play {
     /// Chance of a random move at any ply.
     pub wander: f64,
     pub threads: usize,
+    /// Let the search prove values, and learn from every proved position.
+    pub prove: bool,
 }
 
 pub fn self_play(game: &Game, model: Option<&Compiled>, play: &Play, seed: u64, first_game: u32) -> Vec<Sample> {
@@ -42,6 +46,8 @@ pub fn self_play(game: &Game, model: Option<&Compiled>, play: &Play, seed: u64, 
                 let mut rng = Rng::of(seed, 3, i as u64);
                 let mut s = game.start();
                 let mut seen: Vec<Sample> = vec![];
+                let mut extra: Vec<Sample> = vec![];
+                let mut known = std::collections::HashSet::new();
                 let last = loop {
                     if let Some(v) = game.outcome(&s) {
                         break v;
@@ -52,10 +58,22 @@ pub fn self_play(game: &Game, model: Option<&Compiled>, play: &Play, seed: u64, 
                         (Kind::Mixed, Some(m)) => Leaf::Mixed(m),
                         _ => Leaf::Rollout,
                     };
-                    let mut search = Search::new(*game, s, leaf, Config::new(play.sims), Rng(rng.next()));
+                    let mut search = Search::new(*game, s, leaf, Config { prove: play.prove, ..Config::new(play.sims) }, Rng(rng.next()));
                     search.run();
                     let (best, q) = search.best();
-                    seen.push(Sample { s, z: 0.0, q, game: first_game + i as u32 });
+                    let id = first_game + i as u32;
+                    match search.root_proved() {
+                        Some(v) if play.prove => seen.push(Sample { s, z: v, q: v, game: id, exact: true }),
+                        _ => seen.push(Sample { s, z: 0.0, q, game: id, exact: false }),
+                    }
+                    if play.prove {
+                        known.insert(s);
+                        for (p, v) in search.proved() {
+                            if known.insert(p) {
+                                extra.push(Sample { s: p, z: v, q: v, game: id, exact: true });
+                            }
+                        }
+                    }
                     let moves = search.moves();
                     let mv = if rng.unit() < play.wander {
                         moves[rng.below(moves.len())].0
@@ -80,14 +98,17 @@ pub fn self_play(game: &Game, model: Option<&Compiled>, play: &Play, seed: u64, 
                 // the last position seen.
                 let mut z = -last;
                 for sample in seen.iter_mut().rev() {
-                    sample.z = z;
+                    if !sample.exact {
+                        sample.z = z;
+                    }
                     z = -z;
                 }
+                seen.extend(extra);
                 out.lock().unwrap().extend(seen);
             });
         }
     });
     let mut all = out.into_inner().unwrap();
-    all.sort_by_key(|s| (s.game, (s.s.mine | s.s.theirs).count_ones()));
+    all.sort_by_key(|s| (s.game, (s.s.mine | s.s.theirs).count_ones(), s.s));
     all
 }

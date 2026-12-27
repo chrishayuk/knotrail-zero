@@ -20,11 +20,11 @@ The result that would have been convincing was a learned graph that matches pure
 | Is the learned computation inspectable and revisable in Knotrail? | **Yes.** Every accepted generation is a published revision, rejected ones are private trials, a term can be removed and restored, and Knotrail's own execution of the graph equals the fast evaluator bit for bit |
 | Can Knotrail run the graph inside the search? | **No.** A session takes 16 to 36 ms per Connect Four position, the compiled evaluator 2.6 to 4.8 µs |
 
-So experience made search narrower, and it did not make reasoning cheaper. A diagnostic on tic-tac-toe (ZERO-005) says that the first limit there is what self-play teaches, not the form of the learned graph.
+So experience made search narrower, and it did not make reasoning cheaper. A diagnostic on tic-tac-toe (ZERO-005) says that the first limit there is what self-play teaches, and mostly which positions it visits, not the form of the learned graph.
 
 ## What was built
 
-A separate repository, `knotrail-zero`, that uses the released Knotrail v0.8.0 from outside. About 3,600 lines of Rust and 13 tests. Nothing in the Knotrail repository was changed.
+A separate repository, `knotrail-zero`, that uses the released Knotrail v0.8.0 from outside. About 3,700 lines of Rust and 14 tests. Nothing in the Knotrail repository was changed.
 
 | Part | What it is |
 |---|---|
@@ -222,11 +222,14 @@ A diagnostic outside the loop. The same learner was given the exact value of 4,0
 | Self-play, 8 generations, 5 seeds | 72 to 139 | 0.892 to 0.960 | 0.583 to 0.814 | 0.986 to 0.994 |
 | Self-play, 24 generations, 3 seeds | | 0.927 to 0.931 | 0.742 to 0.754 | 0.987 to 0.990 |
 | Self-play with 400 simulations a move, 3 seeds | | 0.913 to 0.925 | 0.696 to 0.716 | |
-| Exact values | 198 | 0.987 | 0.889 | 1.000 |
+| Self-play with values proved by the search, 5 seeds | 44 to 160 | 0.910 to 0.945 | 0.694 to 0.749 | 0.979 to 0.988 |
+| Exact values, only for positions self-play visits | 337 | 0.958 | 0.814 | 0.993 |
+| Exact values of all positions | 198 | 0.987 | 0.889 | 1.000 |
 
 - **The form can hold much more than self-play put into it.** With exact values the same kind of graph plays every one of the 4,520 positions right with 50 simulations, and 98.7% with none.
 - **More search for the targets, or three times the experience, closes little of the gap.**
-- So on tic-tac-toe the first limit is the teaching. Two causes are not separated here: the targets are noisy (one game's result and a short search), and self-play visits only the positions that reasonable play reaches, while the measure counts all of them.
+- **Which positions are visited matters more than how exact the targets are.** Self-play from playouts visits 2,874 of the 4,520 positions. With exact values for those only, the player with search stays at 99.3%, where self-play already is. Without search it reaches 95.8%, which is about half of the way from self-play to the ceiling.
+- **Proved values did not help.** The search can prove a position won, drawn or lost from its moves, and the learner then gets that value in place of a game's result. Mean without search 0.923 against 0.920, and with search 0.984 against 0.989. A test holds every proved value of tic-tac-toe to the solution. This is off by default, and a stored search does not carry proofs.
 - The rates with exact values are mostly on positions that were learned from, so they measure what the form can represent, not what it generalises to. The held-out error was 0.107 against 0.062.
 - **This was not done for Connect Four,** where no complete solution is at hand.
 
@@ -293,12 +296,12 @@ A second agent read the code for defects that would make a result wrong. It foun
 
 There are two possible reasons, and ZERO-005 points at the first for tic-tac-toe:
 
-- **What self-play teaches.** Noisy targets, and only the positions that play reaches.
+- **What self-play teaches.** Only the positions that play reaches, and with noisy targets.
 - **The form.** A weighted count of local patterns is one layer. AlphaGo Zero's network is a deep composition. On Connect Four this may well be the limit, and it is untested.
 
 What I would try next, in this order:
 
-1. **Better teaching, measured against the tic-tac-toe ceiling.** Let the search prove wins and losses near the end of a game and learn from proved values first. Explore more widely. The target is exact: from 93% to 98.7% without search.
+1. **Wider self-play, measured against the tic-tac-toe ceiling.** Start games from positions that play does not reach by itself, and choose them where the learned value and the search disagree. Proved values alone were tried and did not help. The target is exact: from 92% to 98.7% without search, and from 98.9% to 100% with it.
 2. **Depth.** Let a term be computed from other terms, so that the learner can build "a threat that the opponent cannot answer" out of threats. This is where QLM's acquisition of guarded computations would be tested on a problem with an objective score.
 3. **A cheaper graph.** Carry the counts down the tree, so that a simulation costs a few hundred tests, not thousands. The factor of 7 to 9 in cost is what stands between "fewer simulations" and "less time".
 4. **A real gate.** More games, or a sequential test, and positions held out by state.
@@ -310,7 +313,8 @@ What I would try next, in this order:
 ```sh
 scripts/check.sh
 cargo run --release --bin zero -- truth
-cargo run --release --bin zero -- ceiling         # ZERO-005
+cargo run --release --bin zero -- ceiling             # ZERO-005, exact values
+cargo run --release --bin zero -- ceiling --visited   # exact values of visited positions
 for s in 1 2 3 4 5; do cargo run --release --bin zero -- learn --game tic-tac-toe --seed $s --generations 8 --out work/ttt-$s; done
 for s in 1 2 3; do
   cargo run --release --bin zero -- learn --game connect-four --seed $s --generations 10 --games 2000 --sims 300 --out work/c4-$s

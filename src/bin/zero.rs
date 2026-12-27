@@ -127,8 +127,8 @@ fn learn_loop(args: &[String]) {
     // AlphaGo Zero, stalls in a game that good players draw.
     let bar: f64 = arg(args, "gate", 0.5);
     let all = if small { Some(solve_all(&game)) } else { None };
-    let play = Play { games, sims, kind: Kind::Rollout, warm: if small { 3 } else { 8 }, wander: if small { 0.1 } else { 0.03 }, threads };
-    say(format!("game {} seed {seed} generations {generations} games {games} simulations {sims} span {} cells {} gate {bar}", game.name, cfg.span, cfg.cells));
+    let play = Play { games, sims, kind: Kind::Rollout, warm: if small { 3 } else { 8 }, wander: if small { 0.1 } else { 0.03 }, threads, prove: args.iter().any(|a| a == "--prove") };
+    say(format!("game {} seed {seed} generations {generations} games {games} simulations {sims} span {} cells {} gate {bar}{}", game.name, cfg.span, cfg.cells, if play.prove { " with proved values" } else { "" }));
     let mut model = Model::default();
     let mut data: Vec<Vec<Sample>> = vec![];
     let start = std::time::Instant::now();
@@ -600,7 +600,19 @@ fn ceiling(args: &[String]) {
     for i in (1..open.len()).rev() {
         open.swap(i, rng.below(i + 1));
     }
-    let data: Vec<(State, f64)> = open.iter().map(|s| (*s, 0.9 * all[s] as f64)).collect();
+    let mut data: Vec<(State, f64)> = open.iter().map(|s| (*s, 0.9 * all[s] as f64)).collect();
+    if args.iter().any(|a| a == "--visited") {
+        // Exact values, but only for the positions that self-play visits,
+        // and as often as it visits them.
+        let play = Play { games: 4800, sims: 50, kind: Kind::Rollout, warm: 3, wander: 0.1, threads, prove: false };
+        let seen = self_play(&game, None, &play, 4242, 0);
+        let distinct: std::collections::HashSet<State> = seen.iter().map(|s| s.s).collect();
+        println!("self-play visits {} of the {} positions, {} times in all", distinct.len(), open.len(), seen.len());
+        data = seen.iter().map(|s| (s.s, 0.9 * all[&s.s] as f64)).collect();
+        for i in (1..data.len()).rev() {
+            data.swap(i, rng.below(i + 1));
+        }
+    }
     let cut = data.len() / 10;
     let (hold, train) = data.split_at(cut);
     let mut cfg = Cfg::new(threads);
