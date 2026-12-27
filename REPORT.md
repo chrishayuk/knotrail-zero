@@ -1,5 +1,7 @@
 # Knotrail Zero: first results
 
+**Corrected on 27 December, 17:00 GMT.** Two findings about Knotrail in the first version blamed the engine for what this project did: how much it examines, and why a second save of a search took ten times as long. See [ZERO-PERF](#zero-perf-what-the-engine-costs-and-what-this-project-got-wrong). The learning and playing results are not affected. The first version is commit `408b80c`.
+
 27 December 2026, one autonomous run of two hours (14:54 to 16:54 GMT). Everything here was built and measured in that run, on a machine that was doing much other work (load average 120 to 190 on 16 cores).
 
 ## Summary
@@ -62,7 +64,7 @@ Pure search with playouts, judged at every one of the 4,520 positions:
 
 **A search can stop and go on.** A search of Connect Four ran 10,000 simulations, was stored in a Knotrail repository, and was loaded by a second process that ran 10,000 more. The result equals an uninterrupted search of 20,000 in every position, count and sum (fingerprint `378756d20e6fcf3b` for both). A test holds this in memory for both games, shared or not.
 
-**Storing it is expensive.** The search itself took 0.02 s. Storing 9,906 positions took 0.8 s and 18 MB. Storing the 19,764 positions of the continued search as a second commit took 7.8 s and brought the file to 53 MB.
+**Storing it is expensive.** The search itself took 0.02 s. Storing 9,906 positions took 0.8 s and 18 MB. Storing the 19,764 positions of the continued search as a second commit took 7.8 s and brought the file to 53 MB. Most of those 7.8 s came from how this project opened the store, see ZERO-PERF-003.
 
 ## ZERO-002: learning tic-tac-toe by self-play
 
@@ -258,8 +260,8 @@ A diagnostic outside the loop. The same learner was given the exact value of 4,0
 
 ### Findings for the engine
 
-1. **Every observed input seeds work at every tick, changed or not.** A position is one tick, and every cell is observed. 77 to 89% of all occurrences are examined at each position, though one stone changed. Stopping early brought that from 378 to 368 in a small case. An application that observes a full state each tick gets little from incremental execution today.
-2. **A search stored as a graph costs about 1.8 KB a position,** and saving again grew the file threefold for twice the positions.
+1. **Withdrawn: "77 to 89% of all occurrences are examined, though one stone changed".** The graph sees the board from the player to move, so every stone changes sides at every move. On average 13.7 cells change, not one, and nearly all that was examined had to be. See ZERO-PERF-001. What is slow is each examined operation.
+2. **A search stored as a graph costs about 1.8 KB a position.** Saving again wrote about as much as the whole search does in a new file.
 3. **`revert` works only directly after the commit it undoes** in this shape, because every install declares the output again.
 4. **Notes are not keyed by commit,** so the commit is written into the text of the note.
 5. **Floats must be finite,** so other values are stored as their bits.
@@ -270,11 +272,11 @@ A note that arrived during the run lists where Knotrail Zero should press on the
 
 | Capability | What this run did | What it found |
 |---|---|---|
-| Incremental execution | One session tick per position, all cells observed | 77 to 89% of occurrences examined per position, 10 to 17% ran. The hand-written evaluator runs only the tests on the changed cell |
-| Speculative execution, millions of futures | Not in Knotrail. The search holds its tree in memory | In memory: about 0.6 µs a playout simulation, 2.6 to 4.8 µs a learned evaluation. A session: 16 to 36 ms a position. The gap is about 4 orders of magnitude |
+| Incremental execution | One session tick per position, all cells observed | Close to the least possible work: 1,043 operations examined where 1,015 had a changed input (ZERO-PERF-001) |
+| Speculative execution, millions of futures | Not in Knotrail. The search holds its tree in memory | In memory: about 0.6 µs a playout simulation, 2.6 to 4.8 µs a learned evaluation. A session: 16 to 36 ms a position. With `probe` and one changed cell 1.2 to 2.8 ms a move, taken back exactly (ZERO-PERF-002) |
 | Transposition handling | In the search, by the position itself | 42% fewer positions stored on tic-tac-toe, same play. Knotrail took no part |
 | Historical revisions | One published commit per accepted generation, a private one per rejected candidate | Works. 10 generations of a 134-term model are 3.6 MB |
-| Checkpointing | A search stored as a graph and continued in a second process | Exact. 1.8 KB a position, 0.8 s for 9,906 positions, and 7.8 s and three times the file for the next 9,858 |
+| Checkpointing | A search stored as a graph and continued in a second process | Exact. 1.8 KB a position, 0.8 s for 9,906 positions, and 7.8 s and three times the file for the next 9,858. Measured again: 2.9 s, and 0.7 s with `Verify::Now` (ZERO-PERF-003) |
 | Ephemeral against durable | The split was made by hand: search in memory, learned model in Knotrail | The engine has no cheap place for short-lived state that I found |
 | Computational substitution | A cheaper model in place of the learned one, qualified by play | Negative result. Knotrail's own substitution was not used |
 | Determinism | Every run repeats for its seed. Knotrail's execution equals the compiled evaluator bit for bit | Held at 2,057 positions over four models |
@@ -284,7 +286,66 @@ A note that arrived during the run lists where Knotrail Zero should press on the
 
 **The cost of the graph abstraction, stated once:** as the definition and the history of a learned evaluation it costs megabytes and milliseconds, and it is worth that. As the thing a search runs or lives in, it is about 10,000 times slower than the compiled form today. My judgment is that a search could bear about 10 times.
 
-**The first thing I would ask of the engine** is finding 1 below: a tick that costs in proportion to what changed, when the whole state is observed each tick. Nothing here needs game knowledge in the core.
+**The first thing I would ask of the engine** is a cheaper examined operation. See the next section. Nothing here needs game knowledge in the core.
+
+## ZERO-PERF: what the engine costs, and what this project got wrong
+
+Three benchmarks for the engine, in `src/bin/perf.rs`. `scripts/perf.sh NAME [CHECKOUT]` runs them on the released Knotrail or on any checkout. Each compares every value with the compiled evaluator bit for bit, and stops at a difference. The outputs are `results/perf-*.txt`.
+
+Counts are exact. Instructions repeat to about 1%. **Times vary by up to a factor of two on this machine**, so compare instructions, not times.
+
+### ZERO-PERF-001: a full state observed, few changes
+
+"Least work" is counted in plain Rust, without Knotrail: cells that changed, and operations with an input whose value changed. Model of seed 1, 1,701 occurrences, v0.8.0:
+
+| How the session is used | Cells changed | Least work | Examined | Ran | Thousand instructions |
+|---|---:|---:|---:|---:|---:|
+| Board seen by the player to move, as in the runs above | 13.7 | 1,015 | 1,043 | 160 | 76,849 |
+| Board seen by the first player, all cells observed | 1.8 | 222 | 263 | 55 | 20,539 |
+| The same with provenance traced, which is the default | 1.8 | 222 | 1,700 | 55 | 161,848 |
+| One tick, only changed cells corrected with `intervene` | 1.8 | 222 | 317 | 160 | 33,243 |
+| The same on demand | 1.8 | 222 | 266 | 138 | 46,108 |
+
+The 1.8 is above 1 because a new game clears the board.
+
+- **Change propagation is close to the least possible.** Observing all 42 cells costs about 40 examined operations more than the least, which is the cells that did not change.
+- **Seeing the board from one side costs a quarter.** That is a change to make in this project, not in the engine.
+- **An examined operation costs about 78,000 instructions,** 7 to 15 µs here. That is where the time is.
+- **Provenance is dear for this use.** Without `skip_provenance` every operation is examined.
+
+**Where the instructions go,** from a profile of the second row on v0.8.0, inclusive and overlapping: finding the readers of a changed result 17%, writing each use out again to hash it 16%, reading rows 13%, decoding records 9%, SHA-256 itself about 4%. No part dominates.
+
+**One change was tried.** The engine copies each use and encodes it again, to hash bytes that it already has. Hashing the fields directly gives the same causes. On `main` at `702758b` it takes 24 to 35% of the instructions away in every row and seed, and the 527 tests of the engine that ran pass. It is a proposal to the engine, not part of this project.
+
+### ZERO-PERF-002: a move tried and taken back
+
+Every legal move of a position in a `probe`, one changed cell each, then the move made for good. 537 moves tried:
+
+| Ticks held before | Least work | Examined | Ran | Thousand instructions, v0.8.0 | `main` | `main` with the change |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 179.4 | 179.4 | 92.1 | 20,103 | 20,429 | 13,862 |
+| 100 | 179.4 | 179.4 | 48.9 | 17,637 | 17,937 | 12,743 |
+| 1,000 | 179.4 | 179.4 | 48.9 | 18,385 | 18,654 | 13,458 |
+
+- **A probe examines exactly the least,** leaves the output as it was, and costs the same with 1,000 earlier ticks held.
+- **It is still about 1,000 times slower** than evaluating the whole position with the compiled form: 1.2 to 2.8 ms against 1 to 2 µs. Finding less to examine cannot close that. At 179 operations, 40 µs a move leaves 0.2 µs for each.
+
+### ZERO-PERF-003: saving a search that goes on
+
+Three saves of 10,000 more simulations each, v0.8.0, processor time of the commit alone:
+
+| Way | Save 1, 9,906 positions | Save 2, 19,764 | Save 3, 29,591 | File after 3, MB |
+|---|---:|---:|---:|---:|
+| `Verify::OnRead`, as in the runs above | 101 ms | 2,697 ms | 5,132 ms | 103.8 |
+| `Verify::Now` | 104 ms | 417 ms | 774 ms | 103.8 |
+
+- **Most of the jump was the verify mode that this project chose.** `OnRead` hashes a chunk each time it is read, and a commit after another one looks up every key it changes. `save_search` now uses `Verify::Now`.
+- **Growth is not only new positions.** Of 9,906 positions 5,123 had changed by the second save, since a visit changes every position on its way.
+- **A commit also holds its edits,** so a save writes what changed twice, as edits and as chunks. How the bytes divide was not measured.
+
+### `main` against v0.8.0
+
+At `702758b` all counts, values and file sizes are the same as in v0.8.0. Instructions are 1 to 4% more.
 
 ## What an independent review found
 
@@ -331,7 +392,7 @@ What I would try next, in this order:
 2. **Depth.** Let a term be computed from other terms, so that the learner can build "a threat that the opponent cannot answer" out of threats. This is where QLM's acquisition of guarded computations would be tested on a problem with an objective score.
 3. **A cheaper graph.** Carry the counts down the tree, so that a simulation costs a few hundred tests, not thousands. The factor of 7 to 9 in cost is what stands between "fewer simulations" and "less time".
 4. **A real gate.** More games, or a sequential test, and positions held out by state.
-5. **Sparse observation in Knotrail,** so that the engine and not hand-written code does the incremental work.
+5. **The board seen from one side in the graph,** so that a move changes one cell. The learned terms then need both sides, which changes the model.
 6. Only then a larger game.
 
 ## Run it again

@@ -485,7 +485,9 @@ pub const NODES: Id = 2;
 /// The use of move number slot of position number i is EDGES | i << 8 | slot.
 pub const EDGES: Id = 1 << 40;
 
-fn search_edits(dump: &SearchDump, before: u64) -> Result<Vec<Edit>, String> {
+/// The edits that make a graph hold a search, given how many positions an
+/// earlier save held.
+pub fn search_edits(dump: &SearchDump, before: u64) -> Result<Vec<Edit>, String> {
     let game = Game::by_name(&dump.game);
     // Positions name occurrences only where every position is stored once.
     let shared = dump.nodes.iter().all(|n| n.path == 0);
@@ -551,7 +553,9 @@ pub fn save_search(file: &Path, name: &str, dump: &SearchDump) -> Result<Pin, St
         false => Repository::create(file, Durability::System),
     }
     .map_err(say)?;
-    let store = repository.load(Verify::OnRead).map_err(say)?;
+    // A commit after another one looks up every key it changes, and OnRead
+    // would hash the chunks on the way again for each.
+    let store = repository.load(Verify::Now).map_err(say)?;
     let tip = repository.head(name).map_err(say)?;
     let before = match tip {
         Some(tip) => uint(&Graph::open(&store, tip).map_err(say)?.get(SEARCH).map_err(say)?.record, "nodes")?,

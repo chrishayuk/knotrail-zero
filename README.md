@@ -28,6 +28,7 @@ cargo run --release --bin zero -- truth           # ZERO-001, tic-tac-toe agains
 cargo run --release --bin zero -- learn --game tic-tac-toe --seed 1
 cargo run --release --bin zero -- learn --game connect-four --seed 1 --generations 10 --games 2000 --sims 300 --out work/c4-1
 scripts/evaluate.sh work/c4-1 c4-seed-1           # arena, solved positions, ladder, ablation, Knotrail
+scripts/perf.sh NAME [KNOTRAIL_CHECKOUT]          # ZERO-PERF, three benchmarks of the engine
 ```
 
 Every run is deterministic for a seed, whatever the number of threads. Processor times are not.

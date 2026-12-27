@@ -1,0 +1,58 @@
+engine: 702758b67f15e6998fd7cd4ce3c0e0440a414470, files changed since: 1
+16:59  up 20:51, 1 user, load averages: 13.69 16.50 24.61
+## ZERO-PERF-001, seed 1
+graph: 1701 occurrences, 8521 uses
+| mode | positions | cells changed | least work | examined | ran | us per position | us per operation examined | thousand instructions per position |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| observe-mover | 223 | 13.7 | 1015.1 | 1043.4 | 160.3 | 10173.2 | 9.75 | 57522 |
+| observe-fixed | 223 | 1.8 | 222.4 | 262.6 | 55.0 | 2300.9 | 8.76 | 14771 |
+| observe-fixed-traced | 223 | 1.8 | 222.4 | 1700.0 | 55.0 | 17049.4 | 10.03 | 111216 |
+| intervene | 223 | 1.8 | 222.4 | 316.7 | 160.4 | 3385.8 | 10.69 | 22543 |
+| intervene-demand | 223 | 1.8 | 222.4 | 266.1 | 137.6 | 5112.5 | 19.21 | 35434 |
+compiled evaluator: 1.25 us per position
+## ZERO-PERF-001, seed 2
+graph: 3508 occurrences, 18391 uses
+| mode | positions | cells changed | least work | examined | ran | us per position | us per operation examined | thousand instructions per position |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| observe-mover | 223 | 13.7 | 2255.6 | 2283.9 | 354.9 | 18872.7 | 8.26 | 134079 |
+| observe-fixed | 223 | 1.8 | 489.1 | 529.3 | 113.7 | 4315.0 | 8.15 | 33792 |
+| observe-fixed-traced | 223 | 1.8 | 489.1 | 3507.0 | 113.7 | 37425.8 | 10.67 | 247158 |
+| intervene | 223 | 1.8 | 489.1 | 704.7 | 343.4 | 7329.8 | 10.40 | 53317 |
+| intervene-demand | 223 | 1.8 | 489.1 | 595.0 | 295.7 | 11547.7 | 19.41 | 81981 |
+compiled evaluator: 2.62 us per position
+## ZERO-PERF-001, seed 3
+graph: 2459 occurrences, 13147 uses
+| mode | positions | cells changed | least work | examined | ran | us per position | us per operation examined | thousand instructions per position |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| observe-mover | 223 | 13.7 | 1506.4 | 1534.7 | 237.6 | 13109.6 | 8.54 | 89866 |
+| observe-fixed | 223 | 1.8 | 331.0 | 371.2 | 71.3 | 2696.7 | 7.26 | 22179 |
+| observe-fixed-traced | 223 | 1.8 | 331.0 | 2458.0 | 71.3 | 18929.4 | 7.70 | 173904 |
+| intervene | 223 | 1.8 | 331.0 | 475.3 | 206.7 | 3021.1 | 6.36 | 34207 |
+| intervene-demand | 223 | 1.8 | 331.0 | 410.4 | 186.7 | 4862.9 | 11.85 | 55686 |
+compiled evaluator: 1.10 us per position
+## ZERO-PERF-002, seed 1
+graph: 1701 occurrences, 8521 uses
+| history before | moves tried | least work | examined | ran | us per move tried | us per move made | thousand instructions per move tried |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 537 | 179.4 | 179.4 | 92.1 | 1208.7 | 1046.7 | 13862 |
+| 100 | 537 | 179.4 | 179.4 | 48.9 | 1165.0 | 961.6 | 12743 |
+| 1000 | 537 | 179.4 | 179.4 | 48.9 | 1258.5 | 1040.6 | 13458 |
+## ZERO-PERF-003
+| way | verify | save | positions | new | rewritten the same | edits | open ms | make edits ms | commit ms | publish ms | wall ms | file MB | read back |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| everything | OnRead | 1 | 9906 | 9906 | 0 | 19813 | 2 | 23 | 75 | 56 | 157 | 18.3 | equal |
+| everything | OnRead | 2 | 19764 | 9858 | 4783 | 39529 | 7 | 45 | 1434 | 68 | 1565 | 53.2 | equal |
+| everything | OnRead | 3 | 29591 | 9827 | 11520 | 59183 | 16 | 68 | 3132 | 102 | 3344 | 103.8 | equal |
+| everything | Now | 1 | 9906 | 9906 | 0 | 19813 | 1 | 22 | 74 | 56 | 155 | 18.3 | equal |
+| everything | Now | 2 | 19764 | 9858 | 4783 | 39529 | 15 | 45 | 289 | 111 | 489 | 53.2 | equal |
+| everything | Now | 3 | 29591 | 9827 | 11520 | 59183 | 41 | 69 | 485 | 143 | 747 | 103.8 | equal |
+| changed | OnRead | 1 | 9906 | 9906 | 0 | 19813 | 2 | 28 | 88 | 72 | 190 | 18.3 | equal |
+| changed | OnRead | 2 | 19764 | 9858 | 4783 | 29963 | 7 | 59 | 1210 | 74 | 1368 | 49.1 | equal |
+| changed | OnRead | 3 | 29591 | 9827 | 11520 | 36143 | 16 | 88 | 1987 | 92 | 2197 | 89.7 | equal |
+| changed | Now | 1 | 9906 | 9906 | 0 | 19813 | 2 | 26 | 83 | 66 | 178 | 18.3 | equal |
+| changed | Now | 2 | 19764 | 9858 | 4783 | 29963 | 16 | 51 | 213 | 77 | 362 | 49.1 | equal |
+| changed | Now | 3 | 29591 | 9827 | 11520 | 36143 | 46 | 90 | 368 | 102 | 616 | 89.7 | equal |
+| everything, new file | OnRead | 1 | 9906 | 9906 | 0 | 19813 | 2 | 29 | 90 | 74 | 196 | 18.3 | equal |
+| everything, new file | OnRead | 2 | 19764 | 19764 | 0 | 39529 | 2 | 63 | 196 | 170 | 432 | 36.5 | equal |
+| everything, new file | OnRead | 3 | 29591 | 29591 | 0 | 59183 | 2 | 92 | 286 | 232 | 619 | 54.5 | equal |
+17:00  up 20:52, 1 user, load averages: 9.63 14.86 23.40
