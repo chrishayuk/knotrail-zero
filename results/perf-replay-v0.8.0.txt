@@ -1,0 +1,21 @@
+## seed 1
+graph: 1701 occurrences, 8521 uses
+224 positions, 381024 results of single operations explained afterwards
+the same as in the full session: values 381024, causes 381024, provenances 381024
+a receipt with its name: 8.2 thousand instructions, 1.54 us, 776 bytes if written plainly
+explaining one run: 204147 thousand instructions, 31.99 ms
+one input told wrongly, 18816 ways: the output gives it away in 17719, the name in 18816
+## seed 2
+graph: 3508 occurrences, 18391 uses
+224 positions, 785792 results of single operations explained afterwards
+the same as in the full session: values 785792, causes 785792, provenances 785792
+a receipt with its name: 8.3 thousand instructions, 1.67 us, 776 bytes if written plainly
+explaining one run: 447779 thousand instructions, 74.66 ms
+one input told wrongly, 18816 ways: the output gives it away in 18343, the name in 18816
+## seed 3
+graph: 2459 occurrences, 13147 uses
+224 positions, 550816 results of single operations explained afterwards
+the same as in the full session: values 550816, causes 550816, provenances 550816
+a receipt with its name: 8.2 thousand instructions, 1.70 us, 776 bytes if written plainly
+explaining one run: 321167 thousand instructions, 54.10 ms
+one input told wrongly, 18816 ways: the output gives it away in 17610, the name in 18816

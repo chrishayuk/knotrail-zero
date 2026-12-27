@@ -45,6 +45,10 @@ perf=$target/release/perf
     echo "## ZERO-PERF-004, seed $seed"
     $perf views bench/c4-seed-$seed.model 10
   done
+  for seed in 1 2 3; do
+    echo "## ZERO-PERF-005, seed $seed"
+    $perf replay bench/c4-seed-$seed.model 10
+  done
   uptime
 } > "$out"
 echo "wrote $out"

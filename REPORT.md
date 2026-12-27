@@ -381,6 +381,25 @@ Every legal move tried and taken back, 1,482 moves, thousand instructions a move
 
 Every operation, not only the output, was compared with the Knotrail session at all 224 positions for both sides. At the 1,482 tried moves the output was compared.
 
+### ZERO-PERF-005: explained afterwards
+
+Can a prepared run be explained only when somebody asks? The plan ran 224 positions and left a receipt of each: the commit, the version of the operations, the 42 inputs, the output, and a name that covers all of it. Then each receipt was run again in a new session of Knotrail that was given nothing else, and compared operation by operation with a full session that had kept its provenance all along. v0.8.0:
+
+| | Seed 1 | Seed 2 | Seed 3 |
+|---|---:|---:|---:|
+| Results of single operations compared | 381,024 | 785,792 | 550,816 |
+| Same value, same cause and same provenance | all | all | all |
+| Making a receipt with its name, thousand instructions | 8.2 | 8.3 | 8.2 |
+| Explaining one run, thousand instructions | 204,147 | 447,779 | 321,167 |
+| One input told wrongly: the output gives it away | 94.2% | 97.5% | 93.6% |
+| The name gives it away | 100% | 100% | 100% |
+
+- **Here nothing is lost by explaining later.** All 1.7 million causes and provenances are the very ones that the full session had.
+- **An output that agrees does not prove the receipt.** In 3 to 6% of the cases a wrong input gave the same output. So a receipt has to name its inputs.
+- **An explanation is dear,** 30 to 75 ms on this machine, because everything runs again. It pays if few runs are asked about.
+
+**Why it works here, and may not elsewhere.** The operations are pure, there is one tick, no use reads an earlier one, all inputs are kept, and the commit is still there. A region that reads its own past needs that past, or a receipt for it. A commit that was compacted away cannot be explained. The name is a plain digest: it finds damage and mistakes, not somebody who alters a receipt and names it again. And a plan that computes something wrong is found only when its run is explained.
+
 ### PR 136 and `main`
 
 - **PR 136 at `2778fe4`,** the engine's own form of the proposed change, against `main` at `702758b`: 24 to 33% fewer instructions in 001, 27 to 32% in 002. All counts and values are the same.
