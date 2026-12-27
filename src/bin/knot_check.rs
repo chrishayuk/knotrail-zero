@@ -20,8 +20,14 @@ fn main() -> Result<(), String> {
     let text = std::fs::read_to_string(&args[1]).map_err(|e| format!("{}: {e}", args[1]))?;
     let model = Model::from_text(&text).ok_or("the model file does not parse")?;
     let game = Game::by_name(&args[2]).ok_or("the game is tic-tac-toe or connect-four")?;
-    let games: usize = args.get(3).map_or(Ok(200), |a| a.parse()).map_err(|_| "GAMES is a number")?;
-    let seed: u64 = args.get(4).map_or(Ok(1), |a| a.parse()).map_err(|_| "SEED is a number")?;
+    let games: usize = args
+        .get(3)
+        .map_or(Ok(200), |a| a.parse())
+        .map_err(|_| "GAMES is a number")?;
+    let seed: u64 = args
+        .get(4)
+        .map_or(Ok(1), |a| a.parse())
+        .map_err(|_| "SEED is a number")?;
 
     let mut rng = Rng::new(seed);
     let mut positions = vec![];
@@ -90,7 +96,10 @@ fn main() -> Result<(), String> {
     }
     let mut size = 0;
     for entry in std::fs::read_dir(&dir).map_err(|e| e.to_string())? {
-        size += entry.and_then(|f| f.metadata()).map_err(|e| e.to_string())?.len();
+        size += entry
+            .and_then(|f| f.metadata())
+            .map_err(|e| e.to_string())?
+            .len();
     }
     let main = std::fs::metadata(&file).map_err(|e| e.to_string())?.len();
     let n = positions.len() as f64;
@@ -100,22 +109,50 @@ fn main() -> Result<(), String> {
     println!("placement tests: {}", compiled.tests());
     println!("games: {games}");
     println!("positions checked: {}", positions.len());
-    println!("bit for bit equal: {}", if unequal == 0 { "yes".to_string() } else { format!("no, {unequal} differ") });
-    println!("model read back equal: {}", if read_back { "yes" } else { "no" });
+    println!(
+        "bit for bit equal: {}",
+        if unequal == 0 {
+            "yes".to_string()
+        } else {
+            format!("no, {unequal} differ")
+        }
+    );
+    println!(
+        "model read back equal: {}",
+        if read_back { "yes" } else { "no" }
+    );
     println!("operations in the graph: {occurrences}");
     println!("uses in the graph: {uses}");
     println!("examined first position: {}", first.examined);
     println!("ran first position: {}", first.ran);
-    println!("mean examined per position: {:.1}", run.total.examined as f64 / n);
+    println!(
+        "mean examined per position: {:.1}",
+        run.total.examined as f64 / n
+    );
     println!("mean ran per position: {:.1}", run.total.ran as f64 / n);
     println!("most ran in one position: {most}");
     println!("install milliseconds: {:.1}", install.as_secs_f64() * 1e3);
-    println!("session microseconds per position: {:.1}", session_time * 1e6 / n);
-    println!("compiled microseconds per position: {:.4}", compiled_time * 1e6 / n);
+    println!(
+        "session microseconds per position: {:.1}",
+        session_time * 1e6 / n
+    );
+    println!(
+        "compiled microseconds per position: {:.4}",
+        compiled_time * 1e6 / n
+    );
     println!("with provenance, positions: {some}");
-    println!("with provenance, mean examined per position: {:.1}", tracing.total.examined as f64 / some as f64);
-    println!("with provenance, mean ran per position: {:.1}", tracing.total.ran as f64 / some as f64);
-    println!("with provenance, session microseconds per position: {:.1}", tracing_time * 1e6 / some as f64);
+    println!(
+        "with provenance, mean examined per position: {:.1}",
+        tracing.total.examined as f64 / some as f64
+    );
+    println!(
+        "with provenance, mean ran per position: {:.1}",
+        tracing.total.ran as f64 / some as f64
+    );
+    println!(
+        "with provenance, session microseconds per position: {:.1}",
+        tracing_time * 1e6 / some as f64
+    );
     println!("segment bytes published: {}", e.bytes);
     println!("repository file bytes: {main}");
     println!("repository bytes with log: {size}");

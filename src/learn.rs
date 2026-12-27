@@ -39,7 +39,23 @@ pub struct Cfg {
 }
 impl Cfg {
     pub fn new(threads: usize) -> Cfg {
-        Cfg { span: 4, cells: 6, rounds: 4, grow: 6, passes: 12, rate: 0.02, gain: 0.002, better: 0.0005, terms: 160, scored: 20_000, beam: 32, children: 3, thrift: 0.95, alike: 0.85, threads }
+        Cfg {
+            span: 4,
+            cells: 6,
+            rounds: 4,
+            grow: 6,
+            passes: 12,
+            rate: 0.02,
+            gain: 0.002,
+            better: 0.0005,
+            terms: 160,
+            scored: 20_000,
+            beam: 32,
+            children: 3,
+            thrift: 0.95,
+            alike: 0.85,
+            threads,
+        }
     }
 }
 
@@ -185,7 +201,14 @@ const BITS: [u8; 4] = [EMPTY, MINE, THEIRS, OFF];
 
 /// Score every way to add one cell to one parent. `parent` None is the
 /// empty template, whose children are single cells.
-fn grow_one(game: &Game, parent: Option<&Template>, data: &Data, residual: &[f64], mean: f64, cfg: &Cfg) -> Vec<(Pred, f64)> {
+fn grow_one(
+    game: &Game,
+    parent: Option<&Template>,
+    data: &Data,
+    residual: &[f64],
+    mean: f64,
+    cfg: &Cfg,
+) -> Vec<(Pred, f64)> {
     let span = cfg.span;
     let side = (2 * span - 1) as usize;
     let slot = |dy: i32, dx: i32| ((dy + span - 1) as usize) * side + (dx + span - 1) as usize;
@@ -196,8 +219,14 @@ fn grow_one(game: &Game, parent: Option<&Template>, data: &Data, residual: &[f64
     if preds.is_empty() {
         offsets.push((0i32, 0i32));
     } else {
-        let (lo_y, hi_y) = (preds.iter().map(|p| p.dy as i32).min().unwrap(), preds.iter().map(|p| p.dy as i32).max().unwrap());
-        let (lo_x, hi_x) = (preds.iter().map(|p| p.dx as i32).min().unwrap(), preds.iter().map(|p| p.dx as i32).max().unwrap());
+        let (lo_y, hi_y) = (
+            preds.iter().map(|p| p.dy as i32).min().unwrap(),
+            preds.iter().map(|p| p.dy as i32).max().unwrap(),
+        );
+        let (lo_x, hi_x) = (
+            preds.iter().map(|p| p.dx as i32).min().unwrap(),
+            preds.iter().map(|p| p.dx as i32).max().unwrap(),
+        );
         for dy in hi_y - span + 1..=lo_y + span - 1 {
             for dx in hi_x - span + 1..=lo_x + span - 1 {
                 if !preds.iter().any(|p| p.dy as i32 == dy && p.dx as i32 == dx) {
@@ -228,7 +257,10 @@ fn grow_one(game: &Game, parent: Option<&Template>, data: &Data, residual: &[f64
         let mut any = false;
         for ay in alo_y..=ahi_y {
             for ax in alo_x..=ahi_x {
-                if !preds.iter().all(|p| game.content(s, ax + p.dx as i32, ay + p.dy as i32) & p.mask != 0) {
+                if !preds
+                    .iter()
+                    .all(|p| game.content(s, ax + p.dx as i32, ay + p.dy as i32) & p.mask != 0)
+                {
                     continue;
                 }
                 any = true;
@@ -257,7 +289,11 @@ fn grow_one(game: &Game, parent: Option<&Template>, data: &Data, residual: &[f64
         }
     }
     let n = data.len() as f64;
-    let total: f64 = residual.iter().map(|r| (r - mean) * (r - mean)).sum::<f64>().max(1e-12);
+    let total: f64 = residual
+        .iter()
+        .map(|r| (r - mean) * (r - mean))
+        .sum::<f64>()
+        .max(1e-12);
     let mut out = vec![];
     for &(dy, dx) in &offsets {
         let k = slot(dy, dx);
@@ -286,7 +322,14 @@ fn grow_one(game: &Game, parent: Option<&Template>, data: &Data, residual: &[f64
             }
         }
         if let Some((mask, gain)) = best {
-            out.push((Pred { dy: dy as i8, dx: dx as i8, mask }, gain));
+            out.push((
+                Pred {
+                    dy: dy as i8,
+                    dx: dx as i8,
+                    mask,
+                },
+                gain,
+            ));
         }
     }
     out
@@ -308,7 +351,15 @@ pub fn induce(game: &Game, model: &Model, data: &Data, cfg: &Cfg) -> Vec<Candida
         .collect();
     let mean = residual.iter().sum::<f64>() / residual.len().max(1) as f64;
     let mut have: HashSet<Template> = model.terms.iter().map(|t| t.template.clone()).collect();
-    let mut parents: Vec<Option<Template>> = std::iter::once(None).chain(model.terms.iter().filter(|t| t.template.preds.len() < cfg.cells).map(|t| Some(t.template.clone()))).collect();
+    let mut parents: Vec<Option<Template>> = std::iter::once(None)
+        .chain(
+            model
+                .terms
+                .iter()
+                .filter(|t| t.template.preds.len() < cfg.cells)
+                .map(|t| Some(t.template.clone())),
+        )
+        .collect();
     let mut seen: HashSet<Template> = HashSet::new();
     let mut all: Vec<Candidate> = vec![];
     for _level in 0..cfg.cells {
@@ -316,14 +367,24 @@ pub fn induce(game: &Game, model: &Model, data: &Data, cfg: &Cfg) -> Vec<Candida
             break;
         }
         let grown = crate::par::map(&parents, cfg.threads, |i, parent| {
-            let mut list: Vec<Candidate> = (grow_one(game, parent.as_ref(), data, &residual, mean, cfg).into_iter())
-                .map(|(pred, gain)| {
-                    let mut preds = parent.as_ref().map(|t| t.preds.clone()).unwrap_or_default();
-                    preds.push(pred);
-                    Candidate { template: Template::canonical(preds), gain, parent: i }
-                })
-                .collect();
-            list.sort_by(|a, b| b.gain.total_cmp(&a.gain).then_with(|| a.template.cmp(&b.template)));
+            let mut list: Vec<Candidate> =
+                (grow_one(game, parent.as_ref(), data, &residual, mean, cfg).into_iter())
+                    .map(|(pred, gain)| {
+                        let mut preds =
+                            parent.as_ref().map(|t| t.preds.clone()).unwrap_or_default();
+                        preds.push(pred);
+                        Candidate {
+                            template: Template::canonical(preds),
+                            gain,
+                            parent: i,
+                        }
+                    })
+                    .collect();
+            list.sort_by(|a, b| {
+                b.gain
+                    .total_cmp(&a.gain)
+                    .then_with(|| a.template.cmp(&b.template))
+            });
             list
         });
         // The next level grows from the best few children of each parent.
@@ -340,20 +401,38 @@ pub fn induce(game: &Game, model: &Model, data: &Data, cfg: &Cfg) -> Vec<Candida
                 }
             }
         }
-        next.sort_by(|a, b| b.gain.total_cmp(&a.gain).then_with(|| a.template.cmp(&b.template)));
+        next.sort_by(|a, b| {
+            b.gain
+                .total_cmp(&a.gain)
+                .then_with(|| a.template.cmp(&b.template))
+        });
         next.truncate(cfg.beam);
         parents = next.into_iter().map(|c| Some(c.template)).collect();
     }
     // A larger template has to earn its cells.
     let score = |c: &Candidate| c.gain * cfg.thrift.powi(c.template.preds.len() as i32);
-    all.sort_by(|a, b| score(b).total_cmp(&score(a)).then_with(|| a.template.cmp(&b.template)));
+    all.sort_by(|a, b| {
+        score(b)
+            .total_cmp(&score(a))
+            .then_with(|| a.template.cmp(&b.template))
+    });
     all.retain(|c| c.gain >= cfg.gain && !have.contains(&c.template));
     all.truncate(cfg.grow * 12);
     // Keep those that do not say what a chosen one or the model already says:
     // compare how often each matches over some positions.
     let some = &data[..data.len().min(4000)];
     let rows = |templates: Vec<Template>| -> Vec<Vec<f64>> {
-        let probe = Model { bias: 0.0, terms: templates.into_iter().map(|template| Term { template, weight: 0.0, born: 0 }).collect() };
+        let probe = Model {
+            bias: 0.0,
+            terms: templates
+                .into_iter()
+                .map(|template| Term {
+                    template,
+                    weight: 0.0,
+                    born: 0,
+                })
+                .collect(),
+        };
         let c = counts(game, &probe, some, cfg.threads);
         let t = probe.terms.len();
         (0..t)
@@ -374,7 +453,15 @@ pub fn induce(game: &Game, model: &Model, data: &Data, cfg: &Cfg) -> Vec<Candida
         if out.len() >= cfg.grow {
             break;
         }
-        let alike = chosen.iter().any(|other| other.iter().zip(&row).map(|(a, b)| a * b).sum::<f64>().abs() > cfg.alike);
+        let alike = chosen.iter().any(|other| {
+            other
+                .iter()
+                .zip(&row)
+                .map(|(a, b)| a * b)
+                .sum::<f64>()
+                .abs()
+                > cfg.alike
+        });
         if !alike {
             have.insert(c.template.clone());
             chosen.push(row);
@@ -397,8 +484,20 @@ pub struct Revision {
 
 /// One revision: fit the weights to the new experience, then grow in rounds
 /// for as long as held-out games agree.
-pub fn revise(game: &Game, model: &Model, train: &Data, hold: &Data, cfg: &Cfg, generation: u32, seed: u64) -> (Model, Revision) {
-    let mut report = Revision { train_before: loss(game, model, train, cfg.threads), hold_before: loss(game, model, hold, cfg.threads), ..Default::default() };
+pub fn revise(
+    game: &Game,
+    model: &Model,
+    train: &Data,
+    hold: &Data,
+    cfg: &Cfg,
+    generation: u32,
+    seed: u64,
+) -> (Model, Revision) {
+    let mut report = Revision {
+        train_before: loss(game, model, train, cfg.threads),
+        hold_before: loss(game, model, hold, cfg.threads),
+        ..Default::default()
+    };
     let mut current = model.clone();
     fit(game, &mut current, train, cfg, seed);
     let mut best = loss(game, &current, hold, cfg.threads);
@@ -410,7 +509,11 @@ pub fn revise(game: &Game, model: &Model, train: &Data, hold: &Data, cfg: &Cfg, 
         }
         let mut trial = current.clone();
         for c in &candidates {
-            trial.terms.push(Term { template: c.template.clone(), weight: 0.0, born: generation });
+            trial.terms.push(Term {
+                template: c.template.clone(),
+                weight: 0.0,
+                born: generation,
+            });
         }
         fit(game, &mut trial, train, cfg, seed + 1 + round as u64);
         let after = loss(game, &trial, hold, cfg.threads);
@@ -418,7 +521,9 @@ pub fn revise(game: &Game, model: &Model, train: &Data, hold: &Data, cfg: &Cfg, 
             break;
         }
         best = after;
-        report.added.extend(candidates.iter().map(|c| (c.template.show(), c.gain)));
+        report
+            .added
+            .extend(candidates.iter().map(|c| (c.template.show(), c.gain)));
         report.rounds_kept += 1;
         current = trial;
     }
@@ -435,7 +540,10 @@ pub fn revise(game: &Game, model: &Model, train: &Data, hold: &Data, cfg: &Cfg, 
                     q += n * n;
                 }
                 let n = train.len() as f64;
-                ((q / n - (s / n) * (s / n)).max(0.0).sqrt() * current.terms[k].weight.abs(), k)
+                (
+                    (q / n - (s / n) * (s / n)).max(0.0).sqrt() * current.terms[k].weight.abs(),
+                    k,
+                )
             })
             .collect();
         reach.sort_by(|a, b| a.0.total_cmp(&b.0));
@@ -472,8 +580,15 @@ mod tests {
                 s = game.play(&s, moves.m[rng.below(moves.n as usize)]);
             }
         }
-        let cell = |mask| Term { template: Template::canonical(vec![Pred { dy: 0, dx: 0, mask }]), weight: 0.0, born: 0 };
-        let model = Model { bias: 0.0, terms: vec![cell(MINE), cell(THEIRS), cell(EMPTY)] };
+        let cell = |mask| Term {
+            template: Template::canonical(vec![Pred { dy: 0, dx: 0, mask }]),
+            weight: 0.0,
+            born: 0,
+        };
+        let model = Model {
+            bias: 0.0,
+            terms: vec![cell(MINE), cell(THEIRS), cell(EMPTY)],
+        };
         let before = loss(&game, &model, &data, 1);
         // The defect itself: steps this large, taken without the check, end worse.
         let mut wild = model.clone();
@@ -482,7 +597,16 @@ mod tests {
         assert!(loss(&game, &wild, &data, 1) > before);
         for rate in [0.02, 5.0, 500.0] {
             let mut fitted = model.clone();
-            fit(&game, &mut fitted, &data, &Cfg { rate, ..Cfg::new(1) }, 9);
+            fit(
+                &game,
+                &mut fitted,
+                &data,
+                &Cfg {
+                    rate,
+                    ..Cfg::new(1)
+                },
+                9,
+            );
             assert!(loss(&game, &fitted, &data, 1) <= before, "rate {rate}");
         }
     }

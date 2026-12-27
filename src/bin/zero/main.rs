@@ -1,0 +1,38 @@
+//! The experiments. Each prints plain lines and, where asked, writes files.
+mod args;
+mod learning;
+mod matches;
+mod moments;
+mod removal;
+mod solved;
+mod stored;
+mod truth;
+use learning::{ceiling, learn_loop};
+use matches::{arena, ladder};
+use moments::moments;
+use removal::{ablate, compress, show};
+use solved::solved;
+use stored::{publish, search};
+use truth::truth;
+
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let rest = &args[1.min(args.len())..];
+    match args.first().map(|s| s.as_str()) {
+        Some("truth") => truth(rest),
+        Some("learn") => learn_loop(rest),
+        Some("show") => show(rest),
+        Some("arena") => arena(rest),
+        Some("ablate") => ablate(rest),
+        Some("ladder") => ladder(rest),
+        Some("solved") => solved(rest),
+        Some("publish") => publish(rest),
+        Some("moments") => moments(rest),
+        Some("compress") => compress(rest),
+        Some("ceiling") => ceiling(rest),
+        Some("search-whole") => search(rest, "whole"),
+        Some("search-save") => search(rest, "save"),
+        Some("search-resume") => search(rest, "resume"),
+        _ => eprintln!("zero truth | learn | show | arena | ablate | ladder | solved | publish | moments | compress | ceiling | search-whole | search-save | search-resume"),
+    }
+}

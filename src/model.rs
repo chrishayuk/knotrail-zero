@@ -70,7 +70,11 @@ impl Template {
                             continue 'anchor;
                         }
                     } else {
-                        cells.push(Placed { x: x as usize, y: y as usize, mask: p.mask });
+                        cells.push(Placed {
+                            x: x as usize,
+                            y: y as usize,
+                            mask: p.mask,
+                        });
                     }
                 }
                 if !cells.is_empty() {
@@ -84,14 +88,23 @@ impl Template {
     pub fn show(&self) -> String {
         let name = |mask: u8| {
             let mut parts = vec![];
-            for (bit, word) in [(MINE, "mine"), (THEIRS, "theirs"), (EMPTY, "empty"), (OFF, "off")] {
+            for (bit, word) in [
+                (MINE, "mine"),
+                (THEIRS, "theirs"),
+                (EMPTY, "empty"),
+                (OFF, "off"),
+            ] {
                 if mask & bit != 0 {
                     parts.push(word);
                 }
             }
             parts.join("|")
         };
-        let cells: Vec<String> = self.preds.iter().map(|p| format!("{}@({},{})", name(p.mask), p.dx, p.dy)).collect();
+        let cells: Vec<String> = self
+            .preds
+            .iter()
+            .map(|p| format!("{}@({},{})", name(p.mask), p.dx, p.dy))
+            .collect();
         cells.join(" ")
     }
     /// A small picture: m mine, t theirs, e empty, # off, other sets as digits.
@@ -106,18 +119,25 @@ impl Template {
         for dy in (0..=max_y).rev() {
             let mut row = String::new();
             for dx in min_x..=max_x {
-                row.push(match self.preds.iter().find(|p| p.dx == dx && p.dy == dy).map(|p| p.mask) {
-                    None => ' ',
-                    Some(MINE) => 'm',
-                    Some(THEIRS) => 't',
-                    Some(EMPTY) => 'e',
-                    Some(OFF) => '#',
-                    Some(m) if m == MINE | THEIRS => 's',
-                    Some(m) if m == MINE | THEIRS | OFF => 'f',
-                    Some(m) if m == MINE | EMPTY => 'M',
-                    Some(m) if m == THEIRS | EMPTY => 'T',
-                    Some(m) => char::from_digit(m as u32, 16).unwrap_or('?'),
-                });
+                row.push(
+                    match self
+                        .preds
+                        .iter()
+                        .find(|p| p.dx == dx && p.dy == dy)
+                        .map(|p| p.mask)
+                    {
+                        None => ' ',
+                        Some(MINE) => 'm',
+                        Some(THEIRS) => 't',
+                        Some(EMPTY) => 'e',
+                        Some(OFF) => '#',
+                        Some(m) if m == MINE | THEIRS => 's',
+                        Some(m) if m == MINE | THEIRS | OFF => 'f',
+                        Some(m) if m == MINE | EMPTY => 'M',
+                        Some(m) if m == THEIRS | EMPTY => 'T',
+                        Some(m) => char::from_digit(m as u32, 16).unwrap_or('?'),
+                    },
+                );
             }
             rows.push(row);
         }
@@ -144,7 +164,10 @@ impl Model {
     pub fn matches(game: &Game, t: &Template, s: &State) -> u32 {
         let mut n = 0;
         for cells in t.placements(game) {
-            if cells.iter().all(|c| game.content(s, c.x as i32, c.y as i32) & c.mask != 0) {
+            if cells
+                .iter()
+                .all(|c| game.content(s, c.x as i32, c.y as i32) & c.mask != 0)
+            {
                 n += 1;
             }
         }
@@ -162,10 +185,21 @@ impl Model {
         self.raw(game, s).tanh()
     }
     pub fn compile(&self, game: &Game) -> Compiled {
-        let mut c = Compiled { bias: self.bias, weights: vec![], ends: vec![], tests: vec![], term_of: vec![], by_bit: vec![vec![]; 64] };
+        let mut c = Compiled {
+            bias: self.bias,
+            weights: vec![],
+            ends: vec![],
+            tests: vec![],
+            term_of: vec![],
+            by_bit: vec![vec![]; 64],
+        };
         for t in &self.terms {
             for cells in t.template.placements(game) {
-                let mut test = Test { not_mine: 0, not_theirs: 0, not_empty: 0 };
+                let mut test = Test {
+                    not_mine: 0,
+                    not_theirs: 0,
+                    not_empty: 0,
+                };
                 for cell in cells {
                     let b = game.bit(cell.x, cell.y);
                     if cell.mask & MINE == 0 {
@@ -195,8 +229,18 @@ impl Model {
     pub fn to_text(&self) -> String {
         let mut out = format!("bias {:?}\n", self.bias);
         for t in &self.terms {
-            let cells: Vec<String> = t.template.preds.iter().map(|p| format!("{},{},{}", p.dy, p.dx, p.mask)).collect();
-            out.push_str(&format!("term {:?} {} {}\n", t.weight, t.born, cells.join(" ")));
+            let cells: Vec<String> = t
+                .template
+                .preds
+                .iter()
+                .map(|p| format!("{},{},{}", p.dy, p.dx, p.mask))
+                .collect();
+            out.push_str(&format!(
+                "term {:?} {} {}\n",
+                t.weight,
+                t.born,
+                cells.join(" ")
+            ));
         }
         out
     }
@@ -212,9 +256,17 @@ impl Model {
                     let mut preds = vec![];
                     for w in words {
                         let mut n = w.split(',');
-                        preds.push(Pred { dy: n.next()?.parse().ok()?, dx: n.next()?.parse().ok()?, mask: n.next()?.parse().ok()? });
+                        preds.push(Pred {
+                            dy: n.next()?.parse().ok()?,
+                            dx: n.next()?.parse().ok()?,
+                            mask: n.next()?.parse().ok()?,
+                        });
                     }
-                    m.terms.push(Term { template: Template { preds }, weight, born });
+                    m.terms.push(Term {
+                        template: Template { preds },
+                        weight,
+                        born,
+                    });
                 }
                 _ => return None,
             }
@@ -246,7 +298,8 @@ pub struct Compiled {
 impl Test {
     #[inline]
     fn passes(&self, mine: u64, theirs: u64) -> bool {
-        (mine & self.not_mine) | (theirs & self.not_theirs) | (!(mine | theirs) & self.not_empty) == 0
+        (mine & self.not_mine) | (theirs & self.not_theirs) | (!(mine | theirs) & self.not_empty)
+            == 0
     }
 }
 impl Compiled {
@@ -256,7 +309,13 @@ impl Compiled {
     /// the bit that the move fills. Only tests that look at that bit can
     /// change. The result has the very bits of `raw` on the new position.
     #[inline]
-    pub fn raw_after(&self, turned: &[u32], before: &State, landing: u64, scratch: &mut [u32]) -> f64 {
+    pub fn raw_after(
+        &self,
+        turned: &[u32],
+        before: &State,
+        landing: u64,
+        scratch: &mut [u32],
+    ) -> f64 {
         scratch.copy_from_slice(turned);
         let (mine, theirs) = (before.theirs, before.mine);
         for &i in &self.by_bit[landing.trailing_zeros() as usize] {
@@ -287,7 +346,8 @@ impl Compiled {
         for (i, &end) in self.ends.iter().enumerate() {
             let mut n = 0;
             for t in &self.tests[from..end as usize] {
-                n += ((s.mine & t.not_mine) | (s.theirs & t.not_theirs) | (empty & t.not_empty) == 0) as u32;
+                n += ((s.mine & t.not_mine) | (s.theirs & t.not_theirs) | (empty & t.not_empty)
+                    == 0) as u32;
             }
             out[i] = n;
             from = end as usize;
@@ -301,7 +361,8 @@ impl Compiled {
         for (i, &end) in self.ends.iter().enumerate() {
             let mut n = 0u32;
             for t in &self.tests[from..end as usize] {
-                n += ((s.mine & t.not_mine) | (s.theirs & t.not_theirs) | (empty & t.not_empty) == 0) as u32;
+                n += ((s.mine & t.not_mine) | (s.theirs & t.not_theirs) | (empty & t.not_empty)
+                    == 0) as u32;
             }
             sum += self.weights[i] * n as f64;
             from = end as usize;
@@ -321,17 +382,28 @@ mod tests {
     use crate::rng::Rng;
 
     fn random_model(rng: &mut Rng, terms: usize) -> Model {
-        let mut m = Model { bias: rng.unit() - 0.5, terms: vec![] };
+        let mut m = Model {
+            bias: rng.unit() - 0.5,
+            terms: vec![],
+        };
         for i in 0..terms {
             let n = 1 + rng.below(4);
             let mut preds: Vec<Pred> = vec![];
             while preds.len() < n {
-                let p = Pred { dy: rng.below(4) as i8, dx: rng.below(4) as i8 - 1, mask: 1 + rng.below(14) as u8 };
+                let p = Pred {
+                    dy: rng.below(4) as i8,
+                    dx: rng.below(4) as i8 - 1,
+                    mask: 1 + rng.below(14) as u8,
+                };
                 if !preds.iter().any(|q| q.dy == p.dy && q.dx == p.dx) {
                     preds.push(p);
                 }
             }
-            m.terms.push(Term { template: Template::canonical(preds), weight: rng.unit() - 0.5, born: i as u32 });
+            m.terms.push(Term {
+                template: Template::canonical(preds),
+                weight: rng.unit() - 0.5,
+                born: i as u32,
+            });
         }
         m
     }
@@ -345,14 +417,25 @@ mod tests {
                 assert_eq!(Model::from_text(&model.to_text()).as_ref(), Some(&model));
                 for _ in 0..30 {
                     let mut s = game.start();
-                    let (mut turned, mut scratch) = (vec![0u32; compiled.terms()], vec![0u32; compiled.terms()]);
+                    let (mut turned, mut scratch) =
+                        (vec![0u32; compiled.terms()], vec![0u32; compiled.terms()]);
                     while game.outcome(&s).is_none() {
                         assert_eq!(model.raw(&game, &s).to_bits(), compiled.raw(&s).to_bits());
                         let moves = game.moves(&s);
-                        compiled.counts(&State { mine: s.theirs, theirs: s.mine }, &mut turned);
+                        compiled.counts(
+                            &State {
+                                mine: s.theirs,
+                                theirs: s.mine,
+                            },
+                            &mut turned,
+                        );
                         for &m in moves.as_slice() {
-                            let after = compiled.raw_after(&turned, &s, game.landing(&s, m), &mut scratch);
-                            assert_eq!(after.to_bits(), model.raw(&game, &game.play(&s, m)).to_bits());
+                            let after =
+                                compiled.raw_after(&turned, &s, game.landing(&s, m), &mut scratch);
+                            assert_eq!(
+                                after.to_bits(),
+                                model.raw(&game, &game.play(&s, m)).to_bits()
+                            );
                         }
                         s = game.play(&s, moves.m[rng.below(moves.n as usize)]);
                     }

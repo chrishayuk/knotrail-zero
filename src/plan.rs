@@ -88,7 +88,11 @@ impl Plan {
             }
             let mut is_done = true;
             for n in &nodes {
-                let new = inputs[&n.id].iter().map(|(s, _)| level[s] + 1).max().unwrap_or(0);
+                let new = inputs[&n.id]
+                    .iter()
+                    .map(|(s, _)| level[s] + 1)
+                    .max()
+                    .unwrap_or(0);
                 if level[&n.id] != new {
                     level.insert(n.id, new);
                     is_done = false;
@@ -100,13 +104,20 @@ impl Plan {
         }
         let mut ids: Vec<Id> = nodes.iter().map(|n| n.id).collect();
         ids.sort_by_key(|id| (level[id], *id));
-        let place: HashMap<Id, u32> = ids.iter().enumerate().map(|(i, id)| (*id, i as u32)).collect();
+        let place: HashMap<Id, u32> = ids
+            .iter()
+            .enumerate()
+            .map(|(i, id)| (*id, i as u32))
+            .collect();
         let (mut uses, mut uses_from) = (vec![], vec![0]);
         let mut read_by = vec![vec![]; ids.len()];
         for (i, id) in ids.iter().enumerate() {
             for (source, mask) in &inputs[id] {
                 let source = place[source];
-                uses.push(Use { source, mask: *mask });
+                uses.push(Use {
+                    source,
+                    mask: *mask,
+                });
                 if read_by[source as usize].last() != Some(&(i as u32)) {
                     read_by[source as usize].push(i as u32);
                 }
@@ -141,16 +152,30 @@ impl Plan {
     /// Memory of the plan and of one state, without what holds a queue.
     pub fn bytes(&self) -> (usize, usize) {
         let n = self.ids.len();
-        (n * (8 + 16 + 4 + 4 + 4) + self.uses.len() * 8 + self.readers.len() * 4, n * 9)
+        (
+            n * (8 + 16 + 4 + 4 + 4) + self.uses.len() * 8 + self.readers.len() * 4,
+            n * 9,
+        )
     }
     #[inline]
     fn run(&self, i: usize, values: &[f64]) -> f64 {
         let uses = &self.uses[self.uses_from[i] as usize..self.uses_from[i + 1] as usize];
         match self.ops[i] {
             Op::Cell | Op::Nothing => values[i],
-            Op::Match => uses.iter().all(|u| values[u.source as usize] as u32 & u.mask != 0) as u32 as f64,
-            Op::Term(weight) => weight * uses.iter().filter(|u| values[u.source as usize] != 0.0).count() as f64,
-            Op::Sum(bias) => uses.iter().fold(bias, |sum, u| sum + values[u.source as usize]),
+            Op::Match => uses
+                .iter()
+                .all(|u| values[u.source as usize] as u32 & u.mask != 0)
+                as u32 as f64,
+            Op::Term(weight) => {
+                weight
+                    * uses
+                        .iter()
+                        .filter(|u| values[u.source as usize] != 0.0)
+                        .count() as f64
+            }
+            Op::Sum(bias) => uses
+                .iter()
+                .fold(bias, |sum, u| sum + values[u.source as usize]),
         }
     }
 }
@@ -171,7 +196,13 @@ impl State {
         for i in 0..values.len() {
             values[i] = plan.run(i, &values);
         }
-        State { values, is_queued: vec![false; plan.ids.len()], queue: vec![vec![]; plan.levels], undo: vec![], examined: 0 }
+        State {
+            values,
+            is_queued: vec![false; plan.ids.len()],
+            queue: vec![vec![]; plan.levels],
+            undo: vec![],
+            examined: 0,
+        }
     }
     #[inline]
     fn put(&mut self, plan: &Plan, i: usize, value: f64) {

@@ -12,7 +12,13 @@ pub fn solve_all(game: &Game) -> HashMap<State, i8> {
         }
         let v = match game.outcome(&s) {
             Some(v) => v as i8,
-            None => game.moves(&s).as_slice().iter().map(|&m| -go(game, game.play(&s, m), table)).max().unwrap(),
+            None => game
+                .moves(&s)
+                .as_slice()
+                .iter()
+                .map(|&m| -go(game, game.play(&s, m), table))
+                .max()
+                .unwrap(),
         };
         table.insert(s, v);
         v
@@ -32,10 +38,21 @@ pub struct Solver {
 impl Solver {
     pub fn new(game: Game, limit: u64) -> Self {
         // Columns from the middle outwards: only an ordering for speed.
-        let mut order: Vec<u8> = (0..if game.gravity { game.w } else { game.w * game.h } as u8).collect();
+        let mut order: Vec<u8> = (0..if game.gravity {
+            game.w
+        } else {
+            game.w * game.h
+        } as u8)
+            .collect();
         let mid = (order.len() as i32 - 1) / 2;
         order.sort_by_key(|&m| (m as i32 - mid).abs());
-        Solver { game, table: HashMap::new(), nodes: 0, limit, order }
+        Solver {
+            game,
+            table: HashMap::new(),
+            nodes: 0,
+            limit,
+            order,
+        }
     }
     /// 1, 0 or -1 for the player to move, or None if the work limit ran out.
     pub fn solve(&mut self, s: &State) -> Option<i8> {

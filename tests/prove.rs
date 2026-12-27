@@ -15,7 +15,11 @@ fn every_proved_value_of_tic_tac_toe_is_the_true_value() {
             if TTT.outcome(s).is_some() || i % 3 != 0 {
                 continue;
             }
-            let cfg = Config { prove: true, share, ..Config::new(60) };
+            let cfg = Config {
+                prove: true,
+                share,
+                ..Config::new(60)
+            };
             let mut search = Search::new(TTT, *s, Leaf::Rollout, cfg, Rng::new(i as u64));
             search.run();
             if let Some(p) = search.root_proved() {
@@ -28,5 +32,8 @@ fn every_proved_value_of_tic_tac_toe_is_the_true_value() {
             }
         }
     }
-    assert!(roots > 500 && below > 5000, "too few proved to mean anything: {roots} roots, {below} below");
+    assert!(
+        roots > 500 && below > 5000,
+        "too few proved to mean anything: {roots} roots, {below} below"
+    );
 }

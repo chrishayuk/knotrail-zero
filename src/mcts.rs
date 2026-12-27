@@ -25,7 +25,9 @@ impl Hasher for Plain {
     }
 }
 fn mix(a: u64, b: u64, c: u64) -> u64 {
-    let mut z = a.wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ b.rotate_left(29).wrapping_mul(0xBF58_476D_1CE4_E5B9) ^ c.wrapping_mul(0x94D0_49BB_1331_11EB);
+    let mut z = a.wrapping_mul(0x9E37_79B9_7F4A_7C15)
+        ^ b.rotate_left(29).wrapping_mul(0xBF58_476D_1CE4_E5B9)
+        ^ c.wrapping_mul(0x94D0_49BB_1331_11EB);
     z = (z ^ (z >> 31)).wrapping_mul(0xD6E8_FEB8_6659_FD93);
     z ^ (z >> 29)
 }
@@ -60,7 +62,13 @@ pub struct Config {
 }
 impl Config {
     pub fn new(sims: u32) -> Config {
-        Config { sims, c: 1.4, share: true, tau: 0.5, prove: false }
+        Config {
+            sims,
+            c: 1.4,
+            share: true,
+            tau: 0.5,
+            prove: false,
+        }
     }
 }
 
@@ -102,7 +110,20 @@ pub struct Search<'a> {
 
 impl<'a> Search<'a> {
     pub fn new(game: Game, root: State, leaf: Leaf<'a>, cfg: Config, rng: Rng) -> Self {
-        let mut s = Search { game, leaf, cfg, nodes: vec![], index: HashMap::default(), rng, sims: 0, evals: 0, playout_moves: 0, trail: vec![], turned: vec![], scratch: vec![] };
+        let mut s = Search {
+            game,
+            leaf,
+            cfg,
+            nodes: vec![],
+            index: HashMap::default(),
+            rng,
+            sims: 0,
+            evals: 0,
+            playout_moves: 0,
+            trail: vec![],
+            turned: vec![],
+            scratch: vec![],
+        };
         let path = if cfg.share { 0 } else { 1 };
         s.node(root, path);
         s
@@ -114,7 +135,14 @@ impl<'a> Search<'a> {
         }
         let i = self.nodes.len() as u32;
         let terminal = self.game.outcome(&state);
-        self.nodes.push(Node { state, path, n: 0, terminal, proved: terminal.map(|v| v as i8).unwrap_or(UNKNOWN), edges: vec![] });
+        self.nodes.push(Node {
+            state,
+            path,
+            n: 0,
+            terminal,
+            proved: terminal.map(|v| v as i8).unwrap_or(UNKNOWN),
+            edges: vec![],
+        });
         self.index.insert(key, i);
         i
     }
@@ -129,7 +157,9 @@ impl<'a> Search<'a> {
                 return sign * v;
             }
             let moves = self.game.moves(&s);
-            s = self.game.play(&s, moves.m[self.rng.below(moves.n as usize)]);
+            s = self
+                .game
+                .play(&s, moves.m[self.rng.below(moves.n as usize)]);
             self.playout_moves += 1;
             sign = -sign;
         }
@@ -138,7 +168,18 @@ impl<'a> Search<'a> {
     fn expand(&mut self, at: u32) -> f64 {
         let state = self.nodes[at as usize].state;
         let moves = self.game.moves(&state);
-        let mut edges: Vec<Edge> = moves.as_slice().iter().map(|&mv| Edge { mv, n: 0, w: 0.0, prior: 0.0, q0: 0.0, child: NONE }).collect();
+        let mut edges: Vec<Edge> = moves
+            .as_slice()
+            .iter()
+            .map(|&mv| Edge {
+                mv,
+                n: 0,
+                w: 0.0,
+                prior: 0.0,
+                q0: 0.0,
+                child: NONE,
+            })
+            .collect();
         let value = match self.leaf {
             Leaf::Rollout => self.playout(state),
             Leaf::Value(model) => {
@@ -149,14 +190,27 @@ impl<'a> Search<'a> {
                 let mut best = f64::NEG_INFINITY;
                 self.turned.resize(model.terms(), 0);
                 self.scratch.resize(model.terms(), 0);
-                model.counts(&State { mine: state.theirs, theirs: state.mine }, &mut self.turned);
+                model.counts(
+                    &State {
+                        mine: state.theirs,
+                        theirs: state.mine,
+                    },
+                    &mut self.turned,
+                );
                 for e in &mut edges {
                     let child = self.game.play(&state, e.mv);
                     let v = match self.game.outcome(&child) {
                         Some(v) => v,
                         None => {
                             self.evals += 1;
-                            model.raw_after(&self.turned, &state, child.theirs & !state.mine, &mut self.scratch).tanh()
+                            model
+                                .raw_after(
+                                    &self.turned,
+                                    &state,
+                                    child.theirs & !state.mine,
+                                    &mut self.scratch,
+                                )
+                                .tanh()
                         }
                     };
                     e.q0 = -v;
@@ -186,7 +240,8 @@ impl<'a> Search<'a> {
             let root = total.sqrt();
             let (mut best, mut pick) = (f64::NEG_INFINITY, 0);
             for (i, e) in node.edges.iter().enumerate() {
-                let score = (e.w + e.q0) / (e.n as f64 + 1.0) + self.cfg.c * e.prior * root / (1.0 + e.n as f64);
+                let score = (e.w + e.q0) / (e.n as f64 + 1.0)
+                    + self.cfg.c * e.prior * root / (1.0 + e.n as f64);
                 if score > best {
                     (best, pick) = (score, i);
                 }
@@ -240,7 +295,11 @@ impl<'a> Search<'a> {
             } else {
                 let node = &self.nodes[at as usize];
                 let state = self.game.play(&node.state, edge.mv);
-                let path = if self.cfg.share { 0 } else { mix(node.path, edge.mv as u64 + 1, 7) | 1 };
+                let path = if self.cfg.share {
+                    0
+                } else {
+                    mix(node.path, edge.mv as u64 + 1, 7) | 1
+                };
                 let (from, child) = (at, self.node(state, path));
                 self.nodes[from as usize].edges[e as usize].child = child;
                 child
@@ -272,7 +331,11 @@ impl<'a> Search<'a> {
         }
         let (mut all, mut best) = (!node.edges.is_empty(), -1i8);
         for e in &node.edges {
-            let p = if e.child == NONE { UNKNOWN } else { self.nodes[e.child as usize].proved };
+            let p = if e.child == NONE {
+                UNKNOWN
+            } else {
+                self.nodes[e.child as usize].proved
+            };
             if p == UNKNOWN {
                 all = false;
             } else {
@@ -291,7 +354,11 @@ impl<'a> Search<'a> {
     }
     /// Every unfinished position below the root whose value was proved.
     pub fn proved(&self) -> Vec<(State, f64)> {
-        self.nodes[1..].iter().filter(|n| n.terminal.is_none() && n.proved != UNKNOWN).map(|n| (n.state, n.proved as f64)).collect()
+        self.nodes[1..]
+            .iter()
+            .filter(|n| n.terminal.is_none() && n.proved != UNKNOWN)
+            .map(|n| (n.state, n.proved as f64))
+            .collect()
     }
     /// Search until the configured number of simulations has been done in all.
     pub fn run(&mut self) {
@@ -301,7 +368,11 @@ impl<'a> Search<'a> {
     }
     /// For each move from the root: visits and mean reward.
     pub fn moves(&self) -> Vec<(u8, u32, f64)> {
-        self.nodes[0].edges.iter().map(|e| (e.mv, e.n, if e.n == 0 { e.q0 } else { e.w / e.n as f64 })).collect()
+        self.nodes[0]
+            .edges
+            .iter()
+            .map(|e| (e.mv, e.n, if e.n == 0 { e.q0 } else { e.w / e.n as f64 }))
+            .collect()
     }
     /// The most visited move and its mean reward. Ties go to the better
     /// reward, then to the first.
@@ -313,6 +384,54 @@ impl<'a> Search<'a> {
             }
         }
         (best.0, best.2)
+    }
+    /// The part of the search that was visited most, as branches from the
+    /// root: the moves that lead there, visits, and mean reward for the player
+    /// who made the last of them. Parents come before their children.
+    pub fn branches(&self, limit: usize) -> Vec<(Vec<u8>, u32, f64)> {
+        let mut heap = std::collections::BinaryHeap::new();
+        let mut out: Vec<(Vec<u8>, u32, f64)> = vec![];
+        let grow = |heap: &mut std::collections::BinaryHeap<_>, at: u32, path: &[u8]| {
+            for (i, e) in self.nodes[at as usize].edges.iter().enumerate() {
+                if e.n > 0 {
+                    heap.push((e.n, std::cmp::Reverse((path.to_vec(), i)), at));
+                }
+            }
+        };
+        grow(&mut heap, 0, &[]);
+        while let Some((n, std::cmp::Reverse((mut path, i)), at)) = heap.pop() {
+            if out.len() == limit {
+                break;
+            }
+            let e = &self.nodes[at as usize].edges[i];
+            path.push(e.mv);
+            if e.child != NONE {
+                grow(&mut heap, e.child, &path);
+            }
+            out.push((path, n, e.w / n as f64));
+        }
+        out
+    }
+    /// The moves that the search expects, by visits.
+    pub fn line(&self) -> Vec<u8> {
+        let (mut at, mut out) = (0u32, vec![]);
+        while let Some(e) = self.nodes[at as usize]
+            .edges
+            .iter()
+            .filter(|e| e.n > 0)
+            .max_by(|a, b| {
+                (a.n, a.w / a.n as f64)
+                    .partial_cmp(&(b.n, b.w / b.n as f64))
+                    .unwrap()
+            })
+        {
+            out.push(e.mv);
+            if e.child == NONE {
+                break;
+            }
+            at = e.child;
+        }
+        out
     }
     pub fn dump(&self) -> SearchDump {
         let root = self.nodes[0].state;
@@ -327,19 +446,59 @@ impl<'a> Search<'a> {
                     theirs: n.state.theirs,
                     path: n.path,
                     n: n.n,
-                    edges: n.edges.iter().map(|e| DumpEdge { mv: e.mv, n: e.n, w: e.w, prior: e.prior, q0: e.q0 }).collect(),
+                    edges: n
+                        .edges
+                        .iter()
+                        .map(|e| DumpEdge {
+                            mv: e.mv,
+                            n: e.n,
+                            w: e.w,
+                            prior: e.prior,
+                            q0: e.q0,
+                        })
+                        .collect(),
                 })
                 .collect(),
         }
     }
     /// Take up a stored search where it stopped.
     pub fn restore(game: Game, leaf: Leaf<'a>, cfg: Config, dump: &SearchDump) -> Self {
-        let mut s = Search { game, leaf, cfg, nodes: vec![], index: HashMap::default(), rng: Rng(dump.rng), sims: dump.sims, evals: 0, playout_moves: 0, trail: vec![], turned: vec![], scratch: vec![] };
+        let mut s = Search {
+            game,
+            leaf,
+            cfg,
+            nodes: vec![],
+            index: HashMap::default(),
+            rng: Rng(dump.rng),
+            sims: dump.sims,
+            evals: 0,
+            playout_moves: 0,
+            trail: vec![],
+            turned: vec![],
+            scratch: vec![],
+        };
         for n in &dump.nodes {
-            let i = s.node(State { mine: n.mine, theirs: n.theirs }, n.path);
+            let i = s.node(
+                State {
+                    mine: n.mine,
+                    theirs: n.theirs,
+                },
+                n.path,
+            );
             let node = &mut s.nodes[i as usize];
             node.n = n.n;
-            node.edges = n.edges.iter().map(|e| Edge { mv: e.mv, n: e.n, w: e.w, prior: e.prior, q0: e.q0, child: NONE }).collect();
+            node.edges = n
+                .edges
+                .iter()
+                .map(|e| Edge {
+                    mv: e.mv,
+                    n: e.n,
+                    w: e.w,
+                    prior: e.prior,
+                    q0: e.q0,
+                    child: NONE,
+                })
+                .collect();
         }
         s
     }
@@ -354,10 +513,19 @@ mod tests {
     fn a_restored_search_goes_on_as_if_never_stopped() {
         for game in [TTT, C4] {
             for share in [true, false] {
-                let cfg = Config { share, ..Config::new(3000) };
+                let cfg = Config {
+                    share,
+                    ..Config::new(3000)
+                };
                 let mut whole = Search::new(game, game.start(), Leaf::Rollout, cfg, Rng::new(5));
                 whole.run();
-                let mut half = Search::new(game, game.start(), Leaf::Rollout, Config { sims: 1500, ..cfg }, Rng::new(5));
+                let mut half = Search::new(
+                    game,
+                    game.start(),
+                    Leaf::Rollout,
+                    Config { sims: 1500, ..cfg },
+                    Rng::new(5),
+                );
                 half.run();
                 let mut rest = Search::restore(game, Leaf::Rollout, cfg, &half.dump());
                 rest.run();
@@ -369,7 +537,10 @@ mod tests {
     fn search_finds_a_win_in_one() {
         // X X . / O O . / . . .  with X to move.
         let g = TTT;
-        let s = State { mine: g.bit(0, 2) | g.bit(1, 2), theirs: g.bit(0, 1) | g.bit(1, 1) };
+        let s = State {
+            mine: g.bit(0, 2) | g.bit(1, 2),
+            theirs: g.bit(0, 1) | g.bit(1, 1),
+        };
         let mut search = Search::new(g, s, Leaf::Rollout, Config::new(500), Rng::new(1));
         search.run();
         assert_eq!(search.best().0, (2 * 3 + 2) as u8);

@@ -8,7 +8,10 @@ use std::sync::{Arc, Mutex};
 
 /// Processor seconds used by this thread.
 pub fn cpu() -> f64 {
-    let mut t = libc::timespec { tv_sec: 0, tv_nsec: 0 };
+    let mut t = libc::timespec {
+        tv_sec: 0,
+        tv_nsec: 0,
+    };
     unsafe { libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID, &mut t) };
     t.tv_sec as f64 + t.tv_nsec as f64 * 1e-9
 }
@@ -26,23 +29,51 @@ pub enum Player {
     Random,
     /// The move with the best learned value after it: no search.
     Greedy(Arc<Compiled>),
-    Mcts { sims: u32, kind: Kind, model: Option<Arc<Compiled>> },
+    Mcts {
+        sims: u32,
+        kind: Kind,
+        model: Option<Arc<Compiled>>,
+    },
 }
 impl Player {
     pub fn rollout(sims: u32) -> Player {
-        Player::Mcts { sims, kind: Kind::Rollout, model: None }
+        Player::Mcts {
+            sims,
+            kind: Kind::Rollout,
+            model: None,
+        }
     }
     pub fn learned(sims: u32, kind: Kind, model: &Arc<Compiled>) -> Player {
-        Player::Mcts { sims, kind, model: Some(model.clone()) }
+        Player::Mcts {
+            sims,
+            kind,
+            model: Some(model.clone()),
+        }
     }
     pub fn name(&self) -> String {
         match self {
             Player::Random => "random".into(),
             Player::Greedy(_) => "learned, no search".into(),
-            Player::Mcts { sims, kind: Kind::Rollout, .. } => format!("playouts {sims}"),
-            Player::Mcts { sims, kind: Kind::Value, .. } => format!("learned leaf {sims}"),
-            Player::Mcts { sims, kind: Kind::Lookahead, .. } => format!("learned {sims}"),
-            Player::Mcts { sims, kind: Kind::Mixed, .. } => format!("learned with playouts {sims}"),
+            Player::Mcts {
+                sims,
+                kind: Kind::Rollout,
+                ..
+            } => format!("playouts {sims}"),
+            Player::Mcts {
+                sims,
+                kind: Kind::Value,
+                ..
+            } => format!("learned leaf {sims}"),
+            Player::Mcts {
+                sims,
+                kind: Kind::Lookahead,
+                ..
+            } => format!("learned {sims}"),
+            Player::Mcts {
+                sims,
+                kind: Kind::Mixed,
+                ..
+            } => format!("learned with playouts {sims}"),
         }
     }
     pub fn choose(&self, game: &Game, s: &State, rng: &mut Rng) -> u8 {
@@ -59,7 +90,7 @@ impl Player {
                     (Kind::Mixed, Some(m)) => Leaf::Mixed(m),
                     _ => Leaf::Rollout,
                 };
-                let mut search = Search::new(*game, *s, leaf, Config::new(*sims), Rng(rng.next()));
+                let mut search = Search::new(*game, *s, leaf, Config::new(*sims), Rng(rng.draw()));
                 search.run();
                 search.best().0
             }
@@ -102,14 +133,24 @@ impl Score {
     pub fn margin(&self) -> f64 {
         let n = self.games().max(1) as f64;
         let p = self.points();
-        let var = (self.wins as f64 * (1.0 - p).powi(2) + self.draws as f64 * (0.5 - p).powi(2) + self.losses as f64 * p.powi(2)) / n;
+        let var = (self.wins as f64 * (1.0 - p).powi(2)
+            + self.draws as f64 * (0.5 - p).powi(2)
+            + self.losses as f64 * p.powi(2))
+            / n;
         1.96 * (var / n).sqrt()
     }
     pub fn ms_per_move(&self, who: usize) -> f64 {
         1000.0 * self.cpu[who] / self.moves[who].max(1) as f64
     }
     pub fn show(&self) -> String {
-        format!("{:.3} ±{:.3} (+{} ={} -{})", self.points(), self.margin(), self.wins, self.draws, self.losses)
+        format!(
+            "{:.3} ±{:.3} (+{} ={} -{})",
+            self.points(),
+            self.margin(),
+            self.wins,
+            self.draws,
+            self.losses
+        )
     }
 }
 
@@ -139,7 +180,15 @@ pub fn openings(game: &Game, plies: usize) -> Vec<Vec<u8>> {
 /// `opening` moves, so that two players who never draw a random number
 /// still play different games. If there are fewer openings than pairs, each
 /// is played once.
-pub fn play_match(game: &Game, a: &Player, b: &Player, pairs: usize, opening: usize, seed: u64, threads: usize) -> Score {
+pub fn play_match(
+    game: &Game,
+    a: &Player,
+    b: &Player,
+    pairs: usize,
+    opening: usize,
+    seed: u64,
+    threads: usize,
+) -> Score {
     let mut lines = openings(game, opening);
     let mut shuffle = Rng::of(seed, 1, 0);
     for i in (1..lines.len()).rev() {
@@ -159,7 +208,7 @@ pub fn play_match(game: &Game, a: &Player, b: &Player, pairs: usize, opening: us
                         break;
                     }
                     let mut rng = Rng::of(seed, 2, i as u64);
-                    let a_first = i % 2 == 0;
+                    let a_first = i.is_multiple_of(2);
                     let mut s = game.start();
                     let mut ply = 0;
                     let result = loop {
@@ -173,7 +222,11 @@ pub fn play_match(game: &Game, a: &Player, b: &Player, pairs: usize, opening: us
                         } else {
                             let who = if (ply % 2 == 0) == a_first { 0 } else { 1 };
                             let start = cpu();
-                            let mv = if who == 0 { a.choose(game, &s, &mut rng) } else { b.choose(game, &s, &mut rng) };
+                            let mv = if who == 0 {
+                                a.choose(game, &s, &mut rng)
+                            } else {
+                                b.choose(game, &s, &mut rng)
+                            };
                             mine.cpu[who] += cpu() - start;
                             mine.moves[who] += 1;
                             mv

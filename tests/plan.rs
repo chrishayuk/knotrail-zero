@@ -16,7 +16,11 @@ fn a_plan_equals_the_evaluator_and_takes_back_what_was_tried() {
     let plan = Plan::new(&e.graph(e.tip).unwrap()).unwrap();
     let compiled = model.compile(&C4);
     let mut state = State::new(&plan);
-    let all = |s: &State| (0..plan.ids().len()).map(|i| s.value(i).to_bits()).collect::<Vec<_>>();
+    let all = |s: &State| {
+        (0..plan.ids().len())
+            .map(|i| s.value(i).to_bits())
+            .collect::<Vec<_>>()
+    };
     let mut rng = Rng::new(5);
     let mut tried = 0;
     for _ in 0..5 {
@@ -37,7 +41,10 @@ fn a_plan_equals_the_evaluator_and_takes_back_what_was_tried() {
                 assert_eq!(state.settle(&plan).to_bits(), compiled.raw(&next).to_bits());
                 state.take_back();
                 assert_eq!(all(&state), before);
-                assert_eq!(state.value(plan.place(OUTPUT)).to_bits(), compiled.raw(&s).to_bits());
+                assert_eq!(
+                    state.value(plan.place(OUTPUT)).to_bits(),
+                    compiled.raw(&s).to_bits()
+                );
                 tried += 1;
             }
             s = C4.play(&s, moves.m[rng.below(moves.n as usize)]);

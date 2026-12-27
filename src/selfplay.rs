@@ -33,7 +33,13 @@ pub struct Play {
     pub prove: bool,
 }
 
-pub fn self_play(game: &Game, model: Option<&Compiled>, play: &Play, seed: u64, first_game: u32) -> Vec<Sample> {
+pub fn self_play(
+    game: &Game,
+    model: Option<&Compiled>,
+    play: &Play,
+    seed: u64,
+    first_game: u32,
+) -> Vec<Sample> {
     let next = AtomicUsize::new(0);
     let out = Mutex::new(vec![]);
     std::thread::scope(|scope| {
@@ -58,19 +64,46 @@ pub fn self_play(game: &Game, model: Option<&Compiled>, play: &Play, seed: u64, 
                         (Kind::Mixed, Some(m)) => Leaf::Mixed(m),
                         _ => Leaf::Rollout,
                     };
-                    let mut search = Search::new(*game, s, leaf, Config { prove: play.prove, ..Config::new(play.sims) }, Rng(rng.next()));
+                    let mut search = Search::new(
+                        *game,
+                        s,
+                        leaf,
+                        Config {
+                            prove: play.prove,
+                            ..Config::new(play.sims)
+                        },
+                        Rng(rng.draw()),
+                    );
                     search.run();
                     let (best, q) = search.best();
                     let id = first_game + i as u32;
                     match search.root_proved() {
-                        Some(v) if play.prove => seen.push(Sample { s, z: v, q: v, game: id, exact: true }),
-                        _ => seen.push(Sample { s, z: 0.0, q, game: id, exact: false }),
+                        Some(v) if play.prove => seen.push(Sample {
+                            s,
+                            z: v,
+                            q: v,
+                            game: id,
+                            exact: true,
+                        }),
+                        _ => seen.push(Sample {
+                            s,
+                            z: 0.0,
+                            q,
+                            game: id,
+                            exact: false,
+                        }),
                     }
                     if play.prove {
                         known.insert(s);
                         for (p, v) in search.proved() {
                             if known.insert(p) {
-                                extra.push(Sample { s: p, z: v, q: v, game: id, exact: true });
+                                extra.push(Sample {
+                                    s: p,
+                                    z: v,
+                                    q: v,
+                                    game: id,
+                                    exact: true,
+                                });
                             }
                         }
                     }

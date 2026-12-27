@@ -1,8 +1,9 @@
 //! The evaluator in Knotrail against the definition, and a search as a graph.
-use knotrail::ordered2::{Durability, Graph, Repository, Verify};
+use knotrail::ordered2::{commit, Durability, Graph, Repository, Store, Verify};
 use knotrail_zero::dump::{DumpEdge, DumpNode, SearchDump};
 use knotrail_zero::game::{Game, State, C4, TTT};
 use knotrail_zero::knot::*;
+use knotrail_zero::mcts::{Config, Leaf, Search};
 use knotrail_zero::model::{Model, Pred, Template, Term};
 use knotrail_zero::rng::Rng;
 use std::path::PathBuf;
@@ -17,15 +18,26 @@ fn random_term(rng: &mut Rng, born: u32) -> Term {
     let n = 1 + rng.below(4);
     let mut preds: Vec<Pred> = vec![];
     while preds.len() < n {
-        let p = Pred { dy: rng.below(4) as i8, dx: rng.below(4) as i8 - 1, mask: 1 + rng.below(14) as u8 };
+        let p = Pred {
+            dy: rng.below(4) as i8,
+            dx: rng.below(4) as i8 - 1,
+            mask: 1 + rng.below(14) as u8,
+        };
         if !preds.iter().any(|q| q.dy == p.dy && q.dx == p.dx) {
             preds.push(p);
         }
     }
-    Term { template: Template::canonical(preds), weight: rng.unit() - 0.5, born }
+    Term {
+        template: Template::canonical(preds),
+        weight: rng.unit() - 0.5,
+        born,
+    }
 }
 fn random_model(rng: &mut Rng, terms: usize) -> Model {
-    let mut m = Model { bias: rng.unit() - 0.5, terms: vec![] };
+    let mut m = Model {
+        bias: rng.unit() - 0.5,
+        terms: vec![],
+    };
     for i in 0..terms {
         m.terms.push(random_term(rng, i as u32));
     }
@@ -47,7 +59,7 @@ fn changed(rng: &mut Rng, m: &Model, round: u32) -> Model {
         m.terms.swap(a, b);
     }
     m.terms.push(random_term(rng, 100 + round));
-    if round % 2 == 0 {
+    if round.is_multiple_of(2) {
         let mut twin = m.terms[0].clone();
         twin.weight = -0.0;
         m.terms.push(twin);
@@ -57,7 +69,9 @@ fn changed(rng: &mut Rng, m: &Model, round: u32) -> Model {
 fn same(a: &Model, b: &Model) -> bool {
     a.bias.to_bits() == b.bias.to_bits()
         && a.terms.len() == b.terms.len()
-        && a.terms.iter().zip(&b.terms).all(|(x, y)| x.template == y.template && x.born == y.born && x.weight.to_bits() == y.weight.to_bits())
+        && a.terms.iter().zip(&b.terms).all(|(x, y)| {
+            x.template == y.template && x.born == y.born && x.weight.to_bits() == y.weight.to_bits()
+        })
 }
 /// Play random games and compare the three evaluators at every position, the
 /// last one of each game included. Returns the positions compared.
@@ -70,7 +84,11 @@ fn compare(e: &Evaluator, run: &mut Run, model: &Model, rng: &mut Rng, games: us
         loop {
             let want = model.raw(&game, &s).to_bits();
             assert_eq!(compiled.raw(&s).to_bits(), want);
-            assert_eq!(run.raw(e, &s).unwrap().to_bits(), want, "after {n} positions");
+            assert_eq!(
+                run.raw(e, &s).unwrap().to_bits(),
+                want,
+                "after {n} positions"
+            );
             n += 1;
             if game.outcome(&s).is_some() {
                 break;
@@ -112,7 +130,10 @@ fn equal_on(game: Game, name: &str, rounds: u32, games: usize) {
     assert_eq!(e.history().unwrap(), history);
     assert_eq!(history[0].why, format!("created for {}", game.name));
     for (i, r) in history.iter().enumerate() {
-        assert!(same(&e.model(r.commit).unwrap(), &installed[i]), "commit {i}");
+        assert!(
+            same(&e.model(r.commit).unwrap(), &installed[i]),
+            "commit {i}"
+        );
         if i > 0 {
             assert_eq!(r.why, format!("round {}", i - 1));
         }
@@ -120,7 +141,11 @@ fn equal_on(game: Game, name: &str, rounds: u32, games: usize) {
     assert_eq!(e.tip, history.last().unwrap().commit);
     let mut run = Run::new(&e, e.tip).unwrap();
     positions += compare(&e, &mut run, installed.last().unwrap(), &mut rng, 5);
-    println!("{}: {positions} positions equal bit for bit over {} commits", game.name, history.len());
+    println!(
+        "{}: {positions} positions equal bit for bit over {} commits",
+        game.name,
+        history.len()
+    );
     let _ = std::fs::remove_dir_all(&d);
 }
 #[test]
@@ -167,8 +192,13 @@ fn a_trial_is_not_published() {
     drop(e);
     let e = Evaluator::open(&file).unwrap();
     let history = e.history().unwrap();
-    assert_eq!(history.iter().map(|r| r.why.as_str()).collect::<Vec<_>>(), ["created for connect-four", "a", "c"]);
-    assert!(history.iter().all(|r| r.commit != trial && r.commit != second));
+    assert_eq!(
+        history.iter().map(|r| r.why.as_str()).collect::<Vec<_>>(),
+        ["created for connect-four", "a", "c"]
+    );
+    assert!(history
+        .iter()
+        .all(|r| r.commit != trial && r.commit != second));
     // The trial was only in memory.
     assert!(e.graph(trial).is_err());
     let _ = std::fs::remove_dir_all(&d);
@@ -234,7 +264,7 @@ fn odd(rng: &mut Rng) -> f64 {
         1 => f64::MIN_POSITIVE / 8.0,
         2 => f64::NAN,
         3 => f64::NEG_INFINITY,
-        4 => f64::from_bits(rng.next() >> 2),
+        4 => f64::from_bits(rng.draw() >> 2),
         _ => (rng.unit() - 0.5) * 1000.0,
     }
 }
@@ -244,7 +274,13 @@ fn bits(d: &SearchDump) -> Vec<u64> {
     for n in &d.nodes {
         out.extend([n.mine, n.theirs, n.path, n.n as u64, n.edges.len() as u64]);
         for e in &n.edges {
-            out.extend([e.mv as u64, e.n as u64, e.w.to_bits(), e.prior.to_bits(), e.q0.to_bits()]);
+            out.extend([
+                e.mv as u64,
+                e.n as u64,
+                e.w.to_bits(),
+                e.prior.to_bits(),
+                e.q0.to_bits(),
+            ]);
         }
     }
     out
@@ -267,14 +303,32 @@ fn synthetic(game: &Game, most: usize, rng: &mut Rng, tree: bool) -> SearchDump 
             }
         }
     }
-    let mut dump = SearchDump { game: game.name.into(), rng: rng.next() | 1 << 63, sims: rng.next(), root: (0, 0), nodes: vec![] };
+    let mut dump = SearchDump {
+        game: game.name.into(),
+        rng: rng.draw() | 1 << 63,
+        sims: rng.draw(),
+        root: (0, 0),
+        nodes: vec![],
+    };
     for s in &states {
-        let mut node = DumpNode { mine: s.mine, theirs: s.theirs, path: if tree { rng.next() | 1 } else { 0 }, n: rng.next() as u32, edges: vec![] };
+        let mut node = DumpNode {
+            mine: s.mine,
+            theirs: s.theirs,
+            path: if tree { rng.draw() | 1 } else { 0 },
+            n: rng.draw() as u32,
+            edges: vec![],
+        };
         if game.outcome(s).is_none() {
             for &m in game.moves(s).as_slice() {
                 // Some moves were never tried.
                 if rng.below(5) > 0 {
-                    node.edges.push(DumpEdge { mv: m, n: rng.next() as u32, w: odd(rng), prior: odd(rng), q0: odd(rng) });
+                    node.edges.push(DumpEdge {
+                        mv: m,
+                        n: rng.draw() as u32,
+                        w: odd(rng),
+                        prior: odd(rng),
+                        q0: odd(rng),
+                    });
                 }
             }
         }
@@ -290,7 +344,10 @@ fn a_search_is_a_graph_and_comes_back_exactly() {
     let shared = synthetic(&C4, 5000, &mut rng, false);
     let tree = synthetic(&C4, 3000, &mut rng, true);
     let small = synthetic(&TTT, 700, &mut rng, false);
-    assert_eq!((shared.nodes.len(), tree.nodes.len(), small.nodes.len()), (5000, 3000, 700));
+    assert_eq!(
+        (shared.nodes.len(), tree.nodes.len(), small.nodes.len()),
+        (5000, 3000, 700)
+    );
     save_search(&file, "shared", &shared).unwrap();
     save_search(&file, "tree", &tree).unwrap();
     for (name, dump) in [("shared", &shared), ("tree", &tree)] {
@@ -307,8 +364,17 @@ fn a_search_is_a_graph_and_comes_back_exactly() {
             let row = g.row(NODES + i as u64).unwrap();
             assert_eq!(row.uses().len(), n.edges.len());
             for (u, e) in row.uses().iter().zip(&n.edges) {
-                let child = C4.play(&State { mine: n.mine, theirs: n.theirs }, e.mv);
-                let place = shared.nodes.iter().position(|c| (c.mine, c.theirs) == (child.mine, child.theirs));
+                let child = C4.play(
+                    &State {
+                        mine: n.mine,
+                        theirs: n.theirs,
+                    },
+                    e.mv,
+                );
+                let place = shared
+                    .nodes
+                    .iter()
+                    .position(|c| (c.mine, c.theirs) == (child.mine, child.theirs));
                 match place.filter(|_| i < 300) {
                     Some(j) => assert_eq!(u.target, NODES + j as u64),
                     None if i < 300 => assert_eq!(u.target, SEARCH),
@@ -321,10 +387,60 @@ fn a_search_is_a_graph_and_comes_back_exactly() {
                 }
             }
         }
-        assert!(to_position > 4000 && to_search > 0, "{to_position} {to_search}");
+        assert!(
+            to_position > 4000 && to_search > 0,
+            "{to_position} {to_search}"
+        );
         let g = Graph::open(&store, repository.head("tree").unwrap().unwrap()).unwrap();
-        assert!(g.row(NODES).unwrap().uses().iter().all(|u| u.target == SEARCH));
+        assert!(g
+            .row(NODES)
+            .unwrap()
+            .uses()
+            .iter()
+            .all(|u| u.target == SEARCH));
         println!("search: 5000 positions, {to_position} moves to stored positions, {to_search} to others");
+    }
+    // Saving again writes only what differs, and the graph is the one that
+    // giving everything makes.
+    {
+        let cfg = Config::new(1500);
+        let mut search = Search::new(C4, C4.start(), Leaf::Rollout, cfg, Rng::new(4));
+        let path = d.join("again.knot");
+        let sizes: Vec<u64> = (0..3)
+            .map(|k| {
+                if k < 2 {
+                    (0..1500).for_each(|_| search.simulate());
+                }
+                let dump = search.dump();
+                save_search(&path, "main", &dump).unwrap();
+                assert_eq!(bits(&load_search(&path, "main").unwrap()), bits(&dump));
+                let repository = Repository::open(&path, Durability::System).unwrap();
+                let store = repository.load(Verify::Now).unwrap();
+                let saved = Graph::open(&store, repository.head("main").unwrap().unwrap())
+                    .unwrap()
+                    .state();
+                let mut fresh = Store::new();
+                let all = commit(&fresh, &[], &search_edits(&dump, 0).unwrap())
+                    .unwrap()
+                    .admit(&mut fresh)
+                    .unwrap();
+                assert!(
+                    saved == Graph::open(&fresh, all).unwrap().state(),
+                    "another graph than from nothing"
+                );
+                std::fs::metadata(&path).unwrap().len()
+            })
+            .collect();
+        // The third save changes nothing, so it must cost next to nothing.
+        assert!(
+            (sizes[2] - sizes[1]) * 10 < sizes[1] - sizes[0],
+            "{sizes:?}"
+        );
+        let mut back =
+            Search::restore(C4, Leaf::Rollout, cfg, &load_search(&path, "main").unwrap());
+        (0..500).for_each(|_| back.simulate());
+        (0..500).for_each(|_| search.simulate());
+        assert_eq!(back.dump(), search.dump());
     }
     // A later, smaller search under the same name replaces the first.
     save_search(&file, "shared", &small).unwrap();

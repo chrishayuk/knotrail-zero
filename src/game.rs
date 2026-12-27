@@ -38,8 +38,20 @@ pub struct Game {
     pub gravity: bool,
 }
 
-pub const TTT: Game = Game { name: "tic-tac-toe", w: 3, h: 3, k: 3, gravity: false };
-pub const C4: Game = Game { name: "connect-four", w: 7, h: 6, k: 4, gravity: true };
+pub const TTT: Game = Game {
+    name: "tic-tac-toe",
+    w: 3,
+    h: 3,
+    k: 3,
+    gravity: false,
+};
+pub const C4: Game = Game {
+    name: "connect-four",
+    w: 7,
+    h: 6,
+    k: 4,
+    gravity: true,
+};
 
 impl Game {
     pub fn by_name(name: &str) -> Option<Game> {
@@ -120,7 +132,10 @@ impl Game {
     /// The state after a move, seen by the other player.
     #[inline]
     pub fn play(&self, s: &State, mv: u8) -> State {
-        State { mine: s.theirs, theirs: s.mine | self.landing(s, mv) }
+        State {
+            mine: s.theirs,
+            theirs: s.mine | self.landing(s, mv),
+        }
     }
     #[inline]
     pub fn has_line(&self, b: u64) -> bool {
@@ -198,7 +213,10 @@ mod tests {
     #[test]
     fn connect_four_positions_match_the_known_counts() {
         // OEIS A212693.
-        assert_eq!(positions_by_ply(&C4, 8), vec![1, 7, 49, 238, 1120, 4263, 16422, 54859, 184275]);
+        assert_eq!(
+            positions_by_ply(&C4, 8),
+            vec![1, 7, 49, 238, 1120, 4263, 16422, 54859, 184275]
+        );
     }
     #[test]
     fn tic_tac_toe_has_255168_games() {
@@ -206,7 +224,11 @@ mod tests {
             if g.outcome(s).is_some() {
                 return 1;
             }
-            g.moves(s).as_slice().iter().map(|&m| games(g, &g.play(s, m))).sum()
+            g.moves(s)
+                .as_slice()
+                .iter()
+                .map(|&m| games(g, &g.play(s, m)))
+                .sum()
         }
         assert_eq!(games(&TTT, &TTT.start()), 255_168);
     }
