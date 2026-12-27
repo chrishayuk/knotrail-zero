@@ -74,12 +74,8 @@ pub fn counts(game: &Game, model: &Model, data: &Data, threads: usize) -> Vec<u8
         for (chunk, part) in out.chunks_mut(rows * t).zip(data.chunks(rows)) {
             let compiled = &compiled;
             scope.spawn(move || {
-                let mut row = vec![0u32; t];
-                for (i, (s, _)) in part.iter().enumerate() {
-                    compiled.counts(s, &mut row);
-                    for (k, n) in row.iter().enumerate() {
-                        chunk[i * t + k] = (*n).min(255) as u8;
-                    }
+                for ((s, _), row) in part.iter().zip(chunk.chunks_mut(t)) {
+                    compiled.counts(s, row);
                 }
             });
         }

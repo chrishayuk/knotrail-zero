@@ -1,8 +1,9 @@
 //! Self-play: the only source of experience.
 use crate::arena::Kind;
-use crate::game::{Game, State};
-use crate::mcts::{Config, Leaf, Search};
+use crate::game::{Game, Moves, State};
+use crate::mcts::{Config, Search};
 use crate::model::Compiled;
+use crate::policy::CompiledPolicy;
 use crate::rng::Rng;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
@@ -17,6 +18,9 @@ pub struct Sample {
     pub game: u32,
     /// The value was proved by the search, so z and q are both that value.
     pub exact: bool,
+    /// Visits of each move, in the order of `Game::moves`. All zero for a
+    /// position that was not searched itself.
+    pub visits: [u32; Moves::MOST],
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -36,6 +40,7 @@ pub struct Play {
 pub fn self_play(
     game: &Game,
     model: Option<&Compiled>,
+    policy: Option<&CompiledPolicy>,
     play: &Play,
     seed: u64,
     first_game: u32,
@@ -58,12 +63,7 @@ pub fn self_play(
                     if let Some(v) = game.outcome(&s) {
                         break v;
                     }
-                    let leaf = match (play.kind, model) {
-                        (Kind::Value, Some(m)) => Leaf::Value(m),
-                        (Kind::Lookahead, Some(m)) => Leaf::Lookahead(m),
-                        (Kind::Mixed, Some(m)) => Leaf::Mixed(m),
-                        _ => Leaf::Rollout,
-                    };
+                    let leaf = play.kind.leaf(model, policy);
                     let mut search = Search::new(
                         *game,
                         s,
@@ -76,6 +76,10 @@ pub fn self_play(
                     );
                     search.run();
                     let (best, q) = search.best();
+                    let mut visits = [0; Moves::MOST];
+                    for (to, m) in visits.iter_mut().zip(search.moves()) {
+                        *to = m.1;
+                    }
                     let id = first_game + i as u32;
                     match search.root_proved() {
                         Some(v) if play.prove => seen.push(Sample {
@@ -84,6 +88,7 @@ pub fn self_play(
                             q: v,
                             game: id,
                             exact: true,
+                            visits,
                         }),
                         _ => seen.push(Sample {
                             s,
@@ -91,6 +96,7 @@ pub fn self_play(
                             q,
                             game: id,
                             exact: false,
+                            visits,
                         }),
                     }
                     if play.prove {
@@ -103,6 +109,7 @@ pub fn self_play(
                                     q: v,
                                     game: id,
                                     exact: true,
+                                    visits: [0; Moves::MOST],
                                 });
                             }
                         }

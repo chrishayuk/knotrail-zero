@@ -1,0 +1,8 @@
+| player | opponent | opponent's exploration | points | ms per move | opponent's ms per move |
+|---|---|---:|---:|---:|---:|
+| learned, ordered by the policy 300 | playouts 1687 | 0.5 | 0.598 ±0.047 (+228 =22 -150) | 1.104 | 1.096 |
+| learned, ordered by the policy 300 | playouts 1729 | 0.7 | 0.571 ±0.047 (+217 =23 -160) | 1.229 | 1.200 |
+| learned, ordered by the policy 300 | playouts 1830 | 1 | 0.472 ±0.047 (+174 =30 -196) | 1.115 | 1.148 |
+| learned, ordered by the policy 300 | playouts 1800 | 1.4 | 0.540 ±0.047 (+199 =34 -167) | 1.151 | 1.148 |
+| learned, ordered by the policy 300 | playouts 1858 | 2 | 0.570 ±0.047 (+219 =18 -163) | 1.149 | 1.174 |
+| learned, ordered by the policy 300 | playouts 1857 | 2.8 | 0.626 ±0.046 (+241 =19 -140) | 1.091 | 1.106 |

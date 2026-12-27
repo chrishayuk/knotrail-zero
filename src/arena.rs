@@ -2,6 +2,7 @@
 use crate::game::{Game, State};
 use crate::mcts::{Config, Leaf, Search};
 use crate::model::Compiled;
+use crate::policy::CompiledPolicy;
 use crate::rng::Rng;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
@@ -22,6 +23,28 @@ pub enum Kind {
     Value,
     Lookahead,
     Mixed,
+    /// The learned value and the learned policy, nothing played ahead.
+    Policy,
+    /// Looking ahead, with the learned policy to order the moves.
+    Ordered,
+}
+impl Kind {
+    /// The leaf of a search of this kind. What is not known yet is replaced
+    /// by playouts, or by the kind that does without it.
+    pub fn leaf<'a>(
+        self,
+        model: Option<&'a Compiled>,
+        policy: Option<&'a CompiledPolicy>,
+    ) -> Leaf<'a> {
+        match (self, model, policy) {
+            (Kind::Rollout, _, _) | (_, None, _) => Leaf::Rollout,
+            (Kind::Value, Some(m), _) => Leaf::Value(m),
+            (Kind::Mixed, Some(m), _) => Leaf::Mixed(m),
+            (Kind::Policy, Some(m), Some(p)) => Leaf::Policy(m, p),
+            (Kind::Ordered, Some(m), Some(p)) => Leaf::Ordered(m, p),
+            (Kind::Lookahead | Kind::Policy | Kind::Ordered, Some(m), _) => Leaf::Lookahead(m),
+        }
+    }
 }
 
 #[derive(Clone)]
@@ -33,6 +56,9 @@ pub enum Player {
         sims: u32,
         kind: Kind,
         model: Option<Arc<Compiled>>,
+        policy: Option<Arc<CompiledPolicy>>,
+        /// Exploration, where it is not the usual.
+        c: Option<f64>,
     },
 }
 impl Player {
@@ -41,6 +67,8 @@ impl Player {
             sims,
             kind: Kind::Rollout,
             model: None,
+            policy: None,
+            c: None,
         }
     }
     pub fn learned(sims: u32, kind: Kind, model: &Arc<Compiled>) -> Player {
@@ -48,7 +76,31 @@ impl Player {
             sims,
             kind,
             model: Some(model.clone()),
+            policy: None,
+            c: None,
         }
+    }
+    pub fn guided(
+        sims: u32,
+        kind: Kind,
+        model: &Arc<Compiled>,
+        policy: &Arc<CompiledPolicy>,
+    ) -> Player {
+        Player::Mcts {
+            sims,
+            kind,
+            model: Some(model.clone()),
+            policy: Some(policy.clone()),
+            c: None,
+        }
+    }
+    /// The same player with another exploration constant or budget.
+    pub fn with(mut self, exploration: f64, budget: u32) -> Player {
+        if let Player::Mcts { c, sims, .. } = &mut self {
+            *c = Some(exploration);
+            *sims = budget;
+        }
+        self
     }
     pub fn name(&self) -> String {
         match self {
@@ -74,6 +126,16 @@ impl Player {
                 kind: Kind::Mixed,
                 ..
             } => format!("learned with playouts {sims}"),
+            Player::Mcts {
+                sims,
+                kind: Kind::Policy,
+                ..
+            } => format!("learned value and policy {sims}"),
+            Player::Mcts {
+                sims,
+                kind: Kind::Ordered,
+                ..
+            } => format!("learned, ordered by the policy {sims}"),
         }
     }
     pub fn choose(&self, game: &Game, s: &State, rng: &mut Rng) -> u8 {
@@ -83,14 +145,17 @@ impl Player {
                 moves.m[rng.below(moves.n as usize)]
             }
             Player::Greedy(model) => greedy(game, model, s).0,
-            Player::Mcts { sims, kind, model } => {
-                let leaf = match (kind, model) {
-                    (Kind::Value, Some(m)) => Leaf::Value(m),
-                    (Kind::Lookahead, Some(m)) => Leaf::Lookahead(m),
-                    (Kind::Mixed, Some(m)) => Leaf::Mixed(m),
-                    _ => Leaf::Rollout,
-                };
-                let mut search = Search::new(*game, *s, leaf, Config::new(*sims), Rng(rng.draw()));
+            Player::Mcts {
+                sims,
+                kind,
+                model,
+                policy,
+                c,
+            } => {
+                let leaf = kind.leaf(model.as_deref(), policy.as_deref());
+                let mut cfg = Config::new(*sims);
+                cfg.c = c.unwrap_or(cfg.c);
+                let mut search = Search::new(*game, *s, leaf, cfg, Rng(rng.draw()));
                 search.run();
                 search.best().0
             }

@@ -63,7 +63,7 @@ pub fn learn_loop(args: &[String]) {
     let mut model = Model::default();
     let mut data: Vec<Vec<Sample>> = vec![];
     let start = std::time::Instant::now();
-    data.push(self_play(&game, None, &play, seed * 1000, 0));
+    data.push(self_play(&game, None, None, &play, seed * 1000, 0));
     say(format!(
         "generation 0: {} positions from playouts alone, {:.0} s",
         data[0].len(),
@@ -162,6 +162,7 @@ pub fn learn_loop(args: &[String]) {
             } else {
                 Some(&compiled)
             },
+            None,
             &next,
             seed * 1000 + generation as u64,
             from,
@@ -233,7 +234,7 @@ pub fn ceiling(args: &[String]) {
             threads,
             prove: false,
         };
-        let seen = self_play(&game, None, &play, 4242, 0);
+        let seen = self_play(&game, None, None, &play, 4242, 0);
         let distinct: std::collections::HashSet<State> = seen.iter().map(|s| s.s).collect();
         println!(
             "self-play visits {} of the {} positions, {} times in all",

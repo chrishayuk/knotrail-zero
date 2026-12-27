@@ -190,34 +190,28 @@ impl Model {
             weights: vec![],
             ends: vec![],
             tests: vec![],
-            term_of: vec![],
-            by_bit: vec![vec![]; 64],
+            filled: std::array::from_fn(|_| vec![vec![]; u64::BITS as usize]),
         };
         for t in &self.terms {
+            let term = c.weights.len() as u16;
             for cells in t.template.placements(game) {
-                let mut test = Test {
-                    not_mine: 0,
-                    not_theirs: 0,
-                    not_empty: 0,
-                };
-                for cell in cells {
-                    let b = game.bit(cell.x, cell.y);
-                    if cell.mask & MINE == 0 {
-                        test.not_mine |= b;
-                    }
-                    if cell.mask & THEIRS == 0 {
-                        test.not_theirs |= b;
-                    }
-                    if cell.mask & EMPTY == 0 {
-                        test.not_empty |= b;
+                let mut test = Test::default();
+                for cell in &cells {
+                    test.look(game.bit(cell.x, cell.y), cell.mask);
+                }
+                for cell in &cells {
+                    let bit = game.bit(cell.x, cell.y);
+                    for (side, stone) in [MINE, THEIRS].into_iter().enumerate() {
+                        let (was, is) = (cell.mask & EMPTY != 0, cell.mask & stone != 0);
+                        if was != is {
+                            c.filled[side][bit.trailing_zeros() as usize].push(Change {
+                                rest: test.without(bit),
+                                term,
+                                appears: is,
+                            });
+                        }
                     }
                 }
-                let mut bits = test.not_mine | test.not_theirs | test.not_empty;
-                while bits != 0 {
-                    c.by_bit[bits.trailing_zeros() as usize].push(c.tests.len() as u32);
-                    bits &= bits - 1;
-                }
-                c.term_of.push(c.weights.len() as u32);
                 c.tests.push(test);
             }
             c.weights.push(t.weight);
@@ -275,11 +269,52 @@ impl Model {
     }
 }
 
-#[derive(Clone, Copy, Debug)]
+/// What must not be on the cells of one placement.
+#[derive(Clone, Copy, Debug, Default)]
 struct Test {
     not_mine: u64,
     not_theirs: u64,
     not_empty: u64,
+}
+impl Test {
+    fn look(&mut self, bit: u64, mask: u8) {
+        for (content, not) in [
+            (MINE, &mut self.not_mine),
+            (THEIRS, &mut self.not_theirs),
+            (EMPTY, &mut self.not_empty),
+        ] {
+            if mask & content == 0 {
+                *not |= bit;
+            }
+        }
+    }
+    fn without(mut self, bit: u64) -> Test {
+        self.not_mine &= !bit;
+        self.not_theirs &= !bit;
+        self.not_empty &= !bit;
+        self
+    }
+    #[inline]
+    fn passes(&self, s: &State) -> bool {
+        let empty = !(s.mine | s.theirs);
+        (s.mine & self.not_mine) | (s.theirs & self.not_theirs) | (empty & self.not_empty) == 0
+    }
+}
+/// A placement whose match depends on whether a cell is empty or holds a
+/// stone of one side: it changes when that cell is filled, if the rest fits.
+#[derive(Clone, Copy, Debug)]
+struct Change {
+    rest: Test,
+    term: u16,
+    /// Whether the match appears or disappears with the stone.
+    appears: bool,
+}
+
+/// Whose stone fills a cell, as seen by the player to move.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Side {
+    Mine = 0,
+    Theirs = 1,
 }
 
 /// A model made ready for one board: three bit tests per placement. It gives
@@ -290,47 +325,46 @@ pub struct Compiled {
     pub weights: Vec<f64>,
     ends: Vec<u32>,
     tests: Vec<Test>,
-    /// The term of each test, and for each bit of the board the tests that
-    /// look at it.
-    term_of: Vec<u32>,
-    by_bit: Vec<Vec<u32>>,
-}
-impl Test {
-    #[inline]
-    fn passes(&self, mine: u64, theirs: u64) -> bool {
-        (mine & self.not_mine) | (theirs & self.not_theirs) | (!(mine | theirs) & self.not_empty)
-            == 0
-    }
+    /// By side and bit of the board: what a stone there can change.
+    filled: [Vec<Vec<Change>>; 2],
 }
 impl Compiled {
-    /// The sum for the position after a move, seen by the other player,
-    /// without testing every placement again. `turned` holds the counts of
-    /// the position before the move with the sides exchanged, `landing` is
-    /// the bit that the move fills. Only tests that look at that bit can
-    /// change. The result has the very bits of `raw` on the new position.
+    /// Bring the matches of every term up to date after a stone was put on
+    /// an empty cell. `s` may be the position before or after it.
     #[inline]
-    pub fn raw_after(
-        &self,
-        turned: &[u32],
-        before: &State,
-        landing: u64,
-        scratch: &mut [u32],
-    ) -> f64 {
-        scratch.copy_from_slice(turned);
-        let (mine, theirs) = (before.theirs, before.mine);
-        for &i in &self.by_bit[landing.trailing_zeros() as usize] {
-            let t = &self.tests[i as usize];
-            let (was, is) = (t.passes(mine, theirs), t.passes(mine, theirs | landing));
-            if was != is {
-                let n = &mut scratch[self.term_of[i as usize] as usize];
-                *n = if is { *n + 1 } else { *n - 1 };
-            }
+    pub fn fill(&self, counts: &mut [u8], s: &State, landing: u64, side: Side) {
+        for c in &self.filled[side as usize][landing.trailing_zeros() as usize] {
+            // Not a branch: whether the rest fits is hard to foresee.
+            let n = c.rest.passes(s) as u8;
+            let to = &mut counts[c.term as usize];
+            *to = if c.appears { *to + n } else { *to - n };
         }
+    }
+    /// The sum for given matches.
+    #[inline]
+    pub fn sum(&self, counts: &[u8]) -> f64 {
         let mut sum = self.bias;
-        for (w, n) in self.weights.iter().zip(scratch.iter()) {
+        for (w, n) in self.weights.iter().zip(counts) {
             sum += w * *n as f64;
         }
         sum
+    }
+    /// The sum for the position after a move, seen by the other player,
+    /// without testing every placement again. `turned` holds the matches of
+    /// the position before the move with the sides exchanged, `landing` is
+    /// the bit that the move fills. The result has the very bits of `raw` on
+    /// the new position.
+    #[inline]
+    pub fn raw_after(
+        &self,
+        turned: &[u8],
+        before: &State,
+        landing: u64,
+        scratch: &mut [u8],
+    ) -> f64 {
+        scratch.copy_from_slice(turned);
+        self.fill(scratch, &before.turned(), landing, Side::Theirs);
+        self.sum(scratch)
     }
     pub fn terms(&self) -> usize {
         self.weights.len()
@@ -339,32 +373,24 @@ impl Compiled {
     pub fn tests(&self) -> usize {
         self.tests.len()
     }
+    /// Matches of every term. A board has fewer places than a u8 can count.
     #[inline]
-    pub fn counts(&self, s: &State, out: &mut [u32]) {
-        let empty = !(s.mine | s.theirs);
+    pub fn counts(&self, s: &State, out: &mut [u8]) {
         let mut from = 0;
-        for (i, &end) in self.ends.iter().enumerate() {
-            let mut n = 0;
-            for t in &self.tests[from..end as usize] {
-                n += ((s.mine & t.not_mine) | (s.theirs & t.not_theirs) | (empty & t.not_empty)
-                    == 0) as u32;
-            }
-            out[i] = n;
+        for (to, &end) in out.iter_mut().zip(&self.ends) {
+            let tests = &self.tests[from..end as usize];
+            *to = tests.iter().map(|t| t.passes(s) as u8).sum();
             from = end as usize;
         }
     }
     #[inline]
     pub fn raw(&self, s: &State) -> f64 {
-        let empty = !(s.mine | s.theirs);
         let mut sum = self.bias;
         let mut from = 0;
-        for (i, &end) in self.ends.iter().enumerate() {
-            let mut n = 0u32;
-            for t in &self.tests[from..end as usize] {
-                n += ((s.mine & t.not_mine) | (s.theirs & t.not_theirs) | (empty & t.not_empty)
-                    == 0) as u32;
-            }
-            sum += self.weights[i] * n as f64;
+        for (w, &end) in self.weights.iter().zip(&self.ends) {
+            let tests = &self.tests[from..end as usize];
+            let n: u32 = tests.iter().map(|t| t.passes(s) as u32).sum();
+            sum += w * n as f64;
             from = end as usize;
         }
         sum
@@ -378,6 +404,34 @@ impl Compiled {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// What the search does: carry the matches of both sides along a game.
+    #[test]
+    fn matches_carried_along_equal_matches_counted_again() {
+        let mut rng = Rng::new(17);
+        for game in [TTT, C4] {
+            let model = random_model(&mut rng, 30).compile(&game);
+            let count = |s: &State| {
+                let mut out = vec![0; model.terms()];
+                model.counts(s, &mut out);
+                out
+            };
+            for _ in 0..40 {
+                let mut s = game.start();
+                let (mut own, mut turned) = (count(&s), count(&s.turned()));
+                while game.outcome(&s).is_none() {
+                    let moves = game.moves(&s);
+                    let mv = moves.m[rng.below(moves.n as usize)];
+                    let landing = game.landing(&s, mv);
+                    s = game.play(&s, mv);
+                    std::mem::swap(&mut own, &mut turned);
+                    model.fill(&mut own, &s, landing, Side::Theirs);
+                    model.fill(&mut turned, &s.turned(), landing, Side::Mine);
+                    assert_eq!((&own, &turned), (&count(&s), &count(&s.turned())));
+                }
+            }
+        }
+    }
     use crate::game::{C4, TTT};
     use crate::rng::Rng;
 
@@ -418,17 +472,11 @@ mod tests {
                 for _ in 0..30 {
                     let mut s = game.start();
                     let (mut turned, mut scratch) =
-                        (vec![0u32; compiled.terms()], vec![0u32; compiled.terms()]);
+                        (vec![0u8; compiled.terms()], vec![0u8; compiled.terms()]);
                     while game.outcome(&s).is_none() {
                         assert_eq!(model.raw(&game, &s).to_bits(), compiled.raw(&s).to_bits());
                         let moves = game.moves(&s);
-                        compiled.counts(
-                            &State {
-                                mine: s.theirs,
-                                theirs: s.mine,
-                            },
-                            &mut turned,
-                        );
+                        compiled.counts(&s.turned(), &mut turned);
                         for &m in moves.as_slice() {
                             let after =
                                 compiled.raw_after(&turned, &s, game.landing(&s, m), &mut scratch);

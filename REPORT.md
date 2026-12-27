@@ -2,6 +2,8 @@
 
 **Corrected on 27 December, 17:00 GMT.** Two findings about Knotrail in the first version blamed the engine for what this project did: how much it examines, and why a second save of a search took ten times as long. See [ZERO-PERF](#zero-perf-what-the-engine-costs-and-what-this-project-got-wrong). The learning and playing results are not affected. The first version is commit `408b80c`.
 
+**Added later on 27 December.** A learned move policy (ZERO-009), and matches at equal processor time (ZERO-011), where the learned player is now slightly ahead. The summary below is that of the first run and is left as it was.
+
 27 December 2026, one autonomous run of two hours (14:54 to 16:54 GMT). Everything here was built and measured in that run, on a machine that was doing much other work (load average 120 to 190 on 16 cores).
 
 ## Summary
@@ -357,7 +359,7 @@ Three saves of 10,000 more simulations each, v0.8.0, processor time of the commi
 | Occurrences and rows that differ | 12.9 | 15.4 | 17.2, 24.3 | 30.6, 40.4 |
 | The same, and in a kept row only the uses that differ | 10.5 | 11.2 | 17.2, 24.3 | 28.2, 36.2 |
 
-So 19 and 28% of a later save is this project's doing, all of it in the edits. The chunks stay the same to the byte. `save_search` still gives everything.
+So 19 and 28% of a later save is this project's doing, all of it in the edits. The chunks stay the same to the byte. `save_search` now gives only what differs, compared with the stored graph. A test makes three saves, checks each against the graph made from nothing, and lets the restored search go on: it is the same search.
 
 ### ZERO-PERF-004: both sides kept, and a plan prepared once
 
@@ -414,6 +416,83 @@ Can a prepared run be explained only when somebody asks? The plan ran 224 positi
 - **`main` at `702758b` against v0.8.0:** same counts, values and file sizes, 1 to 3% more instructions.
 
 These three runs were made under a load of 20 to 107. Two of them ran at the same time.
+
+## ZERO-009: a learned move policy
+
+AlphaGo Zero's network gives a value and a policy. Until now the learner had only a value. The policy is a softmax over the moves, and the score of a move is the sum of the weights of the templates that fit with the move's cell as their origin. It is taught by how often the search visited each move: 4,000 games of self-play for each training run, 600 simulations a move, one game in ten held out. Terms are added one group at a time and kept only if held-out games confirm them (`src/policy.rs`, `src/teach.rs`).
+
+| | Run 1 | Run 2 | Run 3 |
+|---|---:|---:|---:|
+| Terms | 248 | 184 | 216 |
+| Names the first move of the search, held-out positions | 60% | 61% | 58% |
+| Points against the same player without the policy, 100 simulations each | 0.545 | 0.590 | 0.602 |
+| 300 simulations each | 0.567 | 0.530 | 0.578 |
+| 1,000 simulations each | 0.568 | 0.483 | 0.538 |
+
+300 games each, ±0.05.
+
+- **It helps:** better in 8 of 9 matches, not at 1,000 simulations in run 2. Not every single one is beyond the margin.
+- **It found threats by itself.** Among its terms are "three of theirs in a row with the gap at this cell" and the same for its own stones. Nobody gave it a line or a threat.
+- **It does not replace the look at each move.** A player with value and policy that does not value every move first is cheaper and weaker (0.41 to 0.48).
+- The policy was taught once, after the learning loop. It is not part of the loop yet, and it is not stored in Knotrail yet.
+
+## ZERO-011: equal processor time
+
+**The learned player is now ahead of conventional search at equal processor time, by a little.** In the first run the two were about level.
+
+First the search became cheaper, with every game the same as before. Each position keeps the counts of its templates for both sides, and a move only tests the placements that its cell can change. A move with 1,000 simulations went from 2.88 to 1.56 ms on run 1.
+
+The match: the player with value and policy, with nothing tuned, against playouts that get as many simulations as fit in the same processor time (2.6 to 6.7 times as many). 800 games a cell, points of the learned player:
+
+| Simulations | Opponent's exploration | Run 1 | Run 2 | Run 3 |
+|---:|---:|---:|---:|---:|
+| 100 | 1 | 0.591 ±0.033 | 0.594 ±0.033 | 0.537 ±0.034 |
+| 100 | 1.4 | 0.597 ±0.033 | 0.557 ±0.034 | 0.522 ±0.034 |
+| 300 | 1 | 0.570 ±0.033 | 0.529 ±0.033 | 0.501 ±0.034 |
+| 300 | 1.4 | 0.600 ±0.033 | 0.526 ±0.034 | 0.535 ±0.034 |
+| 1,000 | 1 | 0.568 ±0.033 | 0.551 ±0.034 | 0.527 ±0.034 |
+| 1,000 | 1.4 | 0.608 ±0.033 | 0.545 ±0.033 | 0.535 ±0.034 |
+| 3,000 | 1 | 0.584 ±0.033 | 0.528 ±0.033 | 0.528 ±0.034 |
+| 3,000 | 1.4 | 0.620 ±0.033 | 0.569 ±0.033 | 0.546 ±0.034 |
+
+- **Ahead in all 24, beyond the margin in 17.** The mean is 0.592, 0.550 and 0.529. In run 3 several margins only just clear one half.
+- **How the opponent is set matters more than I first allowed.** In a first match, both sides were tuned in short trials of 120 games. That gave 0.52 to 0.69, and it flattered the learned player, since the trials often chose badly for the opponent. So every exploration was tried (`results/every-exploration-*`). The opponent does best at 1 or 1.4, and there runs 2 and 3 came out about level. The table above is a new match at these two settings, with other seeds.
+- **The time is not equal to the last percent.** The learned player used from 1% less to 6% more than its opponent.
+- **Not counted: the time spent on learning.** And the openings come from the same 2,401 as before.
+- **The goal of ten times less search for equal strength is still not met.** 1,000 learned simulations hold their own against 3,000 to 5,100 playouts.
+
+## ZERO-010: one learned term decides
+
+`zero moments` looks for positions where the whole player keeps the exact value, and the same player without one learned term gives it away. All positions are from its own games, with 14 stones or more, and the exact solver judges every move. 300 simulations a move, 400 games for each training run.
+
+| Training run | Positions where moves differ in value | The whole player keeps the value | Pairs of position and term | Value given away without the term | Value saved without the term | The same at 100, 200, 500 and 1,000 simulations: given away, saved |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1,972 | 1,778 | 118,320 | 1,744 | 1,569 | 23, 20 |
+| 2 | 1,806 | 1,628 | 242,004 | 3,315 | 2,856 | 68, 45 |
+| 3 | 1,932 | 1,741 | 193,200 | 2,014 | 1,896 | 31, 20 |
+
+- **There are positions where one term decides,** at every search budget tried. 36 of them are in [Zero Arena](arena/README.md), where a term can be switched off and on again.
+- **They are chosen, and not typical.** Taking out a term changes the result in 2 of 100 cases, and in 47% of those it helps. A single term is worth little in a single position. Over whole games the loss is clearer (ZERO-003).
+- This is not the goal of ZERO-010, which is terms made from other terms. That has not been started.
+
+## A second consumer: where the universal graph learner spends its time
+
+The owner asked for this. An isolated copy of the learner of QLM's research (bundle `qlm-universal-revision-20261227`, Knotrail 0.7.7) was measured in retired instructions. The original was not touched. Nine studies, one seed each. **Every fit and every test gave exactly the frozen result, in every variant.**
+
+| Share of instructions | Training, 167 G | Testing, 148 G |
+|---|---:|---:|
+| Naming values (`Operations::identity`) | 25% | 38% |
+| Commit | 18% | 9% |
+| The learner's own operations | 16% | 29% |
+| `Session::new` | 3% | 1% |
+| Engine work in `observe`, without the above | 27% | 10% |
+
+- **Two small changes in the learner save 30% of training and 32% of testing.** Copying a value in one pass before it is hashed: 17 and 24%. Keeping the last 64 committed graphs: 14 and 8%, for at most 23 MB.
+- **Much is built again.** 510 of 512 runs of one study use a graph that was built before, 77 of 109 of another. Committing one operation more on a graph that is held costs 0.3 to 1.6% of committing the whole graph, in the large studies.
+- **Incremental execution cannot help it.** Correcting one symbol of the input costs as much as a new run, because every operation reads the whole input.
+- **It is no case for prepared regions.** The engine's own work is 4 to 45% of the program in the larger studies, and one operation costs 5,000 to 220,000 instructions. The engine work for one operation, about 62,000, is like that of Zero (78,000).
+- There is no checkpoint to measure: its model is a JSON file (at most 1% in the larger studies) and its store is in memory.
+- QLM itself opens no compute session. Its long documents are slow because of how it encodes them. This is from the session that works on QLM and was not measured here.
 
 ## What an independent review found
 

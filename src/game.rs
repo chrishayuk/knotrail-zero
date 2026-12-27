@@ -18,12 +18,25 @@ pub struct State {
     pub theirs: u64,
 }
 
+impl State {
+    /// The same stones with the sides exchanged.
+    #[inline]
+    pub fn turned(&self) -> State {
+        State {
+            mine: self.theirs,
+            theirs: self.mine,
+        }
+    }
+}
+
 #[derive(Clone, Copy, Debug)]
 pub struct Moves {
     pub n: u8,
-    pub m: [u8; 15],
+    pub m: [u8; Moves::MOST],
 }
 impl Moves {
+    /// No game here has more moves than this at once.
+    pub const MOST: usize = 15;
     pub fn as_slice(&self) -> &[u8] {
         &self.m[..self.n as usize]
     }
@@ -93,7 +106,10 @@ impl Game {
     #[inline]
     pub fn moves(&self, s: &State) -> Moves {
         let occ = s.mine | s.theirs;
-        let mut out = Moves { n: 0, m: [0; 15] };
+        let mut out = Moves {
+            n: 0,
+            m: [0; Moves::MOST],
+        };
         if self.gravity {
             let top = (self.h - 1) * (self.w + 1);
             for x in 0..self.w {

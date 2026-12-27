@@ -1,19 +1,27 @@
 //! The Arena's way into Knotrail Zero. Rust holds the rules, the positions, the
 //! search and the learned graph. Swift draws what these functions return.
+use knotrail_zero::arena::Kind;
 use knotrail_zero::game::{Game, State, C4};
 use knotrail_zero::knot::{hex, Evaluator, Run, OUTPUT};
 use knotrail_zero::mcts::{Config, Leaf, Search};
 use knotrail_zero::model::{Compiled, Model};
+use knotrail_zero::policy::{self, CompiledPolicy, Policy};
 use knotrail_zero::rng::Rng;
 use knotrail_zero::solve::Solver;
 use std::ffi::{c_char, CStr, CString};
 
 const GAME: Game = C4;
-pub struct ZeroModel(Model);
+/// A learned evaluation, and a learned move policy if the text has one.
+pub struct ZeroModel(Model, Option<Policy>);
+/// What a search reads, made ready for the board.
+struct Knowledge {
+    model: Compiled,
+    policy: Option<CompiledPolicy>,
+}
 pub struct ZeroSearch {
     // Dropped before the model it reads.
     search: Option<Search<'static>>,
-    model: *mut Compiled,
+    model: *mut Knowledge,
 }
 impl Drop for ZeroSearch {
     fn drop(&mut self) {
@@ -164,9 +172,21 @@ pub extern "C" fn zero_board(moves: *const c_char) -> *mut c_char {
 }
 #[no_mangle]
 pub extern "C" fn zero_model(text: *const c_char) -> *mut ZeroModel {
-    match Model::from_text(take(text)) {
-        Some(m) => Box::into_raw(Box::new(ZeroModel(m))),
-        None => std::ptr::null_mut(),
+    let lines = |of_moves: bool| -> String {
+        (take(text).lines())
+            .filter(|l| l.starts_with(policy::WORD) == of_moves)
+            .map(|l| format!("{l}\n"))
+            .collect()
+    };
+    match (
+        Model::from_text(&lines(false)),
+        Policy::from_text(&lines(true)),
+    ) {
+        (Some(m), Some(p)) => {
+            let p = Some(p).filter(|p| !p.terms.is_empty());
+            Box::into_raw(Box::new(ZeroModel(m, p)))
+        }
+        _ => std::ptr::null_mut(),
     }
 }
 #[no_mangle]
@@ -177,7 +197,7 @@ pub extern "C" fn zero_model_drop(model: *mut ZeroModel) {
 }
 #[no_mangle]
 pub extern "C" fn zero_terms(model: *const ZeroModel) -> *mut c_char {
-    let Some(ZeroModel(m)) = (unsafe { model.as_ref() }) else {
+    let Some(ZeroModel(m, _)) = (unsafe { model.as_ref() }) else {
         return error("no model");
     };
     give(list(m.terms.iter().enumerate().map(|(i, t)| {
@@ -199,7 +219,7 @@ pub extern "C" fn zero_explain(
     gone: *const c_char,
     moves: *const c_char,
 ) -> *mut c_char {
-    let Some(ZeroModel(m)) = (unsafe { model.as_ref() }) else {
+    let Some(ZeroModel(m, _)) = (unsafe { model.as_ref() }) else {
         return error("no model");
     };
     let Some(s) = position(take(moves)) else {
@@ -246,7 +266,7 @@ pub extern "C" fn zero_knotrail(
     gone: *const c_char,
     moves: *const c_char,
 ) -> *mut c_char {
-    let Some(ZeroModel(m)) = (unsafe { model.as_ref() }) else {
+    let Some(ZeroModel(m, _)) = (unsafe { model.as_ref() }) else {
         return error("no model");
     };
     let Some(s) = position(take(moves)) else {
@@ -309,11 +329,14 @@ pub extern "C" fn zero_search(
         return std::ptr::null_mut();
     }
     let raw = match unsafe { model.as_ref() } {
-        Some(ZeroModel(m)) => Box::into_raw(Box::new(without(m, take(gone)).compile(&GAME))),
+        Some(ZeroModel(m, p)) => Box::into_raw(Box::new(Knowledge {
+            model: without(m, take(gone)).compile(&GAME),
+            policy: p.as_ref().map(|p| p.compile(&GAME)),
+        })),
         None => std::ptr::null_mut(),
     };
     let leaf = match unsafe { raw.as_ref() } {
-        Some(m) => Leaf::Lookahead(m),
+        Some(k) => Kind::Ordered.leaf(Some(&k.model), k.policy.as_ref()),
         None => Leaf::Rollout,
     };
     let search = Search::new(GAME, s, leaf, Config::new(u32::MAX), Rng::new(seed));
@@ -365,7 +388,7 @@ pub extern "C" fn zero_search_step(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use knotrail_zero::arena::{Kind, Player};
+    use knotrail_zero::arena::Player;
     use std::sync::Arc;
 
     fn read(p: *mut c_char) -> String {
@@ -398,6 +421,26 @@ mod tests {
                 shown.contains(&format!("\"best\":{measured},")),
                 "{moves}: {measured} {shown}"
             );
+        }
+        zero_model_drop(model);
+    }
+    #[test]
+    fn a_player_with_a_policy_chooses_what_the_measured_one_chooses() {
+        let text = include_str!("../../Players/seed-1-guided.model");
+        let cut = text.find(policy::WORD).unwrap();
+        let model = zero_model(c(text).as_ptr());
+        let value = Arc::new(Model::from_text(&text[..cut]).unwrap().compile(&GAME));
+        let order = Arc::new(Policy::from_text(&text[cut..]).unwrap().compile(&GAME));
+        for moves in ["", "3342", "33445", "0123456"] {
+            let search = zero_search(model, c("").as_ptr(), c(moves).as_ptr(), 1);
+            let shown = read(zero_search_step(search, 300, 0));
+            zero_search_drop(search);
+            let measured = Player::guided(300, Kind::Ordered, &value, &order).choose(
+                &GAME,
+                &position(moves).unwrap(),
+                &mut Rng::new(9),
+            );
+            assert!(shown.contains(&format!("\"best\":{measured},")), "{moves}");
         }
         zero_model_drop(model);
     }

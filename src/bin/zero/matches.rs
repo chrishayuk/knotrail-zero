@@ -1,7 +1,6 @@
 //! Matches of a learned player against fixed ones and against its own past.
 use crate::args::*;
 use knotrail_zero::arena::{play_match, Kind, Player};
-use knotrail_zero::game::TTT;
 use std::sync::Arc;
 
 /// ZERO-004: every kind of player against the same two references, with the
@@ -11,7 +10,7 @@ pub fn arena(args: &[String]) {
     let threads = arg(args, "threads", 8);
     let pairs = arg(args, "pairs", 50);
     let seed: u64 = arg(args, "seed", 1);
-    let opening = if game == TTT { 2 } else { 4 };
+    let opening = opening_of(&game);
     let model = Arc::new(load(&arg(args, "model", String::new())).compile(&game));
     println!(
         "model: {} terms, {} placement tests per evaluation",
@@ -108,7 +107,7 @@ pub fn ladder(args: &[String]) {
     let pairs = arg(args, "pairs", 50);
     let sims = arg(args, "sims", 300);
     let dir: String = arg(args, "dir", String::new());
-    let opening = if game == TTT { 2 } else { 4 };
+    let opening = opening_of(&game);
     let frozen = Arc::new(load(&format!("{dir}/gen-1.model")).compile(&game));
     println!("| generation | terms | against generation 1, frozen | against playouts, {sims} simulations each | against playouts with 10 times the simulations |");
     println!("|---:|---:|---:|---:|---:|");

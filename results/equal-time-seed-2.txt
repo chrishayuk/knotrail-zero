@@ -1,0 +1,14 @@
+| player | exploration | opponent | exploration | points | ms per move | opponent's ms per move |
+|---|---:|---|---:|---:|---:|---:|
+| learned 100 | 0.7 | playouts 605 | 0.7 | 0.559 ±0.038 (+317 =37 -246) | 0.345 | 0.343 |
+| learned, ordered by the policy 100 | 2 | playouts 658 | 0.7 | 0.572 ±0.038 (+326 =34 -240) | 0.378 | 0.368 |
+| learned value and policy 100 | 1 | playouts 481 | 0.7 | 0.512 ±0.039 (+296 =23 -281) | 0.279 | 0.274 |
+| learned 300 | 0.5 | playouts 1561 | 0.7 | 0.513 ±0.039 (+287 =42 -271) | 0.933 | 0.917 |
+| learned, ordered by the policy 300 | 1.4 | playouts 1725 | 0.7 | 0.564 ±0.038 (+319 =39 -242) | 1.053 | 1.036 |
+| learned value and policy 300 | 1 | playouts 1305 | 0.7 | 0.478 ±0.039 (+268 =38 -294) | 0.804 | 0.798 |
+| learned 1000 | 2 | playouts 4693 | 1 | 0.459 ±0.039 (+257 =37 -306) | 2.985 | 3.026 |
+| learned, ordered by the policy 1000 | 0.7 | playouts 4933 | 1 | 0.516 ±0.039 (+295 =29 -276) | 3.430 | 3.417 |
+| learned value and policy 1000 | 1.4 | playouts 3937 | 1 | 0.479 ±0.039 (+279 =17 -304) | 2.869 | 2.829 |
+| learned 3000 | 0.5 | playouts 11122 | 0.7 | 0.526 ±0.038 (+294 =43 -263) | 10.093 | 10.091 |
+| learned, ordered by the policy 3000 | 0.7 | playouts 12081 | 0.7 | 0.582 ±0.038 (+333 =32 -235) | 10.339 | 10.282 |
+| learned value and policy 3000 | 0.5 | playouts 9833 | 0.7 | 0.483 ±0.039 (+279 =22 -299) | 7.971 | 7.729 |

@@ -9,6 +9,8 @@ pub mod mcts;
 pub mod model;
 pub mod par;
 pub mod plan;
+pub mod policy;
 pub mod rng;
 pub mod selfplay;
 pub mod solve;
+pub mod teach;

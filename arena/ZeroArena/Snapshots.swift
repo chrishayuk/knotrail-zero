@@ -31,7 +31,7 @@ enum Snapshots {
   }
   /// A match without waiting for pictures.
   static func match(plies: Int) -> Recording {
-    var match = Recording(players: [Contender(mind: Catalogue.latest), Contender(mind: .playouts)], seed: 1)
+    var match = Recording(players: [Contender(mind: Catalogue.strongest), Contender(mind: .playouts)], seed: 1)
     while match.moves.count < plies, let board = try? Engine.board(match.moves), !board.over {
       let player = match.players[board.turn - 1]
       guard let model = try? Catalogue.model(of: player.mind) ?? nil as LearnedModel?,

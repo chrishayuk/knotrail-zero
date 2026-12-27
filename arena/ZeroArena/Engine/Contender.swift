@@ -7,6 +7,16 @@ struct Contender: Codable, Equatable, Hashable {
     /// Monte Carlo search that judges by random games. It has learned nothing.
     case playouts
     case zero(seed: Int, generation: Int)
+    /// The last generation with a learned move policy, which orders the moves.
+    case guided(seed: Int)
+
+    /// The training run of a player that learned.
+    var seed: Int? {
+      switch self {
+      case .human, .playouts: nil
+      case .zero(let seed, _), .guided(let seed): seed
+      }
+    }
   }
   var mind: Mind
   var simulations = Tuning.usualBudget
@@ -14,12 +24,12 @@ struct Contender: Codable, Equatable, Hashable {
   var without: Set<Int> = []
 
   var isHuman: Bool { mind == .human }
-  var isZero: Bool { if case .zero = mind { true } else { false } }
+  var isZero: Bool { mind.seed != nil }
   var name: String {
     switch mind {
     case .human: "You"
     case .playouts: "Conventional search"
-    case .zero: "Knotrail Zero"
+    case .zero, .guided: "Knotrail Zero"
     }
   }
   var architecture: String {
@@ -28,6 +38,8 @@ struct Contender: Codable, Equatable, Hashable {
     case .playouts: "Tree search with random games, nothing learned"
     case .zero(let seed, let generation):
       "Learned graph, generation \(generation), training run \(seed)"
+    case .guided(let seed):
+      "Learned graph and move policy, training run \(seed)"
     }
   }
 }
@@ -35,6 +47,7 @@ struct Contender: Codable, Equatable, Hashable {
 /// The trained generations that come with the app.
 enum Catalogue {
   static let latest = Contender.Mind.zero(seed: 1, generation: Tuning.generations)
+  static let strongest = Contender.Mind.guided(seed: 1)
   private static let environment = "ZERO_ARENA_PLAYERS"
   private static let cache = Cache()
 
@@ -59,8 +72,12 @@ enum Catalogue {
   static func file(_ name: String) -> URL? { folder?.appendingPathComponent(name) }
   /// The model of a learned player, nil for the others.
   static func model(of mind: Contender.Mind) throws -> LearnedModel? {
-    guard case .zero(let seed, let generation) = mind else { return nil }
-    let name = "seed-\(seed)-gen-\(generation)"
+    let name: String
+    switch mind {
+    case .human, .playouts: return nil
+    case .zero(let seed, let generation): name = "seed-\(seed)-gen-\(generation)"
+    case .guided(let seed): name = "seed-\(seed)-guided"
+    }
     return try cache.model(name) {
       guard let file = file(name + ".model") else {
         throw EngineError(description: "The app has no players")

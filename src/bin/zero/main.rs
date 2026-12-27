@@ -3,6 +3,7 @@ mod args;
 mod learning;
 mod matches;
 mod moments;
+mod policy;
 mod removal;
 mod solved;
 mod stored;
@@ -10,6 +11,7 @@ mod truth;
 use learning::{ceiling, learn_loop};
 use matches::{arena, ladder};
 use moments::moments;
+use policy::{equal_time, every_exploration, learn_policy, policy_arena};
 use removal::{ablate, compress, show};
 use solved::solved;
 use stored::{publish, search};
@@ -28,11 +30,15 @@ fn main() {
         Some("solved") => solved(rest),
         Some("publish") => publish(rest),
         Some("moments") => moments(rest),
+        Some("learn-policy") => learn_policy(rest),
+        Some("equal-time") => equal_time(rest),
+        Some("every-exploration") => every_exploration(rest),
+        Some("policy-arena") => policy_arena(rest),
         Some("compress") => compress(rest),
         Some("ceiling") => ceiling(rest),
         Some("search-whole") => search(rest, "whole"),
         Some("search-save") => search(rest, "save"),
         Some("search-resume") => search(rest, "resume"),
-        _ => eprintln!("zero truth | learn | show | arena | ablate | ladder | solved | publish | moments | compress | ceiling | search-whole | search-save | search-resume"),
+        _ => eprintln!("zero truth | learn | show | arena | ablate | ladder | solved | publish | moments | learn-policy | policy-arena | equal-time | every-exploration | compress | ceiling | search-whole | search-save | search-resume"),
     }
 }

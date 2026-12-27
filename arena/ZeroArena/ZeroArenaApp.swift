@@ -33,7 +33,7 @@ final class Stage {
   var page = Page.match
   /// Only the match, nothing of the app: for recording.
   var isCinema = false
-  let match = MatchModel(Contender(mind: Catalogue.latest), Contender(mind: .playouts))
+  let match = MatchModel(Contender(mind: Catalogue.strongest), Contender(mind: .playouts))
   var laboratory: Laboratory
   let moments: [Moment]
   var failure: String?
@@ -43,7 +43,7 @@ final class Stage {
     laboratory = moments.first.map { Laboratory($0) } ?? Laboratory()
   }
   func inspect() {
-    guard case .zero(let seed, _) = match.recording.players.first(where: \.isZero)?.mind else { return }
+    guard let seed = match.recording.players.lazy.compactMap(\.mind.seed).first else { return }
     laboratory = Laboratory(seed: seed, start: match.shownMoves)
     page = .laboratory
   }

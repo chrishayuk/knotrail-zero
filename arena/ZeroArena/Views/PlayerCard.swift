@@ -62,6 +62,7 @@ struct PlayerCard: View {
         Button("Conventional search") { set(.playouts) }
         ForEach(Tuning.seeds, id: \.self) { seed in
           Menu("Knotrail Zero, training run \(seed)") {
+            Button("With move policy") { set(.guided(seed: seed)) }
             ForEach(1...Tuning.generations, id: \.self) { generation in
               Button("Generation \(generation)") { set(.zero(seed: seed, generation: generation)) }
             }

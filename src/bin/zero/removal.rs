@@ -31,7 +31,7 @@ pub fn ablate(args: &[String]) {
     let pairs = arg(args, "pairs", 50);
     let sims = arg(args, "sims", 300);
     let top = arg(args, "top", 6);
-    let opening = if game == TTT { 2 } else { 4 };
+    let opening = opening_of(&game);
     let model = load(&arg(args, "model", String::new()));
     let data = held_out(&arg(args, "data", String::new()));
     let base = learn::loss(&game, &model, &data, threads);
@@ -133,7 +133,7 @@ pub fn compress(args: &[String]) {
     let pairs = arg(args, "pairs", 100);
     let sims = arg(args, "sims", 300);
     let allow: f64 = arg(args, "allow", 0.01);
-    let opening = if game == TTT { 2 } else { 4 };
+    let opening = opening_of(&game);
     let whole = load(&arg(args, "model", String::new()));
     let data = held_out(&arg(args, "data", String::new()));
     // One half chooses and fits, the other half judges.

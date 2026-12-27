@@ -4,8 +4,9 @@
 //! (which also gives a prior). Positions reached by different move orders can
 //! be shared (a graph) or kept apart (a tree).
 use crate::dump::{DumpEdge, DumpNode, SearchDump};
-use crate::game::{Game, State};
-use crate::model::Compiled;
+use crate::game::{Game, Moves, State};
+use crate::model::{Compiled, Side};
+use crate::policy::{softmax, CompiledPolicy};
 use crate::rng::Rng;
 use std::collections::HashMap;
 use std::hash::{BuildHasherDefault, Hasher};
@@ -44,6 +45,11 @@ pub enum Leaf<'a> {
     /// The same, and the value of the leaf is half that and half a random
     /// playout, so that an error of the learned value can be found out.
     Mixed(&'a Compiled),
+    /// The learned value of the leaf, and the learned policy orders its
+    /// moves: one evaluation, and nothing is played ahead.
+    Policy(&'a Compiled, &'a CompiledPolicy),
+    /// The learned value after each move, and the learned policy orders them.
+    Ordered(&'a Compiled, &'a CompiledPolicy),
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -55,6 +61,9 @@ pub struct Config {
     pub share: bool,
     /// Temperature of the prior from looking ahead.
     pub tau: f64,
+    /// With a policy and no look ahead: how much worse than its position a
+    /// move is taken to be before it was tried.
+    pub doubt: f64,
     /// Prove values where the search has seen enough: a position is won if
     /// one move leads to a lost one, and has the best value of its moves once
     /// all of them are proved. A proved position is not searched again.
@@ -67,6 +76,7 @@ impl Config {
             c: 1.4,
             share: true,
             tau: 0.5,
+            doubt: 0.2,
             prove: false,
         }
     }
@@ -89,6 +99,8 @@ struct Node {
     /// 1, 0 or -1 once proved, UNKNOWN before.
     proved: i8,
     edges: Vec<Edge>,
+    /// Where the matches of this position begin in `Search::matches`.
+    matches: u32,
 }
 const UNKNOWN: i8 = 2;
 
@@ -104,8 +116,10 @@ pub struct Search<'a> {
     pub evals: u64,
     pub playout_moves: u64,
     trail: Vec<(u32, u32)>,
-    turned: Vec<u32>,
-    scratch: Vec<u32>,
+    /// For positions that were looked ahead from: the matches of every term
+    /// as the player to move sees it, then with the sides exchanged.
+    matches: Vec<u8>,
+    scratch: Vec<u8>,
 }
 
 impl<'a> Search<'a> {
@@ -121,7 +135,7 @@ impl<'a> Search<'a> {
             evals: 0,
             playout_moves: 0,
             trail: vec![],
-            turned: vec![],
+            matches: vec![],
             scratch: vec![],
         };
         let path = if cfg.share { 0 } else { 1 };
@@ -142,6 +156,7 @@ impl<'a> Search<'a> {
             terminal,
             proved: terminal.map(|v| v as i8).unwrap_or(UNKNOWN),
             edges: vec![],
+            matches: NONE,
         });
         self.index.insert(key, i);
         i
@@ -163,6 +178,35 @@ impl<'a> Search<'a> {
             self.playout_moves += 1;
             sign = -sign;
         }
+    }
+    /// Find the matches of a position, from those of the position before it
+    /// where they are known. Returns where they are with the sides exchanged.
+    fn match_terms(&mut self, at: u32, model: &Compiled) -> std::ops::Range<usize> {
+        let n = model.terms();
+        let state = self.nodes[at as usize].state;
+        let start = self.matches.len();
+        self.scratch.resize(n, 0);
+        self.matches.resize(start + 2 * n, 0);
+        self.nodes[at as usize].matches = start as u32;
+        let (old, new) = self.matches.split_at_mut(start);
+        let (own, turned) = new.split_at_mut(n);
+        let parent = self.trail.last().map(|t| &self.nodes[t.0 as usize]);
+        match parent.filter(|p| p.matches != NONE) {
+            Some(p) => {
+                // What was mine is theirs after the move.
+                let landing = state.theirs & !p.state.mine;
+                let from = p.matches as usize;
+                own.copy_from_slice(&old[from + n..from + 2 * n]);
+                turned.copy_from_slice(&old[from..from + n]);
+                model.fill(own, &state, landing, Side::Theirs);
+                model.fill(turned, &state.turned(), landing, Side::Mine);
+            }
+            None => {
+                model.counts(&state, own);
+                model.counts(&state.turned(), turned);
+            }
+        }
+        start + n..start + 2 * n
     }
     /// Give a leaf its moves, and return its value for the player to move.
     fn expand(&mut self, at: u32) -> f64 {
@@ -186,17 +230,17 @@ impl<'a> Search<'a> {
                 self.evals += 1;
                 model.value(&state)
             }
-            Leaf::Lookahead(model) | Leaf::Mixed(model) => {
+            Leaf::Policy(model, _) => {
+                self.evals += 1;
+                let value = model.value(&state);
+                for e in &mut edges {
+                    e.q0 = value - self.cfg.doubt;
+                }
+                value
+            }
+            Leaf::Lookahead(model) | Leaf::Mixed(model) | Leaf::Ordered(model, _) => {
                 let mut best = f64::NEG_INFINITY;
-                self.turned.resize(model.terms(), 0);
-                self.scratch.resize(model.terms(), 0);
-                model.counts(
-                    &State {
-                        mine: state.theirs,
-                        theirs: state.mine,
-                    },
-                    &mut self.turned,
-                );
+                let turned = self.match_terms(at, model);
                 for e in &mut edges {
                     let child = self.game.play(&state, e.mv);
                     let v = match self.game.outcome(&child) {
@@ -205,7 +249,7 @@ impl<'a> Search<'a> {
                             self.evals += 1;
                             model
                                 .raw_after(
-                                    &self.turned,
+                                    &self.matches[turned.clone()],
                                     &state,
                                     child.theirs & !state.mine,
                                     &mut self.scratch,
@@ -216,14 +260,6 @@ impl<'a> Search<'a> {
                     e.q0 = -v;
                     best = best.max(e.q0);
                 }
-                let mut total = 0.0;
-                for e in &mut edges {
-                    e.prior = ((e.q0 - best) / self.cfg.tau).exp();
-                    total += e.prior;
-                }
-                for e in &mut edges {
-                    e.prior /= total;
-                }
                 match self.leaf {
                     Leaf::Mixed(_) => 0.5 * best + 0.5 * self.playout(state),
                     _ => best,
@@ -233,10 +269,40 @@ impl<'a> Search<'a> {
         self.nodes[at as usize].edges = edges;
         value
     }
+    /// Give the moves of a position their chances. That waits until the
+    /// position is visited again, because most never are.
+    fn order(&mut self, at: u32) {
+        let Node { state, edges, .. } = &mut self.nodes[at as usize];
+        match self.leaf {
+            Leaf::Policy(_, policy) | Leaf::Ordered(_, policy) => {
+                for e in edges.iter_mut() {
+                    e.prior = policy.raw(state, self.game.landing(state, e.mv));
+                }
+            }
+            _ => {
+                for e in edges.iter_mut() {
+                    e.prior = e.q0 / self.cfg.tau;
+                }
+            }
+        }
+        let mut chance = [0.0; Moves::MOST];
+        let chance = &mut chance[..edges.len()];
+        for (c, e) in chance.iter_mut().zip(edges.iter()) {
+            *c = e.prior;
+        }
+        softmax(chance);
+        for (c, e) in chance.iter().zip(edges) {
+            e.prior = *c;
+        }
+    }
     fn select(&mut self, at: u32) -> u32 {
+        let guided = !matches!(self.leaf, Leaf::Rollout | Leaf::Value(_));
+        if guided && self.nodes[at as usize].edges[0].prior == 0.0 {
+            self.order(at);
+        }
         let node = &self.nodes[at as usize];
         let total = node.n.max(1) as f64;
-        if let Leaf::Lookahead(_) | Leaf::Mixed(_) = self.leaf {
+        if guided {
             let root = total.sqrt();
             let (mut best, mut pick) = (f64::NEG_INFINITY, 0);
             for (i, e) in node.edges.iter().enumerate() {
@@ -474,7 +540,7 @@ impl<'a> Search<'a> {
             evals: 0,
             playout_moves: 0,
             trail: vec![],
-            turned: vec![],
+            matches: vec![],
             scratch: vec![],
         };
         for n in &dump.nodes {

@@ -18,6 +18,7 @@ final class ArenaTests: XCTestCase {
         try XCTUnwrap(Catalogue.model(of: .zero(seed: seed, generation: $0))).terms.count
       }
       XCTAssertGreaterThan(try XCTUnwrap(sizes.last), sizes[0])
+      XCTAssertEqual(try Catalogue.model(of: .guided(seed: seed))?.terms.count, sizes.last)
     }
   }
   func testPicturesAddUpToTheBudget() {
