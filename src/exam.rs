@@ -5,6 +5,7 @@ use crate::game::{Game, State};
 use crate::par;
 use crate::rng::Rng;
 use crate::solve::Solver;
+use std::ops::Range;
 
 /// How the positions come about: games of a weak searcher that often moves at
 /// random, stopped after a random number of moves.
@@ -43,9 +44,11 @@ impl Question {
     }
 }
 
-fn question(game: &Game, limit: u64, i: u64) -> Option<Question> {
-    let mut rng = Rng::of(GAME_SEED, GAME_STREAM, i);
-    let stop = FIRST_PLY + rng.below(PLIES);
+/// A position from game `i` of a weak searcher, stopped after some number of
+/// moves in `plies`. None if the game was over by then.
+pub fn weak_position(game: &Game, plies: Range<usize>, seed: u64, i: u64) -> Option<State> {
+    let mut rng = Rng::of(seed, GAME_STREAM, i);
+    let stop = plies.start + rng.below(plies.len());
     let mut s = game.start();
     let weak = Player::rollout(WEAK_SIMS);
     for _ in 0..stop {
@@ -60,9 +63,11 @@ fn question(game: &Game, limit: u64, i: u64) -> Option<Question> {
         let mv = who.choose(game, &s, &mut rng);
         s = game.play(&s, mv);
     }
-    if game.outcome(&s).is_some() {
-        return None;
-    }
+    game.outcome(&s).is_none().then_some(s)
+}
+
+fn question(game: &Game, limit: u64, i: u64) -> Option<Question> {
+    let s = weak_position(game, FIRST_PLY..FIRST_PLY + PLIES, GAME_SEED, i)?;
     let mut solver = Solver::new(*game, limit);
     let value = solver.solve(&s)?;
     let mut keeps = vec![];

@@ -29,6 +29,7 @@ A research project begun on 27 December 2026. It plays games against itself, sea
 | `src/arena.rs` | Matches with processor time per move | No |
 | `src/solve.rs` | Ground truth: full solution of tic-tac-toe, late Connect Four positions | A measuring instrument, never shown to the learner |
 | `src/exam.rs` | Solved late positions as a test without an opponent | A measuring instrument, never shown to the learner |
+| `src/tactics.rs` | A ladder of tactics, from the win at once to the win forced to the end | A measuring instrument, never shown to the learner |
 | `src/plan.rs` | A prepared plan: the Knotrail graph read once, then run fast | No |
 | `src/knot/` | The evaluation and a search as Knotrail graphs. `names.rs` holds every label and number of the format | No |
 | `src/bin/zero/` | The experiments, one file each | |

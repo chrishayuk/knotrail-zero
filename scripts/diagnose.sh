@@ -30,6 +30,8 @@ measure() {
 measure rejudged rejudge --pairs 2000
 measure frozen-policy frozen-policy --pairs 1000
 measure replay replay --policy --game connect-four --seed "$seed" --games 2000 --sims 300
+measure tactics tactics --each 300 --limit 1000000
+measure curves curves --policy --game connect-four --seed "$seed" --games 2000 --sims 300
 measure joint joint --pairs 2000
 measure matrix round-robin --pairs 1000
 measure matrix-equal-time round-robin --pairs 1000 --equal-time

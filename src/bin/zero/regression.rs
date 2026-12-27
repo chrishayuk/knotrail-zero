@@ -16,8 +16,8 @@ use std::sync::Arc;
 
 /// Openings of these matches. The gate drew others.
 pub const REJUDGE_SEED: u64 = 14_000_000;
-const FIXED_SEED: u64 = 15_000_000;
-const PARTS: [&str; 2] = ["evaluation", "policy"];
+pub const FIXED_SEED: u64 = 15_000_000;
+pub const PARTS: [&str; 2] = ["evaluation", "policy"];
 
 /// The repository of --file, at the line of history --line.
 pub fn book_of(args: &[String]) -> Evaluator {
@@ -27,7 +27,7 @@ pub fn book_of(args: &[String]) -> Evaluator {
 }
 /// What the loop went on with, each time that changed, with the generation
 /// and the part that changed it.
-fn holders(book: &Evaluator) -> Vec<(u32, u32, Mind)> {
+pub fn holders(book: &Evaluator) -> Vec<(u32, u32, Mind)> {
     let trials = book.trials().expect("trials");
     (trials.into_iter().filter(|t| t.verdict.is_accepted()))
         .map(|t| (t.generation, t.part, t.candidate))
