@@ -586,6 +586,40 @@ fn compress(args: &[String]) {
     }
 }
 
+/// A diagnostic, not part of the loop: give the learner the exact value of
+/// every position of a solved game and see how far the form of the model
+/// goes. It tells a limit of the form from a limit of self-play.
+fn ceiling(args: &[String]) {
+    let game = TTT;
+    let threads = arg(args, "threads", 8);
+    let rounds: u32 = arg(args, "revisions", 16);
+    let all = solve_all(&game);
+    let mut open: Vec<State> = all.keys().copied().filter(|s| game.outcome(s).is_none()).collect();
+    open.sort();
+    let mut rng = Rng::new(arg(args, "seed", 1));
+    for i in (1..open.len()).rev() {
+        open.swap(i, rng.below(i + 1));
+    }
+    let data: Vec<(State, f64)> = open.iter().map(|s| (*s, 0.9 * all[s] as f64)).collect();
+    let cut = data.len() / 10;
+    let (hold, train) = data.split_at(cut);
+    let mut cfg = Cfg::new(threads);
+    cfg.span = 3;
+    cfg.terms = arg(args, "terms", 400);
+    cfg.gain = arg(args, "gain", 0.0005);
+    cfg.better = 0.0;
+    println!("exact values of {} positions to learn from, {} held out", train.len(), hold.len());
+    println!("| revision | terms | error on the positions learned from | error on held-out positions | no search, moves that keep the value | value in the right class | with 50 simulations |");
+    println!("|---:|---:|---:|---:|---:|---:|---:|");
+    let mut model = Model::default();
+    for g in 1..=rounds {
+        let (next, _) = learn::revise(&game, &model, train, hold, &cfg, g, g as u64);
+        model = next;
+        let (no_search, class, with, _) = against_truth(&game, &all, &model, 50, threads);
+        println!("| {g} | {} | {:.4} | {:.4} | {no_search:.4} | {class:.4} | {with:.4} |", model.terms.len(), learn::loss(&game, &model, train, threads), learn::loss(&game, &model, hold, threads));
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let rest = &args[1.min(args.len())..];
@@ -599,6 +633,7 @@ fn main() {
         Some("solved") => solved(rest),
         Some("publish") => publish(rest),
         Some("compress") => compress(rest),
+        Some("ceiling") => ceiling(rest),
         Some("search-whole") => search(rest, "whole"),
         Some("search-save") => search(rest, "save"),
         Some("search-resume") => search(rest, "resume"),

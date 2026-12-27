@@ -20,7 +20,7 @@ The result that would have been convincing was a learned graph that matches pure
 | Is the learned computation inspectable and revisable in Knotrail? | **Yes.** Every accepted generation is a published revision, rejected ones are private trials, a term can be removed and restored, and Knotrail's own execution of the graph equals the fast evaluator bit for bit |
 | Can Knotrail run the graph inside the search? | **No.** A session takes 16 to 36 ms per Connect Four position, the compiled evaluator 2.6 to 4.8 µs |
 
-So experience made search narrower, and it did not make reasoning cheaper. The limit is the form of the learned value, which the last section discusses.
+So experience made search narrower, and it did not make reasoning cheaper. A diagnostic on tic-tac-toe (ZERO-005) says that the first limit there is what self-play teaches, not the form of the learned graph.
 
 ## What was built
 
@@ -213,6 +213,23 @@ In seed 2 the first candidate was rejected, so its generation 1 is the empty mod
 
 One attempt at substitution: remove the terms that are missed least for the tests they cost, fit again, and qualify against the whole model. **It found nothing.** With the held-out error allowed to rise by 2%, 59 of the 60 terms of seed 1 stayed, and that model scored 0.427 ±0.066 against the whole one. This simple pruning finds no slack.
 
+## ZERO-005: is it the form or the teaching?
+
+A diagnostic outside the loop. The same learner was given the exact value of 4,068 tic-tac-toe positions (452 more were held out) in place of self-play, and revised 16 times.
+
+| Teacher | Terms | No search, moves that keep the value | Value in the right class | With 50 simulations |
+|---|---:|---:|---:|---:|
+| Self-play, 8 generations, 5 seeds | 72 to 139 | 0.892 to 0.960 | 0.583 to 0.814 | 0.986 to 0.994 |
+| Self-play, 24 generations, 3 seeds | | 0.927 to 0.931 | 0.742 to 0.754 | 0.987 to 0.990 |
+| Self-play with 400 simulations a move, 3 seeds | | 0.913 to 0.925 | 0.696 to 0.716 | |
+| Exact values | 198 | 0.987 | 0.889 | 1.000 |
+
+- **The form can hold much more than self-play put into it.** With exact values the same kind of graph plays every one of the 4,520 positions right with 50 simulations, and 98.7% with none.
+- **More search for the targets, or three times the experience, closes little of the gap.**
+- So on tic-tac-toe the first limit is the teaching. Two causes are not separated here: the targets are noisy (one game's result and a short search), and self-play visits only the positions that reasonable play reaches, while the measure counts all of them.
+- The rates with exact values are mostly on positions that were learned from, so they measure what the form can represent, not what it generalises to. The held-out error was 0.107 against 0.062.
+- **This was not done for Connect Four,** where no complete solution is at hand.
+
 ## Knotrail as the substrate
 
 | | Tic-tac-toe, seed 1 | Connect Four, seeds 1 to 3 |
@@ -257,7 +274,7 @@ A second agent read the code for defects that would make a result wrong. It foun
 | Defect | Fix | Test |
 |---|---|---|
 | Two positions got the same key in the search table, and the run stopped (seed 2 of the first runs) | The table is keyed by the position itself | No test of its own |
-| A fit of the weights left the held-out error at 1.35 where it had been 0.32, in every generation from 7 on (seed 2). The gate rejected all four candidates | A fit that ends worse than it began is thrown away and tried again with smaller steps | `a_fit_never_ends_worse_than_it_began`. I did not run it against the old code |
+| A fit of the weights left the held-out error at 1.35 where it had been 0.32, in every generation from 7 on (seed 2). The gate rejected all four candidates | A fit that ends worse than it began is thrown away and tried again with smaller steps | `a_fit_never_ends_worse_than_it_began`. It also shows that the same steps without the check end worse. It uses made-up data, not the positions of seed 2 |
 | The first learner grew templates one cell at a time from the model only, and learned nothing on Connect Four | Beam search over templates | None |
 
 ## Limits
@@ -272,21 +289,28 @@ A second agent read the code for defects that would make a result wrong. It foun
 
 **The loop is not the problem.** Self-play, search, revision, qualification and a versioned graph all work together, and the cost of a generation is minutes.
 
-**The value is the problem.** It is a weighted count of local patterns. That is enough to order moves, which is why search needs five times fewer simulations. It is not enough to judge a position, which is why the player without search loses and why more learned simulations stop helping. AlphaGo Zero's network is a deep composition, and this is one layer.
+**The learned value is the problem.** It is good enough to order moves, which is why search needs five times fewer simulations. It is not good enough to judge a position, which is why the player without search loses and why more learned simulations stop helping.
+
+There are two possible reasons, and ZERO-005 points at the first for tic-tac-toe:
+
+- **What self-play teaches.** Noisy targets, and only the positions that play reaches.
+- **The form.** A weighted count of local patterns is one layer. AlphaGo Zero's network is a deep composition. On Connect Four this may well be the limit, and it is untested.
 
 What I would try next, in this order:
 
-1. **Depth.** Let a term be computed from other terms, so that the learner can build "a threat that the opponent cannot answer" out of threats. This is where QLM's acquisition of guarded computations would be tested on a problem with an objective score.
-2. **A cheaper graph.** Carry the counts down the tree, so that a simulation costs a few hundred tests, not thousands. The factor of 7 to 9 in cost is what stands between "fewer simulations" and "less time".
-3. **A real gate.** More games, or a sequential test, and positions held out by state.
-4. **Sparse observation in Knotrail,** so that the engine and not hand-written code does the incremental work.
-5. Only then a larger game.
+1. **Better teaching, measured against the tic-tac-toe ceiling.** Let the search prove wins and losses near the end of a game and learn from proved values first. Explore more widely. The target is exact: from 93% to 98.7% without search.
+2. **Depth.** Let a term be computed from other terms, so that the learner can build "a threat that the opponent cannot answer" out of threats. This is where QLM's acquisition of guarded computations would be tested on a problem with an objective score.
+3. **A cheaper graph.** Carry the counts down the tree, so that a simulation costs a few hundred tests, not thousands. The factor of 7 to 9 in cost is what stands between "fewer simulations" and "less time".
+4. **A real gate.** More games, or a sequential test, and positions held out by state.
+5. **Sparse observation in Knotrail,** so that the engine and not hand-written code does the incremental work.
+6. Only then a larger game.
 
 ## Run it again
 
 ```sh
 scripts/check.sh
 cargo run --release --bin zero -- truth
+cargo run --release --bin zero -- ceiling         # ZERO-005
 for s in 1 2 3 4 5; do cargo run --release --bin zero -- learn --game tic-tac-toe --seed $s --generations 8 --out work/ttt-$s; done
 for s in 1 2 3; do
   cargo run --release --bin zero -- learn --game connect-four --seed $s --generations 10 --games 2000 --sims 300 --out work/c4-$s

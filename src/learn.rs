@@ -472,9 +472,14 @@ mod tests {
                 s = game.play(&s, moves.m[rng.below(moves.n as usize)]);
             }
         }
-        let cell = |mask| Term { template: Template::canonical(vec![Pred { dy: 0, dx: 0, mask }]), weight: 0.3, born: 0 };
-        let model = Model { bias: 0.1, terms: vec![cell(MINE), cell(THEIRS), cell(EMPTY)] };
+        let cell = |mask| Term { template: Template::canonical(vec![Pred { dy: 0, dx: 0, mask }]), weight: 0.0, born: 0 };
+        let model = Model { bias: 0.0, terms: vec![cell(MINE), cell(THEIRS), cell(EMPTY)] };
         let before = loss(&game, &model, &data, 1);
+        // The defect itself: steps this large, taken without the check, end worse.
+        let mut wild = model.clone();
+        let c = counts(&game, &wild, &data, 1);
+        descend(&mut wild, &c, &data, 12, 500.0, 9);
+        assert!(loss(&game, &wild, &data, 1) > before);
         for rate in [0.02, 5.0, 500.0] {
             let mut fitted = model.clone();
             fit(&game, &mut fitted, &data, &Cfg { rate, ..Cfg::new(1) }, 9);
