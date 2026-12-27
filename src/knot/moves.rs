@@ -35,8 +35,9 @@ fn placed(e: &Evaluator, t: &Template, x: usize, y: usize) -> Option<Vec<Placed>
     }
     Some(cells)
 }
-fn has_policy(g: &Graph<'_>) -> Result<bool, String> {
-    match g.get(POLICY) {
+/// Whether a commit has an occurrence.
+pub(super) fn has(g: &Graph<'_>, id: Id) -> Result<bool, String> {
+    match g.get(id) {
         Ok(_) => Ok(true),
         Err(Error::Missing) => Ok(false),
         Err(e) => Err(say(e)),
@@ -44,7 +45,7 @@ fn has_policy(g: &Graph<'_>) -> Result<bool, String> {
 }
 /// The terms of the stored policy, in order. Empty where there is none.
 fn terms_of(g: &Graph<'_>) -> Result<Vec<(Id, Term)>, String> {
-    if !has_policy(g)? {
+    if !has(g, POLICY)? {
         return Ok(vec![]);
     }
     let row = g.row(POLICY).map_err(say)?;
@@ -76,7 +77,7 @@ impl Evaluator {
             .collect();
         let (old, is_new, mut at) = {
             let g = self.graph(self.tip)?;
-            let is_new = !has_policy(&g)?;
+            let is_new = !has(&g, POLICY)?;
             let at: Vec<HashMap<Id, Id>> = if is_new {
                 vec![HashMap::new(); cells.len()]
             } else {

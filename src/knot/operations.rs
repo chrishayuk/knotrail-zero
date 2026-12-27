@@ -73,7 +73,7 @@ impl Operations for Ops {
                 }
                 Ok(sum)
             }
-            label::BOARD | label::POLICY => Ok(0.0),
+            label::BOARD | label::POLICY | label::LEARNING => Ok(0.0),
             other => Err(format!("unknown operation {other}")),
         }
     }

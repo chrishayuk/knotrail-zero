@@ -488,6 +488,20 @@ At equal processor time against conventional search, with the settings and match
 - **The gate is too coarse for the policy.** 100 games have a margin of 0.09, and most revisions gain less. Several that predicted held-out games better were rejected at 0.47 to 0.495, and others were accepted at 0.50.
 - **Knotrail holds both.** A policy is part of the graph: a term holds its weight, and every place where it can fit is an occurrence that tests its cells. An accepted revision of either is a published commit, a rejected one a private trial. In a small run Knotrail's session gave the compiled policy's score in all 5,857 moves compared, bit for bit. Commits of an evaluation alone kept their identities.
 
+## ZERO-015: Knotrail as the only place of the loop's state
+
+Before this, the loop kept its state in memory and wrote text files. A copy was published to Knotrail afterwards, and a stopped loop could not go on. Now the state is a Knotrail repository and nothing else (`src/cycle.rs`, `src/knot/learning.rs`).
+
+- **A step is one commit on main.** It holds what was learned and how far the loop has come, together. A rejected candidate is the tip of a branch of its own, and main then notes the step.
+- **The games are not stored.** They follow from the player and the setup, so they are played again after a stop. That costs up to three generations of self-play.
+- **Same results as before.** With and without a policy, three generations of 300 games gave the old loop's text files byte for byte.
+- **It goes on after a kill.** The same run was killed 26 times with `kill -9` at random moments, with another number of threads, and ended at the same commit as the run without a stop. A test does the same at every step by opening the file again. Loss of power was not tried.
+- **Another setup is refused,** so two experiments cannot mix in one file.
+- **Knotrail's own run agreed** with the compiled player on all 99 positions and 663 scores of moves compared, bit for bit.
+- **What this does not show.** The search still computes with the compiled evaluator. There, Knotrail is a store and not the runtime.
+
+Friction found in the engine's interface: a program cannot ask whether an occurrence exists, short of a failed `get`. And publishing to a new branch takes two calls, `branch` and `publish`, so a stop in between leaves a branch at the old commit. The loop repairs that when it does the step again.
+
 ## ZERO-010: one learned term decides
 
 `zero moments` looks for positions where the whole player keeps the exact value, and the same player without one learned term gives it away. All positions are from its own games, with 14 stones or more, and the exact solver judges every move. 300 simulations a move, 400 games for each training run.
@@ -579,7 +593,7 @@ cargo run --release --bin zero -- ceiling --visited   # exact values of visited 
 for s in 1 2 3 4 5; do cargo run --release --bin zero -- learn --game tic-tac-toe --seed $s --generations 8 --out work/ttt-$s; done
 for s in 1 2 3; do
   cargo run --release --bin zero -- learn --game connect-four --seed $s --generations 10 --games 2000 --sims 300 --out work/c4-$s
-  scripts/evaluate.sh work/c4-$s c4-seed-$s
+  scripts/evaluate.sh work/c4-$s c4-seed-$s 6 --seed $s --games 2000 --sims 300
 done
 ```
 

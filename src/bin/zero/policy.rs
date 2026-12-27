@@ -1,39 +1,16 @@
 //! ZERO-009: a move policy learned from the search, and what it is worth.
 use crate::args::*;
 use knotrail_zero::arena::{play_match, Kind, Player, Score};
+use knotrail_zero::cycle::lessons;
 use knotrail_zero::game::Game;
 use knotrail_zero::mcts::Config;
 use knotrail_zero::policy::Policy;
-use knotrail_zero::selfplay::{self_play, Play, Sample};
-use knotrail_zero::teach::{judge, revise, Cfg, Lesson};
+use knotrail_zero::selfplay::{self_play, Play};
+use knotrail_zero::teach::{judge, revise, Cfg};
 use std::sync::Arc;
 
-/// One game in so many is held out.
-const HELD_OUT: u32 = 10;
 /// Separates the games for lessons from those of the learning loop.
 const LESSON_SEED: u64 = 900_000;
-
-/// The searched positions as lessons, of held-out games or of the others.
-pub fn lessons(game: &Game, samples: &[Sample], hold: bool) -> Vec<Lesson> {
-    let mut out: Vec<Lesson> = samples
-        .iter()
-        .filter(|s| s.game.is_multiple_of(HELD_OUT) == hold)
-        .filter_map(|s| {
-            let total: u32 = s.visits.iter().sum();
-            let visits = &s.visits[..game.moves(&s.s).n as usize];
-            (total > 0).then(|| Lesson {
-                s: s.s,
-                share: visits.iter().map(|&n| n as f64 / total as f64).collect(),
-            })
-        })
-        .collect();
-    // Lessons are drawn from all over, not game after game.
-    let mut rng = knotrail_zero::rng::Rng::new(LESSON_SEED);
-    for i in (1..out.len()).rev() {
-        out.swap(i, rng.below(i + 1));
-    }
-    out
-}
 
 /// Teach a policy with the searches of a finished evaluation.
 pub fn learn_policy(args: &[String]) {

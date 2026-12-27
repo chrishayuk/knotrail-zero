@@ -8,13 +8,13 @@ mod removal;
 mod solved;
 mod stored;
 mod truth;
-use learning::{ceiling, learn_loop};
+use learning::{ceiling, export, learn_loop};
 use matches::{arena, ladder};
 use moments::moments;
 use policy::{equal_time, every_exploration, learn_policy, policy_arena, versus};
 use removal::{ablate, compress, show};
 use solved::solved;
-use stored::{publish, search};
+use stored::{examine, search};
 use truth::truth;
 
 fn main() {
@@ -28,7 +28,8 @@ fn main() {
         Some("ablate") => ablate(rest),
         Some("ladder") => ladder(rest),
         Some("solved") => solved(rest),
-        Some("publish") => publish(rest),
+        Some("export") => export(rest),
+        Some("examine") => examine(rest),
         Some("moments") => moments(rest),
         Some("learn-policy") => learn_policy(rest),
         Some("equal-time") => equal_time(rest),
@@ -40,6 +41,6 @@ fn main() {
         Some("search-whole") => search(rest, "whole"),
         Some("search-save") => search(rest, "save"),
         Some("search-resume") => search(rest, "resume"),
-        _ => eprintln!("zero truth | learn | show | arena | ablate | ladder | solved | publish | moments | learn-policy | policy-arena | equal-time | every-exploration | versus | compress | ceiling | search-whole | search-save | search-resume"),
+        _ => eprintln!("zero truth | learn | show | arena | ablate | ladder | solved | export | examine | moments | learn-policy | policy-arena | equal-time | every-exploration | versus | compress | ceiling | search-whole | search-save | search-resume"),
     }
 }

@@ -24,7 +24,7 @@ pub struct Evaluator {
     pub repository: Repository,
     /// The commit that the branch main points at.
     pub tip: Pin,
-    next: Id,
+    pub(super) next: Id,
     /// Bytes of the segments published by this process.
     pub bytes: usize,
 }
@@ -121,12 +121,9 @@ impl Evaluator {
     pub fn graph(&self, commit: Pin) -> Result<Graph<'_>, String> {
         Graph::open(&self.store, commit).map_err(say)
     }
-    fn publish(&mut self, next: Commit, why: &str) -> Result<Pin, String> {
+    pub(super) fn publish(&mut self, next: Commit, why: &str) -> Result<Pin, String> {
         self.bytes += next.segment().bytes().len();
-        let note = Note {
-            kind: NOTE.into(),
-            data: format!("{} {why}", hex(&next.pin())).into_bytes(),
-        };
+        let note = note(&next, why);
         self.repository
             .publish(BRANCH, &next, &[note])
             .map_err(say)?;
@@ -155,7 +152,7 @@ impl Evaluator {
     /// with the same template keeps its occurrences, so that a session keeps
     /// its results: a changed weight is one changed declaration.
     /// Without a policy to put in, the stored one stays as it is.
-    fn edits(
+    pub(super) fn edits(
         &mut self,
         model: &Model,
         policy: Option<&Policy>,
@@ -335,6 +332,13 @@ impl Evaluator {
             }
         }
         out
+    }
+}
+/// The note that says why a commit was published.
+pub(super) fn note(next: &Commit, why: &str) -> Note {
+    Note {
+        kind: NOTE.into(),
+        data: format!("{} {why}", hex(&next.pin())).into_bytes(),
     }
 }
 pub fn output_body(bias: f64, next: Id, why: &str) -> Result<Body, String> {

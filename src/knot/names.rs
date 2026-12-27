@@ -2,8 +2,13 @@
 use knotrail::Id;
 
 pub const BRANCH: &str = "main";
+/// A rejected candidate is the tip of a branch of its own: this, the
+/// generation and the part.
+pub const REJECTED: &str = "rejected";
 /// The occurrence that says which game the graph is for.
 pub const BOARD: Id = 900;
+/// The occurrence that says how far a learning loop has come.
+pub const LEARNING: Id = 950;
 pub const OUTPUT: Id = 1000;
 /// The occurrence that lists the terms of the move policy. A graph without a
 /// policy does not have it, nor the occurrences of the moves.
@@ -46,6 +51,7 @@ pub mod label {
     pub const CELL: &str = "Cell";
     pub const MATCH: &str = "Match";
     pub const TERM: &str = "Term";
+    pub const LEARNING: &str = "Learning";
     pub const OUTPUT: &str = "Output";
     /// The policy: only a list of its terms.
     pub const POLICY: &str = "Policy";
@@ -71,6 +77,9 @@ pub mod property {
     pub const BIAS: &str = "bias";
     pub const BORN: &str = "born";
     pub const GAME: &str = "game";
+    pub const GENERATION: &str = "generation";
+    pub const PART: &str = "part";
+    pub const SETUP: &str = "setup";
     pub const HEIGHT: &str = "h";
     pub const WIDTH: &str = "w";
     pub const MASK: &str = "mask";

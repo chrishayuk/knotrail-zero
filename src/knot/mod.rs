@@ -16,9 +16,13 @@
 //! Placed per term and cell where it can fit, and one Move per cell whose value
 //! is the score of a move there. See `moves`.
 //!
+//! A learning loop adds one Learning, which says how far it has come. Every
+//! step of the loop is one commit on main. See `learning`.
+//!
 //! Only the public interface of Knotrail is used. Names of stored things are
 //! in `names`, so that nothing else knows them.
 mod evaluator;
+mod learning;
 mod moves;
 pub mod names;
 mod operations;
@@ -27,6 +31,7 @@ mod run;
 mod search;
 mod template;
 pub use evaluator::{Evaluator, Revision};
+pub use learning::Progress;
 pub use names::{BOARD, BRANCH, EDGES, NODES, NOTE, OUTPUT, SEARCH};
 pub use operations::Ops;
 pub use record::{hex, say};

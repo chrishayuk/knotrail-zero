@@ -2,7 +2,6 @@
 use crate::args::*;
 use knotrail_zero::arena::cpu;
 use knotrail_zero::mcts::{Config, Leaf, Search};
-use knotrail_zero::mind::Mind;
 use knotrail_zero::rng::Rng;
 
 pub fn print_of(dump: &knotrail_zero::dump::SearchDump) -> u64 {
@@ -80,7 +79,7 @@ pub fn search(args: &[String], mode: &str) {
             "saved: commit {} in {:.2} s, file {} bytes",
             &knotrail_zero::knot::hex(&commit)[..12],
             at.elapsed().as_secs_f64(),
-            std::fs::metadata(path).map(|m| m.len()).unwrap_or(0)
+            std::fs::metadata(&file).map(|m| m.len()).unwrap_or(0)
         );
         let back = load_search(path, "search").expect("read back");
         println!("read back equal: {}", back == dump);
@@ -93,80 +92,34 @@ pub fn search(args: &[String], mode: &str) {
         print_of(&dump)
     );
 }
-/// The history of one learner as published revisions of a Knotrail graph.
-pub fn publish(args: &[String]) {
+/// Look into the repository of a learning loop: its history, what was
+/// rejected, and whether Knotrail's own run of the graph equals the compiled
+/// player. Removing a term is tried on a copy, so the loop's file stays as
+/// it is.
+pub fn examine(args: &[String]) {
     use knotrail_zero::knot::{hex, Evaluator, Run};
-    let game = game_of(args);
-    let dir: String = arg(args, "dir", String::new());
-    let file: String = arg(args, "file", format!("{dir}/evaluator.knotrail"));
-    let path = std::path::Path::new(&file);
-    for suffix in ["", "-wal", "-shm"] {
-        let _ = std::fs::remove_file(format!("{file}{suffix}"));
-    }
-    let log = std::fs::read_to_string(format!("{dir}/log.txt")).unwrap_or_default();
-    let mut e = Evaluator::create(path, &game).expect("a repository");
-    let mut held = Mind::default();
-    let (mut published, mut private) = (0, 0);
-    let read = |name: String| {
-        let text = std::fs::read_to_string(format!("{dir}/{name}.model")).ok()?;
-        Some(Mind::from_text(&text).expect("a mind"))
-    };
-    for g in 1.. {
-        let Some(kept) = read(format!("gen-{g}")) else {
-            break;
-        };
-        // The evaluation first, then the policy, as the loop judged them.
-        for (part, name, line) in [
-            ("", format!("candidate-{g}"), format!("generation {g}:")),
-            (
-                "policy ",
-                format!("candidate-policy-{g}"),
-                format!("policy {g}:"),
-            ),
-        ] {
-            let Some(candidate) = read(name) else {
-                continue;
-            };
-            let line = log
-                .lines()
-                .find(|l| l.trim_start().starts_with(&line))
-                .unwrap_or("");
-            let gate = line.split("against the holder").nth(1).unwrap_or("").trim();
-            if gate.ends_with("ACCEPTED") && candidate != held {
-                let terms = match part {
-                    "" => candidate.model.terms.len(),
-                    _ => candidate.policy.terms.len(),
-                };
-                let why = format!("generation {g}: {part}{terms} terms, against the holder {gate}");
-                let at = cpu();
-                let pin = e.install_mind(&candidate, &why).expect("installed");
-                published += 1;
-                println!(
-                    "generation {g}: published {} ({part}{terms} terms, {:.2} s)",
-                    &hex(&pin)[..12],
-                    cpu() - at
-                );
-                held = candidate;
-            } else {
-                let pin = e.trial_mind(&candidate).expect("a trial");
-                private += 1;
-                // The private candidate runs like any other commit.
-                let mut run = Run::new(&e, pin).expect("a session");
-                let s = game.start();
-                let same = run.raw(&e, &s).expect("a value").to_bits()
-                    == candidate.model.raw(&game, &s).to_bits();
-                println!("generation {g}: {part}candidate {} tried in private and not published (runs: {same}); {gate}", &hex(&pin)[..12]);
-            }
+    let file: String = arg(args, "file", String::new());
+    let copy = std::env::temp_dir().join(format!("knotrail-zero-examine-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&copy);
+    std::fs::create_dir_all(&copy).unwrap();
+    let path = copy.join("copy.knotrail");
+    let mut e = {
+        let whole = Evaluator::open(std::path::Path::new(&file)).expect("a repository");
+        drop(whole.repository.backup(&path).expect("a copy"));
+        for (g, part, commit) in whole.rejected().expect("branches") {
+            let mind = whole.mind(commit).expect("a mind");
+            println!(
+                "rejected in generation {g}, part {part}: {}, {} terms, policy {} terms",
+                &hex(&commit)[..12],
+                mind.model.terms.len(),
+                mind.policy.terms.len()
+            );
         }
-        assert!(held == kept, "generation {g} is not what the log says");
-    }
-    let tip = e.tip;
-    drop(e);
-    let mut e = Evaluator::open(path).expect("opened again");
+        Evaluator::open(&path).expect("the copy opened")
+    };
+    let game = e.game;
     let mind = e.mind(e.tip).expect("a mind");
-    let same = mind == held;
     let back = mind.model;
-    println!("published {published}, private {private}; after reopening the tip is the same: {}; the model read from the graph equals the learner's: {}", e.tip == tip, same);
     let (nodes, uses) = e.counts(e.tip).expect("counts");
     println!(
         "graph at the tip: {nodes} occurrences, {uses} uses; file {} bytes",
@@ -246,4 +199,5 @@ pub fn publish(args: &[String]) {
             e.model(e.tip).expect("a model") == back
         );
     }
+    let _ = std::fs::remove_dir_all(&copy);
 }
