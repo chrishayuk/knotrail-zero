@@ -1,5 +1,6 @@
 //! The experiments. Each prints plain lines and, where asked, writes files.
 mod args;
+mod history;
 mod learning;
 mod matches;
 mod moments;
@@ -9,6 +10,7 @@ mod removal;
 mod solved;
 mod stored;
 mod truth;
+use history::{fork, joint};
 use learning::{ceiling, export, learn_loop};
 use matches::{arena, ladder};
 use moments::moments;
@@ -41,6 +43,8 @@ fn main() {
         Some("rejudge") => rejudge(rest),
         Some("against-fixed") => against_fixed(rest),
         Some("round-robin") => round_robin(rest),
+        Some("joint") => joint(rest),
+        Some("fork") => fork(rest),
         Some("exam") => exam(rest),
         Some("experience") => experience(rest),
         Some("compress") => compress(rest),
@@ -48,6 +52,6 @@ fn main() {
         Some("search-whole") => search(rest, "whole"),
         Some("search-save") => search(rest, "save"),
         Some("search-resume") => search(rest, "resume"),
-        _ => eprintln!("zero truth | learn | show | arena | ablate | ladder | solved | export | examine | moments | learn-policy | policy-arena | equal-time | every-exploration | versus | rejudge | against-fixed | round-robin | exam | experience | compress | ceiling | search-whole | search-save | search-resume"),
+        _ => eprintln!("zero truth | learn | show | arena | ablate | ladder | solved | export | examine | moments | learn-policy | policy-arena | equal-time | every-exploration | versus | rejudge | against-fixed | round-robin | joint | fork | exam | experience | compress | ceiling | search-whole | search-save | search-resume"),
     }
 }

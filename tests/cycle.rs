@@ -2,6 +2,7 @@
 use knotrail_zero::cycle::Cycle;
 use knotrail_zero::game::TTT;
 use knotrail_zero::gate::Verdict;
+use knotrail_zero::knot::{Evaluator, Progress, Trial};
 use knotrail_zero::mind::Mind;
 use knotrail_zero::setup::Setup;
 use std::path::PathBuf;
@@ -104,4 +105,53 @@ fn a_loop_with_a_variant_goes_on_too() {
     let judged_open = trials.iter().filter(|t| t.verdict == Verdict::Open);
     assert!(!open.is_empty());
     assert_eq!(judged_open.count(), open.len());
+}
+/// Another history leaves main where a candidate was rejected. Main stays as
+/// it is, both share what came before, and each goes on after a stop.
+#[test]
+fn another_history_begins_with_a_rejected_candidate() {
+    let file = at("fork");
+    let mut first = Cycle::open(&file, setup(4)).unwrap();
+    for _ in 0..STEPS {
+        first.step().unwrap();
+    }
+    let (tip, trials) = (first.book.tip, first.book.trials().unwrap());
+    let refused = trials.iter().find(|t| t.verdict == Verdict::Rejected);
+    let refused = refused.unwrap().clone();
+    drop(first);
+    let mut other = setup(3);
+    other.variant.reseed = Some((refused.generation, 8));
+    let step = Progress {
+        setup: other.text(),
+        generation: refused.generation,
+        part: refused.part,
+    };
+    for (line, accept) in [("taken", true), ("kept", false)] {
+        let book = Evaluator::open(&file).unwrap();
+        let begun = book.fork(line, &step, accept).unwrap();
+        let mind = begun.mind(begun.tip).unwrap();
+        let wanted = [&refused.holder, &refused.candidate][accept as usize];
+        assert_eq!(&mind, wanted);
+        drop(begun);
+        let open = || {
+            let book = Evaluator::open_line(&file, line).unwrap();
+            Cycle::with(book, other.clone()).unwrap()
+        };
+        open().step().unwrap();
+        let mut cycle = open();
+        cycle.step().unwrap();
+        // What came before the fork is the same, and the fork itself is no
+        // candidate of the loop.
+        let all = cycle.book.trials().unwrap();
+        let before = |t: &&Trial| (t.generation, t.part) <= (step.generation, step.part);
+        assert_eq!(
+            all.iter().filter(before).count(),
+            trials.iter().filter(before).count()
+        );
+        assert!(cycle.book.history().unwrap().len() > 2);
+        // A line of that name is not begun twice.
+        let again = Evaluator::open(&file).unwrap();
+        assert!(again.fork(line, &step, accept).is_err());
+    }
+    assert_eq!(Evaluator::open(&file).unwrap().tip, tip);
 }

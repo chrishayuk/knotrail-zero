@@ -4,7 +4,7 @@ use crate::truth::*;
 use knotrail_zero::arena::{play_match, Kind, Player};
 use knotrail_zero::cycle::{targets, Cycle};
 use knotrail_zero::game::{State, TTT};
-use knotrail_zero::knot::hex;
+use knotrail_zero::knot::{hex, Evaluator, BRANCH};
 use knotrail_zero::learn::{self, Cfg};
 use knotrail_zero::mind::Mind;
 use knotrail_zero::model::Model;
@@ -20,7 +20,7 @@ use std::sync::Arc;
 const ADAPTIVE_PAIRS: usize = 2000;
 
 /// The setup that the options ask for.
-fn setup_of(args: &[String]) -> Setup {
+pub fn setup_of(args: &[String]) -> Setup {
     let game = game_of(args);
     let has = |name: &str| args.iter().any(|a| a == name);
     let mut s = Setup::usual(game, arg(args, "seed", 1), arg(args, "threads", 8));
@@ -38,6 +38,9 @@ fn setup_of(args: &[String]) -> Setup {
     }
     s.variant.window = arg(args, "window", s.variant.window);
     s.variant.past = arg(args, "past", s.variant.past);
+    if has("--reseed") {
+        s.variant.reseed = Some((arg(args, "reseed-from", 0), arg(args, "reseed", 0)));
+    }
     let v = &mut s.value;
     v.span = arg(args, "span", v.span);
     v.rounds = arg(args, "rounds", v.rounds);
@@ -65,7 +68,13 @@ pub fn cycle_of(args: &[String]) -> Cycle {
     if let Some(folder) = path.parent() {
         std::fs::create_dir_all(folder).unwrap();
     }
-    Cycle::open(path, setup).unwrap_or_else(|why| panic!("{why}"))
+    let line = line_of(args);
+    let cycle = if line == BRANCH {
+        Cycle::open(path, setup)
+    } else {
+        Evaluator::open_line(path, &line).and_then(|book| Cycle::with(book, setup))
+    };
+    cycle.unwrap_or_else(|why| panic!("{why}"))
 }
 /// How strong a mind is, for people to follow the loop. Nothing in the loop
 /// depends on it.

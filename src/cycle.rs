@@ -115,12 +115,16 @@ pub struct Cycle {
 impl Cycle {
     /// Go on with the loop in a file, or begin it there.
     pub fn open(file: &Path, setup: Setup) -> Result<Cycle, String> {
-        let text = setup.text();
-        let mut book = if file.exists() {
+        let book = if file.exists() {
             Evaluator::open(file)?
         } else {
             Evaluator::create(file, &setup.game)?
         };
+        Self::with(book, setup)
+    }
+    /// Go on with the line of history that the book is open at.
+    pub fn with(mut book: Evaluator, setup: Setup) -> Result<Cycle, String> {
+        let text = setup.text();
         let at = match book.progress(book.tip)? {
             Some(at) if setup.is_stored_as(&at.setup) => at,
             Some(at) => {
@@ -191,7 +195,7 @@ impl Cycle {
             me.side(),
             past,
             &play,
-            s.seed * PLAY_SEEDS + generation as u64,
+            s.seed_at(generation) * PLAY_SEEDS + generation as u64,
             generation * s.games as u32,
         ))
     }
@@ -287,7 +291,7 @@ impl Cycle {
         let fixture = Fixture {
             game: s.game,
             opening: s.opening,
-            seed: s.seed * seeds + generation as u64,
+            seed: s.seed_at(generation) * seeds + generation as u64,
             threads: s.threads,
         };
         gate.judge(
@@ -299,7 +303,7 @@ impl Cycle {
     fn revise_value(&self, window: &[Sample], generation: u32) -> (Option<Mind>, Vec<String>) {
         let s = &self.setup;
         let (train, hold) = (targets(window, false), targets(window, true));
-        let seed = s.seed * PLAY_SEEDS + generation as u64;
+        let seed = s.seed_at(generation) * PLAY_SEEDS + generation as u64;
         let model = &self.mind.model;
         let (model, r) = learn::revise(&s.game, model, &train, &hold, &s.value, generation, seed);
         let mut told = vec![format!(
@@ -329,7 +333,7 @@ impl Cycle {
             &lessons(&s.game, window, true),
             cfg,
             generation,
-            s.seed * PLAY_SEEDS + generation as u64,
+            s.seed_at(generation) * PLAY_SEEDS + generation as u64,
         );
         let told = format!(
             "    policy {generation}: held-out cross entropy {:.4} -> {:.4}",

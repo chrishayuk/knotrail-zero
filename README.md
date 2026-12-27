@@ -45,6 +45,8 @@ cargo run --release --bin zero -- learn --game connect-four --seed 1 --generatio
 cargo run --release --bin zero -- learn --policy --game connect-four --seed 1 --generations 10 --games 2000 --sims 300 --out work/closed-1  # ZERO-014
 cargo run --release --bin zero -- learn --policy --adaptive --game connect-four --seed 1 --out work/adaptive-1  # the adaptive gate; also --window and --past
 cargo run --release --bin zero -- rejudge --file work/closed-1/learning.knotrail --pairs 2000  # ZERO-014, every candidate again; also exam, against-fixed, round-robin, experience
+scripts/diagnose.sh 1 work/c4-stored-1/learning.knotrail  # ZERO-014, everything about where a loop stopped getting better
+scripts/counterfactual.sh 1 COPY_OF_A_REPOSITORY 2 1  # ZERO-014, the loop goes on as if a rejected candidate had been accepted
 scripts/full-loop.sh work/full-loop                   # the loop at full size against bench/full-loop, half an hour
 scripts/baseline.sh > results/perf-baseline.txt      # ZERO-PERF-006, our evaluator on recorded positions
 scripts/evaluate.sh work/c4-1 c4-seed-1 6 --seed 1 --games 2000 --sims 300  # arena, solved positions, ladder, ablation, Knotrail

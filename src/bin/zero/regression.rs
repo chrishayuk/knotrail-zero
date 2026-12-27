@@ -15,13 +15,15 @@ use std::collections::HashSet;
 use std::sync::Arc;
 
 /// Openings of these matches. The gate drew others.
-const REJUDGE_SEED: u64 = 14_000_000;
+pub const REJUDGE_SEED: u64 = 14_000_000;
 const FIXED_SEED: u64 = 15_000_000;
 const PARTS: [&str; 2] = ["evaluation", "policy"];
 
-fn book_of(args: &[String]) -> Evaluator {
+/// The repository of --file, at the line of history --line.
+pub fn book_of(args: &[String]) -> Evaluator {
     let file: String = arg(args, "file", String::new());
-    Evaluator::open(std::path::Path::new(&file)).unwrap_or_else(|why| panic!("{file}: {why}"))
+    Evaluator::open_line(std::path::Path::new(&file), &line_of(args))
+        .unwrap_or_else(|why| panic!("{file}: {why}"))
 }
 /// What the loop went on with, each time that changed, with the generation
 /// and the part that changed it.
@@ -128,31 +130,65 @@ pub fn against_fixed(args: &[String]) {
     }
 }
 
-/// Some holders against each other, so that a circle would show: the later
-/// one beats the one before, and loses to an old one.
+/// Pairs that find out how long a player takes for a move.
+const TIMING_PAIRS: usize = 60;
+
+/// Holders against each other, so that a circle would show: the later one
+/// beats the one before, and loses to an old one. All that differ, or those of
+/// --generations. With --equal-time each gets the simulations that take as
+/// long as those of the first.
 pub fn round_robin(args: &[String]) {
     let book = book_of(args);
     let game = &book.game;
     let threads = arg(args, "threads", 8);
     let pairs = arg(args, "pairs", 500);
-    let sims = arg(args, "sims", 300);
-    let wanted: String = arg(args, "generations", "1,5,10,15,20,25,30".to_string());
-    let all = holders(&book);
-    let picked: Vec<(u32, Player)> = (wanted.split(',').filter_map(|g| g.parse().ok()))
-        .map(|g: u32| {
-            let held = all.iter().rfind(|h| h.0 <= g).expect("a holder");
-            (g, held.2.player(game, sims))
-        })
-        .collect();
+    let sims: u32 = arg(args, "sims", 300);
+    let wanted: String = arg(args, "generations", String::new());
+    let mut ends: Vec<(u32, Mind)> = vec![];
+    for (g, _, mind) in holders(&book) {
+        // The last one of a generation is what the next one began with.
+        ends.retain(|e| e.0 != g);
+        ends.push((g, mind));
+    }
+    if !wanted.is_empty() {
+        let wanted: Vec<u32> = wanted.split(',').filter_map(|g| g.parse().ok()).collect();
+        ends.retain(|e| wanted.contains(&e.0));
+    }
+    let first = ends[0].1.player(game, sims);
+    let mut picked: Vec<(u32, Player)> = vec![];
+    println!("| generation | terms of the evaluation, policy | simulations | ms per move |");
+    println!("|---:|---:|---:|---:|");
+    for (g, mind) in &ends {
+        let me = mind.player(game, sims);
+        let opening = opening_of(game);
+        let timing = play_match(
+            game,
+            &me,
+            &first,
+            TIMING_PAIRS,
+            opening,
+            FIXED_SEED,
+            threads,
+        );
+        let mut budget = sims;
+        if args.iter().any(|a| a == "--equal-time") {
+            budget = (sims as f64 * timing.ms_per_move(1) / timing.ms_per_move(0)).round() as u32;
+        }
+        println!(
+            "| {g} | {}, {} | {budget} | {:.3} |",
+            mind.model.terms.len(),
+            mind.policy.terms.len(),
+            timing.ms_per_move(0)
+        );
+        picked.push((*g, mind.player(game, budget)));
+    }
+    println!();
     let heads: Vec<String> = picked.iter().map(|p| format!("against {}", p.0)).collect();
     println!("| generation | {} |", heads.join(" | "));
     println!("|---:|{}", "---:|".repeat(heads.len()));
-    for (g, me) in &picked {
-        let cells: Vec<String> = (picked.iter())
-            .map(|(h, other)| {
-                if h >= g {
-                    return String::new();
-                }
+    for (i, (g, me)) in picked.iter().enumerate() {
+        let cells: Vec<String> = (picked[..i].iter())
+            .map(|(_, other)| {
                 let s = play_match(
                     game,
                     me,
@@ -164,6 +200,7 @@ pub fn round_robin(args: &[String]) {
                 );
                 format!("{:.3} ±{:.3}", s.points(), s.margin())
             })
+            .chain(picked[i..].iter().map(|_| String::new()))
             .collect();
         println!("| {g} | {} |", cells.join(" | "));
     }

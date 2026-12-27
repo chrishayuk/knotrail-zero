@@ -1,5 +1,6 @@
 //! Command line arguments and the files they name.
 use knotrail_zero::game::{Game, TTT};
+use knotrail_zero::knot::BRANCH;
 use knotrail_zero::mind::Mind;
 use knotrail_zero::model::Model;
 use knotrail_zero::policy::Policy;
@@ -41,4 +42,8 @@ pub fn opening_of(game: &Game) -> usize {
 }
 pub fn game_of(args: &[String]) -> Game {
     Game::by_name(&arg(args, "game", "tic-tac-toe".to_string())).expect("a game")
+}
+/// The line of history to work on: main, if --line does not name another.
+pub fn line_of(args: &[String]) -> String {
+    arg(args, "line", BRANCH.to_string())
 }

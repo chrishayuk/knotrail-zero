@@ -22,7 +22,10 @@ pub struct Evaluator {
     pub file: PathBuf,
     pub store: Store<'static>,
     pub repository: Repository,
-    /// The commit that the branch main points at.
+    /// The branch that this evaluator goes on with: main, or another history
+    /// that left it at some commit.
+    pub line: String,
+    /// The commit that the line points at.
     pub tip: Pin,
     pub(super) next: Id,
     /// Bytes of the segments published by this process.
@@ -65,6 +68,7 @@ impl Evaluator {
             file: file.to_path_buf(),
             store,
             repository,
+            line: BRANCH.to_string(),
             tip: [0; 32],
             next: FIRST,
             bytes: 0,
@@ -75,12 +79,16 @@ impl Evaluator {
     }
     /// Load a repository again. The game is read from the graph.
     pub fn open(file: &Path) -> Result<Self, String> {
+        Self::open_line(file, BRANCH)
+    }
+    /// The same for a line of history of that name.
+    pub fn open_line(file: &Path, line: &str) -> Result<Self, String> {
         let repository = Repository::open(file, Durability::System).map_err(say)?;
         let store = repository.load(Verify::Now).map_err(say)?;
         let tip = repository
-            .head(BRANCH)
+            .head(line)
             .map_err(say)?
-            .ok_or("the repository has no branch main")?;
+            .ok_or(format!("the repository has no branch {line}"))?;
         let (game, mut next) = {
             let g = Graph::open(&store, tip).map_err(say)?;
             let board = g.get(BOARD).map_err(say)?.record;
@@ -113,6 +121,7 @@ impl Evaluator {
             file: file.to_path_buf(),
             store,
             repository,
+            line: line.to_string(),
             tip,
             next,
             bytes: 0,
@@ -125,7 +134,7 @@ impl Evaluator {
         self.bytes += next.segment().bytes().len();
         let note = note(&next, why);
         self.repository
-            .publish(BRANCH, &next, &[note])
+            .publish(&self.line, &next, &[note])
             .map_err(say)?;
         self.tip = next.admit(&mut self.store).map_err(say)?;
         Ok(self.tip)

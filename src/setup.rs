@@ -22,6 +22,9 @@ pub struct Variant {
     pub window: u32,
     /// Share of the games of self-play that are against an earlier holder.
     pub past: f64,
+    /// Other random numbers from a generation on: that generation and the
+    /// seed. For histories that leave the first one there.
+    pub reseed: Option<(u32, u64)>,
 }
 impl Default for Variant {
     fn default() -> Variant {
@@ -29,6 +32,7 @@ impl Default for Variant {
             adaptive: None,
             window: WINDOW,
             past: 0.0,
+            reseed: None,
         }
     }
 }
@@ -140,7 +144,17 @@ impl Setup {
         if variant.past != usual.past {
             put("variant.past", &variant.past);
         }
+        if let Some(reseed) = variant.reseed {
+            put("variant.reseed", &reseed);
+        }
         out
+    }
+    /// The seed of a generation.
+    pub fn seed_at(&self, generation: u32) -> u64 {
+        match self.variant.reseed {
+            Some((from, seed)) if generation >= from => seed,
+            _ => self.seed,
+        }
     }
     /// Whether a stored text is of this setup and of these rules. The loops of
     /// 27 December 2026 were stored as Rust's own text, without a version:
@@ -260,13 +274,14 @@ mod tests {
         let later = setup.text().replace(&version, "rules 999\n");
         assert!(!setup.is_stored_as(&later));
         // Every kind of change gives another text, and none is the first text.
-        let changes: [fn(&mut Setup); 6] = [
+        let changes: [fn(&mut Setup); 7] = [
             |s| s.wander = 0.04,
             |s| s.value.beam += 1,
             |s| s.policy = None,
             |s| s.variant.adaptive = Some(2000),
             |s| s.variant.window = 10,
             |s| s.variant.past = 0.25,
+            |s| s.variant.reseed = Some((2, 5)),
         ];
         for change in changes {
             let mut other = setup.clone();
