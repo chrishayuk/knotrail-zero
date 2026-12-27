@@ -518,6 +518,31 @@ The same loop, 30 generations in place of 10 (`results/long-loop-*`).
 - **Strength stops rising after about ten generations.** In the ladders, each generation played 400 games against conventional search with ten times the simulations. Runs 1 and 3 fall afterwards, and run 2 stays level.
 - **Likely reasons, not tested one by one.** The gate lets a candidate through at 0.50 of 100 games, so small losses add up. All three runs also ended at the limit of 160 terms.
 
+### Why it stops getting better: under investigation
+
+Every candidate of run 1 plays the holder it met again, 4,000 games in place of 100 (`zero rejudge`, ±0.014). 37 of 60 are done, up to generation 19. This is one training run, and the picture can still change.
+
+- **Up to generation 10 the gate is the weak point.** It rejected four candidates that are better: the policies of generations 2 and 3 (0.531, 0.538) and the evaluations of 8 and 10 (0.519, 0.532).
+- **After it, the candidates themselves get worse.** The evaluations of generations 14, 15, 17 and 18 have 0.458, 0.465, 0.470 and 0.454. The gate rejected them, rightly. It let two worse policies through, in generations 12 and 18 (0.485, 0.479).
+- **The held-out games do not see it.** In generation 14 the fit brought the error on held-out games from 0.286 to 0.246, in generation 18 from 0.275 to 0.219, and both candidates play clearly worse. Held-out games come from the same players as the games learned from, so they cannot tell learning the game from learning these players.
+- **It is not a lack of terms in those cases.** Both candidates have the terms of the holder, 93, and only other weights. The holder shows that better weights exist for the same terms. Whether more kinds of terms would lift the ceiling is another question.
+- **Next, to tell the causes apart:** the same evaluations under old policies (`frozen-policy`), their error on games of all times and on solved positions (`replay`), both parts of a generation together (`joint`), all players against each other (`round-robin`), and the loop continued with one verdict reversed (`scripts/counterfactual.sh`).
+
+### When Connect Four is done
+
+The owner's criteria of 27 December 2026 for moving on to another game. How each is measured is a proposal.
+
+| Criterion | Measured by | Today |
+|---|---|---|
+| Sustained learning over 50 to 100 generations | Later players beat those 25 generations older, beyond the margin of 4,000 games | No: it stops at about 10 |
+| Three independent training seeds | Every criterion holds in each run by itself | Three runs, with the same decline |
+| Ahead of tuned search at equal compute | `every-exploration`, against the best setting of the opponent | At 10 generations by a little, at 30 no |
+| As strong with 10 times fewer simulations | 0.50 or more against 10 times the playouts | Close: about 0.43 to 0.48 |
+| Keeps what it knew | Solved positions once answered and lost again, and games against all earlier players | Not measured yet |
+| Better on solved positions never seen | `exam` | Not measured over generations yet |
+| Tactics of growing depth | Solved positions won by one threat, by two at once, and by preparing two | Only the single threat was found |
+| Learned terms are shown to matter | Removal and restoring, in matches and in single positions | Shown for the first players and in 36 chosen positions |
+
 ## ZERO-015: Knotrail as the only place of the loop's state
 
 Before this, the loop kept its state in memory and wrote text files. A copy was published to Knotrail afterwards, and a stopped loop could not go on. Now the state is a Knotrail repository and nothing else (`src/cycle.rs`, `src/knot/learning.rs`).

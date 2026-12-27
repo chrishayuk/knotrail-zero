@@ -1,7 +1,7 @@
 //! Connect Four positions with a known value.
 use crate::args::*;
 use knotrail_zero::arena::{Kind, Player};
-use knotrail_zero::exam::{answers, questions};
+use knotrail_zero::exam::{answers, questions, SOLVER_NODES};
 use std::sync::Arc;
 
 /// Late positions solved exactly, and who keeps their value.
@@ -9,7 +9,7 @@ pub fn solved(args: &[String]) {
     let game = game_of(args);
     let threads = arg(args, "threads", 8);
     let want = arg(args, "positions", 300usize);
-    let limit: u64 = arg(args, "limit", 3_000_000);
+    let limit: u64 = arg(args, "limit", SOLVER_NODES);
     let model = Arc::new(load(&arg(args, "model", String::new())).compile(&game));
     let (positions, tried) = questions(&game, want, limit, threads);
     let n = positions.len() as f64;

@@ -126,11 +126,11 @@ fn another_history_begins_with_a_rejected_candidate() {
         generation: refused.generation,
         part: refused.part,
     };
-    for (line, accept) in [("taken", true), ("kept", false)] {
+    for (line, reverse) in [("reversed", true), ("kept", false)] {
         let book = Evaluator::open(&file).unwrap();
-        let begun = book.fork(line, &step, accept).unwrap();
+        let begun = book.fork(line, &step, reverse).unwrap();
         let mind = begun.mind(begun.tip).unwrap();
-        let wanted = [&refused.holder, &refused.candidate][accept as usize];
+        let wanted = [&refused.holder, &refused.candidate][reverse as usize];
         assert_eq!(&mind, wanted);
         drop(begun);
         let open = || {
@@ -151,7 +151,29 @@ fn another_history_begins_with_a_rejected_candidate() {
         assert!(cycle.book.history().unwrap().len() > 2);
         // A line of that name is not begun twice.
         let again = Evaluator::open(&file).unwrap();
-        assert!(again.fork(line, &step, accept).is_err());
+        assert!(again.fork(line, &step, reverse).is_err());
     }
     assert_eq!(Evaluator::open(&file).unwrap().tip, tip);
+}
+/// A verdict that let a candidate through is reversed too: the new line goes on
+/// with the mind that was there before.
+#[test]
+fn another_history_takes_back_an_accepted_candidate() {
+    let file = at("take-back");
+    let mut first = Cycle::open(&file, setup(4)).unwrap();
+    for _ in 0..STEPS {
+        first.step().unwrap();
+    }
+    let trials = first.book.trials().unwrap();
+    // One that replaced something, so that there is a mind to go back to.
+    let taken = trials.iter().rfind(|t| t.verdict.is_accepted()).unwrap();
+    assert!(!taken.holder.model.terms.is_empty());
+    let step = Progress {
+        setup: setup(4).text(),
+        generation: taken.generation,
+        part: taken.part,
+    };
+    let book = Evaluator::open(&file).unwrap();
+    let begun = book.fork("back", &step, true).unwrap();
+    assert_eq!(begun.mind(begun.tip).unwrap(), taken.holder);
 }

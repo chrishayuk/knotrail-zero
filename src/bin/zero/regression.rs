@@ -4,7 +4,7 @@ use crate::args::*;
 use crate::learning::cycle_of;
 use knotrail_zero::arena::{play_match, Player, Score};
 use knotrail_zero::cycle::{lessons, targets};
-use knotrail_zero::exam::{answers, questions};
+use knotrail_zero::exam::{answers, questions, SOLVER_NODES};
 use knotrail_zero::game::State;
 use knotrail_zero::gate::Verdict;
 use knotrail_zero::knot::Evaluator;
@@ -227,7 +227,7 @@ pub fn exam(args: &[String]) {
     let sims = arg(args, "sims", 300);
     let want = arg(args, "positions", 2000);
     let reference: u32 = arg(args, "reference", 10);
-    let (mut all, tried) = questions(game, want, arg(args, "limit", 3_000_000), threads);
+    let (mut all, tried) = questions(game, want, arg(args, "limit", SOLVER_NODES), threads);
     all.retain(|q| q.is_open());
     println!(
         "{} positions, of {tried} tried, in which some move gives value away; a random move keeps it in {:.4}",

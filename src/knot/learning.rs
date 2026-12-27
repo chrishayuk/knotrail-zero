@@ -179,20 +179,20 @@ impl Evaluator {
         next.admit(&mut self.store).map_err(say)?;
         Ok(())
     }
-    /// Another history: a new line that leaves this one after a step whose
-    /// candidate was refused. It begins with that candidate if `accept` is
-    /// set, and otherwise as this line went on. The setup may differ from
-    /// here on. This line stays as it is, and both share what came before.
+    /// Another history: a new line that leaves this one after a step, with the
+    /// verdict on its candidate reversed if `reverse` is set, and otherwise as
+    /// this line went on. The setup may differ from here on. This line stays
+    /// as it is, and both share what came before.
     pub fn fork(
         mut self,
         line: &str,
         progress: &Progress,
-        accept: bool,
+        reverse: bool,
     ) -> Result<Evaluator, String> {
         let step = (progress.generation, progress.part);
         let trial = (self.trials()?.into_iter())
-            .find(|t| (t.generation, t.part) == step && !t.verdict.is_accepted())
-            .ok_or(format!("no candidate was refused at {step:?}"))?;
+            .find(|t| (t.generation, t.part) == step)
+            .ok_or(format!("no candidate was judged at {step:?}"))?;
         let mut from = None;
         for r in self.history()? {
             let at = self.progress(r.commit)?;
@@ -212,11 +212,17 @@ impl Evaluator {
             }
         }
         (self.line, self.tip) = (line.to_string(), from);
-        let why = format!("{line} leaves here, accepting the refused candidate: {accept}");
-        if accept {
-            self.accept(&trial.candidate, progress, &why)?;
+        let was = trial.verdict.word();
+        if reverse {
+            let mind = if trial.verdict.is_accepted() {
+                &trial.holder
+            } else {
+                &trial.candidate
+            };
+            let why = format!("{line} leaves here: the candidate was {was}, and that is reversed");
+            self.accept(mind, progress, &why)?;
         } else {
-            self.pass(progress, &why)?;
+            self.pass(progress, &format!("{line} leaves here, as it was: {was}"))?;
         }
         Ok(self)
     }

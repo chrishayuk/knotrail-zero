@@ -16,6 +16,8 @@ const GAME_SEED: u64 = 4242;
 const GAME_STREAM: u64 = 9;
 /// Games tried for each position wanted: some end early or are not solved.
 const TRIES: u64 = 2;
+/// Nodes that the solver usually gets for a position.
+pub const SOLVER_NODES: u64 = 3_000_000;
 /// The random numbers of the players who sit the exam.
 const ANSWER_SEED: u64 = 77;
 const ANSWER_STREAM: u64 = 3;
