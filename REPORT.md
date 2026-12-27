@@ -520,11 +520,12 @@ The same loop, 30 generations in place of 10 (`results/long-loop-*`).
 
 ### Why it stops getting better: under investigation
 
-Every candidate of run 1 plays the holder it met again, 4,000 games in place of 100 (`zero rejudge`, ±0.014). | Verdict of the gate | Candidates | Surely better | Surely worse | Open | Mean points |
+Every candidate of run 1 plays the holder it met again, 4,000 games in place of 100 (`zero rejudge`, ±0.014). This is one training run, and the picture can still change.
+
+| Verdict of the gate | Candidates | Surely better | Surely worse | Open | Mean points |
 |---|---:|---:|---:|---:|---:|
 | Accepted | 21 | 7 | 4 | 10 | 0.511 |
 | Rejected | 39 | 5 | 8 | 26 | 0.496 |
- This is one training run, and the picture can still change.
 
 - **Up to generation 10 the gate is the weak point.** It rejected four candidates that are better: the policies of generations 2 and 3 (0.531, 0.538) and the evaluations of 8 and 10 (0.519, 0.532). Later there was only one more, the policy of 20 (0.522).
 - **After it, the candidates themselves get worse.** The evaluations of generations 14, 15, 17 and 18 have 0.458, 0.465, 0.470 and 0.454. The gate rejected them, rightly. It let worse ones through as well: the policies of 12 and 18 (0.485, 0.479) and the evaluation of 27 (0.469).
