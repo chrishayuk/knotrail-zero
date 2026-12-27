@@ -8,8 +8,10 @@ use super::evaluator::{check, note, Evaluator};
 use super::moves::has;
 use super::names::*;
 use super::record::*;
+use crate::gate::Verdict;
 use crate::mind::Mind;
 use knotrail::{ordered2::*, Pin};
+use std::collections::HashMap;
 
 /// The last step that is finished.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -28,10 +30,61 @@ fn progress_edit(p: &Progress) -> Result<Edit, String> {
     ];
     Ok(Edit::PutNode(LEARNING, body(label::LEARNING, &props)?))
 }
-fn rejected_branch(p: &Progress) -> String {
-    format!("{REJECTED}/{}/{}", p.generation, p.part)
+/// The branch of a candidate that did not become the holder: one name for
+/// those that lost, another for those that the games could not decide.
+fn aside_branch(p: &Progress, verdict: Verdict) -> String {
+    let kind = match verdict {
+        Verdict::Open => OPEN,
+        _ => REJECTED,
+    };
+    format!("{kind}/{}/{}", p.generation, p.part)
+}
+/// A candidate of the loop, with the mind it had to beat.
+#[derive(Clone, Debug)]
+pub struct Trial {
+    pub generation: u32,
+    pub part: u32,
+    pub verdict: Verdict,
+    pub holder: Mind,
+    pub candidate: Mind,
 }
 impl Evaluator {
+    /// Every candidate of the loop in this repository, in the order in which
+    /// they were judged. Steps without a candidate are left out.
+    pub fn trials(&self) -> Result<Vec<Trial>, String> {
+        let mut refused = HashMap::new();
+        for verdict in [Verdict::Rejected, Verdict::Open] {
+            for (generation, part, tip) in self.refused(verdict)? {
+                refused.insert((generation, part), (verdict, tip));
+            }
+        }
+        let mut out = vec![];
+        let mut holder = Mind::default();
+        let mut before = None;
+        for revision in self.history()? {
+            let Some(at) = self.progress(revision.commit)? else {
+                continue;
+            };
+            let now = self.mind(revision.commit)?;
+            let step = (at.generation, at.part);
+            let aside = refused.get(&step);
+            // The first progress is noted when the loop begins, before any step.
+            if before.is_some_and(|b| b != step) && (aside.is_some() || now != holder) {
+                out.push(Trial {
+                    generation: at.generation,
+                    part: at.part,
+                    verdict: aside.map_or(Verdict::Accepted, |a| a.0),
+                    candidate: match aside {
+                        Some((_, tip)) => self.mind(*tip)?,
+                        None => now.clone(),
+                    },
+                    holder,
+                });
+            }
+            (holder, before) = (now, Some(step));
+        }
+        Ok(out)
+    }
     /// How far the loop was at a commit. None before it began.
     pub fn progress(&self, commit: Pin) -> Result<Option<Progress>, String> {
         let g = self.graph(commit)?;
@@ -58,15 +111,21 @@ impl Evaluator {
         let next = commit(&self.store, &[self.tip], &edits).map_err(say)?;
         self.publish(next, why)
     }
-    /// A finished step whose candidate was rejected. It is published on its
+    /// A finished step whose candidate was not accepted. It is published on its
     /// own branch, and then the step is noted on main. Stopped in between, the
     /// step is done again and finds what is there.
-    pub fn reject(&mut self, mind: &Mind, progress: &Progress, why: &str) -> Result<Pin, String> {
-        self.set_aside(mind, progress, why)?;
+    pub fn refuse(
+        &mut self,
+        mind: &Mind,
+        progress: &Progress,
+        verdict: Verdict,
+        why: &str,
+    ) -> Result<Pin, String> {
+        self.set_aside(mind, &aside_branch(progress, verdict), why)?;
         self.pass(progress, why)
     }
-    /// Publish a rejected candidate on its own branch.
-    fn set_aside(&mut self, mind: &Mind, progress: &Progress, why: &str) -> Result<(), String> {
+    /// Publish a candidate on a branch of its own.
+    fn set_aside(&mut self, mind: &Mind, branch: &str, why: &str) -> Result<(), String> {
         check(&mind.model)?;
         // The numbers that the candidate takes are free again afterwards: a
         // loop that is opened again does not know of them.
@@ -74,26 +133,30 @@ impl Evaluator {
         let edits = self.edits(&mind.model, Some(&mind.policy), why)?;
         self.next = next_id;
         let next = commit(&self.store, &[self.tip], &edits).map_err(say)?;
-        let branch = rejected_branch(progress);
-        let held = self.repository.head(&branch).map_err(say)?;
+        let held = self.repository.head(branch).map_err(say)?;
         if held != Some(next.pin()) {
             if held.is_none() {
-                self.repository.branch(&branch, BRANCH).map_err(say)?;
+                self.repository.branch(branch, BRANCH).map_err(say)?;
             }
             let why = note(&next, why);
             self.repository
-                .publish(&branch, &next, &[why])
+                .publish(branch, &next, &[why])
                 .map_err(say)?;
         }
         next.admit(&mut self.store).map_err(say)?;
         Ok(())
     }
-    /// What was rejected, with the generation and the part.
-    pub fn rejected(&self) -> Result<Vec<(u32, u32, Pin)>, String> {
+    /// What was refused with this verdict, with the generation and the part.
+    pub fn refused(&self, verdict: Verdict) -> Result<Vec<(u32, u32, Pin)>, String> {
+        let kind = match verdict {
+            Verdict::Accepted => return Ok(vec![]),
+            Verdict::Rejected => REJECTED,
+            Verdict::Open => OPEN,
+        };
         let mut out = vec![];
         for (name, tip) in self.repository.branches().map_err(say)? {
             let mut parts = name.split('/');
-            if parts.next() != Some(REJECTED) {
+            if parts.next() != Some(kind) {
                 continue;
             }
             let mut number = || parts.next()?.parse().ok();
@@ -139,19 +202,24 @@ mod tests {
             stop(&mut e);
             drop(e);
             let mut e = Evaluator::open(&path).unwrap();
-            e.reject(&mind, &at, "worse").unwrap();
+            e.refuse(&mind, &at, Verdict::Rejected, "worse").unwrap();
             drop(e);
             let e = Evaluator::open(&path).unwrap();
             assert_eq!(e.progress(e.tip).unwrap().unwrap(), at);
-            (e.tip, e.rejected().unwrap())
+            (e.tip, e.refused(Verdict::Rejected).unwrap())
         };
         let whole = run("whole", &|_| ());
         assert_eq!(whole.1.len(), 1);
         let empty_branch = run("branch", &|e| {
-            e.repository.branch(&rejected_branch(&at), BRANCH).unwrap();
+            e.repository
+                .branch(&aside_branch(&at, Verdict::Rejected), BRANCH)
+                .unwrap();
         });
         assert_eq!(empty_branch, whole);
-        let not_noted = run("published", &|e| e.set_aside(&mind, &at, "worse").unwrap());
+        let not_noted = run("published", &|e| {
+            e.set_aside(&mind, &aside_branch(&at, Verdict::Rejected), "worse")
+                .unwrap()
+        });
         assert_eq!(not_noted, whole);
     }
 }

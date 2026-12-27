@@ -1,0 +1,112 @@
+//! Late positions with their exact value, as a test that hangs on no opponent.
+//! It is a measuring instrument: nothing in the learning loop sees it.
+use crate::arena::Player;
+use crate::game::{Game, State};
+use crate::par;
+use crate::rng::Rng;
+use crate::solve::Solver;
+
+/// How the positions come about: games of a weak searcher that often moves at
+/// random, stopped after a random number of moves.
+const FIRST_PLY: usize = 14;
+const PLIES: usize = 16;
+const WEAK_SIMS: u32 = 100;
+const RANDOM_MOVE: f64 = 0.25;
+const GAME_SEED: u64 = 4242;
+const GAME_STREAM: u64 = 9;
+/// Games tried for each position wanted: some end early or are not solved.
+const TRIES: u64 = 2;
+/// The random numbers of the players who sit the exam.
+const ANSWER_SEED: u64 = 77;
+const ANSWER_STREAM: u64 = 3;
+
+/// A position, its value for the player to move, and which moves keep it.
+#[derive(Clone, Debug)]
+pub struct Question {
+    pub s: State,
+    pub value: i8,
+    pub keeps: Vec<(u8, bool)>,
+}
+impl Question {
+    /// Some move gives value away, so that a player can fail.
+    pub fn is_open(&self) -> bool {
+        self.keeps.iter().any(|k| !k.1)
+    }
+    pub fn is_kept_by(&self, mv: u8) -> bool {
+        self.keeps.contains(&(mv, true))
+    }
+    /// What a random move scores.
+    pub fn chance(&self) -> f64 {
+        self.keeps.iter().filter(|k| k.1).count() as f64 / self.keeps.len() as f64
+    }
+}
+
+fn question(game: &Game, limit: u64, i: u64) -> Option<Question> {
+    let mut rng = Rng::of(GAME_SEED, GAME_STREAM, i);
+    let stop = FIRST_PLY + rng.below(PLIES);
+    let mut s = game.start();
+    let weak = Player::rollout(WEAK_SIMS);
+    for _ in 0..stop {
+        if game.outcome(&s).is_some() {
+            return None;
+        }
+        let who = if rng.unit() < RANDOM_MOVE {
+            &Player::Random
+        } else {
+            &weak
+        };
+        let mv = who.choose(game, &s, &mut rng);
+        s = game.play(&s, mv);
+    }
+    if game.outcome(&s).is_some() {
+        return None;
+    }
+    let mut solver = Solver::new(*game, limit);
+    let value = solver.solve(&s)?;
+    let mut keeps = vec![];
+    for &m in game.moves(&s).as_slice() {
+        keeps.push((m, -solver.solve(&game.play(&s, m))? == value));
+    }
+    Some(Question { s, value, keeps })
+}
+
+/// Up to `want` solved positions, and how many were tried. `limit` bounds the
+/// solver, in nodes for a position. The same for every number of threads.
+pub fn questions(game: &Game, want: usize, limit: u64, threads: usize) -> (Vec<Question>, usize) {
+    let tries: Vec<u64> = (0..want as u64 * TRIES).collect();
+    let found = par::map(&tries, threads, |_, &i| question(game, limit, i));
+    let tried = found.len();
+    (found.into_iter().flatten().take(want).collect(), tried)
+}
+
+/// Which questions a player answers with a move that keeps the value.
+pub fn answers(game: &Game, player: &Player, all: &[Question], threads: usize) -> Vec<bool> {
+    par::map(all, threads, |i, q| {
+        let mut rng = Rng::of(ANSWER_SEED, ANSWER_STREAM, i as u64);
+        q.is_kept_by(player.choose(game, &q.s, &mut rng))
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::game::C4;
+
+    #[test]
+    fn a_perfect_answer_keeps_the_value_and_threads_change_nothing() {
+        const LIMIT: u64 = 200_000;
+        let (all, tried) = questions(&C4, 20, LIMIT, 4);
+        let (again, _) = questions(&C4, 20, LIMIT, 1);
+        assert!(all.len() > 5 && tried == 40);
+        for (a, b) in all.iter().zip(&again) {
+            assert_eq!((a.s, a.value, &a.keeps), (b.s, b.value, &b.keeps));
+            // Some move keeps what the position is worth.
+            assert!(a.chance() > 0.0);
+            let best = a.keeps.iter().find(|k| k.1).unwrap().0;
+            assert!(a.is_kept_by(best));
+            assert_eq!(a.is_open(), a.chance() < 1.0);
+        }
+        let random = answers(&C4, &Player::Random, &all, 3);
+        assert_eq!(random, answers(&C4, &Player::Random, &all, 1));
+    }
+}

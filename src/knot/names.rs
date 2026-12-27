@@ -5,6 +5,8 @@ pub const BRANCH: &str = "main";
 /// A rejected candidate is the tip of a branch of its own: this, the
 /// generation and the part.
 pub const REJECTED: &str = "rejected";
+/// The same for one that the games could not decide.
+pub const OPEN: &str = "open";
 /// The occurrence that says which game the graph is for.
 pub const BOARD: Id = 900;
 /// The occurrence that says how far a learning loop has come.

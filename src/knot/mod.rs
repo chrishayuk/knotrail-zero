@@ -31,7 +31,7 @@ mod run;
 mod search;
 mod template;
 pub use evaluator::{Evaluator, Revision};
-pub use learning::Progress;
+pub use learning::{Progress, Trial};
 pub use names::{BOARD, BRANCH, EDGES, NODES, NOTE, OUTPUT, SEARCH};
 pub use operations::Ops;
 pub use record::{hex, say};

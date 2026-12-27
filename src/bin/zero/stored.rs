@@ -1,6 +1,7 @@
 //! A search and a history of models as Knotrail graphs.
 use crate::args::*;
 use knotrail_zero::arena::cpu;
+use knotrail_zero::gate::Verdict;
 use knotrail_zero::mcts::{Config, Leaf, Search};
 use knotrail_zero::rng::Rng;
 
@@ -106,7 +107,7 @@ pub fn examine(args: &[String]) {
     let mut e = {
         let whole = Evaluator::open(std::path::Path::new(&file)).expect("a repository");
         drop(whole.repository.backup(&path).expect("a copy"));
-        for (g, part, commit) in whole.rejected().expect("branches") {
+        for (g, part, commit) in whole.refused(Verdict::Rejected).expect("branches") {
             let mind = whole.mind(commit).expect("a mind");
             println!(
                 "rejected in generation {g}, part {part}: {}, {} terms, policy {} terms",

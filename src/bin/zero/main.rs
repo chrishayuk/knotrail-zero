@@ -4,6 +4,7 @@ mod learning;
 mod matches;
 mod moments;
 mod policy;
+mod regression;
 mod removal;
 mod solved;
 mod stored;
@@ -12,6 +13,7 @@ use learning::{ceiling, export, learn_loop};
 use matches::{arena, ladder};
 use moments::moments;
 use policy::{equal_time, every_exploration, learn_policy, policy_arena, versus};
+use regression::{against_fixed, exam, experience, rejudge, round_robin};
 use removal::{ablate, compress, show};
 use solved::solved;
 use stored::{examine, search};
@@ -36,11 +38,16 @@ fn main() {
         Some("every-exploration") => every_exploration(rest),
         Some("versus") => versus(rest),
         Some("policy-arena") => policy_arena(rest),
+        Some("rejudge") => rejudge(rest),
+        Some("against-fixed") => against_fixed(rest),
+        Some("round-robin") => round_robin(rest),
+        Some("exam") => exam(rest),
+        Some("experience") => experience(rest),
         Some("compress") => compress(rest),
         Some("ceiling") => ceiling(rest),
         Some("search-whole") => search(rest, "whole"),
         Some("search-save") => search(rest, "save"),
         Some("search-resume") => search(rest, "resume"),
-        _ => eprintln!("zero truth | learn | show | arena | ablate | ladder | solved | export | examine | moments | learn-policy | policy-arena | equal-time | every-exploration | versus | compress | ceiling | search-whole | search-save | search-resume"),
+        _ => eprintln!("zero truth | learn | show | arena | ablate | ladder | solved | export | examine | moments | learn-policy | policy-arena | equal-time | every-exploration | versus | rejudge | against-fixed | round-robin | exam | experience | compress | ceiling | search-whole | search-save | search-resume"),
     }
 }

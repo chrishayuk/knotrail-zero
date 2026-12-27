@@ -2,17 +2,22 @@
 use crate::args::*;
 use crate::truth::*;
 use knotrail_zero::arena::{play_match, Kind, Player};
-use knotrail_zero::cycle::{targets, Cycle, Setup};
+use knotrail_zero::cycle::{targets, Cycle};
 use knotrail_zero::game::{State, TTT};
 use knotrail_zero::knot::hex;
 use knotrail_zero::learn::{self, Cfg};
 use knotrail_zero::mind::Mind;
 use knotrail_zero::model::Model;
 use knotrail_zero::rng::Rng;
-use knotrail_zero::selfplay::{self_play, Play};
+use knotrail_zero::selfplay::{self_play, Past, Play, Side};
+use knotrail_zero::setup::Setup;
 use knotrail_zero::solve::solve_all;
 use std::collections::HashMap;
 use std::sync::Arc;
+
+/// Pairs that the adaptive gate plays at most: about two points in a hundred
+/// can then be told apart.
+const ADAPTIVE_PAIRS: usize = 2000;
 
 /// The setup that the options ask for.
 fn setup_of(args: &[String]) -> Setup {
@@ -28,6 +33,11 @@ fn setup_of(args: &[String]) -> Setup {
     s.gate = arg(args, "gate", s.gate);
     s.wander = arg(args, "wander", s.wander);
     s.prove = has("--prove");
+    if has("--adaptive") {
+        s.variant.adaptive = Some(arg(args, "most-pairs", ADAPTIVE_PAIRS));
+    }
+    s.variant.window = arg(args, "window", s.variant.window);
+    s.variant.past = arg(args, "past", s.variant.past);
     let v = &mut s.value;
     v.span = arg(args, "span", v.span);
     v.rounds = arg(args, "rounds", v.rounds);
@@ -43,7 +53,7 @@ fn setup_of(args: &[String]) -> Setup {
     s
 }
 /// The file of a loop: --file, or learning.knotrail in --out.
-fn cycle_of(args: &[String]) -> Cycle {
+pub fn cycle_of(args: &[String]) -> Cycle {
     let setup = setup_of(args);
     let out = arg(
         args,
@@ -191,13 +201,17 @@ pub fn ceiling(args: &[String]) {
         let play = Play {
             games: 4800,
             sims: 50,
-            kind: Kind::Rollout,
             warm: 3,
             wander: 0.1,
             threads,
             prove: false,
         };
-        let seen = self_play(&game, None, None, &play, 4242, 0);
+        let me = Side {
+            kind: Kind::Rollout,
+            model: None,
+            policy: None,
+        };
+        let seen = self_play(&game, me, Past::NONE, &play, 4242, 0);
         let distinct: std::collections::HashSet<State> = seen.iter().map(|s| s.s).collect();
         println!(
             "self-play visits {} of the {} positions, {} times in all",

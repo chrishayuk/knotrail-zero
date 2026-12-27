@@ -9,11 +9,13 @@
 //!     perf checkpoint [SIMS] [SAVES] ZERO-PERF-003, saving a growing search
 //!     perf record COUNT SEED FILE    choose positions for ZERO-PERF-006
 //!     perf trials FILE MODEL         all moves of recorded positions, our evaluator
+//!     perf compaction FILE           a loop's repository before and after compaction
 //!     perf spin MODEL MODE SECONDS   one mode of 001 in a loop, for a profiler
 //!
 //! Times are processor time of the calling thread. Every value is compared with
 //! the compiled evaluator bit for bit, and a difference ends the run.
 mod checkpoint;
+mod compaction;
 mod least;
 mod meter;
 mod observe;
@@ -24,6 +26,7 @@ mod setup;
 mod storage;
 mod views;
 use checkpoint::checkpoint;
+use compaction::compaction;
 use meter::head;
 use observe::{observe, plain, MODES};
 use probe::probe;
@@ -68,6 +71,7 @@ fn main() {
             trials_head();
             trials(&args[2], &args[1]);
         }
+        Some("compaction") => compaction(&args[1]),
         Some("sparse") => sparse(number(1, 10_000) as u32, number(2, 3)),
         Some("storage") => storage(number(1, 10_000) as u32, number(2, 3)),
         Some("checkpoint") => checkpoint(number(1, 10_000) as u32, number(2, 3)),
@@ -81,7 +85,7 @@ fn main() {
             let _ = std::fs::remove_dir_all(&x.dir);
         }
         _ => eprintln!(
-            "usage: perf observe|probe|views|replay|checkpoint|storage|sparse|record|trials|spin"
+            "usage: perf observe|probe|views|replay|checkpoint|storage|sparse|record|trials|compaction|spin"
         ),
     }
 }

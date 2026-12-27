@@ -5,7 +5,7 @@ use knotrail_zero::cycle::lessons;
 use knotrail_zero::game::Game;
 use knotrail_zero::mcts::Config;
 use knotrail_zero::policy::Policy;
-use knotrail_zero::selfplay::{self_play, Play};
+use knotrail_zero::selfplay::{self_play, Past, Play, Side};
 use knotrail_zero::teach::{judge, revise, Cfg};
 use std::sync::Arc;
 
@@ -21,13 +21,17 @@ pub fn learn_policy(args: &[String]) {
     let play = Play {
         games: arg(args, "games", 3000),
         sims: arg(args, "sims", 600),
-        kind: Kind::Lookahead,
         warm: 10,
         wander: 0.05,
         threads,
         prove: false,
     };
-    let samples = self_play(&game, Some(&model), None, &play, LESSON_SEED + seed, 0);
+    let me = Side {
+        kind: Kind::Lookahead,
+        model: Some(&model),
+        policy: None,
+    };
+    let samples = self_play(&game, me, Past::NONE, &play, LESSON_SEED + seed, 0);
     let (train, hold) = (
         lessons(&game, &samples, false),
         lessons(&game, &samples, true),

@@ -3,7 +3,9 @@
 pub mod arena;
 pub mod cycle;
 pub mod dump;
+pub mod exam;
 pub mod game;
+pub mod gate;
 pub mod knot;
 pub mod learn;
 pub mod mcts;
@@ -14,5 +16,6 @@ pub mod plan;
 pub mod policy;
 pub mod rng;
 pub mod selfplay;
+pub mod setup;
 pub mod solve;
 pub mod teach;

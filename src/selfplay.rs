@@ -23,11 +23,34 @@ pub struct Sample {
     pub visits: [u32; Moves::MOST],
 }
 
+/// Who searches: what is known, and how the search uses it.
+#[derive(Clone, Copy)]
+pub struct Side<'a> {
+    pub kind: Kind,
+    pub model: Option<&'a Compiled>,
+    pub policy: Option<&'a CompiledPolicy>,
+}
+
+/// Earlier players as opponents.
+#[derive(Clone, Copy)]
+pub struct Past<'a> {
+    pub players: &'a [Side<'a>],
+    /// Share of the games in which one of them has one side.
+    pub share: f64,
+}
+impl Past<'_> {
+    pub const NONE: Past<'static> = Past {
+        players: &[],
+        share: 0.0,
+    };
+}
+/// Keeps the choice of the opponent apart from the numbers of the game.
+const PAST_STREAM: u64 = 4;
+
 #[derive(Clone, Copy, Debug)]
 pub struct Play {
     pub games: usize,
     pub sims: u32,
-    pub kind: Kind,
     /// Plies in which a move is drawn in proportion to its visits.
     pub warm: usize,
     /// Chance of a random move at any ply.
@@ -37,10 +60,22 @@ pub struct Play {
     pub prove: bool,
 }
 
+/// The earlier player of this game, if it has one, and whether it moves at the
+/// even plies (0) or the odd ones (1).
+fn opponent<'a>(past: &Past<'a>, seed: u64, i: u64) -> Option<(Side<'a>, usize)> {
+    if past.players.is_empty() || past.share == 0.0 {
+        return None;
+    }
+    let mut rng = Rng::of(seed, PAST_STREAM, i);
+    (rng.unit() < past.share).then(|| (past.players[rng.below(past.players.len())], rng.below(2)))
+}
+
+/// Games of `me` against itself, and some against earlier players. Only the
+/// positions that `me` searched are kept.
 pub fn self_play(
     game: &Game,
-    model: Option<&Compiled>,
-    policy: Option<&CompiledPolicy>,
+    me: Side,
+    past: Past,
     play: &Play,
     seed: u64,
     first_game: u32,
@@ -55,15 +90,21 @@ pub fn self_play(
                     break;
                 }
                 let mut rng = Rng::of(seed, 3, i as u64);
+                let other = opponent(&past, seed, i as u64);
                 let mut s = game.start();
                 let mut seen: Vec<Sample> = vec![];
+                let mut mine: Vec<bool> = vec![];
                 let mut extra: Vec<Sample> = vec![];
                 let mut known = std::collections::HashSet::new();
                 let last = loop {
                     if let Some(v) = game.outcome(&s) {
                         break v;
                     }
-                    let leaf = play.kind.leaf(model, policy);
+                    let (side, is_me) = match other {
+                        Some((other, parity)) if seen.len() % 2 == parity => (other, false),
+                        _ => (me, true),
+                    };
+                    let leaf = side.kind.leaf(side.model, side.policy);
                     let mut search = Search::new(
                         *game,
                         s,
@@ -81,6 +122,7 @@ pub fn self_play(
                         *to = m.1;
                     }
                     let id = first_game + i as u32;
+                    mine.push(is_me);
                     match search.root_proved() {
                         Some(v) if play.prove => seen.push(Sample {
                             s,
@@ -143,12 +185,59 @@ pub fn self_play(
                     }
                     z = -z;
                 }
-                seen.extend(extra);
-                out.lock().unwrap().extend(seen);
+                let kept = seen.into_iter().zip(mine).filter(|k| k.1).map(|k| k.0);
+                out.lock().unwrap().extend(kept.chain(extra));
             });
         }
     });
     let mut all = out.into_inner().unwrap();
     all.sort_by_key(|s| (s.game, (s.s.mine | s.s.theirs).count_ones(), s.s));
     all
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::game::TTT;
+
+    const PLAY: Play = Play {
+        games: 40,
+        sims: 20,
+        warm: 2,
+        wander: 0.1,
+        threads: 3,
+        prove: false,
+    };
+    const ME: Side = Side {
+        kind: Kind::Rollout,
+        model: None,
+        policy: None,
+    };
+    #[test]
+    fn a_game_against_an_earlier_player_keeps_one_side_with_its_result() {
+        let past = Past {
+            players: &[ME],
+            share: 1.0,
+        };
+        // The earlier player is the same one here, so the games are the same
+        // and only half of the positions are kept.
+        let all = self_play(&TTT, ME, Past::NONE, &PLAY, 5, 0);
+        let kept = self_play(&TTT, ME, past, &PLAY, 5, 0);
+        assert!(!kept.is_empty() && kept.len() < all.len());
+        for s in &kept {
+            let same = all.iter().find(|a| (a.game, a.s) == (s.game, s.s)).unwrap();
+            assert_eq!((same.z, same.q, same.visits), (s.z, s.q, s.visits));
+        }
+        for game in 0..PLAY.games as u32 {
+            let plies = kept
+                .iter()
+                .filter(|s| s.game == game)
+                .map(|s| TTT.ply(&s.s) % 2);
+            let sides: std::collections::HashSet<u32> = plies.collect();
+            assert!(sides.len() <= 1);
+        }
+        // Without a share nothing changes.
+        let none = Past { share: 0.0, ..past };
+        assert_eq!(self_play(&TTT, ME, none, &PLAY, 5, 0).len(), all.len());
+    }
 }

@@ -22,10 +22,13 @@ A research project begun on 27 December 2026. It plays games against itself, sea
 | `src/policy.rs` | The learned move policy: which moves deserve a look | No |
 | `src/teach.rs` | Teaches the policy from the searches of self-play | No |
 | `src/cycle.rs` | The learning loop, step by step. Its state is a Knotrail repository, and a stopped loop goes on | No |
+| `src/setup.rs` | Everything that decides how a loop goes, the version of its rules, and how both are stored | No |
+| `src/gate.rs` | Whether a candidate replaces the holder: a fixed match, or games until the answer is clear | No |
 | `src/mind.rs` | What a player has learned, evaluation and policy together | No |
 | `src/selfplay.rs` | Self-play, the only source of experience | No |
 | `src/arena.rs` | Matches with processor time per move | No |
 | `src/solve.rs` | Ground truth: full solution of tic-tac-toe, late Connect Four positions | A measuring instrument, never shown to the learner |
+| `src/exam.rs` | Solved late positions as a test without an opponent | A measuring instrument, never shown to the learner |
 | `src/plan.rs` | A prepared plan: the Knotrail graph read once, then run fast | No |
 | `src/knot/` | The evaluation and a search as Knotrail graphs. `names.rs` holds every label and number of the format | No |
 | `src/bin/zero/` | The experiments, one file each | |
@@ -40,6 +43,8 @@ cargo run --release --bin zero -- truth           # ZERO-001, tic-tac-toe agains
 cargo run --release --bin zero -- learn --game tic-tac-toe --seed 1
 cargo run --release --bin zero -- learn --game connect-four --seed 1 --generations 10 --games 2000 --sims 300 --out work/c4-1
 cargo run --release --bin zero -- learn --policy --game connect-four --seed 1 --generations 10 --games 2000 --sims 300 --out work/closed-1  # ZERO-014
+cargo run --release --bin zero -- learn --policy --adaptive --game connect-four --seed 1 --out work/adaptive-1  # the adaptive gate; also --window and --past
+cargo run --release --bin zero -- rejudge --file work/closed-1/learning.knotrail --pairs 2000  # ZERO-014, every candidate again; also exam, against-fixed, round-robin, experience
 scripts/full-loop.sh work/full-loop                   # the loop at full size against bench/full-loop, half an hour
 scripts/baseline.sh > results/perf-baseline.txt      # ZERO-PERF-006, our evaluator on recorded positions
 scripts/evaluate.sh work/c4-1 c4-seed-1 6 --seed 1 --games 2000 --sims 300  # arena, solved positions, ladder, ablation, Knotrail
