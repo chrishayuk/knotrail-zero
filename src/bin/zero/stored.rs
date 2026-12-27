@@ -2,7 +2,7 @@
 use crate::args::*;
 use knotrail_zero::arena::cpu;
 use knotrail_zero::mcts::{Config, Leaf, Search};
-use knotrail_zero::model::Model;
+use knotrail_zero::mind::Mind;
 use knotrail_zero::rng::Rng;
 
 pub fn print_of(dump: &knotrail_zero::dump::SearchDump) -> u64 {
@@ -105,59 +105,68 @@ pub fn publish(args: &[String]) {
     }
     let log = std::fs::read_to_string(format!("{dir}/log.txt")).unwrap_or_default();
     let mut e = Evaluator::create(path, &game).expect("a repository");
-    let mut held = Model::default();
+    let mut held = Mind::default();
     let (mut published, mut private) = (0, 0);
+    let read = |name: String| {
+        let text = std::fs::read_to_string(format!("{dir}/{name}.model")).ok()?;
+        Some(Mind::from_text(&text).expect("a mind"))
+    };
     for g in 1.. {
-        let (Ok(kept), Ok(candidate)) = (
-            std::fs::read_to_string(format!("{dir}/gen-{g}.model")),
-            std::fs::read_to_string(format!("{dir}/candidate-{g}.model")),
-        ) else {
+        let Some(kept) = read(format!("gen-{g}")) else {
             break;
         };
-        let (kept, candidate) = (
-            Model::from_text(&kept).unwrap(),
-            Model::from_text(&candidate).unwrap(),
-        );
-        let line = log
-            .lines()
-            .find(|l| l.starts_with(&format!("generation {g}:")))
-            .unwrap_or("");
-        let gate = line.split("against the holder").nth(1).unwrap_or("").trim();
-        if kept != held {
-            let at = std::time::Instant::now();
-            let pin = e
-                .install(
-                    &kept,
-                    &format!(
-                        "generation {g}: {} terms, against the holder {gate}",
-                        kept.terms.len()
-                    ),
-                )
-                .expect("installed");
-            published += 1;
-            println!(
-                "generation {g}: published {} ({} terms, {:.2} s)",
-                &hex(&pin)[..12],
-                kept.terms.len(),
-                at.elapsed().as_secs_f64()
-            );
-            held = kept;
-        } else {
-            let pin = e.trial(&candidate).expect("a trial");
-            private += 1;
-            // The private candidate runs like any other commit.
-            let mut run = Run::new(&e, pin).expect("a session");
-            let s = game.start();
-            let same =
-                run.raw(&e, &s).expect("a value").to_bits() == candidate.raw(&game, &s).to_bits();
-            println!("generation {g}: candidate {} tried in private and not published (runs: {same}); {gate}", &hex(&pin)[..12]);
+        // The evaluation first, then the policy, as the loop judged them.
+        for (part, name, line) in [
+            ("", format!("candidate-{g}"), format!("generation {g}:")),
+            (
+                "policy ",
+                format!("candidate-policy-{g}"),
+                format!("policy {g}:"),
+            ),
+        ] {
+            let Some(candidate) = read(name) else {
+                continue;
+            };
+            let line = log
+                .lines()
+                .find(|l| l.trim_start().starts_with(&line))
+                .unwrap_or("");
+            let gate = line.split("against the holder").nth(1).unwrap_or("").trim();
+            if gate.ends_with("ACCEPTED") && candidate != held {
+                let terms = match part {
+                    "" => candidate.model.terms.len(),
+                    _ => candidate.policy.terms.len(),
+                };
+                let why = format!("generation {g}: {part}{terms} terms, against the holder {gate}");
+                let at = cpu();
+                let pin = e.install_mind(&candidate, &why).expect("installed");
+                published += 1;
+                println!(
+                    "generation {g}: published {} ({part}{terms} terms, {:.2} s)",
+                    &hex(&pin)[..12],
+                    cpu() - at
+                );
+                held = candidate;
+            } else {
+                let pin = e.trial_mind(&candidate).expect("a trial");
+                private += 1;
+                // The private candidate runs like any other commit.
+                let mut run = Run::new(&e, pin).expect("a session");
+                let s = game.start();
+                let same = run.raw(&e, &s).expect("a value").to_bits()
+                    == candidate.model.raw(&game, &s).to_bits();
+                println!("generation {g}: {part}candidate {} tried in private and not published (runs: {same}); {gate}", &hex(&pin)[..12]);
+            }
         }
+        assert!(held == kept, "generation {g} is not what the log says");
     }
     let tip = e.tip;
     drop(e);
     let mut e = Evaluator::open(path).expect("opened again");
-    let back = e.model(e.tip).expect("a model");
-    println!("published {published}, private {private}; after reopening the tip is the same: {}; the model read from the graph equals the learner's: {}", e.tip == tip, back == held);
+    let mind = e.mind(e.tip).expect("a mind");
+    let same = mind == held;
+    let back = mind.model;
+    println!("published {published}, private {private}; after reopening the tip is the same: {}; the model read from the graph equals the learner's: {}", e.tip == tip, same);
     let (nodes, uses) = e.counts(e.tip).expect("counts");
     println!(
         "graph at the tip: {nodes} occurrences, {uses} uses; file {} bytes",
@@ -168,6 +177,8 @@ pub fn publish(args: &[String]) {
     }
     // The graph, run by Knotrail, against the compiled evaluator.
     let compiled = back.compile(&game);
+    let order = mind.policy.compile(&game);
+    let (mut scores, mut equal) = (0u64, 0u64);
     let mut run = Run::new(&e, e.tip).expect("a session");
     let mut rng = Rng::new(31);
     let (mut same, mut positions) = (0u64, 0u64);
@@ -185,8 +196,19 @@ pub fn publish(args: &[String]) {
             same += (v.to_bits() == p.to_bits()) as u64;
             positions += 1;
             let moves = game.moves(&s);
+            if order.terms() > 0 {
+                let given = run.moves(&e, &s).expect("scores");
+                for (score, &m) in given.iter().zip(moves.as_slice()) {
+                    scores += 1;
+                    equal +=
+                        (score.to_bits() == order.raw(&s, game.landing(&s, m)).to_bits()) as u64;
+                }
+            }
             s = game.play(&s, moves.m[rng.below(moves.n as usize)]);
         }
+    }
+    if order.terms() > 0 {
+        println!("scores of moves by the policy, run by Knotrail: {equal} of {scores} equal the compiled policy bit for bit");
     }
     println!("run by Knotrail over {positions} positions of random games: {same} equal the compiled evaluator bit for bit");
     println!(

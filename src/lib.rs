@@ -6,6 +6,7 @@ pub mod game;
 pub mod knot;
 pub mod learn;
 pub mod mcts;
+pub mod mind;
 pub mod model;
 pub mod par;
 pub mod plan;

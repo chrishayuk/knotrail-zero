@@ -12,9 +12,14 @@
 //! bias + term + term + ..., which are the operations of Model::raw in the
 //! same order, so the bits are the same.
 //!
+//! A policy adds one Policy that lists its terms, one MoveTerm per term, one
+//! Placed per term and cell where it can fit, and one Move per cell whose value
+//! is the score of a move there. See `moves`.
+//!
 //! Only the public interface of Knotrail is used. Names of stored things are
 //! in `names`, so that nothing else knows them.
 mod evaluator;
+mod moves;
 pub mod names;
 mod operations;
 mod record;

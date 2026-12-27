@@ -5,6 +5,11 @@ pub const BRANCH: &str = "main";
 /// The occurrence that says which game the graph is for.
 pub const BOARD: Id = 900;
 pub const OUTPUT: Id = 1000;
+/// The occurrence that lists the terms of the move policy. A graph without a
+/// policy does not have it, nor the occurrences of the moves.
+pub const POLICY: Id = 1999;
+/// The score of a move into a cell is the occurrence MOVES + the cell.
+pub const MOVES: Id = 1000;
 /// Terms, matches and uses get their numbers from here on.
 pub const FIRST: Id = 2000;
 /// The kind of the notes that say why a commit was published.
@@ -25,7 +30,7 @@ pub const MAX_MOVES: usize = 1 << MOVE_BITS;
 pub const SEARCH_NOTE: &str = "knotrail-zero.search";
 /// The version of the arithmetic. A change of what an operation computes needs
 /// another one, or old results would be taken for new ones.
-pub const VERSION: &[u8] = b"knotrail-zero evaluation 1";
+pub const VERSION: &[u8] = b"knotrail-zero evaluation 2";
 /// Bytes of one test of a stored template.
 pub const PRED_BYTES: usize = 3;
 /// Tests that fit into one property.
@@ -42,6 +47,14 @@ pub mod label {
     pub const MATCH: &str = "Match";
     pub const TERM: &str = "Term";
     pub const OUTPUT: &str = "Output";
+    /// The policy: only a list of its terms.
+    pub const POLICY: &str = "Policy";
+    /// A term of the policy. Its value is its weight.
+    pub const MOVE_TERM: &str = "MoveTerm";
+    /// A term of the policy tried at one cell: its weight, or 0.
+    pub const PLACED: &str = "Placed";
+    /// The score of a move into one cell.
+    pub const MOVE: &str = "Move";
     pub const SEARCH: &str = "Search";
     pub const POSITION: &str = "Position";
 }
@@ -51,6 +64,7 @@ pub mod role {
     pub const COUNT: &str = "COUNT";
     pub const ADD: &str = "ADD";
     pub const MOVE: &str = "MOVE";
+    pub const WEIGH: &str = "WEIGH";
 }
 /// Names of properties. They are short because a search stores millions.
 pub mod property {

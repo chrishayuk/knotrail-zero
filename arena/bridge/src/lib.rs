@@ -4,8 +4,9 @@ use knotrail_zero::arena::Kind;
 use knotrail_zero::game::{Game, State, C4};
 use knotrail_zero::knot::{hex, Evaluator, Run, OUTPUT};
 use knotrail_zero::mcts::{Config, Leaf, Search};
+use knotrail_zero::mind::Mind;
 use knotrail_zero::model::{Compiled, Model};
-use knotrail_zero::policy::{self, CompiledPolicy, Policy};
+use knotrail_zero::policy::{CompiledPolicy, Policy};
 use knotrail_zero::rng::Rng;
 use knotrail_zero::solve::Solver;
 use std::ffi::{c_char, CStr, CString};
@@ -172,21 +173,12 @@ pub extern "C" fn zero_board(moves: *const c_char) -> *mut c_char {
 }
 #[no_mangle]
 pub extern "C" fn zero_model(text: *const c_char) -> *mut ZeroModel {
-    let lines = |of_moves: bool| -> String {
-        (take(text).lines())
-            .filter(|l| l.starts_with(policy::WORD) == of_moves)
-            .map(|l| format!("{l}\n"))
-            .collect()
-    };
-    match (
-        Model::from_text(&lines(false)),
-        Policy::from_text(&lines(true)),
-    ) {
-        (Some(m), Some(p)) => {
-            let p = Some(p).filter(|p| !p.terms.is_empty());
-            Box::into_raw(Box::new(ZeroModel(m, p)))
+    match Mind::from_text(take(text)) {
+        Some(mind) => {
+            let policy = Some(mind.policy).filter(|p| !p.terms.is_empty());
+            Box::into_raw(Box::new(ZeroModel(mind.model, policy)))
         }
-        _ => std::ptr::null_mut(),
+        None => std::ptr::null_mut(),
     }
 }
 #[no_mangle]
@@ -427,10 +419,10 @@ mod tests {
     #[test]
     fn a_player_with_a_policy_chooses_what_the_measured_one_chooses() {
         let text = include_str!("../../Players/seed-1-guided.model");
-        let cut = text.find(policy::WORD).unwrap();
+        let mind = Mind::from_text(text).unwrap();
         let model = zero_model(c(text).as_ptr());
-        let value = Arc::new(Model::from_text(&text[..cut]).unwrap().compile(&GAME));
-        let order = Arc::new(Policy::from_text(&text[cut..]).unwrap().compile(&GAME));
+        let value = Arc::new(mind.model.compile(&GAME));
+        let order = Arc::new(mind.policy.compile(&GAME));
         for moves in ["", "3342", "33445", "0123456"] {
             let search = zero_search(model, c("").as_ptr(), c(moves).as_ptr(), 1);
             let shown = read(zero_search_step(search, 300, 0));

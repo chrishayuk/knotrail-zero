@@ -1,13 +1,16 @@
 //! ZERO-002 and 004: the learning loop, and what teaching with exact values gives.
 use crate::args::*;
+use crate::policy::lessons;
 use crate::truth::*;
 use knotrail_zero::arena::{play_match, Kind, Player};
 use knotrail_zero::game::{State, TTT};
 use knotrail_zero::learn::{self, Cfg};
+use knotrail_zero::mind::Mind;
 use knotrail_zero::model::Model;
 use knotrail_zero::rng::Rng;
 use knotrail_zero::selfplay::{self_play, Play, Sample};
 use knotrail_zero::solve::solve_all;
+use knotrail_zero::teach;
 use std::io::Write;
 use std::sync::Arc;
 
@@ -18,7 +21,12 @@ pub fn targets(samples: &[Sample], hold: bool) -> Vec<(State, f64)> {
         .map(|s| (s.s, 0.5 * s.z + 0.5 * s.q))
         .collect()
 }
+/// Rounds of growth that the policy gets in one generation.
+const POLICY_ROUNDS: usize = 4;
+
 /// ZERO-002: self-play, revision, qualification, generation after generation.
+/// With --policy it is ZERO-014: the policy is revised in the loop too, has a
+/// gate of its own, and orders the moves of the next games.
 pub fn learn_loop(args: &[String]) {
     let game = game_of(args);
     let small = game == TTT;
@@ -44,7 +52,10 @@ pub fn learn_loop(args: &[String]) {
     cfg.better = arg(args, "better", cfg.better);
     cfg.beam = arg(args, "beam", cfg.beam);
     cfg.cells = arg(args, "cells", cfg.cells);
-    let opening = if small { 2 } else { 4 };
+    let opening = opening_of(&game);
+    let with_policy = args.iter().any(|a| a == "--policy");
+    let mut policy_cfg = teach::Cfg::new(threads);
+    policy_cfg.rounds = arg(args, "policy-rounds", POLICY_ROUNDS);
     // A candidate has already predicted held-out games better. It replaces
     // the holder unless it plays worse. A higher bar, such as the 55% of
     // AlphaGo Zero, stalls in a game that good players draw.
@@ -60,7 +71,7 @@ pub fn learn_loop(args: &[String]) {
         prove: args.iter().any(|a| a == "--prove"),
     };
     say(format!("game {} seed {seed} generations {generations} games {games} simulations {sims} span {} cells {} gate {bar}{}", game.name, cfg.span, cfg.cells, if play.prove { " with proved values" } else { "" }));
-    let mut model = Model::default();
+    let mut mind = Mind::default();
     let mut data: Vec<Vec<Sample>> = vec![];
     let start = std::time::Instant::now();
     data.push(self_play(&game, None, None, &play, seed * 1000, 0));
@@ -69,30 +80,27 @@ pub fn learn_loop(args: &[String]) {
         data[0].len(),
         start.elapsed().as_secs_f64()
     ));
-    std::fs::write(format!("{out}/gen-0.model"), model.to_text()).unwrap();
+    std::fs::write(format!("{out}/gen-0.model"), mind.to_text()).unwrap();
     for generation in 1..=generations {
         let window: Vec<Sample> = data.iter().rev().take(3).flatten().copied().collect();
         let (train, hold) = (targets(&window, false), targets(&window, true));
         let (candidate, report) = learn::revise(
             &game,
-            &model,
+            &mind.model,
             &train,
             &hold,
             &cfg,
             generation,
             seed * 1000 + generation as u64,
         );
-        let compiled = Arc::new(candidate.compile(&game));
-        let challenger = Player::learned(sims, Kind::Lookahead, &compiled);
-        let holder = if model.terms.is_empty() {
-            Player::rollout(sims)
-        } else {
-            Player::learned(sims, Kind::Lookahead, &Arc::new(model.compile(&game)))
+        let candidate = Mind {
+            model: candidate,
+            policy: mind.policy.clone(),
         };
         let gate = play_match(
             &game,
-            &challenger,
-            &holder,
+            &candidate.player(&game, sims),
+            &mind.player(&game, sims),
             pairs,
             opening,
             seed * 77 + generation as u64,
@@ -102,7 +110,7 @@ pub fn learn_loop(args: &[String]) {
         say(format!(
             "generation {generation}: train {} hold {} | held-out error {:.4} -> fitted {:.4} -> grown {:.4} | +{} terms in {} rounds, -{} | {} terms | against the holder {} | {}",
             train.len(), hold.len(), report.hold_before, report.hold_fitted, report.hold_after, report.added.len(), report.rounds_kept, report.dropped,
-            candidate.terms.len(), gate.show(), if accepted { "ACCEPTED" } else { "rejected" }
+            candidate.model.terms.len(), gate.show(), if accepted { "ACCEPTED" } else { "rejected" }
         ));
         for (shown, gain) in &report.added {
             say(format!("    new {gain:.4} {shown}"));
@@ -113,17 +121,59 @@ pub fn learn_loop(args: &[String]) {
         )
         .unwrap();
         if accepted {
-            model = candidate;
+            mind = candidate;
         }
-        std::fs::write(format!("{out}/gen-{generation}.model"), model.to_text()).unwrap();
+        if with_policy && !mind.model.terms.is_empty() {
+            let (taught, progress) = teach::revise(
+                &game,
+                &mind.policy,
+                &lessons(&game, &window, false),
+                &lessons(&game, &window, true),
+                &policy_cfg,
+                generation,
+                seed * 1000 + generation as u64,
+            );
+            let candidate = Mind {
+                model: mind.model.clone(),
+                policy: taught,
+            };
+            let gate = play_match(
+                &game,
+                &candidate.player(&game, sims),
+                &mind.player(&game, sims),
+                pairs,
+                opening,
+                seed * 78 + generation as u64,
+                threads,
+            );
+            let accepted = gate.points() >= bar;
+            say(format!(
+                "    policy {generation}: held-out cross entropy {:.4} -> {:.4} | {} terms | against the holder {} | {}",
+                progress[0].held_out,
+                progress[progress.len() - 1].held_out,
+                candidate.policy.terms.len(),
+                gate.show(),
+                if accepted { "ACCEPTED" } else { "rejected" }
+            ));
+            std::fs::write(
+                format!("{out}/candidate-policy-{generation}.model"),
+                candidate.to_text(),
+            )
+            .unwrap();
+            if accepted {
+                mind = candidate;
+            }
+        }
+        std::fs::write(format!("{out}/gen-{generation}.model"), mind.to_text()).unwrap();
         if let Some(all) = &all {
-            let (no_search, sign, with, plain) = against_truth(&game, all, &model, sims, threads);
+            let (no_search, sign, with, plain) =
+                against_truth(&game, all, &mind.model, sims, threads);
             say(format!("    against the solution: no search {no_search:.4}, value class {sign:.4}, with {sims} simulations {with:.4}, playouts with {sims} simulations {plain:.4}"));
         } else {
-            let compiled = Arc::new(model.compile(&game));
+            let compiled = Arc::new(mind.model.compile(&game));
             let base = play_match(
                 &game,
-                &Player::learned(sims, Kind::Lookahead, &compiled),
+                &mind.player(&game, sims),
                 &Player::rollout(sims),
                 pairs / 2,
                 opening,
@@ -145,9 +195,15 @@ pub fn learn_loop(args: &[String]) {
                 none.show()
             ));
         }
-        let compiled = model.compile(&game);
+        let known = !mind.model.terms.is_empty();
+        let compiled = mind.model.compile(&game);
+        let order = mind.policy.compile(&game);
         let next = Play {
-            kind: Kind::Lookahead,
+            kind: if order.terms() > 0 {
+                Kind::Ordered
+            } else {
+                Kind::Lookahead
+            },
             ..play
         };
         let from = data
@@ -157,12 +213,8 @@ pub fn learn_loop(args: &[String]) {
             .unwrap_or(0);
         data.push(self_play(
             &game,
-            if model.terms.is_empty() {
-                None
-            } else {
-                Some(&compiled)
-            },
-            None,
+            known.then_some(&compiled),
+            (order.terms() > 0).then_some(&order),
             &next,
             seed * 1000 + generation as u64,
             from,
@@ -173,7 +225,7 @@ pub fn learn_loop(args: &[String]) {
             start.elapsed().as_secs_f64()
         ));
     }
-    std::fs::write(format!("{out}/final.model"), model.to_text()).unwrap();
+    std::fs::write(format!("{out}/final.model"), mind.to_text()).unwrap();
     // Experience for others to test on: the last generation's held-out games.
     let hold = targets(data.last().unwrap(), true);
     let text: String = hold
@@ -183,7 +235,7 @@ pub fn learn_loop(args: &[String]) {
     std::fs::write(format!("{out}/held-out.txt"), text).unwrap();
     say(format!(
         "done: {} terms, {:.0} s",
-        model.terms.len(),
+        mind.model.terms.len(),
         start.elapsed().as_secs_f64()
     ));
 }

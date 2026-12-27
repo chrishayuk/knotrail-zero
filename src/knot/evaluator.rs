@@ -3,7 +3,9 @@ use super::names::*;
 use super::record::*;
 use super::template::*;
 use crate::game::{Game, State};
-use crate::model::Model;
+use crate::mind::Mind;
+use crate::model::{Model, Placed};
+use crate::policy::Policy;
 use knotrail::{ordered2::*, Id, Pin};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -27,7 +29,7 @@ pub struct Evaluator {
     pub bytes: usize,
 }
 impl Evaluator {
-    fn cell(&self, x: usize, y: usize) -> Id {
+    pub(super) fn cell(&self, x: usize, y: usize) -> Id {
         (1 + y * self.game.w + x) as Id
     }
     /// A new repository with the cells of the board and an output that gives 0.
@@ -131,77 +133,70 @@ impl Evaluator {
         self.tip = next.admit(&mut self.store).map_err(say)?;
         Ok(self.tip)
     }
-    fn fresh(&mut self) -> Id {
+    pub(super) fn fresh(&mut self) -> Id {
         self.next += 1;
         self.next - 1
+    }
+    /// The uses by which a match tests its cells.
+    pub(super) fn tests(&mut self, cells: &[Placed]) -> Result<Vec<EdgeDecl>, String> {
+        cells
+            .iter()
+            .map(|c| {
+                let mask = [(property::MASK, Value::Uint(c.mask as u64))];
+                Ok(used(
+                    self.fresh(),
+                    self.cell(c.x, c.y),
+                    body(role::TEST, &mask)?,
+                ))
+            })
+            .collect()
     }
     /// The edits that turn the tip into a graph of the model. A stored term
     /// with the same template keeps its occurrences, so that a session keeps
     /// its results: a changed weight is one changed declaration.
-    fn edits(&mut self, model: &Model, why: &str) -> Result<Vec<Edit>, String> {
+    /// Without a policy to put in, the stored one stays as it is.
+    fn edits(
+        &mut self,
+        model: &Model,
+        policy: Option<&Policy>,
+        why: &str,
+    ) -> Result<Vec<Edit>, String> {
         let (_, old) = stored(&self.graph(self.tip)?)?;
         let mut taken = vec![false; old.len()];
         let mut edits = vec![];
         let mut ids = vec![];
         for t in &model.terms {
-            let (preds, shape) = (bytes_of(&t.template), t.template.show());
-            let props = [
-                (property::WEIGHT, number(t.weight)),
-                (property::BORN, Value::Uint(t.born as u64)),
-                (property::PREDS, Value::Bytes(&preds)),
-                (property::SHAPE, Value::Text(&shape)),
-            ];
             let found = (0..old.len()).find(|&i| !taken[i] && old[i].term.template == t.template);
             if let Some(i) = found {
                 taken[i] = true;
                 ids.push(old[i].id);
-                if old[i].term.weight.to_bits() != t.weight.to_bits() || old[i].term.born != t.born
-                {
-                    edits.push(Edit::PutNode(old[i].id, body(label::TERM, &props)?));
+                if differs(&old[i].term, t) {
+                    edits.push(Edit::PutNode(old[i].id, body_of(label::TERM, t)?));
                 }
                 continue;
             }
             let mut row = vec![];
             for cells in t.template.placements(&self.game) {
                 let m = self.fresh();
-                let mut tests = vec![];
-                for c in cells {
-                    let test = body(role::TEST, &[(property::MASK, Value::Uint(c.mask as u64))])?;
-                    tests.push(EdgeDecl {
-                        id: self.fresh(),
-                        target: self.cell(c.x, c.y),
-                        port: 0,
-                        weight: 1.0,
-                        body: test,
-                    });
-                }
+                let tests = self.tests(&cells)?;
                 edits.push(Edit::PutNode(m, body(label::MATCH, &[])?));
                 edits.push(Edit::SetRow(m, tests));
-                row.push(EdgeDecl {
-                    id: self.fresh(),
-                    target: m,
-                    port: 0,
-                    weight: 1.0,
-                    body: body(role::COUNT, &[])?,
-                });
+                row.push(used(self.fresh(), m, body(role::COUNT, &[])?));
             }
             let id = self.fresh();
-            edits.push(Edit::PutNode(id, body(label::TERM, &props)?));
+            edits.push(Edit::PutNode(id, body_of(label::TERM, t)?));
             edits.push(Edit::SetRow(id, row));
             ids.push(id);
         }
         if ids.len() != old.len() || ids.iter().zip(&old).any(|(a, b)| *a != b.id) {
             let mut row = vec![];
             for id in &ids {
-                row.push(EdgeDecl {
-                    id: self.fresh(),
-                    target: *id,
-                    port: 0,
-                    weight: 1.0,
-                    body: body(role::ADD, &[])?,
-                });
+                row.push(used(self.fresh(), *id, body(role::ADD, &[])?));
             }
             edits.push(Edit::SetRow(OUTPUT, row));
+        }
+        if let Some(policy) = policy {
+            edits.extend(self.policy_edits(policy)?);
         }
         edits.push(Edit::PutNode(
             OUTPUT,
@@ -223,8 +218,15 @@ impl Evaluator {
     /// Make the graph compute the model: one commit, published on main with a
     /// note that says why.
     pub fn install(&mut self, model: &Model, why: &str) -> Result<Pin, String> {
+        self.put(model, None, why)
+    }
+    /// The same for the evaluation and the policy together, in one commit.
+    pub fn install_mind(&mut self, mind: &Mind, why: &str) -> Result<Pin, String> {
+        self.put(&mind.model, Some(&mind.policy), why)
+    }
+    fn put(&mut self, model: &Model, policy: Option<&Policy>, why: &str) -> Result<Pin, String> {
         check(model)?;
-        let edits = self.edits(model, why)?;
+        let edits = self.edits(model, policy, why)?;
         let next = commit(&self.store, &[self.tip], &edits).map_err(say)?;
         self.publish(next, why)
     }
@@ -232,8 +234,14 @@ impl Evaluator {
     /// not published. The tip stays what it was. Run a session at the commit
     /// that this returns.
     pub fn trial(&mut self, model: &Model) -> Result<Pin, String> {
+        self.tried(model, None)
+    }
+    pub fn trial_mind(&mut self, mind: &Mind) -> Result<Pin, String> {
+        self.tried(&mind.model, Some(&mind.policy))
+    }
+    fn tried(&mut self, model: &Model, policy: Option<&Policy>) -> Result<Pin, String> {
         check(model)?;
-        let edits = self.edits(model, "trial")?;
+        let edits = self.edits(model, policy, "trial")?;
         let next = commit(&self.store, &[self.tip], &edits).map_err(say)?;
         next.admit(&mut self.store).map_err(say)
     }
@@ -243,6 +251,13 @@ impl Evaluator {
         Ok(Model {
             bias,
             terms: terms.into_iter().map(|s| s.term).collect(),
+        })
+    }
+    /// Both parts of what a commit computes, read from the stored graph alone.
+    pub fn mind(&self, commit: Pin) -> Result<Mind, String> {
+        Ok(Mind {
+            model: self.model(commit)?,
+            policy: super::moves::policy_of(&self.graph(commit)?)?,
         })
     }
     /// The model of the tip without one term.

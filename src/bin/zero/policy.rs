@@ -35,10 +35,6 @@ pub fn lessons(game: &Game, samples: &[Sample], hold: bool) -> Vec<Lesson> {
     out
 }
 
-pub fn load_policy(path: &str) -> Policy {
-    Policy::from_text(&std::fs::read_to_string(path).expect("a policy file")).expect("a policy")
-}
-
 /// Teach a policy with the searches of a finished evaluation.
 pub fn learn_policy(args: &[String]) {
     let game = game_of(args);
@@ -235,9 +231,7 @@ pub fn every_exploration(args: &[String]) {
     let seed: u64 = arg(args, "seed", 1);
     let sims: u32 = arg(args, "sims", 1000);
     let only: f64 = arg(args, "exploration", 0.0);
-    let model = Arc::new(load(&arg(args, "model", String::new())).compile(&table.game));
-    let policy = Arc::new(load_policy(&arg(args, "policy", String::new())).compile(&table.game));
-    let me = Player::guided(sims, Kind::Ordered, &model, &policy);
+    let me = mind_of(args).player(&table.game, sims);
     println!("| player | opponent | opponent's exploration | points | ms per move | opponent's ms per move |");
     println!("|---|---|---:|---:|---:|---:|");
     for (i, c) in EXPLORATIONS.into_iter().enumerate() {
@@ -245,5 +239,24 @@ pub fn every_exploration(args: &[String]) {
             let other = table.as_long(&me, sims, c, TRIAL_SEED + 2);
             table.row(&me, &other, [None, Some(c)], seed * 8000 + i as u64);
         }
+    }
+}
+
+/// Two minds against each other with equal simulations. The table shows what
+/// each needs for a move.
+pub fn versus(args: &[String]) {
+    let table = Table::new(args, 400);
+    let seed: u64 = arg(args, "seed", 1);
+    let other = load_mind(&arg(args, "other", String::new()));
+    let me = mind_of(args);
+    println!("| player | opponent | points | ms per move | opponent's ms per move |");
+    println!("|---|---|---:|---:|---:|");
+    for sims in BUDGETS {
+        table.row(
+            &me.player(&table.game, sims),
+            &other.player(&table.game, sims),
+            [None; 2],
+            seed * 9000 + sims as u64,
+        );
     }
 }

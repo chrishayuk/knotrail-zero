@@ -52,7 +52,28 @@ impl Operations for Ops {
                 }
                 Ok(sum)
             }
-            label::BOARD => Ok(0.0),
+            label::MOVE_TERM => float(&call.node.record, property::WEIGHT),
+            label::PLACED => {
+                let (weight, tests) = call
+                    .inputs
+                    .split_last()
+                    .ok_or(format!("{} has no weight", call.node.id))?;
+                for i in tests {
+                    let mask = uint(&i.edge.record, property::MASK)?;
+                    if read(i)? as u64 & mask == 0 {
+                        return Ok(0.0);
+                    }
+                }
+                read(weight)
+            }
+            label::MOVE => {
+                let mut sum = 0.0;
+                for i in call.inputs {
+                    sum += read(i)?;
+                }
+                Ok(sum)
+            }
+            label::BOARD | label::POLICY => Ok(0.0),
             other => Err(format!("unknown operation {other}")),
         }
     }
