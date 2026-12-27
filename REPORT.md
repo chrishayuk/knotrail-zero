@@ -271,7 +271,7 @@ A note that arrived during the run lists where Knotrail Zero should press on the
 | Capability | What this run did | What it found |
 |---|---|---|
 | Incremental execution | One session tick per position, all cells observed | 77 to 89% of occurrences examined per position, 10 to 17% ran. The hand-written evaluator runs only the tests on the changed cell |
-| Speculative execution, millions of futures | Not in Knotrail. The search holds its tree in memory | In memory: about 1 µs a playout simulation step, 3 to 5 µs a learned evaluation. A session: 16 to 36 ms a position. The gap is about 4 orders of magnitude |
+| Speculative execution, millions of futures | Not in Knotrail. The search holds its tree in memory | In memory: about 0.6 µs a playout simulation, 2.6 to 4.8 µs a learned evaluation. A session: 16 to 36 ms a position. The gap is about 4 orders of magnitude |
 | Transposition handling | In the search, by the position itself | 42% fewer positions stored on tic-tac-toe, same play. Knotrail took no part |
 | Historical revisions | One published commit per accepted generation, a private one per rejected candidate | Works. 10 generations of a 134-term model are 3.6 MB |
 | Checkpointing | A search stored as a graph and continued in a second process | Exact. 1.8 KB a position, 0.8 s for 9,906 positions, and 7.8 s and three times the file for the next 9,858 |
@@ -282,7 +282,7 @@ A note that arrived during the run lists where Knotrail Zero should press on the
 | Compaction and discarded branches | Not tested | The file growth on the second save of a search says it will matter |
 | Resource budgets | Simulations counted by the search. `spent()` read for the tables | Not tested as a limit |
 
-**The cost of the graph abstraction, stated once:** as the definition and the history of a learned evaluation it costs megabytes and milliseconds, and it is worth that. As the thing a search runs or lives in, it is about 10,000 times too slow today, and a search needs it to be within about 10 times.
+**The cost of the graph abstraction, stated once:** as the definition and the history of a learned evaluation it costs megabytes and milliseconds, and it is worth that. As the thing a search runs or lives in, it is about 10,000 times slower than the compiled form today. My judgment is that a search could bear about 10 times.
 
 **The first thing I would ask of the engine** is finding 1 below: a tick that costs in proportion to what changed, when the whole state is observed each tick. Nothing here needs game knowledge in the core.
 
