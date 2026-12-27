@@ -1,0 +1,22 @@
+# 3481 positions with the learned player to move, 14 stones or more; 1932 solved where moves differ in value
+# the whole model keeps the value in 1741 of 1932
+# taking out one term, 193200 pairs: gives the value away in 2014, saves it in 1896
+# term 62 `theirs|empty@(0,0) mine|empty|off@(1,1) theirs|off@(2,1) theirs|off@(0,2) theirs|empty|off@(1,2) theirs|off@(2,3)` weight +0.0475: 71 mistakes without it
+# term 45 `off@(0,0) mine|theirs|empty@(1,1) theirs|empty@(1,3) off@(2,3)` weight +0.4742: 66 mistakes without it
+# term 2 `off@(0,0) mine|off@(1,1) mine|empty@(0,3) theirs|off@(3,3)` weight +0.0560: 63 mistakes without it
+# term 0 `mine|off@(0,0) mine|off@(1,0) mine|empty|off@(1,1) mine|empty@(0,3) theirs|off@(3,3)` weight -0.0578: 57 mistakes without it
+# term 4 `mine|off@(0,0) mine|off@(1,0) mine|theirs|off@(1,1) theirs|off@(-1,2) mine|empty|off@(0,2) mine|empty@(1,3)` weight -0.0517: 46 mistakes without it
+# the same with every budget of [100, 200, 500, 1000] simulations: gives the value away in 31, saves it in 20
+# training run, removed term, move with it, move without it, value of each, plies to the forced loss (0: more than 9), moves so far
+3 45 2 1 1 -1 5 40024422145446555
+3 58 2 5 1 -1 5 21215112235333050035445
+3 0 6 5 0 -1 9 2111535155311322223656663
+3 2 6 5 0 -1 9 2111535155311322223656663
+3 3 5 1 1 -1 9 545244151011522442
+3 9 6 5 0 -1 9 2111535155311322223656663
+3 15 6 5 0 -1 9 2111535155311322223656663
+3 52 5 1 1 -1 9 545244151011522442
+3 54 5 1 1 -1 9 545244151011522442
+3 60 6 5 0 -1 9 2111535155311322223656663
+3 64 6 5 0 -1 9 2111535155311322223656663
+3 66 6 5 0 -1 9 2111535155311322223656663
