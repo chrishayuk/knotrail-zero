@@ -315,7 +315,7 @@ The 1.8 is above 1 because a new game clears the board.
 
 **Where the instructions go,** from a profile of the second row on v0.8.0, inclusive and overlapping: finding the readers of a changed result 17%, writing each use out again to hash it 16%, reading rows 13%, decoding records 9%, SHA-256 itself about 4%. No part dominates.
 
-**One change was tried.** The engine copies each use and encodes it again, to hash bytes that it already has. Hashing the fields directly gives the same causes. On `main` at `702758b` it takes 24 to 35% of the instructions away in every row and seed, and the 527 tests of the engine that ran pass. It is a proposal to the engine, not part of this project.
+**One change was tried.** The engine copies each use and encodes it again, to hash bytes that it already has. Hashing the fields directly gives the same causes. On `main` at `702758b` it takes 24 to 35% of the instructions away in every row and seed, and the 527 tests of the engine that ran pass. Those outputs are in commit `5b67dd4`. The engine took it up in its own form, see PR 136 below.
 
 ### ZERO-PERF-002: a move tried and taken back
 
@@ -370,7 +370,7 @@ Every legal move tried and taken back, 1,482 moves, thousand instructions a move
 | One SHA-256 over the commit and all 42 cells | 2.5 | 2.4 | 2.5 |
 
 - **Keeping both sides works and needs no training.** Seen by the player to move, a step takes 76.5 million instructions on seed 1. A move tried on the kept other side takes 20.4 million, with the same bits.
-- **Moving on to the next position gains only 11 to 13% in Knotrail,** since both sides must follow, one correction at a time. In the plan it gains 58%.
+- **Moving on to the next position gains only 9 to 13% in Knotrail,** since both sides must follow, one correction at a time. In the plan it gains 58%.
 - **The plan takes 1 part in 800 to 900 of the instructions of a probe.** Same graph, same operations examined, same bits. In the quietest run a move took 1.7, 6.7 and 3.8 µs, where the probe took 2.1, 6.8 and 3.5 ms. So the graph's structure is not what costs milliseconds.
 - **Preparing took 2.5 to 7 ms** and 160 to 350 KB, once for each commit. A state takes 15 to 32 KB.
 - **By hand it is still 4 times cheaper.** The search already uses that, so the plan does not make the player stronger at equal time.
