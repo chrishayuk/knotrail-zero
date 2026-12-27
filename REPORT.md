@@ -520,9 +520,13 @@ The same loop, 30 generations in place of 10 (`results/long-loop-*`).
 
 ### Why it stops getting better: under investigation
 
-Every candidate of run 1 plays the holder it met again, 4,000 games in place of 100 (`zero rejudge`, ±0.014). All but the last few are done. This is one training run, and the picture can still change.
+Every candidate of run 1 plays the holder it met again, 4,000 games in place of 100 (`zero rejudge`, ±0.014). | Verdict of the gate | Candidates | Surely better | Surely worse | Open | Mean points |
+|---|---:|---:|---:|---:|---:|
+| Accepted | 21 | 7 | 4 | 10 | 0.511 |
+| Rejected | 39 | 5 | 8 | 26 | 0.496 |
+ This is one training run, and the picture can still change.
 
-- **Up to generation 10 the gate is the weak point.** It rejected four candidates that are better: the policies of generations 2 and 3 (0.531, 0.538) and the evaluations of 8 and 10 (0.519, 0.532).
+- **Up to generation 10 the gate is the weak point.** It rejected four candidates that are better: the policies of generations 2 and 3 (0.531, 0.538) and the evaluations of 8 and 10 (0.519, 0.532). Later there was only one more, the policy of 20 (0.522).
 - **After it, the candidates themselves get worse.** The evaluations of generations 14, 15, 17 and 18 have 0.458, 0.465, 0.470 and 0.454. The gate rejected them, rightly. It let worse ones through as well: the policies of 12 and 18 (0.485, 0.479) and the evaluation of 27 (0.469).
 - **The held-out games do not see it.** In generation 14 the fit brought the error on held-out games from 0.286 to 0.246, in generation 18 from 0.275 to 0.219, and both candidates play clearly worse. Held-out games come from the same players as the games learned from, so they cannot tell learning the game from learning these players.
 - **It is not a lack of terms in those cases.** Both candidates have the terms of the holder, 93, and only other weights. The holder shows that better weights exist for the same terms. Whether more kinds of terms would lift the ceiling is another question.
@@ -537,6 +541,7 @@ Every candidate of run 1 plays the holder it met again, 4,000 games in place of 
 | Forces a longer win to the end | 0.630 | 0.630 | 0.660 | 0.653 | 0.580 | 0.630 | 0.663 |
 
   Every win at once that was missed was still a win afterwards, so that row shows slowness and no loss. The first row is a real loss. It comes from both parts, the evaluation and the policy, in about equal measure. It begins long before generation 10, while strength in matches still rises. The longer wins never improve. These positions come from games of weak players, and not from the games that a strong player reaches.
+- **Solved positions say the same, with no opponent involved** (`zero exam`, 1,091 positions where a move can give value away, 300 simulations). The share of moves that keep the value goes from 0.857 in generation 1 to 0.887 in 7, and down to 0.843 in 29. Of the positions that generation 10 answered rightly, 29 fails in 77, and it gained 34. The squared error of the evaluation on them falls from 0.727 to 0.663 in generation 6 and rises to 0.880 in 29, while its error on its own held-out games keeps falling.
 - **Next, to tell the causes apart:** the same evaluations under old policies (`frozen-policy`), their error on games of all times and on solved positions (`replay`), both parts of a generation together (`joint`), all players against each other (`round-robin`), and the loop continued with one verdict reversed (`scripts/counterfactual.sh`).
 
 ### When Connect Four is done
@@ -550,7 +555,7 @@ The owner's criteria of 27 December 2026 for moving on to another game. How each
 | Ahead of tuned search at equal compute | `every-exploration`, against the best setting of the opponent | At 10 generations by a little, at 30 no |
 | As strong with 10 times fewer simulations | 0.50 or more against 10 times the playouts | Close: about 0.43 to 0.48 |
 | Keeps what it knew | Solved positions once answered and lost again, and games against all earlier players | No: tactics are lost from generation to generation (run 1) |
-| Better on solved positions never seen | `exam` | Not measured over generations yet |
+| Better on solved positions never seen | `exam` | Up to generation 7, then worse than at the start (run 1) |
 | Tactics of growing depth | The six levels of `zero tactics`, with search and without | No level gets better with training (run 1) |
 | Learned terms are shown to matter | Removal and restoring, in matches and in single positions | Shown for the first players and in 36 chosen positions |
 

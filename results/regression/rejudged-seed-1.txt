@@ -1,0 +1,67 @@
+| generation | part | terms | gate | points against the holder |
+|---:|---|---:|---|---:|
+| 1 | evaluation | 22 | accepted | 0.618 ±0.015 (+2367 =210 -1423) |
+| 1 | policy | 32 | accepted | 0.489 ±0.015 (+1736 =440 -1824) |
+| 2 | evaluation | 38 | accepted | 0.565 ±0.014 (+2018 =486 -1496) |
+| 2 | policy | 64 | rejected | 0.531 ±0.015 (+1906 =434 -1660) |
+| 3 | evaluation | 38 | rejected | 0.501 ±0.015 (+1762 =484 -1754) |
+| 3 | policy | 64 | rejected | 0.538 ±0.014 (+1893 =517 -1590) |
+| 4 | evaluation | 50 | accepted | 0.517 ±0.015 (+1856 =425 -1719) |
+| 4 | policy | 64 | accepted | 0.545 ±0.014 (+1937 =488 -1575) |
+| 5 | evaluation | 62 | rejected | 0.495 ±0.014 (+1685 =593 -1722) |
+| 5 | policy | 96 | accepted | 0.514 ±0.014 (+1752 =607 -1641) |
+| 6 | evaluation | 74 | accepted | 0.524 ±0.014 (+1771 =648 -1581) |
+| 6 | policy | 128 | rejected | 0.497 ±0.014 (+1654 =667 -1679) |
+| 7 | evaluation | 93 | accepted | 0.535 ±0.014 (+1875 =534 -1591) |
+| 7 | policy | 128 | rejected | 0.499 ±0.014 (+1670 =652 -1678) |
+| 8 | evaluation | 99 | rejected | 0.519 ±0.014 (+1756 =640 -1604) |
+| 8 | policy | 128 | rejected | 0.512 ±0.014 (+1719 =661 -1620) |
+| 9 | evaluation | 111 | rejected | 0.503 ±0.014 (+1695 =634 -1671) |
+| 9 | policy | 128 | rejected | 0.506 ±0.014 (+1673 =703 -1624) |
+| 10 | evaluation | 107 | rejected | 0.532 ±0.014 (+1858 =544 -1598) |
+| 10 | policy | 128 | accepted | 0.507 ±0.014 (+1674 =707 -1619) |
+| 11 | evaluation | 111 | rejected | 0.490 ±0.014 (+1624 =671 -1705) |
+| 11 | policy | 160 | accepted | 0.514 ±0.014 (+1715 =680 -1605) |
+| 12 | evaluation | 93 | rejected | 0.511 ±0.014 (+1736 =617 -1647) |
+| 12 | policy | 192 | accepted | 0.485 ±0.014 (+1593 =697 -1710) |
+| 13 | evaluation | 93 | rejected | 0.497 ±0.014 (+1689 =595 -1716) |
+| 13 | policy | 200 | accepted | 0.504 ±0.014 (+1635 =761 -1604) |
+| 14 | evaluation | 93 | rejected | 0.458 ±0.014 (+1503 =654 -1843) |
+| 14 | policy | 224 | rejected | 0.488 ±0.014 (+1581 =739 -1680) |
+| 15 | evaluation | 111 | rejected | 0.465 ±0.014 (+1577 =567 -1856) |
+| 15 | policy | 232 | rejected | 0.496 ±0.014 (+1617 =735 -1648) |
+| 16 | evaluation | 117 | rejected | 0.490 ±0.014 (+1680 =559 -1761) |
+| 16 | policy | 232 | rejected | 0.492 ±0.014 (+1586 =763 -1651) |
+| 17 | evaluation | 117 | rejected | 0.470 ±0.014 (+1570 =617 -1813) |
+| 17 | policy | 232 | rejected | 0.501 ±0.014 (+1660 =692 -1648) |
+| 18 | evaluation | 93 | rejected | 0.454 ±0.014 (+1457 =714 -1829) |
+| 18 | policy | 232 | accepted | 0.479 ±0.014 (+1566 =702 -1732) |
+| 19 | evaluation | 114 | accepted | 0.486 ±0.014 (+1598 =690 -1712) |
+| 19 | policy | 248 | rejected | 0.496 ±0.014 (+1551 =869 -1580) |
+| 20 | evaluation | 136 | rejected | 0.510 ±0.014 (+1639 =804 -1557) |
+| 20 | policy | 232 | rejected | 0.522 ±0.014 (+1646 =887 -1467) |
+| 21 | evaluation | 120 | rejected | 0.503 ±0.014 (+1679 =666 -1655) |
+| 21 | policy | 264 | accepted | 0.514 ±0.014 (+1619 =875 -1506) |
+| 22 | evaluation | 135 | rejected | 0.506 ±0.014 (+1682 =685 -1633) |
+| 22 | policy | 296 | rejected | 0.488 ±0.014 (+1489 =928 -1583) |
+| 23 | evaluation | 114 | accepted | 0.490 ±0.014 (+1594 =731 -1675) |
+| 23 | policy | 296 | accepted | 0.495 ±0.014 (+1584 =793 -1623) |
+| 24 | evaluation | 120 | rejected | 0.485 ±0.014 (+1535 =811 -1654) |
+| 24 | policy | 328 | accepted | 0.501 ±0.014 (+1616 =779 -1605) |
+| 25 | evaluation | 138 | accepted | 0.487 ±0.014 (+1573 =753 -1674) |
+| 25 | policy | 328 | rejected | 0.492 ±0.014 (+1489 =962 -1549) |
+| 26 | evaluation | 147 | rejected | 0.486 ±0.014 (+1558 =775 -1667) |
+| 26 | policy | 344 | rejected | 0.478 ±0.014 (+1440 =946 -1614) |
+| 27 | evaluation | 150 | accepted | 0.469 ±0.014 (+1486 =780 -1734) |
+| 27 | policy | 360 | rejected | 0.497 ±0.014 (+1551 =876 -1573) |
+| 28 | evaluation | 160 | rejected | 0.492 ±0.014 (+1629 =675 -1696) |
+| 28 | policy | 328 | rejected | 0.458 ±0.014 (+1442 =781 -1777) |
+| 29 | evaluation | 160 | accepted | 0.499 ±0.014 (+1694 =607 -1699) |
+| 29 | policy | 360 | rejected | 0.491 ±0.014 (+1539 =854 -1607) |
+| 30 | evaluation | 160 | rejected | 0.500 ±0.014 (+1612 =777 -1611) |
+| 30 | policy | 360 | rejected | 0.472 ±0.014 (+1486 =808 -1706) |
+
+| gate | candidates | mean points | surely better | surely worse | open |
+|---|---:|---:|---:|---:|---:|
+| accepted | 21 | 0.5114 | 7 | 4 | 10 |
+| rejected | 39 | 0.4955 | 5 | 8 | 26 |
