@@ -24,4 +24,4 @@ The script trains, exports the players and compares them with `SHA256SUMS`: the 
 - **The players must stay the same with any engine.** Commit identities need not: they are part of the engine's format, and v0.9 changes that.
 - **The digests hold for this version of the learner.** A change to the learner, the search or the random numbers changes them. Then the old commit of this project is the one to run.
 - **Other processors were not tried.** The players hold floating-point numbers, and `tanh` and `exp` can differ between systems.
-- **The finished repository is not in git,** because of its size. It lies in `work/for-converter/full-run-v0.8.0.knotrail`, which git ignores, and is write-protected. It can no longer be made once v0.8.0 is gone, so it needs a backup.
+- **The finished repository is not in git,** because of its size. It lies in `work/for-converter/full-run-v0.8.0.knotrail`, which git ignores, and is write-protected. It can no longer be made once v0.8.0 is gone. The owner decided on 27 December 2026 that the copy on this Mac is enough.
