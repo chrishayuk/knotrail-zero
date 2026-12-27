@@ -500,16 +500,38 @@ At equal processor time against conventional search, with the settings and match
 - **The gate is too coarse for the policy.** 100 games have a margin of 0.09, and most revisions gain less. Several that predicted held-out games better were rejected at 0.47 to 0.495, and others were accepted at 0.50.
 - **Knotrail holds both.** A policy is part of the graph: a term holds its weight, and every place where it can fit is an occurrence that tests its cells. An accepted revision of either is a published commit, a rejected one a private trial. In a small run Knotrail's session gave the compiled policy's score in all 5,857 moves compared, bit for bit. Commits of an evaluation alone kept their identities.
 
+### Thirty generations: longer training made it worse
+
+The same loop, 30 generations in place of 10 (`results/long-loop-*`).
+
+| | Run 1 | Run 2 | Run 3 |
+|---|---:|---:|---:|
+| Terms after 10 and after 30 generations | 93, 160 | 81, 160 | 144, 160 |
+| Generation 30 against generation 10, 100 simulations | 0.509 | 0.542 | 0.441 |
+| The same, 300 simulations | 0.443 | 0.506 | 0.439 |
+| The same, 1,000 simulations | 0.421 | 0.501 | 0.440 |
+| Equal time against conventional search, mean of 8 matches: generation 10 | 0.545 | 0.566 | 0.514 |
+| The same: generation 30 | 0.460 | 0.493 | 0.461 |
+
+- **The lead at equal processor time is gone.** Generation 30 is behind in 22 of 24 matches. The lead reported above holds for ten generations and not for more.
+- **Two things add up.** Generation 30 is no stronger for the same simulations, and clearly weaker in runs 1 and 3. It is also slower, since it has more terms.
+- **Strength stops rising after about ten generations.** In the ladders, each generation played 400 games against conventional search with ten times the simulations. Runs 1 and 3 fall afterwards, and run 2 stays level.
+- **Likely reasons, not tested one by one.** The gate lets a candidate through at 0.50 of 100 games, so small losses add up. All three runs also ended at the limit of 160 terms.
+
 ## ZERO-015: Knotrail as the only place of the loop's state
 
 Before this, the loop kept its state in memory and wrote text files. A copy was published to Knotrail afterwards, and a stopped loop could not go on. Now the state is a Knotrail repository and nothing else (`src/cycle.rs`, `src/knot/learning.rs`).
 
 - **A step is one commit on main.** It holds what was learned and how far the loop has come, together. A rejected candidate is the tip of a branch of its own, and main then notes the step.
 - **The games are not stored.** They follow from the player and the setup, so they are played again after a stop. That costs up to three generations of self-play.
-- **Same results as before.** With and without a policy, three generations of 300 games gave the old loop's text files byte for byte.
+- **Same results as before, small run.** With and without a policy, three generations of 300 games gave the old loop's text files byte for byte.
 - **It goes on after a kill.** The same run was killed 26 times with `kill -9` at random moments, with another number of threads, and ended at the same commit as the run without a stop. A test does the same at every step by opening the file again. Another stops a rejection on purpose at both of its gaps, between branch and candidate and between candidate and main. Loss of power was not tried.
 - **Another setup is refused,** so two experiments cannot mix in one file.
 - **Knotrail's own run agreed** with the compiled player on all 99 positions and 663 scores of moves compared, bit for bit.
+- **A run of full size gave the same too.** Run 1 again with 30 generations of 2,000 games: all 30 players and the held-out positions equal the old loop's files byte for byte (`results/stored-loop-seed-1.txt`).
+- **Time to store is small.** 60 steps, 21 accepted and 39 rejected, took 8.9 s of 1,528 s together. The median step took 52 ms, the slowest 1.5 s. It grows along the run: a median of 41 ms in the first 20 steps and 77 ms in the last 20. The players grow as well, so the length of the history alone is not measured. Opening took 156 ms at the end.
+- **Space is the cost.** 3.1 MB after 3 generations and 55 MB after 30, about 0.9 MB a step. The old loop's text files of the same players and candidates have 1.8 MB, 30 times less. Every rejected candidate stays, since a branch reaches it.
+- **Memory:** the whole program peaked at 914 MB. How much of that is Knotrail's was not measured, nor the peak of the old loop.
 - **What this does not show.** The search still computes with the compiled evaluator. There, Knotrail is a store and not the runtime.
 
 Friction found in the engine's interface: a program cannot ask whether an occurrence exists, short of a failed `get`. And publishing to a new branch takes two calls, `branch` and `publish`, so a stop in between leaves a branch at the old commit. The loop repairs that when it does the step again.

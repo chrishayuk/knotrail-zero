@@ -9,7 +9,7 @@ It has two aims:
 
 A research project begun on 27 December 2026. It plays games against itself, searches with Monte Carlo tree search, and learns an evaluation that is a small graph of generic operations. No neural network, no human games, and no tactic written by hand. The learning loop keeps its state in Knotrail v0.8.0, one published commit for each step, and Knotrail can run what was learned.
 
-**This is an experiment, not a library.** Results, failures and limits are in [REPORT.md](REPORT.md). In short: on tic-tac-toe and Connect Four the loop works, and on Connect Four the learned player is slightly ahead of conventional search at equal processor time (0.53 to 0.59 of the points, by training run). An order of magnitude less search for the same strength has not been reached.
+**This is an experiment, not a library.** Results, failures and limits are in [REPORT.md](REPORT.md). In short: on tic-tac-toe and Connect Four the loop works, and on Connect Four the learned player is slightly ahead of conventional search at equal processor time (0.53 to 0.59 of the points, by training run). Training three times as long lost that lead. An order of magnitude less search for the same strength has not been reached.
 
 ## What is in it
 

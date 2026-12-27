@@ -1,0 +1,26 @@
+| run | player | opponent | opponent's exploration | points | ms per move | opponent's ms per move |
+|---:|---|---|---:|---:|---:|---:|
+| 1 | learned, ordered by the policy 100 | playouts 735 | 1 | 0.485 ±0.034 (+364 =48 -388) | 0.445 | 0.428 |
+| 1 | learned, ordered by the policy 300 | playouts 1996 | 1 | 0.438 ±0.033 (+330 =41 -429) | 1.184 | 1.182 |
+| 1 | learned, ordered by the policy 1000 | playouts 5495 | 1 | 0.443 ±0.033 (+332 =45 -423) | 3.511 | 3.497 |
+| 1 | learned, ordered by the policy 3000 | playouts 13735 | 1 | 0.464 ±0.034 (+350 =42 -408) | 9.600 | 9.193 |
+| 1 | learned, ordered by the policy 100 | playouts 740 | 1.4 | 0.507 ±0.034 (+388 =36 -376) | 0.440 | 0.431 |
+| 1 | learned, ordered by the policy 300 | playouts 1969 | 1.4 | 0.432 ±0.034 (+330 =31 -439) | 1.189 | 1.183 |
+| 1 | learned, ordered by the policy 1000 | playouts 5601 | 1.4 | 0.448 ±0.034 (+348 =21 -431) | 3.552 | 3.542 |
+| 1 | learned, ordered by the policy 3000 | playouts 13757 | 1.4 | 0.459 ±0.034 (+351 =32 -417) | 9.558 | 9.289 |
+| 2 | learned, ordered by the policy 100 | playouts 716 | 1 | 0.492 ±0.034 (+377 =33 -390) | 0.429 | 0.404 |
+| 2 | learned, ordered by the policy 300 | playouts 1926 | 1 | 0.489 ±0.034 (+376 =30 -394) | 1.146 | 1.139 |
+| 2 | learned, ordered by the policy 1000 | playouts 5310 | 1 | 0.486 ±0.034 (+372 =33 -395) | 3.360 | 3.287 |
+| 2 | learned, ordered by the policy 3000 | playouts 12937 | 1 | 0.491 ±0.034 (+382 =21 -397) | 9.290 | 8.790 |
+| 2 | learned, ordered by the policy 100 | playouts 719 | 1.4 | 0.486 ±0.034 (+364 =50 -386) | 0.429 | 0.416 |
+| 2 | learned, ordered by the policy 300 | playouts 1909 | 1.4 | 0.486 ±0.034 (+369 =40 -391) | 1.155 | 1.130 |
+| 2 | learned, ordered by the policy 1000 | playouts 5361 | 1.4 | 0.484 ±0.034 (+368 =38 -394) | 3.462 | 3.401 |
+| 2 | learned, ordered by the policy 3000 | playouts 12898 | 1.4 | 0.529 ±0.034 (+414 =19 -367) | 9.282 | 8.844 |
+| 3 | learned, ordered by the policy 100 | playouts 671 | 1 | 0.461 ±0.034 (+352 =34 -414) | 0.402 | 0.385 |
+| 3 | learned, ordered by the policy 300 | playouts 1847 | 1 | 0.466 ±0.034 (+354 =38 -408) | 1.123 | 1.110 |
+| 3 | learned, ordered by the policy 1000 | playouts 4946 | 1 | 0.463 ±0.034 (+357 =27 -416) | 3.294 | 3.187 |
+| 3 | learned, ordered by the policy 3000 | playouts 12256 | 1 | 0.466 ±0.034 (+360 =25 -415) | 8.911 | 8.615 |
+| 3 | learned, ordered by the policy 100 | playouts 682 | 1.4 | 0.453 ±0.034 (+345 =34 -421) | 0.416 | 0.394 |
+| 3 | learned, ordered by the policy 300 | playouts 1854 | 1.4 | 0.434 ±0.034 (+333 =28 -439) | 1.106 | 1.102 |
+| 3 | learned, ordered by the policy 1000 | playouts 5107 | 1.4 | 0.474 ±0.034 (+370 =19 -411) | 3.291 | 3.264 |
+| 3 | learned, ordered by the policy 3000 | playouts 12391 | 1.4 | 0.471 ±0.034 (+367 =19 -414) | 9.164 | 9.001 |

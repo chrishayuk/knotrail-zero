@@ -1,0 +1,588 @@
+work/c4-stored-1/learning.knotrail: opened in 144.3 ms with 115032 bytes, 0 generations finished, 30 asked for
+generation 1: train 45473 hold 5014 | held-out error 0.3944 -> fitted 0.3875 -> grown 0.3390 | +22 terms in 4 rounds, -0 | 22 terms | against the holder 0.630 ±0.090 (+59 =8 -33) | ACCEPTED
+    new 0.0785 theirs|empty@(0,0) theirs|empty@(1,0) theirs@(2,0) theirs|empty@(3,0) theirs|empty@(0,2) mine|theirs|empty@(1,3)
+    new 0.0663 theirs|empty@(0,0) theirs@(1,0) theirs|empty@(2,0) theirs|empty@(-1,2) theirs|empty@(-1,3)
+    new 0.0638 theirs|off@(0,0) theirs@(0,1) theirs|empty@(1,2) theirs|empty@(-2,3) theirs|empty@(-1,3)
+    new 0.0658 theirs|off@(0,0) theirs|empty@(-2,1) theirs|empty@(-1,1) theirs@(0,1) theirs|empty@(-2,3) theirs|empty@(1,3)
+    new 0.0622 theirs@(0,0) theirs|empty@(0,1) theirs|empty@(1,1) theirs|empty@(-2,2) mine|theirs|empty@(1,3)
+    new 0.0610 theirs|off@(0,0) theirs@(0,1) theirs|empty@(-1,2) theirs|empty@(-2,3) theirs|empty@(1,3)
+    new 0.0560 mine|theirs|off@(0,0) mine|empty@(-1,1) mine|empty@(0,1) mine|empty@(1,1) mine|empty@(-2,3)
+    new 0.0588 mine|theirs|empty@(0,0) mine|theirs|off@(1,0) mine|empty@(0,1) mine|empty@(1,1) mine|empty@(2,1) mine|empty@(-1,3)
+    new 0.0513 mine|off@(0,0) mine|theirs|empty@(1,1) mine|theirs|empty@(-2,2) mine|empty@(-1,3) mine|empty@(1,3)
+    new 0.0483 mine|theirs|off@(0,0) mine|empty@(0,1) mine|empty@(1,1) mine|empty@(-2,3)
+    new 0.0479 mine|theirs|off@(0,0) mine|empty@(-1,1) mine|empty@(-2,3) mine|empty@(1,3)
+    new 0.0530 mine|off@(0,0) mine|theirs|empty@(-2,1) mine|theirs|empty@(1,1) mine|empty@(-1,2) mine|empty@(-1,3) mine|empty@(1,3)
+    new 0.0278 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(1,2) theirs|empty|off@(2,3)
+    new 0.0219 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) empty|off@(1,3)
+    new 0.0218 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(2,3)
+    new 0.0211 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(2,2)
+    new 0.0219 theirs|off@(0,0) theirs|empty@(3,1) theirs|empty@(0,2) theirs|empty@(1,2) theirs|empty|off@(3,3)
+    new 0.0207 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) empty|off@(3,3)
+    new 0.0109 empty@(0,0) theirs@(1,0) theirs@(3,1) theirs|empty@(3,3)
+    new 0.0111 theirs@(0,0) mine|empty@(1,0) theirs@(2,1) theirs|empty@(2,2) theirs|empty@(-1,3)
+    new 0.0116 empty@(0,0) theirs@(1,0) mine|empty@(2,0) theirs|empty@(1,1) theirs@(3,1) empty@(0,3)
+    new 0.0111 mine|theirs|off@(0,0) mine|empty@(-2,1) mine@(-1,1) mine|empty@(0,1) mine|empty@(1,1) mine|empty@(-2,3)
+    stored in 23.4 ms, the repository has 481712 bytes
+    policy 1: held-out cross entropy 0.2857 -> 0.2370 | 32 terms | against the holder 0.505 ±0.092 (+45 =11 -44) | ACCEPTED
+    stored in 62.9 ms, the repository has 1161512 bytes
+    against playouts with 300 simulations: with search 0.640 ±0.124 (+29 =6 -15), without search 0.060 ±0.066 (+3 =0 -47)
+    12 s so far
+generation 2: train 98822 hold 11049 | held-out error 0.3292 -> fitted 0.3283 -> grown 0.3122 | +16 terms in 4 rounds, -0 | 38 terms | against the holder 0.570 ±0.091 (+51 =12 -37) | ACCEPTED
+    new 0.0175 off@(0,0) mine@(0,1) off@(3,1) mine|empty|off@(1,3)
+    new 0.0171 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1)
+    new 0.0132 off@(0,0) mine|empty|off@(-3,1) empty|off@(-1,1) theirs@(0,1)
+    new 0.0129 off@(0,0) empty|off@(-1,1) theirs@(0,1) mine|theirs|off@(2,2)
+    new 0.0126 theirs@(0,0) mine@(3,0) theirs|empty@(3,1) mine@(2,2) mine@(2,3)
+    new 0.0132 theirs|off@(0,0) theirs@(-3,1) mine|theirs@(-2,1) theirs|empty@(0,2) mine|theirs@(-3,3) mine@(-1,3)
+    new 0.0080 off@(0,0) empty|off@(-1,1) theirs@(0,1) mine|theirs|off@(2,2) theirs@(0,3) theirs|empty|off@(1,3)
+    new 0.0078 theirs|empty@(0,0) theirs@(1,0) theirs|empty@(2,0) mine@(0,1) theirs|empty@(-1,2) theirs|empty@(-1,3)
+    new 0.0075 off@(0,0) empty|off@(-1,1) theirs@(0,1) mine|empty|off@(1,2) mine|theirs|off@(2,2) theirs|empty|off@(1,3)
+    new 0.0071 theirs|off@(0,0) theirs|empty@(0,1) theirs@(1,1) theirs|empty@(3,1) empty@(2,2) theirs|empty|off@(2,3)
+    new 0.0070 theirs|off@(0,0) theirs|empty@(0,1) theirs@(1,1) theirs|empty@(3,1) mine|empty@(2,2) empty|off@(3,3)
+    new 0.0070 mine@(0,0) mine|theirs|off@(2,0) mine|empty@(1,1) mine@(1,2) mine|empty@(0,3) mine|empty@(3,3)
+    new 0.0061 off@(0,0) mine|empty|off@(-3,1) empty|off@(-1,1) theirs@(0,1) mine|theirs|off@(-3,2) mine|empty|off@(-3,3)
+    new 0.0060 mine|theirs|off@(0,0) mine|empty@(-2,1) mine|empty@(-1,1) mine@(1,2) mine|empty@(-2,3) mine|empty@(1,3)
+    new 0.0059 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1) mine|theirs|off@(1,2) mine@(0,3)
+    new 0.0057 theirs|empty@(0,0) mine|theirs|off@(2,0) mine|empty@(1,1) mine@(3,2) mine|empty@(0,3) mine|empty@(3,3)
+    stored in 41.4 ms, the repository has 1610592 bytes
+    policy 2: held-out cross entropy 0.3187 -> 0.3021 | 64 terms | against the holder 0.480 ±0.094 (+44 =8 -48) | rejected
+    stored in 94.5 ms, the repository has 2352192 bytes
+    against playouts with 300 simulations: with search 0.610 ±0.134 (+30 =1 -19), without search 0.060 ±0.066 (+3 =0 -47)
+    24 s so far
+generation 3: train 154814 hold 17392 | held-out error 0.3141 -> fitted 0.3134 -> grown 0.3134 | +0 terms in 0 rounds, -0 | 38 terms | against the holder 0.490 ±0.093 (+44 =10 -46) | rejected
+    stored in 27.1 ms, the repository has 2446952 bytes
+    policy 3: held-out cross entropy 0.3359 -> 0.3061 | 64 terms | against the holder 0.480 ±0.092 (+42 =12 -46) | rejected
+    stored in 177.7 ms, the repository has 3106152 bytes
+    against playouts with 300 simulations: with search 0.610 ±0.131 (+29 =3 -18), without search 0.040 ±0.054 (+2 =0 -48)
+    56 s so far
+generation 4: train 165588 hold 18485 | held-out error 0.3037 -> fitted 0.3053 -> grown 0.3009 | +12 terms in 2 rounds, -0 | 50 terms | against the holder 0.555 ±0.095 (+53 =5 -42) | ACCEPTED
+    new 0.0103 mine|theirs|off@(0,0) theirs|off@(1,0) mine|empty@(0,1) mine|empty@(1,1) mine@(1,2) mine|empty@(-2,3)
+    new 0.0073 mine|theirs|off@(0,0) mine|empty@(0,1) mine|empty@(1,1) mine@(1,2) mine|empty@(-2,3) theirs@(1,3)
+    new 0.0071 mine|theirs|off@(0,0) mine|empty@(0,1) mine|empty@(1,1) mine@(1,2) mine|empty@(-2,3) theirs@(0,3)
+    new 0.0070 theirs|off@(0,0) mine|theirs|off@(1,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty@(3,2) empty|off@(3,3)
+    new 0.0063 mine|theirs|off@(0,0) mine|empty@(-1,1) theirs@(0,1) theirs@(0,2) mine|empty@(-2,3) mine|empty@(1,3)
+    new 0.0061 off@(0,0) empty|off@(-1,1) theirs@(0,1) theirs@(1,1) mine|theirs|off@(2,2) mine|theirs@(1,3)
+    new 0.0061 theirs|off@(0,0) off@(1,0) theirs|empty@(0,1) theirs|empty@(3,1) mine@(0,3) theirs|empty|off@(2,3)
+    new 0.0050 theirs@(0,0) theirs@(1,0) theirs|empty@(1,1) theirs|empty@(2,1) theirs|empty@(-1,2) mine|theirs|empty@(2,3)
+    new 0.0047 theirs|off@(0,0) mine@(1,0) theirs|empty@(0,1) mine|empty@(1,1) theirs|empty@(3,1) theirs|empty|off@(2,2)
+    new 0.0045 mine|theirs|off@(0,0) mine|empty@(0,1) mine|empty@(1,1) mine|theirs@(-1,2) mine@(1,2) mine|empty@(-2,3)
+    new 0.0044 off@(0,0) mine|theirs|off@(1,0) mine|empty@(0,1) mine|empty@(-1,3) theirs@(1,3) mine|empty@(2,3)
+    new 0.0043 theirs|off@(0,0) theirs|empty@(0,1) mine@(2,1) theirs|empty@(3,1) mine@(1,3) empty|off@(3,3)
+    stored in 31.9 ms, the repository has 3431632 bytes
+    policy 4: held-out cross entropy 0.3543 -> 0.3069 | 64 terms | against the holder 0.545 ±0.090 (+47 =15 -38) | ACCEPTED
+    stored in 381.0 ms, the repository has 8204512 bytes
+    against playouts with 300 simulations: with search 0.800 ±0.107 (+39 =2 -9), without search 0.040 ±0.054 (+2 =0 -48)
+    69 s so far
+generation 5: train 170670 hold 18984 | held-out error 0.3093 -> fitted 0.3090 -> grown 0.3057 | +12 terms in 2 rounds, -0 | 62 terms | against the holder 0.455 ±0.091 (+39 =13 -48) | rejected
+    new 0.0151 off@(0,0) empty|off@(-1,1) theirs@(0,1) theirs|off@(2,1) mine|theirs|off@(2,2) theirs|empty@(0,3)
+    new 0.0124 off@(0,0) empty|off@(-1,1) theirs@(0,1) mine|theirs|off@(1,1) theirs|off@(2,1) mine|theirs|off@(2,2)
+    new 0.0112 off@(0,0) mine@(0,1) empty|off@(1,1) mine|empty|off@(2,1) off@(3,1) theirs@(0,2)
+    new 0.0110 off@(0,0) empty|off@(-1,1) theirs@(0,1) theirs|off@(2,1) mine|theirs|off@(2,2) theirs|empty|off@(1,3)
+    new 0.0097 off@(0,0) empty|off@(-1,1) theirs@(0,1) mine|empty@(0,2) mine|theirs|off@(2,2) theirs|empty@(0,3)
+    new 0.0090 off@(0,0) empty|off@(-1,1) theirs@(0,1) theirs|empty|off@(1,2) mine|theirs|off@(2,2) theirs|empty@(0,3)
+    new 0.0083 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1) mine|theirs@(1,3) mine|empty@(2,3)
+    new 0.0070 mine|off@(0,0) mine|theirs|off@(1,0) mine|empty@(0,1) theirs@(-1,2) mine|empty@(-1,3) mine|empty@(2,3)
+    new 0.0066 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1) theirs|off@(1,2) mine|empty@(2,3)
+    new 0.0064 theirs|off@(0,0) mine|theirs|off@(3,0) theirs|empty@(0,1) theirs|empty@(3,1) mine@(0,2) empty|off@(3,3)
+    new 0.0063 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1) theirs|off@(1,2) mine|empty@(0,3)
+    new 0.0062 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1) theirs|off@(1,2) mine|theirs|off@(1,3)
+    stored in 33.8 ms, the repository has 8204512 bytes
+    policy 5: held-out cross entropy 0.3052 -> 0.2916 | 96 terms | against the holder 0.535 ±0.091 (+47 =13 -40) | ACCEPTED
+    stored in 23.4 ms, the repository has 8204512 bytes
+    against playouts with 300 simulations: with search 0.760 ±0.115 (+37 =2 -11), without search 0.040 ±0.054 (+2 =0 -48)
+    84 s so far
+generation 6: train 174058 hold 19182 | held-out error 0.3015 -> fitted 0.2994 -> grown 0.2857 | +24 terms in 4 rounds, -0 | 74 terms | against the holder 0.570 ±0.092 (+52 =10 -38) | ACCEPTED
+    new 0.0257 off@(0,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2)
+    new 0.0277 theirs|off@(0,0) mine|theirs|off@(1,0) theirs|empty@(0,1) mine|empty|off@(1,2) mine|off@(3,2) theirs|empty@(0,3)
+    new 0.0242 mine|off@(0,0) theirs|off@(2,0) theirs|empty@(2,1) off@(3,1) theirs|empty@(2,3)
+    new 0.0240 off@(0,0) theirs|off@(1,0) theirs|empty@(3,1) mine|empty|off@(0,2) mine|off@(2,2)
+    new 0.0240 off@(0,0) theirs|off@(3,0) mine|theirs|empty@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2)
+    new 0.0252 theirs|off@(0,0) theirs|off@(0,1) off@(1,2) theirs|empty@(0,3) theirs|off@(2,3) theirs|off@(3,3)
+    new 0.0158 mine|off@(0,0) theirs|off@(2,0) theirs|empty@(2,1) off@(3,1) mine@(2,2) theirs|empty@(2,3)
+    new 0.0150 off@(0,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) theirs|empty|off@(1,3) theirs@(3,3)
+    new 0.0128 off@(0,0) theirs|off@(3,0) theirs|empty|off@(2,1) theirs|empty@(3,1) mine|empty|off@(0,2) theirs@(3,3)
+    new 0.0120 off@(0,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) mine|theirs|off@(3,2) theirs|empty@(3,3)
+    new 0.0115 off@(0,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) mine|empty|off@(2,3) theirs@(3,3)
+    new 0.0111 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1) mine|theirs@(0,3) mine|empty@(2,3)
+    new 0.0118 off@(0,0) theirs|off@(3,0) theirs@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2) theirs@(2,2)
+    new 0.0105 off@(0,0) theirs|off@(3,0) theirs@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2) mine@(2,3)
+    new 0.0098 off@(0,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) mine|off@(2,2) theirs|empty|off@(1,3)
+    new 0.0094 off@(0,0) empty|off@(-1,1) theirs@(0,1) mine|theirs|off@(1,1) theirs|off@(2,1) mine|theirs|off@(2,2)
+    new 0.0088 off@(0,0) empty|off@(-1,1) theirs@(0,1) theirs@(2,1) mine|theirs|off@(2,2) theirs|empty@(0,3)
+    new 0.0088 off@(0,0) theirs|off@(3,0) theirs@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2) mine@(1,2)
+    new 0.0091 off@(0,0) mine@(0,1) mine|empty|off@(1,1) mine|empty|off@(2,1) off@(3,1) mine|empty@(0,3)
+    new 0.0083 off@(0,0) mine@(0,1) mine|empty|off@(1,1) mine|empty|off@(2,1) off@(3,1) mine|theirs@(0,2)
+    new 0.0078 off@(0,0) mine@(0,1) mine|empty|off@(1,1) off@(3,1) mine|empty|off@(1,3) mine|off@(2,3)
+    new 0.0073 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1) off@(1,2) mine|empty@(0,3)
+    new 0.0069 off@(0,0) mine@(0,1) mine|empty|off@(1,1) off@(3,1) mine|empty|off@(1,3)
+    new 0.0070 theirs|off@(0,0) theirs@(0,1) theirs|empty@(-1,2) theirs|empty@(-2,3) theirs@(0,3) theirs|empty@(1,3)
+    stored in 18.9 ms, the repository has 8204512 bytes
+    policy 6: held-out cross entropy 0.2877 -> 0.2736 | 128 terms | against the holder 0.475 ±0.091 (+41 =13 -46) | rejected
+    stored in 42.7 ms, the repository has 8204512 bytes
+    against playouts with 300 simulations: with search 0.650 ±0.131 (+32 =1 -17), without search 0.020 ±0.039 (+1 =0 -49)
+    123 s so far
+generation 7: train 177247 hold 19736 | held-out error 0.2802 -> fitted 0.2794 -> grown 0.2697 | +19 terms in 4 rounds, -0 | 93 terms | against the holder 0.570 ±0.089 (+49 =16 -35) | ACCEPTED
+    new 0.0240 mine|theirs|off@(0,0) theirs@(-1,1) mine|empty@(0,1) mine|empty@(1,1) theirs@(-1,2) mine|empty@(-2,3)
+    new 0.0159 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|empty@(1,2) off@(0,3) empty|off@(3,3)
+    new 0.0157 theirs|off@(0,0) mine|empty@(2,0) theirs|empty@(0,1) theirs|empty@(3,1) mine@(0,2) empty|off@(1,3)
+    new 0.0156 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|empty@(2,2) theirs|off@(2,3) empty|off@(3,3)
+    new 0.0149 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) mine@(0,2) off@(0,3) empty|off@(3,3)
+    new 0.0140 theirs|off@(0,0) mine|empty@(2,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|theirs@(0,2) theirs|empty|off@(2,3)
+    new 0.0245 mine|theirs|empty@(0,0) theirs|empty@(3,0) mine@(1,1) mine|empty@(2,1) off@(1,2)
+    new 0.0101 off@(0,0) mine@(0,1) mine|off@(2,1) off@(3,1) mine@(0,2) mine|empty|off@(1,3)
+    new 0.0098 off@(0,0) theirs|off@(3,0) mine@(0,1) theirs|empty@(3,1) mine|empty|off@(0,2) mine@(0,3)
+    new 0.0082 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1) mine@(0,2)
+    new 0.0082 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(2,1) theirs|empty@(3,1) theirs|off@(2,3) empty|off@(3,3)
+    new 0.0081 off@(0,0) theirs|off@(1,0) theirs@(1,1) theirs|empty@(2,2) theirs|empty@(-1,3) theirs|empty@(0,3)
+    new 0.0078 mine|off@(0,0) mine|theirs|off@(2,0) mine|empty@(2,1) mine|empty@(3,1) mine|empty@(0,3) theirs@(2,3)
+    new 0.0082 empty@(0,0) mine|theirs|empty@(-3,1) theirs|empty@(0,1) mine@(-2,2) mine|empty@(-1,2) off@(-2,3)
+    new 0.0080 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) mine@(2,2) mine|off@(1,3) empty|off@(3,3)
+    new 0.0071 mine|theirs|empty@(0,0) theirs@(2,0) theirs|empty@(3,0) mine@(1,1) mine|empty@(2,1) off@(1,2)
+    new 0.0071 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) mine@(2,2) mine|empty|off@(0,3) empty|off@(3,3)
+    new 0.0070 empty@(0,0) theirs@(1,0) mine@(1,1) theirs@(3,1) mine@(1,2) theirs|empty@(3,3)
+    new 0.0069 theirs@(0,0) off@(-2,1) theirs|off@(1,1) mine|theirs|empty@(-1,2) theirs|empty@(1,2) mine|empty|off@(-2,3)
+    stored in 17.6 ms, the repository has 8204512 bytes
+    policy 7: held-out cross entropy 0.2713 -> 0.2552 | 128 terms | against the holder 0.495 ±0.087 (+39 =21 -40) | rejected
+    stored in 300.8 ms, the repository has 14182240 bytes
+    against playouts with 300 simulations: with search 0.710 ±0.124 (+35 =1 -14), without search 0.040 ±0.054 (+2 =0 -48)
+    192 s so far
+generation 8: train 178536 hold 19740 | held-out error 0.2670 -> fitted 0.2628 -> grown 0.2600 | +6 terms in 1 rounds, -0 | 99 terms | against the holder 0.495 ±0.090 (+42 =15 -43) | rejected
+    new 0.0124 off@(0,0) mine|theirs|off@(1,0) mine|empty@(0,1) mine|empty@(-1,3) mine@(0,3) mine|empty@(2,3)
+    new 0.0099 theirs|off@(0,0) mine@(3,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|off@(0,2) theirs|empty|off@(2,2)
+    new 0.0095 off@(0,0) mine|theirs|off@(1,0) mine|empty@(0,1) theirs@(0,2) mine|empty@(-1,3) mine|empty@(2,3)
+    new 0.0090 mine|off@(0,0) mine@(0,1) mine|theirs|empty@(1,1) mine|theirs|empty@(-2,2) mine|empty@(-1,3) mine|empty@(1,3)
+    new 0.0090 theirs@(0,0) theirs|off@(-3,1) theirs|empty@(-2,1) theirs|empty@(-3,2) theirs|empty@(0,2) theirs|empty|off@(-1,3)
+    new 0.0085 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(2,2) theirs@(0,3) mine|off@(2,3)
+    stored in 20.4 ms, the repository has 14182240 bytes
+    policy 8: held-out cross entropy 0.2661 -> 0.2460 | 128 terms | against the holder 0.470 ±0.087 (+37 =20 -43) | rejected
+    stored in 41.4 ms, the repository has 14182240 bytes
+    against playouts with 300 simulations: with search 0.710 ±0.124 (+35 =1 -14), without search 0.060 ±0.066 (+3 =0 -47)
+    218 s so far
+generation 9: train 178430 hold 19819 | held-out error 0.2696 -> fitted 0.2675 -> grown 0.2538 | +18 terms in 3 rounds, -0 | 111 terms | against the holder 0.490 ±0.090 (+41 =16 -43) | rejected
+    new 0.0119 theirs|off@(0,0) theirs|empty@(0,1) theirs@(2,1) theirs|empty@(3,1) theirs|empty|off@(2,2) mine|off@(1,3)
+    new 0.0105 theirs|off@(0,0) theirs|empty@(0,1) theirs@(2,1) theirs|empty@(3,1) theirs|off@(1,2) theirs|empty|off@(2,2)
+    new 0.0091 theirs|off@(0,0) theirs|empty@(0,1) theirs@(2,1) theirs|empty@(3,1) theirs|off@(2,2) empty|off@(3,3)
+    new 0.0090 theirs|off@(0,0) theirs|empty@(0,1) theirs@(2,1) theirs|empty@(3,1) theirs|empty|off@(2,2) theirs|empty|off@(3,2)
+    new 0.0086 theirs|off@(0,0) theirs|empty@(0,1) theirs@(2,1) theirs|empty@(3,1) mine|off@(1,3) empty|off@(3,3)
+    new 0.0083 theirs|off@(0,0) theirs|empty@(0,1) theirs@(2,1) theirs|empty@(3,1) theirs|empty|off@(2,2) mine@(1,3)
+    new 0.0202 theirs@(0,0) theirs|empty@(1,0) mine@(0,1) mine@(2,1) mine@(2,2) mine|theirs@(-1,3)
+    new 0.0201 mine|off@(0,0) mine@(-2,1) theirs@(-1,1) mine@(1,2) mine|theirs|empty@(-2,3) theirs|empty@(-1,3)
+    new 0.0189 mine@(0,0) theirs@(1,0) theirs|empty@(2,0) mine@(1,1) mine@(3,1) theirs|empty@(3,3)
+    new 0.0189 mine@(0,0) theirs@(1,0) theirs@(3,0) mine@(1,1) mine@(3,1) theirs|empty@(3,3)
+    new 0.0186 theirs|off@(0,0) theirs@(-2,1) theirs|empty@(-1,1) mine|theirs@(-3,2) mine@(0,2) mine|theirs|empty@(-3,3)
+    new 0.0182 mine|off@(0,0) theirs@(-1,1) theirs|empty@(0,1) mine|theirs@(-2,2) mine@(1,2) mine|theirs|empty@(-2,3)
+    new 0.0100 off@(0,0) mine|empty|off@(-3,1) empty|off@(-1,1) theirs@(0,1) mine@(-2,2) mine@(-2,3)
+    new 0.0094 off@(0,0) mine|empty|off@(-3,1) empty|off@(-1,1) theirs@(0,1) mine|off@(-3,2) mine@(-2,3)
+    new 0.0088 off@(0,0) mine@(0,1) theirs@(1,1) mine|empty|off@(2,1) off@(3,1) theirs@(0,3)
+    new 0.0080 off@(0,0) mine|empty|off@(-3,1) empty|off@(-1,1) theirs@(0,1) off@(-3,3) mine@(-2,3)
+    new 0.0075 off@(0,0) mine|theirs|empty@(1,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) mine|empty@(2,2)
+    new 0.0064 theirs@(0,0) off@(-3,1) mine|theirs|empty@(-2,1) theirs|off@(0,1) theirs|empty@(0,2) mine|empty|off@(-3,3)
+    stored in 27.7 ms, the repository has 14182240 bytes
+    policy 9: held-out cross entropy 0.2671 -> 0.2436 | 128 terms | against the holder 0.470 ±0.085 (+35 =24 -41) | rejected
+    stored in 41.2 ms, the repository has 14182240 bytes
+    against playouts with 300 simulations: with search 0.770 ±0.112 (+37 =3 -10), without search 0.090 ±0.077 (+4 =1 -45)
+    246 s so far
+generation 10: train 178232 hold 19795 | held-out error 0.2715 -> fitted 0.2644 -> grown 0.2582 | +14 terms in 3 rounds, -0 | 107 terms | against the holder 0.475 ±0.088 (+38 =19 -43) | rejected
+    new 0.0209 mine@(0,0) mine|empty@(-1,2) mine|theirs|empty@(-3,3)
+    new 0.0208 mine|empty@(0,0) mine@(1,0) mine|theirs|empty@(-2,3)
+    new 0.0126 theirs@(0,0) theirs|off@(-3,1) theirs|empty@(-3,2) theirs|empty@(0,2) mine@(-3,3) theirs|empty|off@(-1,3)
+    new 0.0118 mine|empty@(0,0) mine@(1,0) theirs|empty@(0,1) mine@(1,1) theirs|empty@(0,2) mine|theirs|empty@(-2,3)
+    new 0.0115 mine|empty@(0,0) mine@(1,0) theirs|empty@(-1,1) theirs|empty@(0,1) mine|empty@(1,1) mine|theirs|empty@(-2,3)
+    new 0.0106 mine@(0,0) mine|empty@(0,1) mine@(-2,2) mine|empty@(-1,2) mine|theirs|empty@(-3,3)
+    new 0.0110 mine@(0,0) mine|theirs@(-3,1) mine|empty@(0,1) mine@(-2,2) mine|empty@(-1,2) mine|theirs|empty@(-3,3)
+    new 0.0110 mine|empty@(0,0) mine@(1,0) theirs|empty@(0,1) mine@(1,1) mine|theirs@(1,2) mine|theirs|empty@(-2,3)
+    new 0.0093 mine|empty@(0,0) mine@(1,0) mine|empty@(2,0) mine@(3,0) mine|theirs|empty@(0,3) theirs@(3,3)
+    new 0.0090 mine|empty@(0,0) mine@(1,0) mine|empty@(2,0) mine@(3,0) theirs|empty@(3,1) mine|theirs|empty@(0,3)
+    new 0.0083 mine|theirs@(0,0) mine@(1,0) mine|empty@(0,1) mine|empty@(-1,2) mine|empty@(0,2) mine|theirs|empty@(-2,3)
+    new 0.0076 mine@(0,0) mine|empty@(-2,1) mine|empty@(-3,2) mine@(-2,2) mine|empty@(-1,2) mine|theirs|empty@(-3,3)
+    new 0.0073 mine@(0,0) mine|empty@(-2,2) mine|empty@(-1,2) mine|theirs|empty@(-3,3) theirs@(-2,3) theirs|empty@(0,3)
+    new 0.0073 mine|theirs|off@(0,0) mine@(1,0) mine|empty@(0,1) mine|empty@(1,1) mine|empty@(-2,3) theirs@(0,3)
+    stored in 22.9 ms, the repository has 14182240 bytes
+    policy 10: held-out cross entropy 0.2690 -> 0.2385 | 128 terms | against the holder 0.545 ±0.088 (+45 =19 -36) | ACCEPTED
+    stored in 528.9 ms, the repository has 19393336 bytes
+    against playouts with 300 simulations: with search 0.760 ±0.115 (+37 =2 -11), without search 0.040 ±0.054 (+2 =0 -48)
+    283 s so far
+generation 11: train 179668 hold 19929 | held-out error 0.2565 -> fitted 0.2629 -> grown 0.2445 | +18 terms in 3 rounds, -0 | 111 terms | against the holder 0.435 ±0.088 (+35 =17 -48) | rejected
+    new 0.0147 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) mine@(0,2) theirs|empty|off@(2,2) theirs@(2,3)
+    new 0.0120 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(2,2) theirs|empty@(1,3) theirs@(2,3)
+    new 0.0105 theirs|empty@(0,0) mine|theirs|off@(2,0) mine|empty@(2,1) mine|empty@(3,1) mine|empty@(0,3) theirs@(3,3)
+    new 0.0099 theirs@(0,0) mine|empty@(1,0) theirs@(2,1) theirs|empty@(2,2) theirs|empty@(-1,3) theirs@(2,3)
+    new 0.0090 theirs@(0,0) theirs|empty@(0,1) theirs|empty@(1,1) theirs|empty@(-2,2) theirs@(0,2) mine|theirs|empty@(1,3)
+    new 0.0087 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(2,2) theirs@(1,3) mine|theirs|off@(3,3)
+    new 0.0107 off@(0,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) theirs|empty@(2,3) theirs@(3,3)
+    new 0.0090 off@(0,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) mine|empty@(1,2) theirs@(3,3)
+    new 0.0088 theirs|off@(0,0) theirs|empty@(0,1) theirs@(1,1) theirs|empty@(3,1) mine|off@(1,2) theirs|empty|off@(2,3)
+    new 0.0086 theirs|off@(0,0) theirs@(0,1) theirs|empty@(1,2) theirs|empty@(-2,3) theirs|empty@(-1,3) theirs@(0,3)
+    new 0.0085 theirs|off@(0,0) theirs|empty@(0,1) theirs@(1,1) theirs|empty@(3,1) mine|off@(1,2) empty|off@(3,3)
+    new 0.0079 theirs|off@(0,0) theirs|empty@(0,1) theirs@(1,1) theirs|empty@(3,1) theirs|empty|off@(0,2) empty|off@(3,3)
+    new 0.0089 theirs|off@(0,0) theirs@(0,1) mine@(1,1) theirs|empty@(1,2) theirs|empty@(-2,3) theirs|empty@(-1,3)
+    new 0.0085 off@(0,0) mine|empty|off@(-3,1) empty|off@(-1,1) theirs@(0,1) theirs@(-3,3) mine@(-2,3)
+    new 0.0083 mine|theirs@(0,0) mine|theirs|off@(1,0) theirs@(2,0) mine|empty@(0,1) mine|empty@(-1,3) mine|empty@(2,3)
+    new 0.0076 mine|theirs|off@(0,0) theirs@(1,0) mine|empty@(-1,1) mine|empty@(-2,3) mine@(-1,3) mine|empty@(1,3)
+    new 0.0076 mine|theirs@(0,0) theirs|off@(2,0) theirs@(2,1) theirs|empty@(3,2) theirs|empty@(0,3) theirs|empty@(1,3)
+    new 0.0070 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(2,2) mine|theirs|off@(3,2) mine|theirs|off@(1,3)
+    stored in 53.3 ms, the repository has 19393336 bytes
+    policy 11: held-out cross entropy 0.2387 -> 0.2218 | 160 terms | against the holder 0.545 ±0.088 (+45 =19 -36) | ACCEPTED
+    stored in 120.1 ms, the repository has 19393336 bytes
+    against playouts with 300 simulations: with search 0.690 ±0.124 (+33 =3 -14), without search 0.010 ±0.019 (+0 =1 -49)
+    327 s so far
+generation 12: train 182973 hold 20446 | held-out error 0.2589 -> fitted 0.2504 -> grown 0.2504 | +0 terms in 0 rounds, -0 | 93 terms | against the holder 0.480 ±0.088 (+38 =20 -42) | rejected
+    stored in 22.6 ms, the repository has 19393336 bytes
+    policy 12: held-out cross entropy 0.2147 -> 0.2074 | 192 terms | against the holder 0.540 ±0.087 (+44 =20 -36) | ACCEPTED
+    stored in 51.9 ms, the repository has 19393336 bytes
+    against playouts with 300 simulations: with search 0.710 ±0.124 (+35 =1 -14), without search 0.060 ±0.066 (+3 =0 -47)
+    358 s so far
+generation 13: train 186617 hold 20817 | held-out error 0.2809 -> fitted 0.2558 -> grown 0.2558 | +0 terms in 0 rounds, -0 | 93 terms | against the holder 0.490 ±0.091 (+42 =14 -44) | rejected
+    stored in 27.3 ms, the repository has 19393336 bytes
+    policy 13: held-out cross entropy 0.1900 -> 0.1887 | 200 terms | against the holder 0.520 ±0.089 (+43 =18 -39) | ACCEPTED
+    stored in 346.6 ms, the repository has 24185656 bytes
+    against playouts with 300 simulations: with search 0.660 ±0.128 (+32 =2 -16), without search 0.060 ±0.066 (+3 =0 -47)
+    380 s so far
+generation 14: train 192212 hold 21482 | held-out error 0.2864 -> fitted 0.2461 -> grown 0.2461 | +0 terms in 0 rounds, -0 | 93 terms | against the holder 0.435 ±0.087 (+34 =19 -47) | rejected
+    stored in 32.3 ms, the repository has 24185656 bytes
+    policy 14: held-out cross entropy 0.1746 -> 0.1664 | 224 terms | against the holder 0.465 ±0.090 (+39 =15 -46) | rejected
+    stored in 68.8 ms, the repository has 24185656 bytes
+    against playouts with 300 simulations: with search 0.680 ±0.123 (+32 =4 -14), without search 0.080 ±0.075 (+4 =0 -46)
+    439 s so far
+generation 15: train 196247 hold 21778 | held-out error 0.2798 -> fitted 0.2353 -> grown 0.2270 | +18 terms in 3 rounds, -0 | 111 terms | against the holder 0.445 ±0.092 (+39 =11 -50) | rejected
+    new 0.0145 theirs|off@(0,0) theirs|empty@(0,1) mine|theirs@(1,1) theirs|empty@(3,1) theirs|empty|off@(2,2) theirs@(3,2)
+    new 0.0143 mine|empty@(0,0) mine|theirs|empty@(0,1) theirs|empty@(3,1) mine@(1,2) mine|empty@(2,2) off@(1,3)
+    new 0.0134 mine|theirs@(0,0) off@(-1,1) theirs|off@(2,1) theirs|empty@(2,2) mine|empty|off@(-1,3) mine@(2,3)
+    new 0.0126 theirs|off@(0,0) mine|theirs|off@(1,0) mine|empty@(0,1) mine|empty@(1,2) mine|empty@(-1,3) mine|empty@(2,3)
+    new 0.0125 off@(0,0) mine@(0,1) off@(3,1) mine|empty@(1,2) mine|theirs@(0,3) mine|empty|off@(1,3)
+    new 0.0124 off@(0,0) mine|theirs|off@(2,0) mine|theirs@(0,1) mine|empty@(1,1) mine|empty@(0,3) mine|empty@(3,3)
+    new 0.0199 mine|theirs|off@(0,0) mine|empty@(1,0) mine|empty@(-1,1) mine@(-1,2) mine|empty@(-2,3) mine|empty@(1,3)
+    new 0.0131 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(2,2) mine@(3,2) mine@(1,3)
+    new 0.0128 off@(0,0) mine|empty|off@(-3,1) empty|off@(-1,1) theirs@(0,1) empty@(-1,2) mine|theirs|off@(-3,3)
+    new 0.0115 off@(0,0) mine@(0,1) theirs|empty@(1,1) mine|empty|off@(2,1) off@(3,1) mine|empty|off@(1,3)
+    new 0.0114 off@(0,0) empty|off@(-1,1) theirs@(0,1) mine|empty|off@(1,1) mine|theirs|off@(2,2) theirs|empty|off@(2,3)
+    new 0.0111 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(2,2) mine|theirs@(0,3) mine@(1,3)
+    new 0.0093 off@(0,0) empty|off@(-1,1) theirs@(0,1) mine@(2,1) theirs|empty@(0,2) mine|theirs|off@(2,2)
+    new 0.0093 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1) mine|off@(1,2) mine|theirs|empty@(2,2)
+    new 0.0087 off@(0,0) theirs|off@(3,0) off@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2) theirs|empty|off@(3,3)
+    new 0.0083 off@(0,0) mine@(0,1) off@(3,1) empty@(1,2) theirs@(2,2) mine|empty|off@(1,3)
+    new 0.0081 mine|theirs|off@(0,0) mine|off@(1,0) mine|empty@(0,1) mine|empty@(1,1) theirs@(0,2) mine|empty@(-2,3)
+    new 0.0080 off@(0,0) empty|off@(-1,1) theirs@(0,1) mine@(2,1) mine|theirs|off@(2,2) mine|empty@(0,3)
+    stored in 29.6 ms, the repository has 24185656 bytes
+    policy 15: held-out cross entropy 0.1593 -> 0.1432 | 232 terms | against the holder 0.460 ±0.089 (+38 =16 -46) | rejected
+    stored in 325.6 ms, the repository has 28134200 bytes
+    against playouts with 300 simulations: with search 0.710 ±0.124 (+35 =1 -14), without search 0.040 ±0.054 (+2 =0 -48)
+    525 s so far
+generation 16: train 200171 hold 21968 | held-out error 0.2616 -> fitted 0.2080 -> grown 0.1983 | +24 terms in 4 rounds, -0 | 117 terms | against the holder 0.490 ±0.093 (+44 =10 -46) | rejected
+    new 0.0259 mine@(0,0) mine|off@(-2,1) empty@(-1,1) mine@(0,1) mine|empty|off@(1,1) mine|empty@(-1,2)
+    new 0.0257 theirs|off@(0,0) mine@(2,0) mine|empty|off@(0,1) empty@(1,1) mine@(2,1) mine|empty@(1,2)
+    new 0.0246 theirs|off@(0,0) mine|empty@(1,0) mine@(2,0) mine|empty|off@(0,1) mine@(2,1) mine|empty@(1,2)
+    new 0.0246 mine|off@(0,0) mine@(2,1) theirs|empty|off@(3,1) empty@(1,2) mine@(2,2) mine|empty@(1,3)
+    new 0.0243 mine|off@(0,0) mine@(2,1) mine|empty|off@(-1,2) empty@(1,2) mine@(2,2) mine|empty@(1,3)
+    new 0.0230 theirs|off@(0,0) mine@(2,0) theirs|empty|off@(3,0) mine|empty|off@(0,1) mine@(2,1) mine|empty@(1,2)
+    new 0.0126 off@(0,0) theirs|off@(3,0) theirs|off@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2) theirs|empty|off@(2,2)
+    new 0.0121 off@(0,0) empty|off@(2,0) theirs|off@(3,0) theirs|off@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2)
+    new 0.0106 off@(0,0) theirs|off@(3,0) mine|theirs|empty@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2) theirs|off@(3,2)
+    new 0.0101 empty@(0,0) theirs@(1,0) theirs@(1,1) theirs@(3,1) theirs|empty@(2,3) theirs|empty@(3,3)
+    new 0.0098 off@(0,0) theirs|off@(1,0) theirs|off@(3,0) theirs|off@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2)
+    new 0.0098 off@(0,0) off@(-2,1) theirs|off@(1,1) theirs|empty@(1,2) mine|empty|off@(-2,3) off@(-1,3)
+    new 0.0088 theirs|off@(0,0) theirs|empty@(0,1) mine|empty@(2,1) theirs|empty@(3,1) theirs|off@(0,2) theirs|empty|off@(2,2)
+    new 0.0083 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1) mine|empty@(0,3) theirs|empty@(1,3)
+    new 0.0080 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1) mine|empty@(1,2) theirs|empty@(1,3)
+    new 0.0080 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(2,2) mine|off@(3,2) mine|off@(0,3)
+    new 0.0078 theirs|off@(0,0) theirs|empty@(0,1) mine|empty@(2,1) theirs|empty@(3,1) mine|off@(3,2) empty|off@(3,3)
+    new 0.0077 theirs|off@(0,0) theirs|empty@(0,1) mine|empty@(2,1) theirs|empty@(3,1) theirs|off@(1,2) empty|off@(3,3)
+    new 0.0079 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1) empty@(1,2) theirs@(2,3)
+    new 0.0079 off@(0,0) mine|empty|off@(-3,1) empty|off@(-1,1) theirs@(0,1) mine|theirs|empty@(-3,2) mine|theirs@(-2,2)
+    new 0.0075 off@(0,0) mine|empty|off@(-3,1) empty|off@(-1,1) theirs@(0,1) mine|theirs@(-2,2)
+    new 0.0072 theirs|off@(0,0) theirs|empty@(2,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|off@(1,3) theirs|empty|off@(2,3)
+    new 0.0070 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|empty|off@(0,2) theirs|off@(1,2) empty|off@(3,3)
+    new 0.0067 mine|theirs|off@(0,0) mine|empty@(-1,1) mine@(-2,2) mine@(0,2) mine|empty@(-2,3) mine|empty@(1,3)
+    stored in 40.2 ms, the repository has 28134200 bytes
+    policy 16: held-out cross entropy 0.1429 -> 0.1318 | 232 terms | against the holder 0.470 ±0.090 (+39 =16 -45) | rejected
+    stored in 215.1 ms, the repository has 28134200 bytes
+    against playouts with 300 simulations: with search 0.800 ±0.107 (+39 =2 -9), without search 0.040 ±0.054 (+2 =0 -48)
+    607 s so far
+generation 17: train 200034 hold 21844 | held-out error 0.2698 -> fitted 0.2209 -> grown 0.2025 | +24 terms in 4 rounds, -0 | 117 terms | against the holder 0.475 ±0.093 (+43 =9 -48) | rejected
+    new 0.0107 off@(0,0) theirs|off@(3,0) off@(2,1) theirs|empty@(3,1) mine|empty|off@(0,2) mine|empty|off@(3,2)
+    new 0.0103 mine|off@(0,0) theirs|off@(2,0) theirs|empty@(2,1) off@(3,1) theirs@(0,3) theirs|empty@(2,3)
+    new 0.0097 mine|theirs|off@(0,0) mine|empty@(1,0) mine|empty@(-1,1) mine@(-1,2) mine|empty@(-2,3) mine|empty@(1,3)
+    new 0.0096 mine|theirs|off@(0,0) mine|empty@(-1,1) mine@(-1,2) mine|empty@(-2,3) mine@(-1,3) mine|empty@(1,3)
+    new 0.0095 mine|theirs|off@(0,0) mine|empty@(-1,1) empty@(-2,2) mine@(-1,2) mine|empty@(-2,3) mine|empty@(1,3)
+    new 0.0094 mine@(0,0) mine|theirs|off@(2,0) mine|empty@(2,1) mine|empty@(3,1) mine@(0,2) mine|empty@(0,3)
+    new 0.0095 off@(0,0) empty|off@(-1,1) theirs@(0,1) empty|off@(1,1) mine|theirs|off@(2,2) mine@(0,3)
+    new 0.0093 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1) mine|empty@(0,2) mine|theirs@(1,2)
+    new 0.0091 off@(0,0) mine@(0,1) off@(3,1) mine|empty@(1,2) mine|empty|off@(1,3) mine@(2,3)
+    new 0.0090 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1) mine@(1,2) theirs@(0,3)
+    new 0.0081 off@(0,0) mine|empty|off@(-3,1) empty|off@(-1,1) theirs@(0,1) theirs@(-3,2) theirs@(0,2)
+    new 0.0078 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1) mine|theirs@(1,2) theirs|empty@(0,3)
+    new 0.0071 off@(0,0) mine|empty|off@(-3,1) empty|off@(-1,1) theirs@(0,1) theirs|empty|off@(-3,3) theirs@(-2,3)
+    new 0.0069 empty@(0,0) theirs@(1,0) theirs@(3,0) theirs@(3,1) theirs@(1,2) theirs|empty@(3,3)
+    new 0.0065 off@(0,0) mine|empty|off@(-3,1) empty|off@(-1,1) theirs@(0,1) theirs@(-2,3) theirs@(0,3)
+    new 0.0058 theirs|empty@(0,0) theirs@(1,0) theirs|empty@(2,0) theirs@(2,1) theirs|empty@(-1,2) theirs|empty@(-1,3)
+    new 0.0052 off@(0,0) mine|empty|off@(-3,1) empty|off@(-1,1) theirs@(0,1) theirs@(-2,3)
+    new 0.0053 theirs|off@(0,0) theirs@(0,1) theirs@(-1,2) theirs|empty@(1,2) theirs|empty@(-2,3) theirs|empty@(-1,3)
+    new 0.0153 theirs|empty|off@(0,0) mine|theirs|off@(2,0) mine|theirs|off@(-1,1) theirs|empty@(0,2) theirs@(1,2) empty|off@(1,3)
+    new 0.0144 mine|theirs|off@(0,0) mine|theirs|off@(-3,2) theirs|empty@(-2,2) theirs@(-1,2) mine|theirs|empty@(0,2) empty|off@(-1,3)
+    new 0.0134 mine|off@(0,0) theirs|empty@(0,1) theirs@(1,1) mine|empty|off@(3,1) empty|off@(1,2)
+    new 0.0138 mine|theirs|off@(0,0) mine|theirs|off@(-3,2) theirs|empty@(-2,2) theirs@(-1,2) empty|off@(-1,3) mine|empty|off@(0,3)
+    new 0.0131 mine|off@(0,0) theirs|empty@(0,1) theirs@(1,1) empty|off@(1,2) theirs|off@(3,2)
+    new 0.0130 theirs|empty|off@(0,0) mine|theirs|off@(2,0) mine|theirs@(-1,2) theirs@(1,2) mine|theirs|empty@(2,2) empty|off@(1,3)
+    stored in 105.1 ms, the repository has 28134200 bytes
+    policy 17: held-out cross entropy 0.1500 -> 0.1344 | 232 terms | against the holder 0.475 ±0.087 (+37 =21 -42) | rejected
+    stored in 258.2 ms, the repository has 32897848 bytes
+    against playouts with 300 simulations: with search 0.750 ±0.115 (+36 =3 -11), without search 0.020 ±0.039 (+1 =0 -49)
+    667 s so far
+generation 18: train 200165 hold 21933 | held-out error 0.2747 -> fitted 0.2194 -> grown 0.2194 | +0 terms in 0 rounds, -0 | 93 terms | against the holder 0.430 ±0.085 (+32 =22 -46) | rejected
+    stored in 17.2 ms, the repository has 32897848 bytes
+    policy 18: held-out cross entropy 0.1491 -> 0.1366 | 232 terms | against the holder 0.535 ±0.089 (+45 =17 -38) | ACCEPTED
+    stored in 53.1 ms, the repository has 32897848 bytes
+    against playouts with 300 simulations: with search 0.640 ±0.130 (+31 =2 -17), without search 0.060 ±0.066 (+3 =0 -47)
+    725 s so far
+generation 19: train 201247 hold 22173 | held-out error 0.2583 -> fitted 0.2296 -> grown 0.2159 | +21 terms in 4 rounds, -0 | 114 terms | against the holder 0.510 ±0.091 (+44 =14 -42) | ACCEPTED
+    new 0.0418 theirs|off@(0,0) theirs|empty|off@(1,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|theirs|off@(2,2) theirs|empty|off@(2,3)
+    new 0.0411 mine|off@(0,0) theirs|off@(2,0) theirs|empty@(2,1) off@(3,1) mine|empty@(1,2) theirs|empty@(2,3)
+    new 0.0388 off@(0,0) mine@(0,1) mine|off@(2,1) off@(3,1) theirs@(0,2) mine|empty|off@(1,3)
+    new 0.0380 theirs|off@(0,0) theirs|empty@(0,1) mine|empty@(1,1) theirs|empty@(3,1) mine|theirs|off@(2,2) theirs|empty|off@(2,3)
+    new 0.0360 theirs|off@(0,0) theirs|empty@(1,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|theirs|off@(3,2) theirs|empty|off@(2,3)
+    new 0.0346 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1) mine|off@(2,2) mine|empty@(0,3)
+    new 0.0303 theirs|off@(0,0) theirs@(0,1) theirs|empty@(1,2) theirs|empty@(-2,3) theirs|empty@(-1,3) mine@(1,3)
+    new 0.0292 off@(0,0) empty|off@(-1,1) theirs@(0,1) mine|empty@(0,2) mine|theirs|off@(2,2) theirs|off@(2,3)
+    new 0.0291 off@(0,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) empty|off@(0,3) theirs|off@(2,3)
+    new 0.0425 off@(0,0) theirs|off@(3,0) theirs@(0,1) theirs|empty@(3,1) mine|empty|off@(0,2) theirs@(1,2)
+    new 0.0303 mine|off@(0,0) theirs|off@(2,0) theirs|empty@(2,1) off@(3,1) theirs@(0,2) theirs|empty@(2,3)
+    new 0.0301 theirs|off@(0,0) off@(1,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs@(1,2) theirs|empty|off@(2,2)
+    new 0.0298 theirs|off@(0,0) mine|off@(1,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(2,2) mine@(1,3)
+    new 0.0294 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|theirs@(0,2) theirs|empty|off@(2,2) mine@(1,3)
+    new 0.0283 theirs|off@(0,0) mine|off@(3,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|theirs|off@(2,2) theirs|empty|off@(2,3)
+    new 0.0420 theirs|off@(0,0) off@(1,0) theirs|empty@(0,1) mine|theirs@(1,1) theirs|empty@(3,1) theirs|empty|off@(2,2)
+    new 0.0406 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|theirs@(0,3) mine@(1,3) theirs|empty|off@(2,3)
+    new 0.0398 off@(0,0) mine@(0,1) theirs|empty|off@(1,1) mine|off@(2,1) off@(3,1) mine|empty|off@(1,3)
+    new 0.0391 off@(0,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) theirs@(1,2) theirs|off@(0,3)
+    new 0.0377 theirs|off@(0,0) mine|off@(3,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(2,2) mine|theirs@(1,3)
+    new 0.0375 off@(0,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) theirs@(1,2) mine|empty@(2,3)
+    stored in 30.9 ms, the repository has 32897848 bytes
+    policy 19: held-out cross entropy 0.1306 -> 0.1271 | 248 terms | against the holder 0.440 ±0.082 (+30 =28 -42) | rejected
+    stored in 653.4 ms, the repository has 36805432 bytes
+    against playouts with 300 simulations: with search 0.760 ±0.115 (+37 =2 -11), without search 0.020 ±0.039 (+1 =0 -49)
+    790 s so far
+generation 20: train 200262 hold 22299 | held-out error 0.2576 -> fitted 0.2230 -> grown 0.2106 | +22 terms in 4 rounds, -0 | 136 terms | against the holder 0.495 ±0.084 (+36 =27 -37) | rejected
+    new 0.0419 mine|theirs|off@(0,0) mine|empty@(0,1) mine|empty@(1,1) mine@(-2,2) mine|empty@(-2,3)
+    new 0.0435 theirs|off@(0,0) mine|empty@(1,0) mine|empty@(3,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(2,3)
+    new 0.0425 mine|theirs|off@(0,0) mine|empty@(-1,1) mine|empty@(1,1) mine@(-2,2) mine|empty@(-2,3) mine|empty@(1,3)
+    new 0.0423 theirs|empty@(0,0) theirs|off@(-3,1) mine|empty@(-2,1) theirs|empty@(-3,2) theirs|empty@(0,2) theirs|empty|off@(-1,3)
+    new 0.0408 theirs|off@(0,0) mine|empty@(3,0) theirs|empty@(0,1) theirs|empty@(1,1) theirs|empty@(3,1) theirs|empty|off@(2,3)
+    new 0.0375 theirs|off@(0,0) mine|empty@(1,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|empty|off@(0,2) theirs|empty|off@(2,2)
+    new 0.0267 off@(0,0) theirs|off@(3,0) off@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2) theirs|empty|off@(3,3)
+    new 0.0241 off@(0,0) theirs|off@(3,0) off@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2) theirs|empty@(2,3)
+    new 0.0234 off@(0,0) theirs|off@(3,0) off@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2) mine|theirs|empty@(2,2)
+    new 0.0219 theirs|empty@(0,0) theirs|off@(-1,1) theirs|empty@(-1,2) theirs|empty@(2,2) empty|off@(-1,3) theirs|empty|off@(1,3)
+    new 0.0219 theirs|off@(0,0) mine|empty|off@(1,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|off@(0,3) empty|off@(1,3)
+    new 0.0217 theirs|off@(0,0) mine|empty@(1,0) theirs|empty@(0,1) theirs|empty@(3,1) empty|off@(0,3) empty|off@(3,3)
+    new 0.0270 theirs|off@(0,0) mine|empty|off@(1,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(2,2) mine|off@(3,3)
+    new 0.0264 mine|theirs|off@(0,0) mine|theirs|off@(1,0) mine|empty@(0,1) mine|empty@(1,1) mine|empty@(-2,3) mine|empty@(1,3)
+    new 0.0250 mine|theirs|off@(0,0) mine|theirs|off@(2,0) mine|empty@(2,1) mine|empty@(3,1) mine|empty@(0,3) mine|empty@(3,3)
+    new 0.0243 off@(0,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) mine|theirs|empty@(2,2) theirs|off@(1,3)
+    new 0.0336 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(1,1) theirs|empty@(3,1) mine|off@(3,2) theirs|empty|off@(2,3)
+    new 0.0333 theirs|off@(0,0) mine|empty|off@(1,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|off@(0,2) theirs|empty|off@(2,2)
+    new 0.0331 off@(0,0) theirs|off@(3,0) mine|theirs|off@(1,1) mine|empty@(2,1) theirs|empty@(3,1) mine|empty|off@(0,2)
+    new 0.0321 off@(0,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) mine|empty@(3,2) theirs|off@(1,3)
+    new 0.0310 off@(0,0) theirs|off@(3,0) mine|theirs|off@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2) mine|theirs|empty@(2,2)
+    new 0.0310 off@(0,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) mine|off@(1,2) theirs|empty|off@(3,3)
+    stored in 40.6 ms, the repository has 36805432 bytes
+    policy 20: held-out cross entropy 0.1384 -> 0.1384 | 232 terms | against the holder 0.485 ±0.089 (+40 =17 -43) | rejected
+    stored in 263.4 ms, the repository has 36805432 bytes
+    against playouts with 300 simulations: with search 0.750 ±0.115 (+36 =3 -11), without search 0.080 ±0.075 (+4 =0 -46)
+    863 s so far
+generation 21: train 199047 hold 22147 | held-out error 0.3084 -> fitted 0.1989 -> grown 0.1940 | +6 terms in 1 rounds, -0 | 120 terms | against the holder 0.470 ±0.089 (+38 =18 -44) | rejected
+    new 0.0195 theirs|empty@(0,0) theirs|off@(-1,1) mine|empty@(2,1) theirs|empty@(-1,2) theirs|empty@(2,2) theirs|empty|off@(1,3)
+    new 0.0176 theirs|off@(0,0) mine|empty@(1,0) theirs|empty@(0,1) theirs|empty@(2,1) theirs|empty@(3,1) empty|off@(3,3)
+    new 0.0164 theirs|empty@(0,0) theirs|off@(-2,1) mine|empty@(1,1) theirs|empty@(-2,2) theirs|empty@(1,2) theirs|empty|off@(0,3)
+    new 0.0159 theirs|off@(0,0) mine|empty@(3,0) theirs|empty@(0,1) theirs|empty@(1,1) theirs|empty@(3,1) empty|off@(1,3)
+    new 0.0159 mine|theirs|off@(0,0) mine|empty@(0,1) mine|empty@(1,1) mine@(-2,2) mine|empty@(-2,3) mine@(0,3)
+    new 0.0158 mine|theirs|off@(0,0) mine@(-1,1) mine|empty@(0,1) mine|empty@(1,1) mine|empty@(-2,3) mine@(1,3)
+    stored in 43.5 ms, the repository has 36805432 bytes
+    policy 21: held-out cross entropy 0.1372 -> 0.1249 | 264 terms | against the holder 0.525 ±0.086 (+41 =23 -36) | ACCEPTED
+    stored in 65.5 ms, the repository has 36805432 bytes
+    against playouts with 300 simulations: with search 0.730 ±0.121 (+36 =1 -13), without search 0.000 ±0.000 (+0 =0 -50)
+    924 s so far
+generation 22: train 196627 hold 22064 | held-out error 0.3767 -> fitted 0.1768 -> grown 0.1681 | +21 terms in 4 rounds, -0 | 135 terms | against the holder 0.495 ±0.087 (+39 =21 -40) | rejected
+    new 0.0175 off@(0,0) theirs|off@(2,0) theirs|off@(3,0) theirs|off@(2,1) theirs|empty@(3,1) mine|empty|off@(0,2)
+    new 0.0164 off@(0,0) theirs|off@(3,0) theirs|empty|off@(0,1) theirs|empty@(3,1) mine|empty|off@(0,2) mine|theirs@(1,3)
+    new 0.0155 empty@(0,0) off@(-2,1) theirs|off@(1,1) theirs|empty@(1,2) mine|empty|off@(-2,3)
+    new 0.0151 off@(0,0) empty|off@(-1,1) theirs@(0,1) theirs|off@(2,1) mine|theirs|off@(2,2)
+    new 0.0158 off@(0,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) mine|theirs@(1,3) mine|empty@(2,3)
+    new 0.0147 off@(0,0) empty|off@(-1,1) theirs@(0,1) theirs|empty|off@(1,1) mine|theirs|off@(2,2)
+    new 0.0141 off@(0,0) empty|off@(-1,1) theirs@(0,1) theirs|off@(2,1) mine|theirs|off@(2,2) mine|empty@(0,3)
+    new 0.0134 off@(0,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) mine|empty|off@(2,2) mine@(3,2)
+    new 0.0129 off@(0,0) theirs|off@(3,0) empty|off@(0,1) theirs|empty@(3,1) mine|empty|off@(0,2) mine@(3,2)
+    new 0.0125 off@(0,0) theirs|off@(3,0) theirs|empty|off@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2) mine@(3,2)
+    new 0.0183 off@(0,0) theirs|empty@(2,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) off@(1,3)
+    new 0.0141 off@(0,0) theirs|empty@(2,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) theirs|off@(3,2)
+    new 0.0135 off@(0,0) theirs|empty@(2,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) mine|off@(3,3)
+    new 0.0126 mine|theirs|empty@(0,0) off@(-2,1) theirs|empty@(0,1) theirs|off@(1,1) theirs|empty@(1,2) mine|empty|off@(-2,3)
+    new 0.0122 off@(0,0) mine@(0,1) mine|empty@(1,1) off@(3,1) empty@(0,2) mine|empty|off@(1,3)
+    new 0.0121 mine|empty@(0,0) off@(-2,1) theirs|off@(1,1) theirs|empty@(1,2) mine|empty|off@(-2,3) theirs|off@(-1,3)
+    new 0.0139 off@(0,0) theirs|off@(-3,1) theirs|empty@(-3,2) theirs@(-2,2) theirs|empty@(0,2) theirs|empty|off@(-1,3)
+    new 0.0124 theirs|off@(0,0) empty|off@(1,0) theirs|empty@(0,1) theirs|empty@(3,1) mine@(3,2) theirs|empty|off@(2,3)
+    new 0.0120 off@(0,0) theirs|off@(1,0) theirs|off@(3,0) theirs@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2)
+    new 0.0119 theirs|off@(0,0) theirs|empty@(0,1) theirs@(1,1) theirs|empty@(3,1) theirs|empty|off@(2,2) mine|theirs@(3,2)
+    new 0.0117 off@(0,0) empty|off@(-1,1) theirs@(0,1) theirs|off@(2,1) mine|theirs|off@(2,2) mine@(0,3)
+    stored in 311.4 ms, the repository has 40852280 bytes
+    policy 22: held-out cross entropy 0.1234 -> 0.1163 | 296 terms | against the holder 0.465 ±0.086 (+35 =23 -42) | rejected
+    stored in 119.0 ms, the repository has 40852280 bytes
+    against playouts with 300 simulations: with search 0.780 ±0.111 (+38 =2 -10), without search 0.040 ±0.054 (+2 =0 -48)
+    1011 s so far
+generation 23: train 195772 hold 21873 | held-out error 0.3918 -> fitted 0.1809 -> grown 0.1809 | +0 terms in 0 rounds, -0 | 114 terms | against the holder 0.550 ±0.085 (+43 =24 -33) | ACCEPTED
+    stored in 30.8 ms, the repository has 40852280 bytes
+    policy 23: held-out cross entropy 0.1300 -> 0.1247 | 296 terms | against the holder 0.510 ±0.083 (+37 =28 -35) | ACCEPTED
+    stored in 498.3 ms, the repository has 44858168 bytes
+    against playouts with 300 simulations: with search 0.570 ±0.133 (+27 =3 -20), without search 0.010 ±0.019 (+0 =1 -49)
+    1071 s so far
+generation 24: train 196416 hold 21852 | held-out error 0.2742 -> fitted 0.2144 -> grown 0.2099 | +6 terms in 1 rounds, -0 | 120 terms | against the holder 0.490 ±0.083 (+35 =28 -37) | rejected
+    new 0.0697 theirs|off@(0,0) mine|off@(2,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|off@(0,2) theirs|empty|off@(2,3)
+    new 0.0654 theirs|off@(0,0) mine|empty|off@(2,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|off@(0,2) empty|off@(3,3)
+    new 0.0629 theirs|off@(0,0) mine|empty@(2,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|off@(1,2) theirs|empty|off@(2,2)
+    new 0.0587 theirs|off@(0,0) mine|empty@(2,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(1,2) empty|off@(3,3)
+    new 0.0557 off@(0,0) mine@(0,1) theirs|empty@(1,1) off@(3,1) mine|empty|off@(1,3) theirs|empty@(2,3)
+    new 0.0556 theirs|off@(0,0) mine|empty|off@(2,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|off@(2,2) empty|off@(1,3)
+    stored in 93.3 ms, the repository has 44858168 bytes
+    policy 24: held-out cross entropy 0.1354 -> 0.1309 | 328 terms | against the holder 0.540 ±0.089 (+46 =16 -38) | ACCEPTED
+    stored in 77.4 ms, the repository has 44858168 bytes
+    against playouts with 300 simulations: with search 0.740 ±0.118 (+36 =2 -12), without search 0.050 ±0.057 (+2 =1 -47)
+    1122 s so far
+generation 25: train 198263 hold 21943 | held-out error 0.3515 -> fitted 0.2208 -> grown 0.2100 | +24 terms in 4 rounds, -0 | 138 terms | against the holder 0.500 ±0.090 (+42 =16 -42) | ACCEPTED
+    new 0.0252 theirs|off@(0,0) theirs|empty@(2,0) empty@(3,0) theirs|empty@(0,1) theirs|empty@(3,1) empty|off@(1,3)
+    new 0.0234 empty@(0,0) theirs|off@(-3,1) theirs|empty@(-3,2) theirs|empty@(0,2) theirs|off@(-2,3) theirs|empty|off@(-1,3)
+    new 0.0230 mine|theirs|off@(0,0) mine|off@(1,0) mine|empty@(-1,1) mine|empty@(-2,3) mine@(-1,3) mine|empty@(1,3)
+    new 0.0227 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1) mine@(0,3) empty|off@(1,3)
+    new 0.0224 empty@(0,0) off@(-2,1) mine|off@(-1,1) theirs|off@(1,1) theirs|empty@(1,2) mine|empty|off@(-2,3)
+    new 0.0218 theirs|off@(0,0) theirs@(3,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|off@(0,3) empty|off@(3,3)
+    new 0.0259 mine|theirs|off@(0,0) mine|empty@(0,1) mine|empty@(1,1) mine@(-1,2) mine|empty@(0,2) mine|empty@(-2,3)
+    new 0.0239 off@(0,0) theirs|off@(3,0) theirs@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2) theirs|empty@(2,2)
+    new 0.0171 mine|off@(0,0) mine|theirs|off@(1,0) mine|empty@(0,1) mine|empty@(-1,3) mine@(0,3) mine|empty@(2,3)
+    new 0.0160 mine|theirs|off@(0,0) mine|theirs@(-1,1) mine|empty@(0,1) mine|empty@(1,1) mine|empty@(-2,3) theirs|empty@(0,3)
+    new 0.0159 mine|theirs|off@(0,0) mine|theirs|off@(1,0) mine|empty@(1,1) mine|empty@(2,1) mine|empty@(-1,3) theirs|empty@(1,3)
+    new 0.0152 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1) mine|empty|off@(1,2) mine|empty|off@(1,3)
+    new 0.0217 off@(0,0) mine@(0,1) mine|empty@(2,1) off@(3,1) theirs@(0,2) mine|empty|off@(1,3)
+    new 0.0195 off@(0,0) theirs|off@(3,0) mine|theirs@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2) mine|empty@(1,2)
+    new 0.0186 off@(0,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) mine@(1,2) theirs@(2,2)
+    new 0.0182 off@(0,0) theirs|off@(3,0) mine|theirs@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2) theirs|empty@(1,3)
+    new 0.0180 off@(0,0) mine@(0,1) empty|off@(1,1) mine|empty|off@(2,1) off@(3,1) mine|empty@(2,3)
+    new 0.0164 off@(0,0) theirs|off@(3,0) mine|theirs@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2) mine|theirs|empty@(2,3)
+    new 0.0136 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(2,2) theirs|empty@(3,2) theirs@(1,3)
+    new 0.0135 theirs|off@(0,0) empty|off@(3,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(2,2) theirs|off@(1,3)
+    new 0.0130 off@(0,0) mine@(0,1) theirs|empty@(1,1) off@(3,1) mine|empty|off@(1,3) theirs@(2,3)
+    new 0.0112 theirs|empty|off@(0,0) mine|theirs|off@(2,0) mine|empty@(1,1) mine|empty@(0,3) mine@(1,3) mine|empty@(3,3)
+    new 0.0109 off@(0,0) mine@(0,1) off@(3,1) mine|empty@(1,2) mine|empty|off@(1,3) theirs@(2,3)
+    new 0.0108 off@(0,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) theirs@(1,3) theirs|empty@(3,3)
+    stored in 31.8 ms, the repository has 44858168 bytes
+    policy 25: held-out cross entropy 0.1408 -> 0.1408 | 328 terms | against the holder 0.435 ±0.086 (+33 =21 -46) | rejected
+    stored in 24.4 ms, the repository has 44858168 bytes
+    against playouts with 300 simulations: with search 0.590 ±0.135 (+29 =1 -20), without search 0.020 ±0.039 (+1 =0 -49)
+    1161 s so far
+generation 26: train 198145 hold 21955 | held-out error 0.2986 -> fitted 0.2150 -> grown 0.1983 | +9 terms in 2 rounds, -0 | 147 terms | against the holder 0.445 ±0.085 (+33 =23 -44) | rejected
+    new 0.0756 off@(0,0) mine|empty|off@(-3,1) empty|off@(-1,1) theirs@(0,1) empty@(-3,2)
+    new 0.0772 off@(0,0) mine|empty|off@(-3,1) empty|off@(-1,1) theirs@(0,1) empty@(-2,2) mine|empty@(-3,3)
+    new 0.0739 off@(0,0) theirs|off@(3,0) theirs@(0,1) theirs|empty@(3,1) mine|empty|off@(0,2) theirs|empty@(3,2)
+    new 0.0707 theirs|off@(0,0) empty|off@(1,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|off@(0,2) empty|off@(3,3)
+    new 0.0691 off@(0,0) theirs|off@(3,0) theirs@(0,1) theirs|empty@(2,1) theirs|empty@(3,1) mine|empty|off@(0,2)
+    new 0.0656 theirs|off@(0,0) empty|off@(1,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|off@(1,2) empty|off@(3,3)
+    new 0.0609 off@(0,0) theirs|off@(3,0) theirs@(0,1) theirs|empty@(3,1) mine|empty|off@(0,2) empty@(2,3)
+    new 0.0601 off@(0,0) theirs|off@(3,0) theirs@(0,1) mine|empty@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2)
+    new 0.0595 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|off@(0,2) mine|empty|off@(1,3) empty|off@(3,3)
+    stored in 293.1 ms, the repository has 48921400 bytes
+    policy 26: held-out cross entropy 0.1374 -> 0.1316 | 344 terms | against the holder 0.480 ±0.089 (+39 =18 -43) | rejected
+    stored in 97.3 ms, the repository has 48921400 bytes
+    against playouts with 300 simulations: with search 0.670 ±0.126 (+32 =3 -15), without search 0.030 ±0.043 (+1 =1 -48)
+    1211 s so far
+generation 27: train 197017 hold 21825 | held-out error 0.3891 -> fitted 0.1956 -> grown 0.1911 | +12 terms in 4 rounds, -0 | 150 terms | against the holder 0.540 ±0.088 (+45 =18 -37) | ACCEPTED
+    new 0.0475 off@(0,0) mine|empty|off@(-3,1) empty@(-2,1) empty|off@(-1,1) theirs@(0,1) mine|empty@(-3,3)
+    new 0.0434 off@(0,0) mine|empty|off@(-3,1) empty|off@(-1,1) theirs@(0,1) empty@(-2,2)
+    new 0.0440 theirs|off@(0,0) theirs|empty@(0,1) theirs@(1,1) theirs|empty@(3,1) theirs|empty|off@(2,2) mine|empty@(2,3)
+    new 0.0407 off@(0,0) mine|empty|off@(-3,1) empty|off@(-1,1) theirs@(0,1) empty@(-3,2)
+    new 0.0385 off@(0,0) theirs|off@(3,0) theirs@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2) theirs|empty|off@(3,2)
+    new 0.0248 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs@(0,3) mine|empty@(1,3) empty|off@(3,3)
+    new 0.0244 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty@(2,2) theirs@(0,3) empty|off@(3,3)
+    new 0.0238 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(2,1) theirs|empty@(3,1) theirs@(0,3) empty|off@(3,3)
+    new 0.0379 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|off@(0,2) theirs|empty|off@(2,2) theirs|empty|off@(3,2)
+    new 0.0369 theirs|off@(0,0) empty|off@(1,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|off@(1,2) empty|off@(3,3)
+    new 0.0326 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) mine|off@(1,2) empty|off@(2,2) theirs|empty|off@(2,3)
+    new 0.0354 off@(0,0) theirs@(-3,1) mine|empty@(0,1) mine|empty@(-2,3)
+    stored in 29.0 ms, the repository has 48921400 bytes
+    policy 27: held-out cross entropy 0.1334 -> 0.1258 | 360 terms | against the holder 0.460 ±0.089 (+38 =16 -46) | rejected
+    stored in 689.4 ms, the repository has 53799736 bytes
+    against playouts with 300 simulations: with search 0.590 ±0.135 (+29 =1 -20), without search 0.040 ±0.054 (+2 =0 -48)
+    1269 s so far
+generation 28: train 193466 hold 21413 | held-out error 0.2502 -> fitted 0.1961 -> grown 0.1820 | +22 terms in 4 rounds, -12 | 160 terms | against the holder 0.485 ±0.090 (+41 =15 -44) | rejected
+    new 0.0175 off@(0,0) empty|off@(-1,1) theirs@(0,1) off@(-1,2) theirs|empty@(0,2) mine|theirs|off@(2,2)
+    new 0.0145 mine|theirs|off@(0,0) mine|off@(1,0) theirs@(-2,1) mine|empty@(-1,1) mine|empty@(-2,3) mine|empty@(1,3)
+    new 0.0121 off@(0,0) mine@(0,1) off@(3,1) mine|empty@(1,2) theirs@(2,2) mine|empty|off@(1,3)
+    new 0.0119 theirs|off@(0,0) mine|theirs|off@(1,0) theirs@(-1,1) mine|empty@(0,1) mine|empty@(-1,3) mine|empty@(2,3)
+    new 0.0119 mine|theirs|off@(0,0) theirs@(-2,1) mine|empty@(-1,1) mine|theirs@(0,1) mine|empty@(-2,3) mine|empty@(1,3)
+    new 0.0118 off@(0,0) mine|empty|off@(-3,1) empty|off@(-1,1) theirs@(0,1) empty@(-3,2) mine@(-2,3)
+    new 0.0267 mine@(0,0) mine|theirs@(3,0) theirs@(0,2) mine|empty|off@(1,3) mine|off@(2,3) mine|empty|off@(3,3)
+    new 0.0242 mine@(0,0) mine|theirs@(3,0) theirs@(0,2) theirs|empty@(3,2) empty|off@(1,3) mine|off@(2,3)
+    new 0.0229 mine@(0,0) theirs|empty@(2,0) theirs|off@(1,1) theirs@(-1,2) mine|theirs@(1,2) theirs|off@(-1,3)
+    new 0.0216 empty|off@(0,0) mine@(2,0) mine|off@(3,0) mine|empty@(2,1) theirs@(1,2)
+    new 0.0147 theirs|off@(0,0) theirs@(0,1) theirs|empty@(-1,2) theirs@(0,2) theirs|empty@(-2,3) theirs|empty@(1,3)
+    new 0.0120 off@(0,0) empty|off@(-1,1) theirs@(0,1) mine|theirs|off@(2,2) mine@(0,3) theirs|empty@(1,3)
+    new 0.0103 theirs|off@(0,0) theirs|empty@(0,1) theirs@(2,1) theirs|empty@(3,1) theirs|empty|off@(2,2) mine@(2,3)
+    new 0.0094 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1) empty@(0,2) mine@(1,2)
+    new 0.0091 theirs|off@(0,0) theirs@(0,1) theirs|empty@(-1,2) theirs|empty@(-2,3) mine@(0,3) theirs|empty@(1,3)
+    new 0.0079 theirs@(0,0) mine@(3,0) theirs|empty@(3,1) mine@(2,2) mine@(2,3) mine|empty@(3,3)
+    new 0.0066 off@(0,0) empty|off@(-1,1) theirs@(0,1) empty@(1,1) mine|theirs|off@(2,2) mine|off@(2,3)
+    new 0.0060 off@(0,0) theirs@(-3,1) mine|empty@(-2,1) mine|empty@(0,1) empty@(0,2) mine|empty@(-2,3)
+    new 0.0060 theirs|off@(0,0) mine|empty@(2,0) mine|theirs@(3,0) theirs|empty@(0,1) theirs|empty@(3,1) empty|off@(1,3)
+    new 0.0059 theirs|off@(0,0) mine|theirs|off@(2,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(2,3) theirs@(3,3)
+    new 0.0058 off@(0,0) mine@(0,1) off@(3,1) mine|empty@(1,2) mine|empty|off@(1,3) mine|off@(2,3)
+    new 0.0055 off@(0,0) mine@(0,1) off@(3,1) mine|theirs@(0,2) mine|empty|off@(1,3) mine|off@(2,3)
+    stored in 50.4 ms, the repository has 53799736 bytes
+    policy 28: held-out cross entropy 0.1405 -> 0.1405 | 328 terms | against the holder 0.430 ±0.089 (+35 =16 -49) | rejected
+    stored in 36.2 ms, the repository has 53799736 bytes
+    against playouts with 300 simulations: with search 0.620 ±0.132 (+30 =2 -18), without search 0.000 ±0.000 (+0 =0 -50)
+    1324 s so far
+generation 29: train 191781 hold 21344 | held-out error 0.3107 -> fitted 0.1975 -> grown 0.1810 | +18 terms in 3 rounds, -8 | 160 terms | against the holder 0.515 ±0.090 (+44 =15 -41) | ACCEPTED
+    new 0.0103 off@(0,0) mine@(0,1) off@(3,1) mine|empty@(1,2) theirs|off@(2,2) mine|empty|off@(1,3)
+    new 0.0081 mine|theirs|off@(0,0) mine@(-2,1) mine|empty@(0,1) mine|empty@(1,1) mine@(1,2) mine|empty@(-2,3)
+    new 0.0075 off@(0,0) theirs|off@(3,0) mine|theirs|off@(0,1) theirs|empty|off@(2,1) theirs|empty@(3,1) mine|empty|off@(0,2)
+    new 0.0074 off@(0,0) mine@(0,1) off@(3,1) mine|empty@(1,2) mine|empty|off@(1,3) mine|off@(2,3)
+    new 0.0072 mine|off@(0,0) theirs|off@(2,0) theirs@(1,1) theirs|empty@(2,1) off@(3,1) theirs|empty@(2,3)
+    new 0.0070 off@(0,0) theirs|off@(3,0) theirs|off@(2,1) theirs|empty@(3,1) mine|empty|off@(0,2) theirs|empty|off@(1,3)
+    new 0.0103 off@(0,0) theirs|off@(3,0) mine|theirs|off@(0,1) mine|empty|off@(1,1) theirs|empty@(3,1) mine|empty|off@(0,2)
+    new 0.0102 off@(0,0) theirs|off@(3,0) theirs|empty@(3,1) mine|empty|off@(0,2) theirs|off@(0,3) theirs|empty|off@(1,3)
+    new 0.0100 off@(0,0) theirs|off@(3,0) mine|theirs|off@(0,1) theirs|empty@(3,1) mine|empty|off@(0,2) mine|empty@(3,2)
+    new 0.0089 off@(0,0) theirs|off@(3,0) mine|theirs|off@(0,1) theirs|empty@(3,1) mine|empty|off@(0,2) empty|off@(1,2)
+    new 0.0088 theirs|off@(0,0) mine|theirs|off@(2,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs|empty|off@(2,2) theirs@(3,3)
+    new 0.0085 off@(0,0) empty|off@(1,0) theirs|off@(3,0) mine|theirs|off@(0,1) theirs|empty@(3,1) mine|empty|off@(0,2)
+    new 0.0069 off@(0,0) empty|off@(-1,1) theirs@(0,1) off@(1,1) mine|theirs|off@(2,2) theirs@(0,3)
+    new 0.0068 theirs|off@(0,0) theirs|empty@(0,1) mine@(2,1) theirs|empty@(3,1) theirs@(3,2) empty|off@(1,3)
+    new 0.0061 theirs|off@(0,0) theirs|empty@(0,1) theirs|empty@(3,1) theirs@(2,2) theirs@(3,2) empty|off@(1,3)
+    new 0.0054 off@(0,0) mine@(0,1) mine|empty|off@(2,1) off@(3,1) empty@(2,2) theirs@(1,3)
+    new 0.0051 mine|theirs|off@(0,0) mine|empty@(-1,1) mine@(0,2) mine|empty@(-2,3) mine@(0,3) mine|empty@(1,3)
+    new 0.0048 theirs|off@(0,0) mine@(1,0) mine@(3,0) theirs|empty@(0,1) theirs|empty@(3,1) empty|off@(3,3)
+    stored in 74.4 ms, the repository has 53799736 bytes
+    policy 29: held-out cross entropy 0.1514 -> 0.1435 | 360 terms | against the holder 0.390 ±0.087 (+31 =16 -53) | rejected
+    stored in 1469.5 ms, the repository has 58309432 bytes
+    against playouts with 300 simulations: with search 0.640 ±0.133 (+32 =0 -18), without search 0.020 ±0.039 (+1 =0 -49)
+    1472 s so far
+generation 30: train 191605 hold 21390 | held-out error 0.2642 -> fitted 0.2222 -> grown 0.2222 | +0 terms in 0 rounds, -0 | 160 terms | against the holder 0.460 ±0.085 (+34 =24 -42) | rejected
+    stored in 34.6 ms, the repository has 58309432 bytes
+    policy 30: held-out cross entropy 0.2068 -> 0.1867 | 360 terms | against the holder 0.435 ±0.082 (+29 =29 -42) | rejected
+    stored in 162.4 ms, the repository has 58309432 bytes
+    against playouts with 300 simulations: with search 0.600 ±0.133 (+29 =2 -19), without search 0.080 ±0.075 (+4 =0 -46)
+    1527 s so far
+done: 160 terms, policy 328 terms, commit 23b1067f53efaba3aa7e58e299bf61def40e6babdddfcf059b36d82f34e6f684
+     1527.93 real      2574.40 user        57.01 sys
+          1329397760  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1213577  page reclaims
+                 163  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                3535  voluntary context switches
+             7325226  involuntary context switches
+      17413118636040  instructions retired
+       5771216011130  cycles elapsed
+           913540632  peak memory footprint

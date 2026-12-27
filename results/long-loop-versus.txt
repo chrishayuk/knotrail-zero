@@ -1,0 +1,36 @@
+## run 1: generation 30 against work/c4-closed-1/final.model
+| player | opponent | points | ms per move | opponent's ms per move |
+|---|---|---:|---:|---:|
+| learned, ordered by the policy 100 | learned, ordered by the policy 100 | 0.509 ±0.032 (+346 =123 -331) | 0.413 | 0.256 |
+| learned, ordered by the policy 300 | learned, ordered by the policy 300 | 0.443 ±0.031 (+288 =132 -380) | 1.135 | 0.726 |
+| learned, ordered by the policy 1000 | learned, ordered by the policy 1000 | 0.421 ±0.032 (+287 =99 -414) | 3.330 | 2.214 |
+## run 1: generation 30 against arena/Players/seed-1-guided.model
+| player | opponent | points | ms per move | opponent's ms per move |
+|---|---|---:|---:|---:|
+| learned, ordered by the policy 100 | learned, ordered by the policy 100 | 0.540 ±0.032 (+386 =92 -322) | 0.397 | 0.209 |
+| learned, ordered by the policy 300 | learned, ordered by the policy 300 | 0.512 ±0.033 (+373 =74 -353) | 1.080 | 0.576 |
+| learned, ordered by the policy 1000 | learned, ordered by the policy 1000 | 0.479 ±0.033 (+337 =93 -370) | 3.231 | 1.787 |
+## run 2: generation 30 against work/c4-closed-2/final.model
+| player | opponent | points | ms per move | opponent's ms per move |
+|---|---|---:|---:|---:|
+| learned, ordered by the policy 100 | learned, ordered by the policy 100 | 0.542 ±0.031 (+362 =144 -294) | 0.390 | 0.242 |
+| learned, ordered by the policy 300 | learned, ordered by the policy 300 | 0.506 ±0.032 (+340 =129 -331) | 1.071 | 0.674 |
+| learned, ordered by the policy 1000 | learned, ordered by the policy 1000 | 0.501 ±0.032 (+336 =130 -334) | 3.290 | 2.130 |
+## run 2: generation 30 against arena/Players/seed-2-guided.model
+| player | opponent | points | ms per move | opponent's ms per move |
+|---|---|---:|---:|---:|
+| learned, ordered by the policy 100 | learned, ordered by the policy 100 | 0.486 ±0.032 (+324 =130 -346) | 0.409 | 0.359 |
+| learned, ordered by the policy 300 | learned, ordered by the policy 300 | 0.472 ±0.032 (+322 =112 -366) | 1.114 | 0.988 |
+| learned, ordered by the policy 1000 | learned, ordered by the policy 1000 | 0.460 ±0.032 (+320 =96 -384) | 3.328 | 3.030 |
+## run 3: generation 30 against work/c4-closed-3/final.model
+| player | opponent | points | ms per move | opponent's ms per move |
+|---|---|---:|---:|---:|
+| learned, ordered by the policy 100 | learned, ordered by the policy 100 | 0.441 ±0.032 (+294 =118 -388) | 0.368 | 0.332 |
+| learned, ordered by the policy 300 | learned, ordered by the policy 300 | 0.439 ±0.032 (+289 =124 -387) | 1.001 | 0.911 |
+| learned, ordered by the policy 1000 | learned, ordered by the policy 1000 | 0.440 ±0.032 (+289 =126 -385) | 2.985 | 2.786 |
+## run 3: generation 30 against arena/Players/seed-3-guided.model
+| player | opponent | points | ms per move | opponent's ms per move |
+|---|---|---:|---:|---:|
+| learned, ordered by the policy 100 | learned, ordered by the policy 100 | 0.470 ±0.033 (+339 =74 -387) | 0.388 | 0.294 |
+| learned, ordered by the policy 300 | learned, ordered by the policy 300 | 0.466 ±0.033 (+335 =76 -389) | 1.049 | 0.811 |
+| learned, ordered by the policy 1000 | learned, ordered by the policy 1000 | 0.491 ±0.033 (+355 =75 -370) | 3.131 | 2.532 |
