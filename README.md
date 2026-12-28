@@ -57,6 +57,8 @@ Future acquisition studies should compare against A+B and report retention, hist
 
 The [interference study](results/interfere/README.md) found that 1,526 of 1,529 damaging revisions applied the same cell to conflicting decisions. [Inspect the paired training boards](results/interfere/explorer.html). Adding learned context restored 730 of 731 repairable failures and preserved all training wins for ten revisions in every history. On fresh boards the protected player gained 39 guarantees and lost 76 against A+B.
 
+The [generalisation study](results/trust/README.md) found that 11 learned exceptions had support from ten positions, but none had support from ten separate games. Only one of six drafts passed both qualification waves. Across four sealed panels the resulting player preserved all 769 A+B guarantees and gained none. [Explore the thresholds and individual histories](results/trust/explorer.html).
+
 ## What is in it
 
 | File | What it does | Knows a game? |

@@ -1,9 +1,9 @@
 //! Recover action choices from successful continuations. Learn pure exceptions
 //! inside a routing address. Unresolved leaves always defer to A+B.
 use super::*;
-const DEFAULT: u8 = 10;
+pub(super) const DEFAULT: u8 = 10;
 const FULL: usize = 64;
-fn active(p: &Shared, n: Node) -> Vec<u32> {
+pub(super) fn active(p: &Shared, n: Node) -> Vec<u32> {
     let mut bits = vec![n.k as u32];
     let mut seen = [false; 7];
     for (j, &(m, _)) in n.c.solos.iter().enumerate() {
@@ -30,7 +30,7 @@ fn active(p: &Shared, n: Node) -> Vec<u32> {
     bits
 }
 #[derive(Clone, Debug, PartialEq, Eq)]
-enum RuleTree {
+pub(super) enum RuleTree {
     Use(u8),
     Test(u32, Box<[RuleTree; 2]>),
 }
@@ -129,10 +129,10 @@ fn grow(rows: &[Sample], limit: usize, votes: bool, min: usize) -> RuleTree {
 }
 pub(super) struct Model {
     base: Plan,
-    rules: Vec<RuleTree>,
+    pub(super) rules: Vec<RuleTree>,
 }
 impl Model {
-    fn empty() -> Self {
+    pub(super) fn empty() -> Self {
         Self {
             base: ab(),
             rules: vec![Use(DEFAULT); CELLS],
@@ -152,7 +152,7 @@ impl Model {
     pub(super) fn direct(&self, p: &Shared, n: Node) -> Move {
         self.act(n, || active(p, n))
     }
-    fn text(&self) -> String {
+    pub(super) fn text(&self) -> String {
         let mut text = String::from("exceptions-v1\n");
         for (i, t) in self.rules.iter().enumerate() {
             if *t == Use(DEFAULT) {

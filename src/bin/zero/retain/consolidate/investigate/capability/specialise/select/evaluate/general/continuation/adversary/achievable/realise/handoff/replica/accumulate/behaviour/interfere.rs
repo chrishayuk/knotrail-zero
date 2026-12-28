@@ -113,6 +113,7 @@ fn saving(a: bool, b: bool) -> usize {
 }
 pub(in super::super) fn run(d: &Dirs, threads: usize, action: &str, _args: &[String]) {
     match action {
+        a if a.starts_with("trust-") => trust::run(d, threads, &a[6..], _args),
         "sample" => {
             par::map(&ALL, threads, |_, &s| sample(d, s));
         }
@@ -218,3 +219,5 @@ fn sample(d: &Dirs, s: u64) {
         .unwrap()
     }
 }
+
+mod trust;

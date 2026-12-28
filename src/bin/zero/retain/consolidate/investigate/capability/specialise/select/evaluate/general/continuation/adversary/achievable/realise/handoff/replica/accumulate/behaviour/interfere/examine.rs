@@ -1,7 +1,7 @@
 use super::*;
 use context::Model;
-struct PanelRow {
-    result: Vec<bool>,
+pub(super) struct PanelRow {
+    pub(super) result: Vec<bool>,
     original: bool,
     component: bool,
     old: bool,
@@ -52,11 +52,11 @@ fn measure(p: &Shared, x: State, plans: &[Plan], models: &[Model], past: &[Plan]
     }
     r
 }
-fn one(d: &Dirs, s: u64, xs: &[State]) -> Vec<Vec<bool>> {
+fn one(d: &Dirs, s: u64, xs: &[State], campaign: Campaign) -> Vec<Vec<bool>> {
     let p = bank(s);
     let prior = tables(&prior_run(), s);
     let plans = [Plan::fixed(&[]), ab(), endpoint(&prior, "archive")];
-    let (names, models, accepted) = models(d, s);
+    let (names, models, accepted) = campaign.roster(d, s);
     let mut past = super::super::qualify::previous_tables(s);
     for (_, _, v) in prior {
         if !past.iter().any(|u| u.0 == v.0) {
@@ -80,6 +80,21 @@ fn one(d: &Dirs, s: u64, xs: &[State]) -> Vec<Vec<bool>> {
     };
     outside(s, |_, f| check(true, f));
     inventory::visit(s, &mut |_, _, _, f| check(false, f));
+    if let Campaign::Trust = campaign {
+        for m in models_for_previous(s) {
+            check(true, &|x, k| {
+                m.direct(
+                    &p,
+                    Node {
+                        x,
+                        k,
+                        c: p.options(x, k),
+                    },
+                )
+            })
+        }
+        trust::mirrors(d, s, xs, &names, &models, &trials);
+    }
     let mut f=log(d,&format!("audit-{s}"),"method panel wins kept_ab added_ab lost_ab kept_entry added_entry lost_entry historic896 recovery discovery composition old kept_old gained_step lost_step");
     let mut prev = 1;
     for (id, name) in names.iter().enumerate() {
@@ -128,9 +143,34 @@ fn one(d: &Dirs, s: u64, xs: &[State]) -> Vec<Vec<bool>> {
     println!("qualified {s}");
     trials.into_iter().map(|r| r.result).collect()
 }
+fn models_for_previous(s: u64) -> Vec<Model> {
+    models(&trust::prior(), s).1
+}
+#[derive(Clone, Copy)]
+pub(super) enum Campaign {
+    Interfere,
+    Trust,
+}
+impl Campaign {
+    fn roster(self, d: &Dirs, s: u64) -> (Vec<String>, Vec<Model>, Vec<bool>) {
+        match self {
+            Self::Interfere => models(d, s),
+            Self::Trust => trust::roster(d, s),
+        }
+    }
+}
 pub(super) fn seal(d: &Dirs, threads: usize) {
+    examine(d, threads, Campaign::Interfere)
+}
+pub(super) fn examine(d: &Dirs, threads: usize, campaign: Campaign) {
     let mut seen = blocked(d);
-    assert_eq!(seen.len(), 7_093_970);
+    assert_eq!(
+        seen.len(),
+        match campaign {
+            Campaign::Interfere => 7_093_970,
+            Campaign::Trust => 7_112_754,
+        }
+    );
     let stream = fs::read_to_string(format!("{}/streams.txt", d.out)).unwrap();
     let mut logbook = log(d, "draws", "panel excluded_before excluded_after");
     let mut xs = vec![];
@@ -143,8 +183,8 @@ pub(super) fn seal(d: &Dirs, threads: usize) {
     drop(logbook);
     drop(seen);
     assert_eq!(xs.len(), 2400);
-    let scores = par::map(&ALL, threads, |_, &s| one(d, s, &xs));
-    let (names, _, _) = models(d, ALL[0]);
+    let scores = par::map(&ALL, threads, |_, &s| one(d, s, &xs, campaign));
+    let (names, _, _) = campaign.roster(d, ALL[0]);
     let mut out = log(d, "clusters", &format!("panel {} count", names.join(" ")));
     for b in 0..4 {
         let mut h = BTreeMap::new();
@@ -171,6 +211,9 @@ pub(super) fn seal(d: &Dirs, threads: usize) {
     }
 }
 pub(super) fn play(d: &Dirs, threads: usize, key: u64) {
+    matches(d, threads, key, Campaign::Interfere)
+}
+pub(super) fn matches(d: &Dirs, threads: usize, key: u64, campaign: Campaign) {
     let openings = knotrail_zero::arena::openings(&C4, 4);
     let mut w = log(
         d,
@@ -179,12 +222,16 @@ pub(super) fn play(d: &Dirs, threads: usize, key: u64) {
     );
     for s in ALL {
         let p = bank(s);
-        let (names, models, _) = models(d, s);
+        let (names, models, _) = campaign.roster(d, s);
         let archive = endpoint(&tables(&prior_run(), s), "archive");
         let base = ab();
-        for name in [
-            "entry", "ab", "archive", "votes", "depth4", "step10", "support", "lock10",
-        ] {
+        let methods: &[&str] = match campaign {
+            Campaign::Trust => &["entry", "ab", "full", "n1", "n2", "n5", "draft", "adaptive"],
+            Campaign::Interfere => &[
+                "entry", "ab", "archive", "votes", "depth4", "step10", "support", "lock10",
+            ],
+        };
+        for &name in methods {
             let id = names.iter().position(|v| v == name).unwrap();
             let scores = games(&openings, threads, key, |x, k| {
                 let (m, j) = match id {
