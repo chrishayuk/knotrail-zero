@@ -16,6 +16,7 @@ It needs macOS 14, Rust and Xcode 15 or later.
 | **Match** | Any two of: you, a learned generation, the last generation with a learned move policy (the strongest), conventional search. The search tree, the visits and the expected moves are shown while a player thinks. The strip below goes back to any move, and play can go on from there |
 | **Evolution** | The position of the match in front of all ten generations of a training run, and how strong each generation is (`Players/strength.txt`, measured by `zero ladder`) |
 | **Laboratory** | One position, two futures: the player with everything it learned, and the same player without the terms you switch off |
+| **Retention** | 1,091 solved positions against every player of a run of 30 generations: right from the start, learned, lost again, never right. A row opens as a board with the move that each player chose |
 
 What is drawn is the search that chooses the move, not an illustration of it. A test compares its choice with the player that was measured in the [report](../REPORT.md).
 
@@ -37,7 +38,7 @@ The Laboratory begins with positions where one learned term decides: with it the
 | ⌘T, ⇧⌘P | Laboratory: let both think, play both on |
 | ⌘R, ⇧⌘R | Laboratory: rewind both, restore all terms |
 | ⇧⌘F | Recording layout: only the match |
-| ⌘1 ⌘2 ⌘3 | Pages |
+| ⌘1 to ⌘4 | Pages |
 | ⌘N ⌘O ⌘S | New, open, save match |
 
 A saved match (`.zeromatch`, JSON) holds the players, the seed, the moves and every thought, so it is shown again without computing. Its moves are checked against the rules when it is opened.
@@ -51,7 +52,7 @@ A saved match (`.zeromatch`, JSON) holds the players, the seed, the moves and ev
 | `ZeroArena/Engine/` | Swift side of that interface, the players, every number that is a choice (`Tuning.swift`) |
 | `ZeroArena/Match/` | State of a match, a recording and the Laboratory |
 | `ZeroArena/Views/` | Drawing. `Theme.swift` holds every colour |
-| `Players/` | Ten generations of three training runs, each run with its move policy, and the moments |
+| `Players/` | Ten generations of three training runs, each run with its move policy, the moments, and the answers of three longer runs (`exam-seed-N.txt`, written by `zero exam --answers`) |
 
 `ZeroArena --snapshots FOLDER` writes a picture of every page without opening a window, to check the layout.
 

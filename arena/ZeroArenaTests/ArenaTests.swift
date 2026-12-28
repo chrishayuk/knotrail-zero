@@ -78,6 +78,27 @@ final class ArenaTests: XCTestCase {
     XCTAssertTrue(all.allSatisfy { (0...1).contains($0.points) && $0.margin > 0 })
     XCTAssertNil(Strength(line: "1 2 much 0.1"))
   }
+  func testAnExamTellsWhatWasKeptLearnedLostAndNeverKnown() throws {
+    let exam = try XCTUnwrap(Exam(text: "1e 1p 2e\n33 0 23 243\n4 1 3 131\n5 -1 0 111\n"))
+    XCTAssertEqual(exam.players.map(\.part), ["evaluation", "policy", "evaluation"])
+    XCTAssertEqual(exam.questions.map(\.states), [
+      [.kept, .lost, .kept], [.unknown, .acquired, .lost], [.unknown, .unknown, .unknown],
+    ])
+    XCTAssertEqual(exam.shares, [1.0 / 3, 1.0 / 3, 1.0 / 3])
+    XCTAssertEqual(exam.questions(.lost).map(\.moves), ["4"])
+    XCTAssertEqual(exam.questions(.changed).map(\.settled), [2, 2])
+    XCTAssertNil(Exam(text: "1e 1p\n33 0 23 2\n"))
+  }
+  /// The app must ship the answers, and Rust must agree on who may move where.
+  func testEveryRunHasItsExam() throws {
+    for seed in Tuning.seeds {
+      let exam = try XCTUnwrap(Exam.of(seed: seed))
+      XCTAssertGreaterThan(exam.questions.count, 500)
+      for question in exam.questions.prefix(20) {
+        XCTAssertTrue(question.keeping.isSubset(of: try Engine.board(question.moves).legal))
+      }
+    }
+  }
   func testEveryMomentHappens() throws {
     let moments = Moment.all()
     XCTAssertFalse(moments.isEmpty)

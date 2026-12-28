@@ -28,6 +28,7 @@ final class Stage {
     case match = "Match"
     case evolution = "Evolution"
     case laboratory = "Laboratory"
+    case retention = "Retention"
     var id: String { rawValue }
   }
   var page = Page.match
@@ -51,6 +52,13 @@ final class Stage {
     match.reset()
     match.setPlayer(0, first)
     match.setPlayer(1, second)
+    page = .match
+  }
+  /// The same players from a position on.
+  func open(position moves: String) {
+    var recording = Recording(players: match.recording.players, seed: match.recording.seed)
+    for move in moves.compactMap(\.wholeNumberValue) { recording.play(move, after: nil) }
+    match.open(recording)
     page = .match
   }
   func save() {
@@ -79,6 +87,7 @@ struct StageView: View {
       case .match: ArenaView(match: stage.match, isCinema: stage.isCinema)
       case .evolution: EvolutionView(moves: stage.match.shownMoves) { stage.play($0, $1) }
       case .laboratory: LaboratoryView(laboratory: $stage.laboratory, moments: stage.moments, isCinema: stage.isCinema)
+      case .retention: RetentionView { stage.open(position: $0) }
       }
     }
     .padding(stage.isCinema ? 36 : 24)
@@ -98,7 +107,7 @@ struct StageView: View {
       Picker("Page", selection: $stage.page) {
         ForEach(Stage.Page.allCases) { Text($0.rawValue).tag($0) }
       }
-      .pickerStyle(.segmented).labelsHidden().frame(width: 330)
+      .pickerStyle(.segmented).labelsHidden().frame(width: 440)
     }
   }
 }

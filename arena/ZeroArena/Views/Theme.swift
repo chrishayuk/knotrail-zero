@@ -16,6 +16,16 @@ enum Theme {
   static let gap: CGFloat = 20
   static let boardRatio = CGFloat(BoardShape.columns) / CGFloat(BoardShape.rows)
 
+  /// Bright for what changed, dark for what did not: red and green also differ
+  /// for a colour-blind reader, by the validator of the palette.
+  static func memory(_ state: Exam.State) -> Color {
+    switch state {
+    case .kept: Color(red: 0.184, green: 0.627, blue: 0.427)
+    case .acquired: Color(red: 0.290, green: 0.639, blue: 1.000)
+    case .lost: Color(red: 1.000, green: 0.702, blue: 0.278)
+    case .unknown: Color(red: 0.627, green: 0.208, blue: 0.282)
+    }
+  }
   static func player(_ turn: Int) -> Color { turn == 1 ? first : second }
 }
 struct Panel: ViewModifier {

@@ -2,8 +2,9 @@
 //! tactics. Does it predict itself better, does it beat others more often, and
 //! does it know the game better? The loop itself uses none of the answers.
 use crate::args::*;
+use crate::generations::players_of;
 use crate::learning::cycle_of;
-use crate::regression::{book_of, holders, FIXED_SEED, PARTS};
+use crate::regression::{FIXED_SEED, PARTS};
 use knotrail_zero::arena::{play_match, Player};
 use knotrail_zero::cycle::targets;
 use knotrail_zero::exam::{answers, questions, SOLVER_NODES};
@@ -66,8 +67,8 @@ pub fn curves(args: &[String]) {
 /// Every holder of a loop on the ladder of tactics, with search and without,
 /// and conventional search beside it.
 pub fn ladder_of_tactics(args: &[String]) {
-    let book = book_of(args);
-    let game = &book.game;
+    let (game, all_holders) = players_of(args);
+    let game = &game;
     let threads = arg(args, "threads", 8);
     let sims = arg(args, "sims", 300);
     let limit = arg(args, "limit", SOLVER_NODES);
@@ -127,7 +128,6 @@ pub fn ladder_of_tactics(args: &[String]) {
     }
     // Which part is to blame: the parts of the last holder, each without the
     // other's change since the first.
-    let all_holders = holders(&book);
     if let (Some((first, _, old)), Some((last, _, new))) = (all_holders.first(), all_holders.last())
     {
         let mix = |model: &Mind, policy: Policy| Mind {

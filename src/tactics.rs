@@ -169,7 +169,7 @@ fn task(game: &Game, set: Set, i: u64, limit: u64, is_wanted: &[bool]) -> Option
         Set::Open => OPEN_SEED,
         Set::Sealed => SEALED_SEED,
     };
-    let s = weak_position(game, FIRST_PLY..LAST_PLY, seed, i)?;
+    let (_, s) = weak_position(game, FIRST_PLY..LAST_PLY, seed, i)?;
     let moves = game.moves(&s).n as usize;
     let (level, right) = match classify(game, &s) {
         Some(found) => found,

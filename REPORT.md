@@ -543,6 +543,20 @@ Every candidate of run 1 plays the holder it met again, 4,000 games in place of 
 
   Every win at once that was missed was still a win afterwards, so that row shows slowness and no loss. The first row is a real loss. It comes from both parts, the evaluation and the policy, in about equal measure. It begins long before generation 10, while strength in matches still rises. The longer wins never improve. These positions come from games of weak players, and not from the games that a strong player reaches.
 - **Solved positions say the same, with no opponent involved** (`zero exam`, 1,091 positions where a move can give value away, 300 simulations). The share of moves that keep the value goes from 0.857 in generation 1 to 0.887 in 7, and down to 0.843 in 29. Of the positions that generation 10 answered rightly, 29 fails in 77, and it gained 34. The squared error of the evaluation on them falls from 0.727 to 0.663 in generation 6 and rises to 0.880 in 29, while its error on its own held-out games keeps falling.
+- **All three runs forget** (`zero exam --folder`, the first loops of 30 generations with the same 1,091 positions, `results/replication`). Share of moves that keep the value, with 300 simulations:
+
+| | Run 1 | Run 2 | Run 3 |
+|---|---:|---:|---:|
+| First player | 0.857 | 0.864 | 0.842 |
+| Holder at generation 10 | 0.883 | 0.883 | 0.872 |
+| Last player | 0.843 | 0.860 | 0.855 |
+| Since generation 10: right before and wrong now | 77 | 60 | 67 |
+| Since generation 10: wrong before and right now | 34 | 35 | 49 |
+| Net change in steps that replaced the evaluation | -33 | -9 | +6 |
+| Net change in steps that replaced the policy | -10 | -16 | -24 |
+
+  Taken alone, runs 1 and 2 are beyond chance and run 3 is not (McNemar, z of 4.1, 2.6 and 1.7). Only run 1 ends below its first player, and only in run 1 does the error of the evaluation on these positions keep rising. So the loss of what generation 10 knew repeats, and the reason seen in run 1 does not explain the other two, where the policy lost more than the evaluation.
+- **Without its policy run 1 forgets as well**, from 0.877 in generation 7 to 0.850 in 29 (`exam --no-policy`). Runs 2 and 3 are not measured this way yet.
 - **Next, to tell the causes apart:** the same evaluations under old policies (`frozen-policy`), their error on games of all times and on solved positions (`replay`), both parts of a generation together (`joint`), all players against each other (`round-robin`), and the loop continued with one verdict reversed (`scripts/counterfactual.sh`).
 
 ### When Connect Four is done
@@ -555,8 +569,8 @@ The owner's criteria of 27 December 2026 for moving on to another game. How each
 | Three independent training seeds | Every criterion holds in each run by itself | Three runs, with the same decline |
 | Ahead of tuned search at equal compute | `every-exploration`, against the best setting of the opponent | At 10 generations by a little, at 30 no |
 | As strong with 10 times fewer simulations | 0.50 or more against 10 times the playouts | Close: about 0.43 to 0.48 |
-| Keeps what it knew | Solved positions once answered and lost again, and games against all earlier players | No: tactics are lost from generation to generation (run 1) |
-| Better on solved positions never seen | `exam` | Up to generation 7, then worse than at the start (run 1) |
+| Keeps what it knew | Solved positions once answered and lost again, and games against all earlier players | No: solved positions are lost after generation 10 (three runs), tactics too (run 1) |
+| Better on solved positions never seen | `exam` | Up to about generation 10, then worse again (three runs) |
 | Tactics of growing depth | The six levels of `zero tactics`, with search and without | No level gets better with training (run 1) |
 | Learned terms are shown to matter | Removal and restoring, in matches and in single positions | Shown for the first players and in 36 chosen positions |
 

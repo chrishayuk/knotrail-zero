@@ -1,0 +1,13 @@
+1091 positions, of 6000 tried, in which some move gives value away; a random move keeps it in 0.3894
+| generation | part | 300 simulations | no search | squared error of the value | gained, lost since the holder before | gained, lost since generation 10 |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | evaluation | 0.8570 | 0.5903 | 0.7272 | 0, 0 | 26, 48 |
+| 2 | evaluation | 0.8662 | 0.6031 | 0.6983 | 35, 25 | 24, 36 |
+| 4 | evaluation | 0.8671 | 0.6095 | 0.6966 | 27, 26 | 28, 39 |
+| 6 | evaluation | 0.8726 | 0.6288 | 0.6631 | 25, 19 | 25, 30 |
+| 7 | evaluation | 0.8772 | 0.6260 | 0.6919 | 30, 25 | 0, 0 |
+| 19 | evaluation | 0.8662 | 0.5995 | 0.8100 | 29, 41 | 29, 41 |
+| 23 | evaluation | 0.8570 | 0.6022 | 0.8870 | 45, 55 | 33, 55 |
+| 25 | evaluation | 0.8634 | 0.6040 | 0.8836 | 48, 41 | 36, 51 |
+| 27 | evaluation | 0.8497 | 0.5958 | 0.9405 | 33, 48 | 30, 60 |
+| 29 | evaluation | 0.8497 | 0.5738 | 0.8800 | 50, 50 | 35, 65 |

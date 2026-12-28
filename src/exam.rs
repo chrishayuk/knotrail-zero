@@ -26,6 +26,8 @@ const ANSWER_STREAM: u64 = 3;
 /// A position, its value for the player to move, and which moves keep it.
 #[derive(Clone, Debug)]
 pub struct Question {
+    /// How the position came about.
+    pub moves: Vec<u8>,
     pub s: State,
     pub value: i8,
     pub keeps: Vec<(u8, bool)>,
@@ -44,12 +46,18 @@ impl Question {
     }
 }
 
-/// A position from game `i` of a weak searcher, stopped after some number of
-/// moves in `plies`. None if the game was over by then.
-pub fn weak_position(game: &Game, plies: Range<usize>, seed: u64, i: u64) -> Option<State> {
+/// The moves of game `i` of a weak searcher, stopped after some number of them
+/// in `plies`, and the position they lead to. None if the game was over by then.
+pub fn weak_position(
+    game: &Game,
+    plies: Range<usize>,
+    seed: u64,
+    i: u64,
+) -> Option<(Vec<u8>, State)> {
     let mut rng = Rng::of(seed, GAME_STREAM, i);
     let stop = plies.start + rng.below(plies.len());
     let mut s = game.start();
+    let mut moves = vec![];
     let weak = Player::rollout(WEAK_SIMS);
     for _ in 0..stop {
         if game.outcome(&s).is_some() {
@@ -62,19 +70,25 @@ pub fn weak_position(game: &Game, plies: Range<usize>, seed: u64, i: u64) -> Opt
         };
         let mv = who.choose(game, &s, &mut rng);
         s = game.play(&s, mv);
+        moves.push(mv);
     }
-    game.outcome(&s).is_none().then_some(s)
+    game.outcome(&s).is_none().then_some((moves, s))
 }
 
 fn question(game: &Game, limit: u64, i: u64) -> Option<Question> {
-    let s = weak_position(game, FIRST_PLY..FIRST_PLY + PLIES, GAME_SEED, i)?;
+    let (moves, s) = weak_position(game, FIRST_PLY..FIRST_PLY + PLIES, GAME_SEED, i)?;
     let mut solver = Solver::new(*game, limit);
     let value = solver.solve(&s)?;
     let mut keeps = vec![];
     for &m in game.moves(&s).as_slice() {
         keeps.push((m, -solver.solve(&game.play(&s, m))? == value));
     }
-    Some(Question { s, value, keeps })
+    Some(Question {
+        moves,
+        s,
+        value,
+        keeps,
+    })
 }
 
 /// Up to `want` solved positions, and how many were tried. `limit` bounds the
@@ -86,12 +100,21 @@ pub fn questions(game: &Game, want: usize, limit: u64, threads: usize) -> (Vec<Q
     (found.into_iter().flatten().take(want).collect(), tried)
 }
 
-/// Which questions a player answers with a move that keeps the value.
-pub fn answers(game: &Game, player: &Player, all: &[Question], threads: usize) -> Vec<bool> {
+/// The move that a player chooses in every position.
+pub fn choices(game: &Game, player: &Player, all: &[Question], threads: usize) -> Vec<u8> {
     par::map(all, threads, |i, q| {
         let mut rng = Rng::of(ANSWER_SEED, ANSWER_STREAM, i as u64);
-        q.is_kept_by(player.choose(game, &q.s, &mut rng))
+        player.choose(game, &q.s, &mut rng)
     })
+}
+/// Which of the chosen moves keep the value of their position.
+pub fn kept(all: &[Question], chosen: &[u8]) -> Vec<bool> {
+    let pairs = all.iter().zip(chosen);
+    pairs.map(|(q, &mv)| q.is_kept_by(mv)).collect()
+}
+/// Which questions a player answers with a move that keeps the value.
+pub fn answers(game: &Game, player: &Player, all: &[Question], threads: usize) -> Vec<bool> {
+    kept(all, &choices(game, player, all, threads))
 }
 
 #[cfg(test)]
@@ -107,6 +130,8 @@ mod tests {
         assert!(all.len() > 5 && tried == 40);
         for (a, b) in all.iter().zip(&again) {
             assert_eq!((a.s, a.value, &a.keeps), (b.s, b.value, &b.keeps));
+            let reached = a.moves.iter().fold(C4.start(), |s, &m| C4.play(&s, m));
+            assert_eq!(reached, a.s);
             // Some move keeps what the position is worth.
             assert!(a.chance() > 0.0);
             let best = a.keeps.iter().find(|k| k.1).unwrap().0;
