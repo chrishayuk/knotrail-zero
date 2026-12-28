@@ -47,3 +47,19 @@ For a later snapshot, stop historical writers and use `scripts/history-create.sh
 * The restored Git bundle built offline with an initially empty Cargo home. Exporting a copy of the finished run matched all [31 benchmark checksums](../../bench/full-loop/SHA256SUMS). The previous 380-case [intervention report](../adversary/interventions.txt) reproduced byte for byte.
 * The engine opened copies of all three nonempty-WAL repositories. Each exported completed players through generation nine, starting with generation zero. The interrupted seed-one benchmark had also recorded the value update of generation ten. Resuming there through generation thirty gave the same 31 hashes and the same final Knotrail commit as the stored run.
 * A separate [rebuild of CAPABILITY](../../scripts/achievable-recheck.sh) added the later Rust experiment code to the restored checkout and used the historical inputs. The fit, training ledgers, gates, allocation results, sixth columns and 19 exclusion files matched byte for byte. It drew no new qualification positions.
+
+## Restoring the subsequent research code
+
+The local incremental Git bundle `work/archives/capability.bundle` and its `.sha256` sidecar accompany the archive. Keep them with the baseline archive and save an independent copy of the digest. The bundle requires the base Git history from `9cfbc75`. It adds the subsequent research code, results and reports. New local training roots can be rebuilt using the [study reconstruction commands](../achievable/README.md#offline-inspection-and-verification).
+
+With the clean project clone from the restoration instructions above, run the following from the original project root. The clone must be a disposable restoration. The final command checks the aggregate replication result without requiring any new training or examination.
+
+```sh
+bundle="$PWD/work/archives/capability.bundle"
+shasum -a 256 -c "$bundle.sha256"
+git -C "$dest/project" bundle verify "$bundle"
+git -C "$dest/project" fetch "$bundle" HEAD
+git -C "$dest/project" checkout --detach FETCH_HEAD
+git -C "$dest/project" fsck --full
+(cd "$dest/project" && python3 scripts/handoff-replica-audit.py | cmp - results/handoff-replica/summary.txt)
+```
