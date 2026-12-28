@@ -7,7 +7,7 @@ pub(super) struct PanelRow {
     old: bool,
     ever: bool,
 }
-fn models(d: &Dirs, s: u64) -> (Vec<String>, Vec<Model>, Vec<bool>) {
+pub(super) fn models(d: &Dirs, s: u64) -> (Vec<String>, Vec<Model>, Vec<bool>) {
     let mut names = vec!["entry".to_string(), "ab".into(), "archive".into()];
     let mut models = vec![];
     let mut accepted = vec![false; 3];

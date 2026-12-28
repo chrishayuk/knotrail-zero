@@ -113,6 +113,17 @@ impl Shared {
                 .sum::<usize>()
     }
     fn options(&self, x: State, k: usize) -> Options {
+        self.options_with(x, k, false, None)
+    }
+    // Experimental controls can reverse exact tie order or replace the
+    // five proposals. The routing features and controller rules stay fixed.
+    fn options_with(
+        &self,
+        x: State,
+        k: usize,
+        reverse: bool,
+        proposals: Option<[u8; 5]>,
+    ) -> Options {
         let b = &self.a.b;
         let old = b.old.select(&b.dict, &C4, &x);
         let mut ids = Vec::with_capacity(256);
@@ -134,9 +145,14 @@ impl Shared {
             });
             spans[m as usize] = (start, ids.len());
             for (top, v) in tops.iter_mut().zip(sum) {
-                if v > top.0 {
+                if v > top.0 || (reverse && v == top.0) {
                     *top = (v, m)
                 }
+            }
+        }
+        if let Some(moves) = proposals {
+            for (top, m) in tops.iter_mut().zip(moves) {
+                top.1 = m
             }
         }
         let mut votes = [0usize; 7];
@@ -148,7 +164,12 @@ impl Shared {
         let mut base = old_move;
         let mut best = f64::NEG_INFINITY;
         if !r.weights.is_empty() {
-            for (m, &v) in votes.iter().enumerate().filter(|(_, v)| **v != 0) {
+            for index in 0..7 {
+                let m = if reverse { 6 - index } else { index };
+                let v = votes[m];
+                if v == 0 {
+                    continue;
+                }
                 let supports = |j: usize| v & (1 << j) != 0;
                 if v == 31 {
                     base = (m as u8, if k == NONE { old } else { k });

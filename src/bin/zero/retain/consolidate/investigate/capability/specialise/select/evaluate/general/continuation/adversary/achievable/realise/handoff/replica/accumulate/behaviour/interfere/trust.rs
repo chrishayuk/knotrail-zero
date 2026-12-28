@@ -86,6 +86,7 @@ fn prepare(d: &Dirs, threads: usize) {
 }
 pub(super) fn run(d: &Dirs, threads: usize, action: &str, args: &[String]) {
     match action {
+        a if a.starts_with("sym-") => symmetry::run(d, threads, &a[4..], args),
         "probe" => probe::run(d, threads),
         "prepare" => prepare(d, threads),
         "support" => {
@@ -109,6 +110,7 @@ use context::{
 };
 mod evidence;
 mod probe;
+mod symmetry;
 const LIMITS: [usize; 6] = [1, 2, 5, 10, 25, 50];
 fn read_states(path: &str) -> Vec<State> {
     fs::read_to_string(path)
