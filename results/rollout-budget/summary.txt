@@ -1,0 +1,24 @@
+One in 6 games score% calls rollouts simulated_plies switches us_per_decision
+random 288120 39.8508 2578141 123822 1735638 36375 8.5432
+prior 288120 40.252 2591198 123822 1658422 39018 8.3695
+uncertain 288120 40.4333 2602629 123822 1295484 34558 7.9668
+Uncertain minus random pp and 95% stream interval 0.5826 0.5083 0.6754 positive streams 10
+By history pp 0.3436 0.7153 0.6903 0.5185 0.7705 0.4571
+Uncertain minus prior pp and 95% stream interval 0.1813 0.1019 0.2732 positive streams 9
+By history pp 0.2978 0.1041 0.0541 -0.0583 0.3155 0.3748
+One in 3 games score% calls rollouts simulated_plies switches us_per_decision
+random 288120 40.4665 2592847 248977 3480219 72706 10.4912
+prior 288120 41.0447 2608597 248977 3404580 75575 10.2296
+uncertain 288120 41.3743 2628210 248977 2972297 73346 9.7922
+Uncertain minus random pp and 95% stream interval 0.9078 0.8122 1.0037 positive streams 10
+By history pp 0.4207 1.1266 1.2162 0.6549 1.3286 0.6997
+Uncertain minus prior pp and 95% stream interval 0.3296 0.2225 0.4462 positive streams 10
+By history pp 0.2603 0.2103 0.3696 -0.1562 0.9163 0.3769
+One in 2 games score% calls rollouts simulated_plies switches us_per_decision
+random 288120 41.1893 2606165 375042 5242831 108760 12.4696
+prior 288120 41.6993 2622705 375042 5160924 110512 12.1486
+uncertain 288120 42.059 2643334 375042 4767205 110498 11.7346
+Uncertain minus random pp and 95% stream interval 0.8698 0.7441 0.9843 positive streams 10
+By history pp 0.3561 1.1152 1.0735 0.6914 1.2641 0.7185
+Uncertain minus prior pp and 95% stream interval 0.3597 0.282 0.4349 positive streams 10
+By history pp 0.2822 0.1395 0.2593 0.1728 0.8424 0.4623

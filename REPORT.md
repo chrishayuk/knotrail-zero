@@ -894,3 +894,17 @@ On 28 December 2026 [ADVERSARY](results/adversary/README.md) distinguished losin
 ## Shortcuts that keep the controller
 
 The [EARLY-EXIT study](results/early-exit/README.md) corrected the GENERALISE early exit, which played the right move but often left the wrong specialist in control. In the three histories where that matters, 19–28% of its shortcuts could change later play. The corrected exit brought this below 1%, but no shortcut met the rules fixed beforehand. Finding each active template once instead of twice gave the full selector's exact decisions for 31–35% less CPU in all six histories, and 22–30% in the later merged build. It is now [the default](results/one-pass/README.md). No sealed key was drawn.
+
+## Can Zero predict which wins it can finish?
+
+On 28 December the [CAPABILITY study](results/achievable/README.md) trained a selector on six frozen banks for another 1,000 updates. On 4,800 new boards, 13,821 proposed moves kept a theoretical win, 1,810 could win with perfect use of the five specialists and 885 could win with the entering selector. These are proposal counts at disagreements. The execution predictor ranked moves correctly in 54.84% of the 516 same-board comparisons where one proposal could finish and the other could not.
+
+The primary direct correction gained eight guaranteed wins and lost four across 28,800 history–board pairs. The net change of four had a paired 95% board interval of −3 to +11. The result fell short of both targets, with 44.65% of available strategies realised and 79.90% of the generation-100 wins retained. The one-pass player remains the default.
+
+The best use of the forecast was deciding where to spend a rollout. With [equal rollout counts across concurrent games](results/rollout-budget/README.md), prioritising uncertain execution scored 41.37% against MCTS-100 at the primary budget, versus 41.04% for the previous gate and 40.47% for random allocation.
+
+A [separate sixth specialist](results/realise/README.md) produced 95 guarantees outside the original five's reach and lost 421 entry wins. [Restricting when it could intervene](results/handoff/README.md) traced the largest loss to permitting a first handoff later in a strategy. A historical qualification rule produced a small secondary gain, prompting [two prospective refits](results/handoff-replica/README.md).
+
+The [offline recovery test](results/archival/README.md) covers the inactive historical repositories, their database sidecars, the Git history at `9cfbc75` and vendored build inputs. Both the finished and interrupted benchmark histories reproduced all 31 expected hashes.
+
+On eight further panels both [historically qualified refits](results/handoff-replica/README.md) kept all 1,473 entry wins and added 15 and 10 respectively. Their direct playing score rose by 0.61 percentage points on average. Only two acquired wins were shared. Original retention stayed near 84%, and both refits used more CPU. This qualified a small improvement over the entering player while leaving the earlier loss unresolved. [Inspect the five-way results by history](results/achievable/explorer.html).

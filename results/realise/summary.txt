@@ -1,0 +1,36 @@
+Method eligible unknown entry_only extra_only both | calibration total protected gained lost
+ordinary 170903 9594 4381 26007 4364 | 40429 2124 4491 18
+complement 351302 18240 33093 36485 12819 | 83235 11244 7771 107
+random 310119 15448 37539 12624 7479 | 73781 11056 2507 85
+Panel 0 413 885 182 90 59 31 123 27 730
+Panel 1 333 796 144 67 50 17 94 14 763
+Panel 2 383 919 154 88 49 39 105 29 769
+Panel 3 365 869 169 98 70 28 99 25 730
+Method bank expanded entry won held gained lost beyond_bank sixth_first
+entry 1494 1494 649 649 649 0 0 0 0
+ordinary 1494 3155 649 470 430 40 219 30 886
+complement 1494 3469 649 343 228 115 421 95 2992
+random 1494 2698 649 268 239 29 410 25 1694
+ordinary_raw 1494 3155 649 217 83 134 566 116 6236
+complement_raw 1494 3469 649 200 69 131 580 109 6660
+random_raw 1494 2698 649 248 211 37 438 30 2672
+Complementary 101 228 561 103 45 21 24 82 20 803
+Complementary 102 175 507 74 62 38 24 36 21 460
+Complementary 103 267 545 100 69 62 7 38 4 237
+Complementary 1 268 602 112 40 21 19 91 16 360
+Complementary 2 180 534 85 30 13 17 72 16 633
+Complementary 3 376 720 175 97 73 24 102 18 499
+Paired total complement entry -306 -367 -242
+Paired total complement ordinary -127 -169 -83
+Paired total complement random 75 38 113
+Paired total complement_raw entry -449 -532 -368
+Paired total complement_raw ordinary_raw -17 -46 11
+Paired total complement_raw random_raw -48 -92 -4
+Method games score% decisions sixth cpu_us_per_decision
+entry 144060 39.4006 1278508 0 4.7895
+ordinary 144060 34.696 1138149 89042 13.417
+complement 144060 24.9389 933924 163665 15.763
+random 144060 29.5242 1086070 98544 14.584
+ordinary_raw 144060 24.8101 992517 344683 14.1996
+complement_raw 144060 15.9867 768394 307734 16.4788
+random_raw 144060 26.1422 1022139 147732 15.0654

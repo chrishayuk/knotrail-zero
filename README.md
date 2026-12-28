@@ -45,6 +45,10 @@ The [continuation study](results/continue/README.md) compared three training sch
 
 The [adversarial study](results/adversary/README.md) found 144 cases where the selector left the five specialists’ winning region before losing the theoretical win. Only 89 of 257 local corrections restored the complete strategy from the original position. Adversarial replay scored 349 guarantees against 354 for uniform sampling on two new panels.
 
+The [capability study](results/achievable/README.md) asks which theoretical wins Zero can actually finish. The execution forecast ordered 54.84% of same-board comparisons correctly. Using it to [allocate a fixed number of rollouts](results/rollout-budget/README.md) helped more than using it to change moves directly. [Explore the counts by panel and training history](results/achievable/explorer.html), including the effect of fixing one failed decision.
+
+In a [separate test of a sixth specialist](results/handoff-replica/README.md), two new fits kept all 1,473 guarantees of the entering player and gained 15 and 10. Both retained about 84% of the much earlier generation-100 wins. The one-pass selector remains the default.
+
 ## What is in it
 
 | File | What it does | Knows a game? |

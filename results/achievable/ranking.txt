@@ -1,0 +1,94 @@
+game same-board pairs 5675
+estimate percent lower upper
+game 51.79 50.44 53.21
+portfolio 45.29 43.11 47.61
+execution 45.0 42.89 47.26
+gap 43.51 41.01 46.05
+simple 43.96 42.3 45.7
+difference_pp lower upper
+game-simple 7.82 5.98 9.55
+panel pairs correct_percent game
+0 704 50.99
+1 712 53.79
+2 742 51.35
+3 706 53.12
+4 708 49.72
+5 775 48.9
+6 633 51.5
+7 695 55.25
+bank same-board pairs 952
+estimate percent lower upper
+game 54.52 50.9 58.32
+portfolio 52.52 50.55 54.56
+execution 52.52 49.64 55.2
+gap 49.89 46.71 53.22
+simple 52.42 49.41 55.6
+difference_pp lower upper
+portfolio-game -2.0 -4.51 0.44
+portfolio-simple 0.11 -1.9 2.3
+panel pairs correct_percent portfolio
+0 119 54.62
+1 106 51.89
+2 130 56.15
+3 121 50.41
+4 117 47.86
+5 144 50.69
+6 106 51.89
+7 109 56.88
+execution same-board pairs 516
+estimate percent lower upper
+game 50.97 47.56 53.59
+portfolio 53.49 50.36 56.32
+execution 54.84 50.89 58.65
+gap 53.29 49.57 56.58
+simple 53.29 48.06 58.13
+difference_pp lower upper
+execution-game 3.88 0.22 7.68
+execution-simple 1.55 -2.49 4.9
+panel pairs correct_percent execution
+0 73 58.9
+1 43 58.14
+2 77 54.55
+3 71 57.75
+4 60 48.33
+5 72 47.22
+6 49 48.98
+7 71 63.38
+bank_if_game same-board pairs 552
+estimate percent lower upper
+game 55.62 51.57 60.95
+portfolio 55.62 52.1 59.51
+execution 55.8 50.63 60.0
+gap 53.08 48.53 57.6
+simple 55.07 49.73 60.26
+difference_pp lower upper
+portfolio-game 0.0 -3.45 4.11
+portfolio-simple 0.54 -4.32 4.65
+panel pairs correct_percent portfolio
+0 72 56.94
+1 65 50.77
+2 71 64.79
+3 67 50.75
+4 67 62.69
+5 77 53.25
+6 71 49.3
+7 62 56.45
+execution_if_bank same-board pairs 142
+estimate percent lower upper
+game 46.48 38.78 54.33
+portfolio 54.93 48.85 61.36
+execution 56.34 49.62 63.33
+gap 59.15 54.25 63.57
+simple 54.23 46.98 60.42
+difference_pp lower upper
+execution-game 9.86 2.63 18.57
+execution-simple 2.11 -4.93 12.33
+panel pairs correct_percent execution
+0 26 53.85
+1 13 69.23
+2 17 52.94
+3 23 60.87
+4 18 44.44
+5 14 50.0
+6 12 41.67
+7 19 73.68

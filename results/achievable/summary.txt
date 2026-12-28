@@ -1,0 +1,174 @@
+Shared training, 6000 updates, 192000 menus
+plies proposals game portfolio execution censored_portfolio censored_execution proof_nodes mcts_decisions starts
+1161376 415020 168145 39672 36487 22029 9713 140684695 3002933 74700
+Internal gate at 1000
+game 4001 4006 3992 changed 101 102 103
+portfolio 4001 4009 3992 changed 103 2
+execution 4001 4008 3994 changed 103 2
+simple 4001 4001 4001 changed
+First-decision allocation, menus 49152
+none 0 42.5924
+random 24576 43.1559
+prior 24576 43.3146
+uncertain 24576 43.5232
+risk 24576 43.0929
+alternative 24576 43.1763
+all 49152 43.7998
+Uncertain minus random pp 0.3672
+Whole games, method games score% rollouts calls us_per_call
+entry 144060 39.1445 0 1281126 6.0015
+unprotected 144060 39.0806 0 1277245 8.781
+game 144060 39.0966 0 1277253 7.5196
+portfolio 144060 39.1007 0 1279921 6.9372
+execution 144060 39.116 0 1280251 6.9583
+simple 144060 39.1445 0 1281126 6.0785
+random 144060 41.3394 189028 1305346 15.706
+prior 144060 41.8038 198070 1311759 16.0769
+uncertain 144060 41.9089 127801 1315423 11.4239
+risk 144060 40.7726 266207 1298490 20.5603
+alternative 144060 41.1936 278767 1298071 20.3681
+all 144060 43.3198 383847 1328640 22.077
+Opening resampling pp execution entry -0.0285 -0.0531 -0.0031
+By history pp 0.0 0.0 -0.1853 0.0 0.0146 0.0
+Opening resampling pp uncertain random 0.5696 0.4023 0.7344
+By history pp 0.4415 1.5077 0.2228 -0.2478 0.4019 1.0912
+Opening resampling pp uncertain prior 0.1052 -0.0618 0.2624
+By history pp 0.6247 0.683 -0.0375 -0.8892 -0.706 0.9559
+Opening resampling pp uncertain entry 2.7645 2.6413 2.8884
+By history pp 2.4344 3.5569 3.2466 1.5806 2.9571 2.8113
+Opening resampling pp all entry 4.1753 3.965 4.3978
+By history pp 3.8026 4.1899 5.3186 3.486 5.1208 3.1341
+Panel 0 333 448 197 195 195 152 195 0 0 8 396 realised% 43.53 retained% 77.16 both False
+Panel 1 229 332 123 126 126 92 125 1 1 6 290 realised% 37.95 retained% 74.8 both False
+Panel 2 284 399 166 175 177 134 175 2 0 10 357 realised% 44.36 retained% 80.72 both False
+Panel 3 346 454 224 238 237 193 236 1 2 9 404 realised% 52.2 retained% 86.16 both False
+Panel 4 271 382 162 162 162 121 162 0 0 7 327 realised% 42.41 retained% 74.69 both False
+Panel 5 324 457 203 201 202 163 201 1 0 6 398 realised% 44.2 retained% 80.3 both False
+Panel 6 252 372 164 172 173 136 172 1 0 9 321 realised% 46.51 retained% 82.93 both False
+Panel 7 276 388 164 170 171 130 169 2 1 9 350 realised% 44.07 retained% 79.27 both False
+Direct fixed bank original entry won retained held new lost changed opening
+original 2315 3232 1403 1439 1403 1403 1124 279 315 3607 2852
+entry 2315 3232 1403 1439 1439 1124 1439 0 0 0 2845
+game 2315 3232 1403 1439 1445 1123 1428 17 11 149 2846
+portfolio 2315 3232 1403 1439 1440 1118 1431 9 8 87 2842
+execution 2315 3232 1403 1439 1443 1121 1435 8 4 64 2843
+simple 2315 3232 1403 1439 1439 1124 1439 0 0 0 2845
+unprotected 2315 3232 1403 1439 1449 1081 1377 72 62 333 2845
+250 2315 3232 1403 1439 1440 1124 1438 2 1 18 2845
+500 2315 3232 1403 1439 1440 1124 1438 2 1 18 2845
+750 2315 3232 1403 1439 1443 1121 1435 8 4 64 2844
+Execution 101 383 532 265 264 264 214 264 0 0 0 475
+Execution 102 225 346 115 138 138 97 138 0 0 0 292
+Execution 103 354 541 175 197 201 140 194 7 3 52 449
+Execution 1 392 528 224 222 222 168 222 0 0 0 462
+Execution 2 332 442 222 218 218 169 217 1 1 12 400
+Execution 3 629 843 402 400 400 333 400 0 0 0 765
+Sixth new_openings alone available expanded added composed
+ordinary 16218 461 3232 6490 3258 2990
+complement 23958 194 3232 7188 3956 3809
+random 21186 58 3232 5778 2546 2511
+Paired total 4 1 4 -3 11
+Paired total 14 13 698 605 792
+Paired total 14 15 1410 1275 1543
+Forecast root game yes 13821 n 22008 prevalence 0.628
+   game auc 0.5204 within 0.5179 pairs 5675 brier 0.2838 mean 0.42183
+   portfolio auc 0.4898 within 0.4529 pairs 5675 brier 0.52534 mean 0.10409
+   execution auc 0.4856 within 0.45 pairs 5675 brier 0.53467 mean 0.09529
+   gap auc 0.48 within 0.4351 pairs 5675 brier 0.44436 mean 0.21953
+   simple auc 0.4836 within 0.4396 pairs 5675 brier 0.48667 mean 0.1336
+Forecast root bank yes 1810 n 22008 prevalence 0.08224
+   game auc 0.4435 within 0.5452 pairs 952 brier 0.20316 mean 0.42183
+   portfolio auc 0.6489 within 0.5252 pairs 952 brier 0.08018 mean 0.10409
+   execution auc 0.6345 within 0.5252 pairs 952 brier 0.08036 mean 0.09529
+   gap auc 0.6696 within 0.4989 pairs 952 brier 0.11175 mean 0.21953
+   simple auc 0.636 within 0.5242 pairs 952 brier 0.07785 mean 0.1336
+Forecast root execution yes 885 n 22008 prevalence 0.04021
+   game auc 0.4329 within 0.5097 pairs 516 brier 0.19585 mean 0.42183
+   portfolio auc 0.6837 within 0.5349 pairs 516 brier 0.04972 mean 0.10409
+   execution auc 0.6695 within 0.5484 pairs 516 brier 0.04865 mean 0.09529
+   gap auc 0.7105 within 0.5329 pairs 516 brier 0.09442 mean 0.21953
+   simple auc 0.6656 within 0.5329 pairs 516 brier 0.04972 mean 0.1336
+Forecast root bank_if_game yes 1810 n 13821 prevalence 0.13096
+   game auc 0.4299 within 0.5562 pairs 552 brier 0.21345 mean 0.42378
+   portfolio auc 0.6645 within 0.5562 pairs 552 brier 0.11149 mean 0.10004
+   execution auc 0.6507 within 0.558 pairs 552 brier 0.1131 mean 0.09067
+   gap auc 0.6904 within 0.5308 pairs 552 brier 0.12236 mean 0.2125
+   simple auc 0.6509 within 0.5507 pairs 552 brier 0.10885 mean 0.13223
+Forecast root execution_if_bank yes 885 n 1810 prevalence 0.48895
+   game auc 0.4846 within 0.4648 pairs 142 brier 0.27109 mean 0.40827
+   portfolio auc 0.5815 within 0.5493 pairs 142 brier 0.36475 mean 0.15239
+   execution auc 0.5793 within 0.5634 pairs 142 brier 0.37591 mean 0.13637
+   gap auc 0.5921 within 0.5915 pairs 142 brier 0.28497 mean 0.32681
+   simple auc 0.5658 within 0.5423 pairs 142 brier 0.3445 mean 0.17724
+Forecast exit game yes 2708 n 3892 prevalence 0.69579
+   game auc 0.4575 within 0.3945 pairs 1341 brier 0.33256 mean 0.37586
+   portfolio auc 0.284 within 0.2789 pairs 1341 brier 0.53339 mean 0.18491
+   execution auc 0.2758 within 0.2729 pairs 1341 brier 0.55014 mean 0.17005
+   gap auc 0.2873 within 0.2849 pairs 1341 brier 0.40375 mean 0.45801
+   simple auc 0.1687 within 0.041 pairs 1341 brier 0.55788 mean 0.14939
+Forecast exit bank yes 1936 n 3892 prevalence 0.49743
+   game auc 0.4096 within 0.3972 pairs 2102 brier 0.2924 mean 0.37586
+   portfolio auc 0.3387 within 0.3097 pairs 2102 brier 0.40283 mean 0.18491
+   execution auc 0.329 within 0.3007 pairs 2102 brier 0.4136 mean 0.17005
+   gap auc 0.367 within 0.3116 pairs 2102 brier 0.36664 mean 0.45801
+   simple auc 0.1073 within 0.0428 pairs 2102 brier 0.43452 mean 0.14939
+Forecast exit execution yes 1428 n 3892 prevalence 0.36691
+   game auc 0.3843 within 0.4071 pairs 1567 brier 0.26183 mean 0.37586
+   portfolio auc 0.4481 within 0.3318 pairs 1567 brier 0.29723 mean 0.18491
+   execution auc 0.4413 within 0.3267 pairs 1567 brier 0.3039 mean 0.17005
+   gap auc 0.4971 within 0.3427 pairs 1567 brier 0.30095 mean 0.45801
+   simple auc 0.2049 within 0.0491 pairs 1567 brier 0.32649 mean 0.14939
+Forecast exit bank_if_game yes 1936 n 2708 prevalence 0.71492
+   game auc 0.3845 within 0.399 pairs 832 brier 0.34905 mean 0.37072
+   portfolio auc 0.4451 within 0.3594 pairs 832 brier 0.54101 mean 0.15562
+   execution auc 0.4358 within 0.345 pairs 832 brier 0.55898 mean 0.13983
+   gap auc 0.4899 within 0.357 pairs 832 brier 0.35612 mean 0.40393
+   simple auc 0.1507 within 0.0673 pairs 832 brier 0.60143 mean 0.12049
+Forecast exit execution_if_bank yes 1428 n 1936 prevalence 0.7376
+   game auc 0.3899 within 0.5273 pairs 55 brier 0.35889 mean 0.35953
+   portfolio auc 0.7034 within 0.5273 pairs 55 brier 0.52612 mean 0.14954
+   execution auc 0.7052 within 0.6 pairs 55 brier 0.54524 mean 0.13346
+   gap auc 0.7682 within 0.6182 pairs 55 brier 0.27974 mean 0.40291
+   simple auc 0.5849 within 0.5455 pairs 55 brier 0.60692 mean 0.09315
+Forecast later game yes 2035 n 3019 prevalence 0.67406
+   game auc 0.4444 within 0.393 pairs 1089 brier 0.33529 mean 0.36593
+   portfolio auc 0.2841 within 0.2792 pairs 1089 brier 0.5117 mean 0.19376
+   execution auc 0.2751 within 0.2736 pairs 1089 brier 0.52769 mean 0.17905
+   gap auc 0.2941 within 0.2856 pairs 1089 brier 0.38441 mean 0.49491
+   simple auc 0.1384 within 0.0294 pairs 1089 brier 0.55152 mean 0.14381
+Forecast later bank yes 1530 n 3019 prevalence 0.50679
+   game auc 0.4006 within 0.3818 pairs 1616 brier 0.29796 mean 0.36593
+   portfolio auc 0.3269 within 0.2989 pairs 1616 brier 0.40425 mean 0.19376
+   execution auc 0.3185 within 0.2902 pairs 1616 brier 0.41507 mean 0.17905
+   gap auc 0.3599 within 0.3106 pairs 1616 brier 0.36574 mean 0.49491
+   simple auc 0.0868 within 0.0254 pairs 1616 brier 0.4445 mean 0.14381
+Forecast later execution yes 1273 n 3019 prevalence 0.42166
+   game auc 0.3959 within 0.4025 pairs 1379 brier 0.2744 mean 0.36593
+   portfolio auc 0.4146 within 0.3263 pairs 1379 brier 0.33407 mean 0.19376
+   execution auc 0.408 within 0.3205 pairs 1379 brier 0.34232 mean 0.17905
+   gap auc 0.4536 within 0.343 pairs 1379 brier 0.32492 mean 0.49491
+   simple auc 0.1873 within 0.0421 pairs 1379 brier 0.37073 mean 0.14381
+Forecast later bank_if_game yes 1530 n 2035 prevalence 0.75184
+   game auc 0.3743 within 0.3622 pairs 555 brier 0.36617 mean 0.3591
+   portfolio auc 0.4348 within 0.3351 pairs 555 brier 0.5573 mean 0.16331
+   execution auc 0.4283 within 0.3207 pairs 555 brier 0.57609 mean 0.14758
+   gap auc 0.4863 within 0.355 pairs 555 brier 0.34063 mean 0.43984
+   simple auc 0.1361 within 0.0324 pairs 555 brier 0.63522 mean 0.11114
+Forecast later execution_if_bank yes 1273 n 1530 prevalence 0.83203
+   game auc 0.424 within 0.5208 pairs 48 brier 0.38696 mean 0.34942
+   portfolio auc 0.7325 within 0.5 pairs 48 brier 0.58663 mean 0.15819
+   execution auc 0.7338 within 0.5833 pairs 48 brier 0.60842 mean 0.14237
+   gap auc 0.7719 within 0.6042 pairs 48 brier 0.2908 mean 0.4384
+   simple auc 0.7217 within 0.5208 pairs 48 brier 0.68676 mean 0.08837
+One intervention exit game 1793 704 538 185
+One intervention exit portfolio 1793 535 427 163
+One intervention exit execution 1793 516 414 162
+One intervention exit gap 1793 536 439 169
+One intervention exit simple 1793 2 1 1
+One intervention exit any 1793 1793 1366 493
+One intervention later game 1406 543 479 126
+One intervention later portfolio 1406 421 379 115
+One intervention later execution 1406 406 366 114
+One intervention later gap 1406 434 395 125
+One intervention later simple 1406 1 1 1
+One intervention later any 1406 1406 1214 341
