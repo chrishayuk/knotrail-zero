@@ -1,0 +1,13 @@
+Historical qualification sources in first mask 350117
+achievable fit records 192000 distinct 191786
+achievable sixth records 192000 distinct 190105
+achievable allocation records 49152 distinct 49051
+achievable before draws 5265811 after 5270611
+realise lessons records 480000 distinct 474066
+realise before draws 5744677 after 5747077
+handoff before draws 5747077 after 5749477
+handoff-replica a/sixth records 192000 distinct 190874
+handoff-replica a/lessons records 480000 distinct 476027
+handoff-replica b/sixth records 192000 distinct 191165
+handoff-replica b/lessons records 480000 distinct 476827
+handoff-replica before draws 7084370 after 7089170

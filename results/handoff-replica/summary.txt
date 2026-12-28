@@ -1,0 +1,58 @@
+Calibration 101 frozen 690 692 690 open
+Calibration 102 frozen 655 656 654 open
+Calibration 103 frozen 613 615 613 open
+Calibration 1 frozen 668 668 668 closed
+Calibration 2 frozen 682 685 682 open
+Calibration 3 frozen 693 693 693 closed
+Calibration 101 a 690 692 690 open
+Calibration 102 a 655 655 655 closed
+Calibration 103 a 613 613 613 closed
+Calibration 1 a 668 668 668 closed
+Calibration 2 a 682 684 681 open
+Calibration 3 a 693 693 693 closed
+Calibration 101 b 690 692 690 open
+Calibration 102 b 655 655 655 closed
+Calibration 103 b 613 616 613 open
+Calibration 1 b 668 669 668 open
+Calibration 2 b 682 683 682 open
+Calibration 3 b 693 693 693 closed
+Panel entry frozen a b
+0 199 202 201 201
+1 168 171 171 168
+2 211 212 216 213
+3 164 167 164 164
+4 184 186 185 185
+5 149 151 150 151
+6 162 162 162 162
+7 236 244 239 239
+History 101 263 267 267 265
+History 102 156 157 156 156
+History 103 222 227 222 226
+History 1 230 230 230 234
+History 2 213 225 224 213
+History 3 389 389 389 389
+Method bank original entry won kept_original kept_entry gained lost beyond_five
+entry 3124 1399 1473 1473 1174 1473 0 0 0
+frozen 3124 1399 1473 1495 1170 1465 30 8 17
+a 3124 1399 1473 1488 1174 1473 15 0 8
+b 3124 1399 1473 1483 1175 1473 10 0 4
+Paired frozen 22.0 10.0 35.0
+Paired a 15.0 8.0 23.0
+Paired b 10.0 4.0 17.0
+Paired mean refit 12.5 7.5 18.5
+Replication pass
+Method games score% decisions sixth cpu_us_per_decision
+entry 288120 39.2701 2560429 0 6.8102
+frozen 288120 40.346 2487569 18596 16.4155
+a 288120 39.8131 2530639 6867 11.2273
+b 288120 39.9521 2529361 6735 14.9061
+Score 101 38.7724 39.8605 39.698 39.3992
+Score 102 35.0344 35.6685 35.0344 35.0344
+Score 103 37.4302 39.7355 37.4302 40.102
+Score 1 30.1562 30.1562 30.1562 30.151
+Score 2 40.5675 42.9956 42.8998 41.3661
+Score 3 53.6599 53.6599 53.6599 53.6599
+Paired pp frozen 1.0759 1.0157 1.133 positive 10
+Paired pp a 0.543 0.5104 0.5803 positive 10
+Paired pp b 0.682 0.6452 0.715 positive 10
+Paired pp mean 0.6125 0.5834 0.6431 positive 10

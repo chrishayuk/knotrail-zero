@@ -1,0 +1,45 @@
+Calibration scope boards starting gained lost inconclusive
+local 83235 11244 7771 107 0
+repeat 83235 11244 8617 153 15
+held 83235 11244 7164 64 41
+history 4608 4001 9 1 0
+history_once 4608 4001 9 1 0
+Panel 0 wins 151 128 66 67 103 159 159
+Panel 1 wins 167 125 51 52 102 168 168
+Panel 2 wins 160 136 79 87 119 161 161
+Panel 3 wins 191 164 96 98 143 193 193
+Method available_five available_six original entry won retained_original held_entry gained lost beyond_five switched_first
+entry 1482 3414 616 669 669 515 669 0 0 0 0
+opening 1482 3414 616 669 553 405 523 30 146 23 2878
+once 1482 3414 616 669 292 165 206 86 463 61 2878
+repeat 1482 3414 616 669 304 155 196 108 473 87 2878
+held 1482 3414 616 669 467 319 390 77 279 50 968
+history 1482 3414 616 669 681 513 665 16 4 7 27
+history_once 1482 3414 616 669 681 513 665 16 4 7 27
+101 wins 136 102 43 45 86 136 136
+102 wins 59 48 36 43 60 63 63
+103 wins 89 81 64 66 81 93 93
+1 wins 101 87 32 34 57 101 101
+2 wins 101 71 23 21 44 105 105
+3 wins 183 164 94 95 139 183 183
+Same position and gate, permissions added
+entry to opening gained 30 lost 146
+opening to once gained 56 lost 317
+once to repeat gained 47 lost 35
+Among original entry losses by repeat, opening failed / opening passed but once failed / both passed
+144 310 19
+Paired opening entry -116 -146 -86
+Paired once opening -261 -309 -215
+Paired repeat once 12 -8 33
+Paired held repeat 163 122 206
+Paired held entry -202 -249 -158
+Paired history entry 12 3 22
+Paired history_once entry 12 3 22
+Method games score% decisions sixth cpu_us_per_decision
+entry 144060 39.1601 1280718 0 5.6459
+opening 144060 37.4608 1254507 25325 7.293
+once 144060 30.6098 1098305 95483 12.5507
+repeat 144060 24.8348 934873 163550 18.495
+held 144060 32.9599 1086765 76647 17.8841
+history 144060 40.1138 1245259 8948 13.8168
+history_once 144060 40.0705 1246300 8728 13.6436

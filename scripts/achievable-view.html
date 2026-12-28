@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What can Zero finish? · Knotrail Zero</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f4f3ee;--ink:#162d30;--muted:#4a6263;--line:#d8dfdc;--accent:#076557;--rust:#973e23}
+body{margin:0;background:var(--bg);font:16px/1.5 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+header{background:#123337;color:white}main,header>div,footer{width:min(1100px,92%);margin:auto}
+header>div{padding:36px 0 29px}header p{color:#b7ded2;margin:0}
+h1{font:500 clamp(38px,6vw,64px)/1.15 Georgia,serif;margin:14px 0}
+h2{font-size:21px;line-height:1.28;margin:0 0 9px}p{margin:8px 0;color:var(--muted)}
+.tag{font:bold 12px/1.4 ui-monospace,monospace;letter-spacing:1.5px;text-transform:uppercase}
+.filters{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:21px 0}
+label{font-size:13px;font-weight:600}select,button{display:block;margin-top:5px;padding:9px 13px;border:1px solid #99afaa;color:var(--ink);font:500 15px system-ui,sans-serif;border-radius:5px;background:white;cursor:pointer}
+button{background:transparent}button:hover{background:white}
+#sample{margin:auto 0 7px auto;text-align:right}
+section{border:1px solid var(--line);border-radius:10px;background:white;padding:24px;margin:0 0 19px;min-width:0}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+section>.tag{color:var(--accent);margin:0 0 11px}
+.track{height:14px;background:#edf1ef;margin:7px 0 17px;border-radius:3px;overflow:hidden}
+.fill{height:100%;background:var(--accent)}
+.line{display:flex;gap:8px;justify-content:space-between;align-items:baseline;font-size:15px}
+.line span:last-child{white-space:nowrap;font-weight:600}
+.note{font-size:14px;margin-top:16px}
+#rank{font:500 44px Georgia,serif;color:var(--accent);margin:18px 0 0}
+.table{overflow:auto;margin-top:18px}table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}
+td,th{text-align:right;border-top:1px solid var(--line);padding:11px 10px}
+th{font-size:13px;color:var(--muted);font-weight:600}td:first-child,th:first-child{text-align:left}
+.primary{background:#e4f0eb;font-weight:650}.gain{color:var(--accent)}.loss{color:var(--rust)}
+footer{padding:6px 0 32px;font-size:14px;color:var(--muted)}a{color:var(--accent)}
+#controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:13px}
+#intro{max-width:78ch}
+@media(max-width:740px){.grid{display:block}section{padding:18px}#sample{margin:0;text-align:left;width:100%}header>div{padding:28px 0}select,button{padding:8px}.line{font-size:14px}}
+</style>
+<header><div>
+<p class="tag">Knotrail Zero &nbsp; / &nbsp; Capability &nbsp; / &nbsp; Connect Four</p>
+<h1>What can Zero finish?</h1>
+<p id="intro">Five frozen specialists. Six training histories. A strategy counts as a win only if the player can finish it against every legal defence.</p>
+</div></header>
+<main>
+<div class="filters">
+<label>History<select id="history"><option value="">All histories</option></select></label>
+<label>Examination<select id="panel"><option value="">All panels</option></select></label>
+<button id="reset">Reset</button>
+<p id="sample" aria-live="polite"></p>
+</div>
+<div class="grid">
+<section>
+<p class="tag">01 &nbsp; Moves</p><h2>Three tests of the same proposals</h2>
+<p>When specialists disagreed on the opening move, how many candidate moves passed each test?</p>
+<div id="funnel" style="margin-top:20px"></div>
+<p class="note">Each shorter bar is a subset of the previous one. The last test forces the proposed move, then gives control back to the entry selector.</p>
+</section>
+<section>
+<p class="tag">02 &nbsp; Choice</p><h2>Could Zero tell the moves apart?</h2>
+<p>Compare proposals on the same board where only one let the entry player finish.</p>
+<div id="rank"></div>
+<p id="pairs"></p>
+<div id="pairbar"></div>
+<p class="note">The execution forecast earns half credit for a tie. Random ordering would average 50%. These counts cover disagreements only.</p>
+</section>
+</div>
+<section>
+<p class="tag">03 &nbsp; Complete strategies</p><h2>What changed after 1,000 updates?</h2>
+<p id="totals"></p>
+<div class="table" tabindex="0" aria-label="Strategy comparison, scroll horizontally for all metrics"><table>
+<thead><tr><th>Direct controller</th><th>Won</th><th>Kept entry</th><th>Gained</th><th>Lost</th><th>Net</th><th>Available realised</th><th>Gen 100 retained</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p class="note">Gains and losses compare each strategy with entry. Realisation uses perfect switching as the denominator. Retention uses the identities of wins under the older generation-100 controller. The highlighted execution correction was the primary test.</p>
+</section>
+<section>
+<p class="tag">04 &nbsp; Counterfactual test</p><h2>Would repairing one move recover the win?</h2>
+<p>On one refuting line, locate the first decision that leaves the specialists’ winning region. Try every specialist proposal there, leaving the rest of the selector unchanged.</p>
+<div id="controls"><label>First exit<select id="cohort">
+<option value="all">Any decision</option><option value="first">Opening decision</option><option value="later">Later decision</option></select></label></div>
+<div id="repair" style="margin-top:17px"></div>
+<p class="note">This test uses hindsight. A local recovery can still fail from the start if another defence avoids the repaired decision.</p>
+</section>
+</main>
+<footer>Offline aggregate evidence · Eight panels of 600 distinct forced-win boards · Histories share boards within each panel.
+<br><a href="README.md">Study and limitations</a> &nbsp; · &nbsp; <a href="protocol.md">Protocol</a> &nbsp; · &nbsp; <a href="summary.txt">Full counts</a></footer>
+<script>
+const data=/* DATA */;
+const byId=id=>document.getElementById(id);
+const number=n=>n.toLocaleString('en-US');
+const pct=(n,d)=>d?(100*n/d).toFixed(2)+'%':'—';
+const tags=['Entry','Game','Portfolio','Execution','Simple','Ungated execution'];
+for(const [id,field,prefix] of [['history','seed','History '],['panel','panel','Panel ']]){
+ for(const v of new Set(data.map(row=>row[field]))) byId(id).add(new Option(prefix+v,v));
+}
+function bars(id,labels,v){
+ byId(id).innerHTML=labels.map((text,i)=>{
+  const ratio=pct(v[i],v[0]);
+  return '<div class="line"><span>'+text+'</span><span>'+number(v[i])+(i?' · '+ratio:'')+'</span></div>'+
+  '<div class="track"><div class="fill" style="width:'+(v[0]?ratio:'0%')+';background:'+['#708a8c','#44777c','#067361','#17443d'][i]+'"></div></div>';
+ }).join('');
+}
+function render(){
+ const records=data.filter(r=>(!byId('history').value||r.seed===byId('history').value)&&
+ (!byId('panel').value||String(r.panel)===byId('panel').value));
+ const sum=fn=>records.map(fn).reduce((a,b)=>a.map((n,i)=>n+b[i]));
+ const boards=600*new Set(records.map(r=>r.panel)).size;
+ byId('sample').textContent=number(boards)+' boards · '+number(records.length*600)+' history–board pairs';
+ bars('funnel',['All distinct proposals','An ideal player could win','The five could win with ideal switching','Entry could finish'],sum(r=>r.proposals));
+ const [right,ties,wrong]=sum(r=>r.accuracy),pairs=right+ties+wrong;
+ byId('rank').textContent=pct(right+ties/2,pairs);
+ byId('pairs').textContent='Correct ordering across '+number(pairs)+' pairs';
+ bars('pairbar',['Pairs compared','Correct','Tied','Reversed'],[pairs,right,ties,wrong]);
+ const [old,available,entry]=sum(r=>r.plan);
+ byId('totals').textContent='Across all boards, perfect switching could win '+number(available)+'. Entry won '+number(entry)+', and the generation-100 controller won '+number(old)+'.';
+ byId('rows').innerHTML=tags.map((name,i)=>{
+  const [won,keptOld,keptEntry,gain,lost]=sum(r=>r.corrections[i]);
+  return '<tr class="'+(i===3?'primary':'')+'">'+[name,number(won),number(keptEntry),number(gain),number(lost),(gain>lost?'+':'')+(gain-lost),pct(won,available),pct(keptOld,old)].map((text,j)=>'<td class="'+(j===3?'gain':j===4?'loss':'')+'">'+text+'</td>').join('')+'</tr>';
+ }).join('');
+ const all=sum(r=>r.rates[0]),later=sum(r=>r.rates[1]);
+ const v={all,later,first:all.map((n,i)=>n-later[i])}[byId('cohort').value];
+ bars('repair',['Entry misses in this group','Could finish from the repaired decision','Could finish from the original board'],v);
+}
+for(const id of ['history','panel','cohort']) byId(id).onchange=render;
+byId('reset').onclick=()=>{for(const id of ['history','panel','cohort']) byId(id).selectedIndex=0;render()};
+render();
+</script>
+</html>

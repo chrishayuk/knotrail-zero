@@ -1,5 +1,6 @@
 //! Challenger experiments. No examination input in the trainer.
 use super::*;
+mod achievable;
 mod diagnose;
 fn prior_run() -> Dirs {
     Dirs {
@@ -39,6 +40,9 @@ fn exclusion() -> HashSet<State> {
     seen
 }
 pub(super) fn run(threads: usize, stage: &str, args: &[String]) {
+    if let Some(action) = stage.strip_prefix("continue-adv-cap-") {
+        return achievable::run(threads, action, args);
+    }
     let d = Dirs {
         out: arg(args, "results", String::from("results/adversary")),
         work: arg(args, "scratch", String::from("work/adversary")),

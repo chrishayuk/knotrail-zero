@@ -1,0 +1,13 @@
+Lost vs entry 8 0 0
+Entry misses recovered by group
+group all beyond_five gen100 also_frozen 101 102 103 1 2 3
+a_only 13 8 0 11 2 0 0 0 11 0
+both 2 0 0 2 2 0 0 0 0 0
+b_only 8 4 1 4 0 0 4 4 0 0
+Number of histories gaining on each board
+a b boards
+0 0 4778
+0 1 8
+1 0 12
+1 1 1
+2 1 1
