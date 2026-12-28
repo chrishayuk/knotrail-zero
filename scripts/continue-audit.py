@@ -1,7 +1,7 @@
 """Check CONTINUE ledgers without reopening any tactical positions."""
 import sys
 from collections import Counter, defaultdict
-from hashlib import sha256
+from frozen import check
 from pathlib import Path
 from random import Random
 
@@ -14,14 +14,7 @@ def rows(name,skip=1):
 def totals(records):
     return [sum(c) for c in zip(*records)]
 if (out/"freeze.sha256").exists():
-    for line in (out/"freeze.sha256").read_text().splitlines():
-        digest,path=line.split(maxsplit=1)
-        f=Path(path)
-        if f.as_posix().endswith("/continuation/mod.rs") and sha256(f.read_bytes()).hexdigest()!=digest:
-            f=Path("results/adversary/previous/mod.rs")
-        elif '/specialise/select/' in path and sha256(f.read_bytes()).hexdigest()!=digest:
-            f=Path("results/early-exit/previous")/f.name
-        assert sha256(f.read_bytes()).hexdigest()==digest,path
+    check(out/"freeze.sha256")
 
 for arm in ("random","middle","reverse"):
     records=[]

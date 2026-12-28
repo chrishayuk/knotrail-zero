@@ -1,6 +1,6 @@
 """Read the frozen ADVERSARY ledgers without reopening any tactical boards."""
 from collections import Counter, defaultdict
-from hashlib import sha256
+from frozen import check
 from pathlib import Path
 from random import Random
 import sys
@@ -11,12 +11,7 @@ def rows(name,skip=1):
 def total(records):
     return [sum(col) for col in zip(*records,strict=True)]
 if (out/"freeze.sha256").exists():
-    for line in (out/"freeze.sha256").read_text().splitlines():
-        digest,path=line.split(maxsplit=1)
-        f=Path(path)
-        if path.endswith(("/select/mod.rs","/evaluate/general.rs")) and sha256(f.read_bytes()).hexdigest()!=digest:
-            f=Path("results/early-exit/previous")/f.name
-        assert sha256(f.read_bytes()).hexdigest()==digest,path
+    check(out/"freeze.sha256")
 diag=defaultdict(Counter)
 for panel,seed,kind,exit_at,lost,other,fixed,redirect,count in rows("diagnosis"):
     n=int(count)

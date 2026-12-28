@@ -1,6 +1,6 @@
 """Check the EARLY-EXIT ledgers and apply the rules of its protocol."""
 from collections import defaultdict
-from hashlib import sha256
+from frozen import check
 from pathlib import Path
 from random import Random
 from statistics import median
@@ -22,13 +22,7 @@ def interval(v):
     return v[len(v) // 40], v[len(v) * 39 // 40]
 
 if (out / "freeze.sha256").exists():
-    for line in (out / "freeze.sha256").read_text().splitlines():
-        digest, path = line.split(maxsplit=1)
-        f = Path(path)
-        # ADVERSARY extended this file on another branch and archived it.
-        if path.endswith("/continuation/mod.rs") and sha256(f.read_bytes()).hexdigest() != digest:
-            f = Path("results/adversary/previous/mod.rs")
-        assert sha256(f.read_bytes()).hexdigest() == digest, path
+    check(out / "freeze.sha256")
 
 # The contaminated roots that GENERALISE recorded are those excluded here.
 overlap = [list(map(int, r[2:])) for r in rows("overlap", Path("results/generalise"))]

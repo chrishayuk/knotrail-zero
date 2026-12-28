@@ -1,6 +1,6 @@
 """Audit the study and reproduce the tables without opening any examination boards."""
 from collections import Counter
-from hashlib import sha256
+from frozen import check
 from pathlib import Path
 from statistics import mean
 import sys
@@ -12,16 +12,7 @@ def rows(name,path=root):
         next(f)
         for line in f:
             yield line.split()
-def check(manifest,previous=False):
-    for line in manifest.read_text().splitlines():
-        digest,path=line.split(maxsplit=1)
-        file=Path(path)
-        if previous and sha256(file.read_bytes()).hexdigest()!=digest and (Path('results/select/previous')/file.name).exists():
-            file=Path('results/select/previous')/file.name
-        if not previous and file.parent.name=='select' and sha256(file.read_bytes()).hexdigest()!=digest:
-            file=Path('results/generalise/previous')/file.name
-        assert sha256(file.read_bytes()).hexdigest()==digest,file
-check(Path('results/specialise/freeze.sha256'),True)
+check(Path('results/specialise/freeze.sha256'))
 if (root/'freeze.sha256').is_file():
     check(root/'freeze.sha256')
 

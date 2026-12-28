@@ -15,6 +15,8 @@ fn prior() -> Dirs {
 struct Bank {
     ps: Vec<Policy>,
     dict: Arc<Dictionary>,
+    // The weights of all specialists side by side, one row per template.
+    weights: Vec<[f64; NONE]>,
     old: Selector,
     now: Selector,
 }
@@ -23,8 +25,7 @@ fn bank(seed: u64) -> Bank {
     let (early, old) = load(&prior(), seed, 100, "teacher");
     assert_eq!(ps.len(), 5);
     assert_eq!(early, ps[..2]);
-    let dict = Arc::new(Dictionary::new(&C4, &ps));
-    Bank { ps, dict, old, now }
+    Bank::new(ps, old, now)
 }
 fn draw(blocked: &mut HashSet<State>, key: u64, threads: usize) -> Vec<State> {
     let roots: Vec<_> = tasks_from(&C4, key, 1100, crate::direct::LIMIT, threads)

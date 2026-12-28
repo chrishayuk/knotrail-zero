@@ -17,6 +17,8 @@ No sealed key was drawn. The faster selector returns the same move and controlle
 
 Each method played 28,812 games. The corrected exit and the small policy first both fall back to the one-pass selector, so their savings against the published selector include its gain.
 
+**Later correction.** The savings above are from the build of this study. After the next merge the same benchmark gave 22–30%, with the same verdicts. The one-pass selector is now [the default](../one-pass/README.md).
+
 ## The same move is not the same player
 
 The published exit always hands control to the original specialist. The full selector keeps the previous controller if it proposes the same move. That controller earns a bonus on later turns in histories 102, 1 and 2, and has no effect on moves in 101, 103 and 3.
