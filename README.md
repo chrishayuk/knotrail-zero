@@ -13,6 +13,8 @@ A research project begun on 27 December 2026. It plays games against itself, sea
 
 **What did Zero learn to do without search?** Across every four-move opening played in both colours, the three mixed-start policies averaged 64.60% against 30 simulations per move and 40.46% against 100. One earlier checkpoint scored 52.14% against 100 across five fresh match seeds. The [search-free study](results/composition/README.md) also tests recursive composition, tactical retention and what happens when the teacher gets more search.
 
+[Completed research and storage inventory](results/maintenance/README.md) lists the studies retired from routine runs, the evidence retained and the recovery paths.
+
 ## Current research question
 
 **Can Zero keep earlier abilities as it learns new ones?** Cumulative learning is the priority. One search-free Connect Four policy cleared all three original retention targets and scored 54.79% against 100 simulations per move on fresh four-move match streams. On unseen positions it lost nine solved answers relative to the later player. The [retention study](results/retention/README.md) traces 202 lost answers, tests five interventions and follows six training runs for 100 generations each. The [offline explorer](results/retention/explorer.html) shows how individual weight changes affected play.
@@ -40,6 +42,8 @@ The [frozen specialist study](results/select/README.md) trained only the selecto
 The [1,000-step selector study](results/generalise/README.md) found improvements over step 500 on four new tactical samples. On the final holdout the selector won 185 of 395 available strategies and retained 151 of 177 original wins. Three quarters of missed opportunities across the new samples still had a winning continuation after the first decision.
 
 The [continuation study](results/continue/README.md) compared three training schedules with five frozen specialists. Intermediate and random starts tied at 328 complete strategies on two fresh populations. In a separate [guided pilot](results/continue/curve.txt), one simulated continuation at disagreements raised match points from 42.58% to 46.41%.
+
+The [adversarial study](results/adversary/README.md) found 144 cases where the selector left the five specialists’ winning region before losing the theoretical win. Only 89 of 257 local corrections restored the complete strategy from the original position. Adversarial replay scored 349 guarantees against 354 for uniform sampling on two new panels.
 
 ## What is in it
 

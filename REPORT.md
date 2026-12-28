@@ -885,6 +885,12 @@ On 28 December 2026 [CONTINUE](results/continue/README.md) located the first los
 
 The entry selector held 327 guarantees. Intermediate and random starts each gave 328, reverse training 324. The intermediate player kept 309 of the entry wins. Its intention memory gave no net benefit over keeping just the previous owner. Neither independent population met both targets. Of 380 remaining misses, 278 still had a viable opening. A separate guided pilot rose from 42.58% to 51.30% against MCTS 100 as the rollout cap at disagreements rose from zero to 100, with about 204 times the CPU cost per move.
 
+## Adversarial responses and achievable wins
+
+On 28 December 2026 [ADVERSARY](results/adversary/README.md) distinguished losing the theoretical win from losing the ability to win with the bank. At 144 early exits, 319 of 323 proposed moves preserved a theoretical win, but just 158 preserved an achievable one. In the full 380-case diagnostic, 257 corrections worked from the changed decision and 89 worked from the original root. The two [fresh panels](results/adversary/sealed.txt) are now spent. The challenger with refutation replay gave 349 wins against 346 at entry and 354 with uniform sampling. Neither target was met on either panel.
+
+[Experiment dispositions and local storage measurements](results/maintenance/README.md) preserve the evidence for completed studies and document what was removed.
+
 ## Shortcuts that keep the controller
 
 The [EARLY-EXIT study](results/early-exit/README.md) corrected the GENERALISE early exit, which played the right move but often left the wrong specialist in control. In the three histories where that matters, 19–28% of its shortcuts could change later play. The corrected exit brought this below 1%, but no shortcut met the rules fixed beforehand. Finding each active template once instead of twice gave the full selector's exact decisions for 31–35% less CPU in all six histories. No sealed key was drawn.

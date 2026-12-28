@@ -24,7 +24,11 @@ def interval(v):
 if (out / "freeze.sha256").exists():
     for line in (out / "freeze.sha256").read_text().splitlines():
         digest, path = line.split(maxsplit=1)
-        assert sha256(Path(path).read_bytes()).hexdigest() == digest, path
+        f = Path(path)
+        # ADVERSARY extended this file on another branch and archived it.
+        if path.endswith("/continuation/mod.rs") and sha256(f.read_bytes()).hexdigest() != digest:
+            f = Path("results/adversary/previous/mod.rs")
+        assert sha256(f.read_bytes()).hexdigest() == digest, path
 
 # The contaminated roots that GENERALISE recorded are those excluded here.
 overlap = [list(map(int, r[2:])) for r in rows("overlap", Path("results/generalise"))]
