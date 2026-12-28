@@ -135,14 +135,14 @@ pub(super) fn export(d: &Dirs, threads: usize) {
         writeln!(table, "{s} {n} {k}").unwrap()
     }
 }
-fn apply(x: State, m: u8) -> State {
+pub(super) fn apply(x: State, m: u8) -> State {
     assert!(
         C4.outcome(&x).is_none() && C4.moves(&x).as_slice().contains(&m),
         "illegal move"
     );
     C4.play(&x, m)
 }
-fn column(c: u8) -> u8 {
+pub(super) fn column(c: u8) -> u8 {
     assert!((b'1'..=b'7').contains(&c), "columns are 1 through 7");
     c - b'1'
 }
@@ -175,4 +175,10 @@ fn route_data_must_be_complete_and_bounded() {
     assert!(digits(&"5".repeat(CELLS)).is_none());
     assert!(digits("0").is_none());
     assert!(numbers("NaN", 1).is_none())
+}
+
+pub(super) fn load_bank(file: &str) -> Shared {
+    Pack::parse(&fs::read_to_string(file).unwrap())
+        .expect("invalid bank")
+        .player
 }

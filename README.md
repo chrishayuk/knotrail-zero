@@ -51,6 +51,10 @@ In a [separate test of a sixth specialist](results/handoff-replica/README.md), t
 
 One [combined player](results/accumulate/README.md) kept the 1,473 entry wins and added all 23 distinct refit gains. On four new panels it kept 728 and added 13. The learned alternative preserved every protected training win over 500 proposals but lost five entry guarantees on the new panels. Repeated lossless acquisition remains open.
 
+The [immutable behaviour study](results/behaviour/README.md) repeated the A+B comparison on four more fresh panels. A+B kept all 737 entry wins and added six. Compiling demonstrations from 896 earlier configurations per history added another four and lost one. Every gain was a recovery. The direct player uses [up to five changes to A+B](results/behaviour/deltas.txt) per history.
+
+Future acquisition studies should compare against A+B and report retention, historical recovery, discovery relative to a named inventory, and composition beyond individual components. Composition can overlap with either recovery or discovery. Track these by strategy identity and include inference cost.
+
 ## What is in it
 
 | File | What it does | Knows a game? |

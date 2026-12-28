@@ -1,0 +1,142 @@
+History differing_order_endpoints archive_delta train_gains prune_resets
+101 7 52.4,324.4,356.4,580.5 5 0
+102 2 1051.1 1 0
+103 6 - 0 0
+1 2 52.6,240.8,297.6,693.6 11 0
+2 9 112.7,116.4,232.9,712.4,1045.1 7 0
+3 1 76.5,465.4,550.4 5 0
+Source other attempts wins unresolved expressible verified 7680 2993 107 1056 1032
+Source archive attempts wins unresolved expressible verified 688128 174370 5921 95695 93502
+Training failures with at least one verified patch of 768 {3: 178, 5: 222, 10: 222, 'archive': 731}
+Archive candidate counts {'distinct': 1549, 'multi': 1342, 'gained': 1545, 'lost': 1529, 'positive_net': 72, 'accepted': 17, 'multi_accepted': 0}
+Train method wins whole_accepts/gains cell_accepts/gains bundle_accepts/gains
+entry 15597 0/0 0/0 0/0
+ab 15625 0/0 0/0 0/0
+strict 15661 0/0 0/0 0/0
+entry-whole 15620 0/0 0/0 0/0
+entry-cell 15608 0/0 0/0 0/0
+ab-whole 15626 0/0 0/0 0/0
+ab-cell 15626 0/0 0/0 0/0
+strict-whole 15661 0/0 0/0 0/0
+strict-cell 15661 0/0 0/0 0/0
+first 15661 5/23 38/41 0/0
+last 15661 0/0 53/64 0/0
+random0 15661 2/15 43/49 0/0
+random1 15661 0/0 52/64 0/0
+random2 15661 0/0 53/64 0/0
+random3 15661 1/10 49/54 0/0
+random4 15661 2/15 44/49 0/0
+random5 15661 2/8 49/56 0/0
+random6 15661 4/16 42/48 0/0
+random7 15661 3/18 43/46 0/0
+team3 15628 0/0 0/0 3/3
+team5 15627 0/0 0/0 2/2
+team10 15626 0/0 0/0 1/1
+archive 15654 0/0 0/0 17/29
+prune 15654 0/0 0/0 0/0
+Fresh method wins kept_entry gains losses past896 recovery discovery composition gain_ab loss_ab kept100 recovered100
+entry 737 737 0 0 0 0 0 0 0 6 586 0
+ab 743 737 6 0 6 6 0 0 0 0 587 1
+strict 742 735 7 2 7 7 0 0 4 5 588 3
+entry-whole 740 737 3 0 3 3 0 0 0 3 586 0
+entry-cell 738 737 1 0 1 1 0 0 0 5 586 0
+ab-whole 743 737 6 0 6 6 0 0 0 0 587 1
+ab-cell 743 737 6 0 6 6 0 0 0 0 587 1
+strict-whole 742 735 7 2 7 7 0 0 4 5 588 3
+strict-cell 742 735 7 2 7 7 0 0 4 5 588 3
+first 742 735 7 2 7 7 0 0 4 5 588 3
+last 740 735 5 2 5 5 0 0 4 7 588 3
+random0 742 735 7 2 7 7 0 0 4 5 588 3
+random1 740 735 5 2 5 5 0 0 4 7 588 3
+random2 740 735 5 2 5 5 0 0 4 7 588 3
+random3 742 735 7 2 7 7 0 0 4 5 588 3
+random4 742 735 7 2 7 7 0 0 4 5 588 3
+random5 742 735 7 2 7 7 0 0 4 5 588 3
+random6 742 735 7 2 7 7 0 0 4 5 588 3
+random7 742 735 7 2 7 7 0 0 4 5 588 3
+team3 743 737 6 0 6 6 0 0 0 0 587 1
+team5 743 737 6 0 6 6 0 0 0 0 587 1
+team10 743 737 6 0 6 6 0 0 0 0 587 1
+archive 746 736 10 1 10 10 0 0 4 1 590 4
+prune 746 736 10 1 10 10 0 0 4 1 590 4
+Transitions method accepts longest_streak whole_g/l cell_g/l bundle_g/l
+first 43 1 3/0 4/2 0/0
+last 53 1 0/0 5/2 0/0
+random0 45 1 2/0 5/2 0/0
+random1 52 1 0/0 5/2 0/0
+random2 53 1 0/0 5/2 0/0
+random3 50 1 2/0 5/2 0/0
+random4 46 1 2/0 5/2 0/0
+random5 51 1 2/0 5/2 0/0
+random6 46 1 2/0 5/2 0/0
+random7 46 1 3/0 4/2 0/0
+team3 3 0 0/0 0/0 0/0
+team5 2 0 0/0 0/0 0/0
+team10 1 0 0/0 0/0 0/0
+archive 17 1 0/0 0/0 4/1
+Archive transitions with fresh changes, ordered within history
+History step added_cells removed_cells training_gain fresh_gain fresh_loss
+102 48 1051.1 - 1 1 0
+1 42 693.6 - 5 0 1
+2 33 116.4 - 1 2 0
+3 41 465.4 - 3 1 0
+By history method gained/lost vs entry and vs A+B
+101 ab 0 0 0 0
+101 entry-whole 0 0 0 0
+101 entry-cell 0 0 0 0
+101 first 0 0 0 0
+101 last 0 0 0 0
+101 archive 0 0 0 0
+102 ab 0 0 0 0
+102 entry-whole 0 0 0 0
+102 entry-cell 0 0 0 0
+102 first 1 1 1 1
+102 last 1 1 1 1
+102 archive 1 0 1 0
+103 ab 2 0 0 0
+103 entry-whole 2 0 0 0
+103 entry-cell 0 0 0 2
+103 first 2 1 0 1
+103 last 0 1 0 3
+103 archive 2 0 0 0
+1 ab 1 0 0 0
+1 entry-whole 1 0 0 0
+1 entry-cell 1 0 0 0
+1 first 1 0 0 0
+1 last 1 0 0 0
+1 archive 1 1 0 1
+2 ab 3 0 0 0
+2 entry-whole 0 0 0 3
+2 entry-cell 0 0 0 3
+2 first 2 0 2 3
+2 last 2 0 2 3
+2 archive 5 0 2 0
+3 ab 0 0 0 0
+3 entry-whole 0 0 0 0
+3 entry-cell 0 0 0 0
+3 first 1 0 1 0
+3 last 1 0 1 0
+3 archive 1 0 1 0
+Net differences and paired 95% board intervals
+entry-whole entry-cell 2 0 5
+ab-whole ab-cell 0 0 0
+strict-whole strict-cell 0 0 0
+first last 2 0 5
+mean-random first -0.5 -1.25 0.0
+mean-random entry 4.5 -1.0 10.5
+ab entry 6 2 11
+team3 ab 0 0 0
+team5 ab 0 0 0
+team10 ab 0 0 0
+archive ab 3 -1 8
+prune ab 3 -1 8
+archive entry 9 3 16
+Method games score_percent us_per_decision
+entry 86436 39.4731 4.7536
+ab 86436 40.4716 9.5263
+entry-whole 86436 40.2356 9.54
+entry-cell 86436 39.852 9.4013
+first 86436 40.2003 9.5243
+last 86436 39.911 9.4898
+team10 86436 40.4745 9.4836
+archive 86436 40.3993 9.4708

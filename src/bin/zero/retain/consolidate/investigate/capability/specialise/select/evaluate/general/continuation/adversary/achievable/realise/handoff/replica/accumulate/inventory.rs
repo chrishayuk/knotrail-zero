@@ -19,6 +19,31 @@ fn audit(d: &Dirs, s: u64, xs: &[(State, [bool; 5])]) {
         }
         writeln!(w, "{kind} {id} {} {total}", xs.len()).unwrap()
     };
+    visit(s, &mut test);
+    let mut hist = BTreeMap::new();
+    for ((_, t), mask) in xs.iter().zip(ever) {
+        *hist.entry((t.map(usize::from), mask)).or_insert(0usize) += 1
+    }
+    let mut out = log(
+        d,
+        &format!("origin-{s}"),
+        "historical a b gen100 bank earlier_families count",
+    );
+    for ((t, mask), n) in hist {
+        writeln!(out, "{} {mask} {n}", t.map(|v| v.to_string()).join(" ")).unwrap()
+    }
+}
+pub(super) fn inspect(d: &Dirs, archive: &Archive, threads: usize) {
+    assert_eq!(archive.values().map(Vec::len).sum::<usize>(), 36);
+    par::map(&ALL, threads, |_, &s| {
+        audit(d, s, archive.get(&s).map_or(&[], Vec::as_slice))
+    });
+}
+
+pub(super) fn visit(
+    s: u64,
+    test: &mut impl FnMut(usize, &str, &str, &dyn Fn(State, usize) -> Move),
+) {
     let a = Agent::new(s);
     let dir = if s > 3 { "repair" } else { "capability" };
     for id in ["slow", "pre", "merge", "fast", "wake"] {
@@ -121,22 +146,4 @@ fn audit(d: &Dirs, s: u64, xs: &[(State, [bool; 5])]) {
     for j in [1, 2, 4] {
         test(5, "handoff", LABELS[j], &|x, k| ex.act(x, k, rules[j]));
     }
-    let mut hist = BTreeMap::new();
-    for ((_, t), mask) in xs.iter().zip(ever) {
-        *hist.entry((t.map(usize::from), mask)).or_insert(0usize) += 1
-    }
-    let mut out = log(
-        d,
-        &format!("origin-{s}"),
-        "historical a b gen100 bank earlier_families count",
-    );
-    for ((t, mask), n) in hist {
-        writeln!(out, "{} {mask} {n}", t.map(|v| v.to_string()).join(" ")).unwrap()
-    }
-}
-pub(super) fn inspect(d: &Dirs, archive: &Archive, threads: usize) {
-    assert_eq!(archive.values().map(Vec::len).sum::<usize>(), 36);
-    par::map(&ALL, threads, |_, &s| {
-        audit(d, s, archive.get(&s).map_or(&[], Vec::as_slice))
-    });
 }

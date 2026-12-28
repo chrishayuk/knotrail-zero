@@ -1,6 +1,6 @@
 //! Only previously sampled teacher roots. No external reference labels.
 use super::*;
-fn roots(b: &Bank, s: u64) -> Vec<State> {
+pub(super) fn roots(b: &Bank, s: u64) -> Vec<State> {
     let (xs, mut seen) = learn::panel(b, s);
     let mut out: Vec<_> = xs.into_iter().map(|p| p.0).collect();
     let path = format!("work/specialise/teacher-{s}-500/boards");
@@ -30,17 +30,17 @@ fn roots(b: &Bank, s: u64) -> Vec<State> {
     }
     out
 }
-struct Trial<'a> {
-    p: &'a Shared,
-    memo: RefCell<HashMap<(State, usize), Options>>,
+pub(super) struct Trial<'a> {
+    pub(super) p: &'a Shared,
+    pub(super) memo: RefCell<HashMap<(State, usize), Options>>,
 }
 #[derive(Clone)]
-struct Trace {
-    won: bool,
-    cells: BTreeSet<usize>,
+pub(super) struct Trace {
+    pub(super) won: bool,
+    pub(super) cells: BTreeSet<usize>,
 }
 impl Trial<'_> {
-    fn check(&self, x: State, plan: &Plan) -> Trace {
+    pub(super) fn check(&self, x: State, plan: &Plan) -> Trace {
         let cells = RefCell::new(BTreeSet::new());
         let won = prove(x, NONE, &mut 5_000_000, &|y, k| {
             let c = *self
@@ -58,11 +58,11 @@ impl Trial<'_> {
         }
     }
 }
-enum Change {
+pub(super) enum Change {
     Set(usize, u8),
     Whole(Box<Plan>),
 }
-fn edits(trial: &Trial, s: u64) -> Vec<Change> {
+pub(super) fn edits(trial: &Trial, s: u64) -> Vec<Change> {
     let mut keys = BTreeSet::new();
     for c in trial.memo.borrow().values() {
         for i in 1..=4 {
