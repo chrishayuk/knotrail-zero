@@ -37,6 +37,8 @@ The [specialist study](results/specialise/README.md) measured how much the histo
 
 The [frozen specialist study](results/select/README.md) trained only the selector for 500 steps. On a fresh panel it raised guaranteed wins from 182 to 214 across six histories, reaching 54.6% of the switching ceiling. [Try four positions](results/select/case.html) where every specialist can be beaten separately.
 
+The [1,000-step selector study](results/generalise/README.md) found improvements over step 500 on four new tactical samples. On the final holdout the selector won 185 of 395 available strategies and retained 151 of 177 original wins. Three quarters of missed opportunities across the new samples still had a winning continuation after the first decision.
+
 ## What is in it
 
 | File | What it does | Knows a game? |

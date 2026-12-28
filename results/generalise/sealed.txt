@@ -1,0 +1,175 @@
+sealed 101 old 32 45 67 32 32 29 1 550 62 29
+sealed 101 250 32 45 67 36 29 36 2 600 62 29
+sealed 101 500 32 45 67 36 29 36 2 600 62 29
+sealed 101 750 32 45 67 36 29 36 2 600 62 29
+sealed 101 1000 32 45 67 36 29 36 2 600 62 29
+sealed 101 random 32 45 67 32 25 30 1 532 58 25
+sealed 101 priority 32 45 67 32 25 30 1 524 59 25
+sealed 101 skip 32 45 67 36 29 36 2 600 62 29
+sealed 101 small 32 45 67 20 17 18 1 361 51 17
+sealed 101 now 32 45 67 28 24 24 0 505 58 22
+sealed 101 votes 15 11 21
+sealed 101 features 22 22 22
+sealed 101 agreement 45 24 27 27 45 0
+sealed 101 four_one 15 6 7 7 11 5
+sealed 101 three 6 2 2 2 6 4
+sealed 101 split 1 0 0 0 0 0
+sealed 101 proof1 3 3 3
+sealed 101 proof17 10 10 10
+sealed 101 proof65 13 12 12
+sealed 101 proof513 6 4 4
+sealed 102 old 13 27 46 13 13 10 0 532 40 10
+sealed 102 250 13 27 46 17 11 12 1 572 39 10
+sealed 102 500 13 27 46 14 10 14 3 600 38 10
+sealed 102 750 13 27 46 14 10 14 3 600 38 10
+sealed 102 1000 13 27 46 14 10 14 3 600 38 10
+sealed 102 random 13 27 46 20 10 13 4 557 39 9
+sealed 102 priority 13 27 46 21 10 13 5 553 40 9
+sealed 102 skip 13 27 46 12 10 12 1 598 38 10
+sealed 102 small 13 27 46 11 6 5 5 389 29 5
+sealed 102 now 13 27 46 11 8 7 1 510 38 7
+sealed 102 votes 16 14 17
+sealed 102 features 19 19 19
+sealed 102 agreement 27 9 9 9 27 0
+sealed 102 four_one 9 2 2 2 5 2
+sealed 102 three 7 2 2 2 4 2
+sealed 102 split 3 0 1 1 2 0
+sealed 102 proof1 1 1 1
+sealed 102 proof17 6 5 5
+sealed 102 proof65 5 4 4
+sealed 102 proof513 1 0 0
+sealed 103 old 25 44 70 25 25 21 0 543 58 18
+sealed 103 250 25 44 70 25 20 22 1 570 57 18
+sealed 103 500 25 44 70 24 21 24 1 578 60 18
+sealed 103 750 25 44 70 24 21 24 1 578 60 18
+sealed 103 1000 25 44 70 24 20 23 1 600 57 18
+sealed 103 random 25 44 70 23 15 18 2 508 58 15
+sealed 103 priority 25 44 70 22 14 17 2 518 56 14
+sealed 103 skip 25 44 70 24 20 23 1 599 57 18
+sealed 103 small 25 44 70 18 13 14 0 438 58 13
+sealed 103 now 25 44 70 24 18 17 0 487 56 15
+sealed 103 votes 21 17 30
+sealed 103 features 33 33 33
+sealed 103 agreement 37 18 16 16 37 0
+sealed 103 four_one 21 4 6 6 12 4
+sealed 103 three 10 3 2 2 8 3
+sealed 103 split 2 0 0 0 0 1
+sealed 103 proof1 3 3 3
+sealed 103 proof17 7 6 6
+sealed 103 proof65 8 7 6
+sealed 103 proof513 7 5 5
+sealed 1 old 21 39 58 21 21 19 0 521 50 16
+sealed 1 250 21 39 58 21 17 18 1 561 50 16
+sealed 1 500 21 39 58 20 19 20 0 561 51 16
+sealed 1 750 21 39 58 28 18 19 2 588 52 16
+sealed 1 1000 21 39 58 25 17 18 1 600 52 16
+sealed 1 random 21 39 58 21 15 15 1 554 50 14
+sealed 1 priority 21 39 58 22 14 14 1 556 50 13
+sealed 1 skip 21 39 58 25 17 18 1 600 52 16
+sealed 1 small 21 39 58 22 18 16 1 519 50 15
+sealed 1 now 21 39 58 16 12 12 0 521 51 11
+sealed 1 votes 18 14 23
+sealed 1 features 23 23 23
+sealed 1 agreement 35 13 13 18 35 0
+sealed 1 four_one 8 2 2 3 5 1
+sealed 1 three 13 5 5 3 11 6
+sealed 1 split 2 1 0 1 1 1
+sealed 1 proof1 4 4 4
+sealed 1 proof17 6 5 4
+sealed 1 proof65 8 7 7
+sealed 1 proof513 3 3 2
+sealed 2 old 30 48 63 30 30 23 1 518 59 22
+sealed 2 250 30 48 63 30 25 28 0 565 59 22
+sealed 2 500 30 48 63 28 23 28 0 581 57 22
+sealed 2 750 30 48 63 33 25 27 0 600 56 22
+sealed 2 1000 30 48 63 33 25 27 0 600 56 22
+sealed 2 random 30 48 63 31 22 26 1 564 56 21
+sealed 2 priority 30 48 63 33 21 25 1 563 57 20
+sealed 2 skip 30 48 63 34 26 27 0 599 56 22
+sealed 2 small 30 48 63 33 24 22 6 449 52 19
+sealed 2 now 30 48 63 29 22 23 0 498 59 21
+sealed 2 votes 23 20 27
+sealed 2 features 28 28 28
+sealed 2 agreement 35 18 19 21 35 0
+sealed 2 four_one 14 6 6 6 10 8
+sealed 2 three 12 6 3 6 10 8
+sealed 2 split 2 0 0 0 1 2
+sealed 2 proof1 2 1 2
+sealed 2 proof17 9 8 9
+sealed 2 proof65 14 9 9
+sealed 2 proof513 5 5 5
+sealed 3 old 56 78 91 56 56 49 0 545 85 46
+sealed 3 250 56 78 91 53 50 51 0 558 84 46
+sealed 3 500 56 78 91 55 49 55 1 571 84 46
+sealed 3 750 56 78 91 54 50 50 0 566 85 46
+sealed 3 1000 56 78 91 53 50 49 0 600 83 46
+sealed 3 random 56 78 91 57 45 48 0 557 82 42
+sealed 3 priority 56 78 91 51 43 46 0 550 82 40
+sealed 3 skip 56 78 91 53 50 49 0 600 83 46
+sealed 3 small 56 78 91 64 45 47 7 459 78 40
+sealed 3 now 56 78 91 56 47 46 0 508 88 41
+sealed 3 votes 22 15 27
+sealed 3 features 30 30 30
+sealed 3 agreement 61 41 40 40 61 0
+sealed 3 four_one 20 10 8 7 15 12
+sealed 3 three 10 5 7 6 7 5
+sealed 3 split 0 0 0 0 0 0
+sealed 3 proof1 5 5 4
+sealed 3 proof17 17 15 17
+sealed 3 proof65 22 19 19
+sealed 3 proof513 12 10 10
+sealed all cluster 0 0 0 0 0 430
+sealed all cluster 0 0 0 1 0 46
+sealed all cluster 0 0 0 2 0 20
+sealed all cluster 0 0 0 3 0 3
+sealed all cluster 0 0 0 4 0 1
+sealed all cluster 0 0 0 5 0 1
+sealed all cluster 0 0 1 2 0 1
+sealed all cluster 0 1 0 2 0 1
+sealed all cluster 0 1 0 3 0 1
+sealed all cluster 0 1 1 1 0 6
+sealed all cluster 0 1 1 2 0 1
+sealed all cluster 0 1 1 3 0 1
+sealed all cluster 1 0 0 1 0 4
+sealed all cluster 1 0 0 2 0 2
+sealed all cluster 1 0 0 3 0 2
+sealed all cluster 1 1 1 1 1 9
+sealed all cluster 1 1 1 2 1 12
+sealed all cluster 1 1 1 3 0 1
+sealed all cluster 1 1 1 3 1 6
+sealed all cluster 1 1 2 3 1 1
+sealed all cluster 1 1 2 4 1 2
+sealed all cluster 1 1 2 5 1 1
+sealed all cluster 1 2 1 3 0 1
+sealed all cluster 1 2 1 3 1 1
+sealed all cluster 1 2 2 2 1 1
+sealed all cluster 1 2 2 3 1 1
+sealed all cluster 2 1 1 2 1 1
+sealed all cluster 2 1 2 4 1 1
+sealed all cluster 2 2 1 3 1 3
+sealed all cluster 2 2 2 2 2 2
+sealed all cluster 2 2 3 4 2 1
+sealed all cluster 2 2 4 5 2 1
+sealed all cluster 2 3 2 3 1 1
+sealed all cluster 2 3 2 4 1 1
+sealed all cluster 2 3 3 3 2 2
+sealed all cluster 2 3 3 4 2 1
+sealed all cluster 2 3 4 5 2 1
+sealed all cluster 2 4 4 5 2 1
+sealed all cluster 3 1 1 3 1 2
+sealed all cluster 3 1 2 3 2 1
+sealed all cluster 3 2 2 3 2 1
+sealed all cluster 3 2 2 4 2 2
+sealed all cluster 3 2 2 5 2 1
+sealed all cluster 3 2 3 4 3 1
+sealed all cluster 3 2 3 5 3 1
+sealed all cluster 3 3 3 3 3 1
+sealed all cluster 3 3 3 4 3 3
+sealed all cluster 3 3 3 5 3 1
+sealed all cluster 3 3 4 4 3 3
+sealed all cluster 4 4 4 4 4 1
+sealed all cluster 4 4 4 5 4 5
+sealed all cluster 5 4 5 6 5 1
+sealed all cluster 5 5 5 5 5 2
+sealed all cluster 5 6 6 6 5 1
+sealed all cluster 6 6 6 6 6 1

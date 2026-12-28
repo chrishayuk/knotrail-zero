@@ -1,0 +1,1003 @@
+self 101 old 194 298 300 194 194 182 2 267 266 182
+self 101 250 194 298 300 232 182 232 2 300 272 182
+self 101 500 194 298 300 232 182 232 2 300 272 182
+self 101 750 194 298 300 232 182 232 2 300 272 182
+self 101 1000 194 298 300 232 182 232 2 300 272 182
+self 101 random 194 298 300 242 166 209 1 264 281 164
+self 101 priority 194 298 300 240 166 208 0 264 280 163
+self 101 skip 194 298 300 232 182 232 2 300 272 182
+self 101 small 194 298 300 137 108 121 0 200 212 103
+self 101 now 194 298 300 179 147 159 0 253 271 140
+self 101 votes 51 32 94
+self 101 features 108 108 108
+self 101 agreement 192 135 160 160 192 0
+self 101 four_one 58 31 37 37 42 24
+self 101 three 43 23 30 30 33 22
+self 101 split 7 5 5 5 5 3
+self 101 proof1 72 68 68
+self 101 proof17 41 40 40
+self 101 proof65 70 65 65
+self 101 proof513 11 9 9
+historical 101 old 22 41 51 22 22 19 1 533 45 19
+historical 101 250 22 41 51 20 19 20 1 600 43 19
+historical 101 500 22 41 51 20 19 20 1 600 43 19
+historical 101 750 22 41 51 20 19 20 1 600 43 19
+historical 101 1000 22 41 51 20 19 20 1 600 43 19
+historical 101 random 22 41 51 23 17 17 2 519 45 17
+historical 101 priority 22 41 51 24 18 18 2 519 45 18
+historical 101 skip 22 41 51 20 19 20 1 600 43 19
+historical 101 small 22 41 51 15 9 10 2 375 37 9
+historical 101 now 22 41 51 22 17 17 0 461 45 17
+historical 101 votes 14 11 18
+historical 101 features 19 19 19
+historical 101 agreement 32 16 16 16 32 0
+historical 101 four_one 12 4 3 3 7 6
+historical 101 three 6 1 1 1 4 4
+historical 101 split 1 1 0 0 0 1
+historical 101 proof1 3 3 3
+historical 101 proof17 6 6 6
+historical 101 proof65 11 9 9
+historical 101 proof513 2 1 1
+self 102 old 169 295 300 169 169 157 5 247 268 147
+self 102 250 169 295 300 232 150 217 5 281 270 147
+self 102 500 169 295 300 235 157 235 5 300 275 147
+self 102 750 169 295 300 235 157 235 5 300 275 147
+self 102 1000 169 295 300 235 157 235 5 300 275 147
+self 102 random 169 295 300 240 138 210 3 277 276 135
+self 102 priority 169 295 300 241 139 211 5 277 272 137
+self 102 skip 169 295 300 233 157 231 5 299 275 147
+self 102 small 169 295 300 115 85 100 0 181 207 75
+self 102 now 169 295 300 133 103 118 1 239 266 93
+self 102 votes 57 37 107
+self 102 features 121 121 121
+self 102 agreement 179 108 152 152 179 0
+self 102 four_one 61 32 41 41 48 23
+self 102 three 51 26 36 36 41 25
+self 102 split 9 3 6 6 7 7
+self 102 proof1 75 72 72
+self 102 proof17 34 30 30
+self 102 proof65 54 49 49
+self 102 proof513 6 6 6
+historical 102 old 15 28 42 15 15 15 0 524 38 14
+historical 102 250 15 28 42 20 14 16 0 565 37 14
+historical 102 500 15 28 42 18 15 18 1 600 37 14
+historical 102 750 15 28 42 18 15 18 1 600 37 14
+historical 102 1000 15 28 42 18 15 18 1 600 37 14
+historical 102 random 15 28 42 21 13 16 2 564 37 13
+historical 102 priority 15 28 42 19 12 15 1 560 36 12
+historical 102 skip 15 28 42 18 15 18 1 600 37 14
+historical 102 small 15 28 42 12 6 6 5 404 27 6
+historical 102 now 15 28 42 8 7 7 0 517 35 7
+historical 102 votes 14 12 17
+historical 102 features 17 17 17
+historical 102 agreement 25 11 12 12 25 0
+historical 102 four_one 11 3 4 4 9 4
+historical 102 three 5 1 1 1 2 2
+historical 102 split 1 0 1 1 1 0
+historical 102 proof1 2 2 2
+historical 102 proof17 6 6 6
+historical 102 proof65 5 5 5
+historical 102 proof513 2 2 2
+self 103 old 154 300 300 154 154 146 0 252 262 142
+self 103 250 154 300 300 209 145 201 0 276 272 142
+self 103 500 154 300 300 219 146 219 0 285 275 142
+self 103 750 154 300 300 219 146 219 0 285 275 142
+self 103 1000 154 300 300 226 145 213 0 300 278 142
+self 103 random 154 300 300 232 130 198 0 252 279 129
+self 103 priority 154 300 300 239 133 200 0 255 280 130
+self 103 skip 154 300 300 225 145 212 0 299 278 142
+self 103 small 154 300 300 172 112 149 0 212 243 109
+self 103 now 154 300 300 183 121 159 0 240 274 115
+self 103 votes 55 37 124
+self 103 features 130 130 130
+self 103 agreement 170 102 138 139 170 0
+self 103 four_one 65 25 47 49 57 35
+self 103 three 54 23 28 32 44 37
+self 103 split 11 4 6 6 7 8
+self 103 proof1 66 66 66
+self 103 proof17 20 19 18
+self 103 proof65 57 51 51
+self 103 proof513 11 10 10
+historical 103 old 24 36 61 24 24 19 0 529 50 16
+historical 103 250 24 36 61 21 19 20 0 560 50 16
+historical 103 500 24 36 61 22 19 22 1 580 50 16
+historical 103 750 24 36 61 22 19 22 1 580 50 16
+historical 103 1000 24 36 61 21 19 19 0 600 51 16
+historical 103 random 24 36 61 19 15 16 1 514 50 13
+historical 103 priority 24 36 61 22 16 18 3 518 50 14
+historical 103 skip 24 36 61 21 19 19 0 599 51 16
+historical 103 small 24 36 61 15 11 11 2 450 42 9
+historical 103 now 24 36 61 20 15 17 0 480 53 13
+historical 103 votes 18 13 25
+historical 103 features 27 27 27
+historical 103 agreement 34 16 16 16 34 0
+historical 103 four_one 14 4 3 3 10 5
+historical 103 three 11 4 3 2 6 3
+historical 103 split 2 0 0 0 1 0
+historical 103 proof1 5 5 5
+historical 103 proof17 7 6 4
+historical 103 proof65 7 5 6
+historical 103 proof513 5 3 4
+self 1 old 176 299 300 176 176 168 1 242 274 154
+self 1 250 176 299 300 211 159 201 0 289 282 154
+self 1 500 176 299 300 211 168 211 0 283 283 154
+self 1 750 176 299 300 215 160 202 0 295 281 154
+self 1 1000 176 299 300 221 162 205 0 300 283 154
+self 1 random 176 299 300 238 150 193 0 283 280 146
+self 1 priority 176 299 300 223 142 183 0 282 279 138
+self 1 skip 176 299 300 219 164 201 0 297 283 154
+self 1 small 176 299 300 206 150 170 0 257 273 138
+self 1 now 176 299 300 183 125 154 0 254 273 116
+self 1 votes 52 27 105
+self 1 features 114 114 114
+self 1 agreement 186 110 131 137 186 0
+self 1 four_one 60 36 41 44 51 32
+self 1 three 49 29 36 37 43 28
+self 1 split 5 1 3 3 3 3
+self 1 proof1 90 89 86
+self 1 proof17 29 29 28
+self 1 proof65 52 45 43
+self 1 proof513 5 5 5
+historical 1 old 19 44 63 19 19 18 0 508 53 18
+historical 1 250 19 44 63 25 18 24 1 570 57 18
+historical 1 500 19 44 63 24 18 24 1 565 55 18
+historical 1 750 19 44 63 26 18 23 0 590 54 18
+historical 1 1000 19 44 63 27 18 24 1 600 54 18
+historical 1 random 19 44 63 22 14 18 0 558 52 14
+historical 1 priority 19 44 63 22 13 17 0 549 53 13
+historical 1 skip 19 44 63 27 18 24 1 597 54 18
+historical 1 small 19 44 63 23 17 19 1 510 54 17
+historical 1 now 19 44 63 17 13 15 0 500 53 13
+historical 1 votes 23 19 25
+historical 1 features 27 27 27
+historical 1 agreement 36 12 12 14 36 0
+historical 1 four_one 9 1 1 1 4 2
+historical 1 three 15 5 9 10 11 7
+historical 1 split 3 1 2 2 3 2
+historical 1 proof1 0 0 0
+historical 1 proof17 6 6 6
+historical 1 proof65 6 6 6
+historical 1 proof513 7 6 6
+self 2 old 166 299 300 166 166 146 1 256 258 144
+self 2 250 166 299 300 197 152 189 1 279 269 144
+self 2 500 166 299 300 210 146 210 1 290 277 144
+self 2 750 166 299 300 219 154 198 1 300 274 144
+self 2 1000 166 299 300 219 154 198 1 300 274 144
+self 2 random 166 299 300 231 145 199 1 283 285 139
+self 2 priority 166 299 300 229 143 197 1 275 281 136
+self 2 skip 166 299 300 217 154 197 1 299 274 144
+self 2 small 166 299 300 162 123 148 1 228 236 115
+self 2 now 166 299 300 149 122 126 0 248 262 109
+self 2 votes 50 24 100
+self 2 features 114 114 114
+self 2 agreement 186 118 142 151 186 0
+self 2 four_one 53 20 30 33 42 20
+self 2 three 50 23 31 30 40 17
+self 2 split 11 5 7 5 6 6
+self 2 proof1 78 73 75
+self 2 proof17 28 25 26
+self 2 proof65 54 42 47
+self 2 proof513 6 6 6
+historical 2 old 23 33 46 23 23 14 0 511 42 14
+historical 2 250 23 33 46 15 15 14 0 566 38 14
+historical 2 500 23 33 46 15 14 15 0 578 38 14
+historical 2 750 23 33 46 17 16 15 0 600 38 14
+historical 2 1000 23 33 46 17 16 15 0 600 38 14
+historical 2 random 23 33 46 17 15 15 0 559 39 14
+historical 2 priority 23 33 46 17 14 14 1 553 39 13
+historical 2 skip 23 33 46 17 16 15 0 598 38 14
+historical 2 small 23 33 46 24 16 14 4 456 37 13
+historical 2 now 23 33 46 17 15 11 0 508 42 11
+historical 2 votes 12 10 14
+historical 2 features 14 14 14
+historical 2 agreement 32 19 12 14 32 0
+historical 2 four_one 7 2 1 1 3 1
+historical 2 three 7 2 2 2 3 3
+historical 2 split 0 0 0 0 0 0
+historical 2 proof1 1 1 1
+historical 2 proof17 5 3 3
+historical 2 proof65 9 6 8
+historical 2 proof513 8 4 4
+self 3 old 204 297 300 204 204 195 3 254 275 182
+self 3 250 204 297 300 224 198 217 2 270 279 182
+self 3 500 204 297 300 236 195 236 2 274 279 182
+self 3 750 204 297 300 242 200 233 2 277 279 182
+self 3 1000 204 297 300 238 187 221 2 300 276 182
+self 3 random 204 297 300 235 174 208 1 281 276 170
+self 3 priority 204 297 300 238 179 212 2 275 277 172
+self 3 skip 204 297 300 237 188 220 2 298 276 182
+self 3 small 204 297 300 178 141 156 0 231 247 131
+self 3 now 204 297 300 195 160 174 0 250 272 151
+self 3 votes 60 43 104
+self 3 features 110 110 110
+self 3 agreement 190 138 160 164 190 0
+self 3 four_one 47 31 35 34 39 26
+self 3 three 51 31 36 34 40 24
+self 3 split 12 4 5 6 7 7
+self 3 proof1 96 95 91
+self 3 proof17 28 26 26
+self 3 proof65 72 67 64
+self 3 proof513 8 7 6
+historical 3 old 43 69 99 43 43 38 0 548 88 35
+historical 3 250 43 69 99 47 42 41 0 559 89 35
+historical 3 500 43 69 99 46 38 46 2 564 86 35
+historical 3 750 43 69 99 43 38 42 0 567 90 35
+historical 3 1000 43 69 99 46 38 41 1 600 90 35
+historical 3 random 43 69 99 43 34 39 0 540 85 32
+historical 3 priority 43 69 99 40 32 37 0 521 82 30
+historical 3 skip 43 69 99 48 40 42 1 599 90 35
+historical 3 small 43 69 99 41 28 25 9 468 84 23
+historical 3 now 43 69 99 33 28 31 1 498 84 27
+historical 3 votes 27 21 39
+historical 3 features 40 40 40
+historical 3 agreement 59 27 29 31 59 0
+historical 3 four_one 22 10 9 9 18 13
+historical 3 three 15 5 8 5 11 5
+historical 3 split 3 1 0 1 2 1
+historical 3 proof1 3 3 3
+historical 3 proof17 8 8 7
+historical 3 proof65 16 13 14
+historical 3 proof513 16 14 14
+historical all cluster 0 0 0 0 0 432
+historical all cluster 0 0 0 1 0 56
+historical all cluster 0 0 0 2 0 17
+historical all cluster 0 0 0 3 0 1
+historical all cluster 0 0 0 4 0 1
+historical all cluster 0 0 1 1 0 1
+historical all cluster 0 1 0 1 0 1
+historical all cluster 0 1 0 2 0 1
+historical all cluster 0 1 1 1 0 6
+historical all cluster 0 1 1 2 0 2
+historical all cluster 0 1 1 3 0 1
+historical all cluster 1 0 0 1 0 1
+historical all cluster 1 0 0 2 0 1
+historical all cluster 1 0 0 3 0 2
+historical all cluster 1 0 0 4 0 2
+historical all cluster 1 0 1 2 1 1
+historical all cluster 1 1 0 1 0 1
+historical all cluster 1 1 0 2 0 1
+historical all cluster 1 1 1 1 1 10
+historical all cluster 1 1 1 2 1 6
+historical all cluster 1 1 1 3 1 7
+historical all cluster 1 1 1 4 1 3
+historical all cluster 1 2 2 2 1 1
+historical all cluster 1 3 3 3 1 1
+historical all cluster 1 3 3 5 1 1
+historical all cluster 2 0 1 3 1 1
+historical all cluster 2 0 1 5 1 1
+historical all cluster 2 1 1 2 1 3
+historical all cluster 2 1 1 3 1 1
+historical all cluster 2 1 1 4 1 1
+historical all cluster 2 1 2 4 2 1
+historical all cluster 2 1 3 3 2 1
+historical all cluster 2 2 1 3 1 1
+historical all cluster 2 2 1 4 1 1
+historical all cluster 2 2 2 2 2 5
+historical all cluster 2 2 2 3 2 2
+historical all cluster 2 2 2 4 2 5
+historical all cluster 2 2 3 3 2 2
+historical all cluster 2 2 3 4 2 1
+historical all cluster 2 3 2 3 2 1
+historical all cluster 2 3 3 3 2 1
+historical all cluster 2 3 3 4 2 1
+historical all cluster 3 2 2 5 2 2
+historical all cluster 3 3 3 4 3 2
+historical all cluster 3 3 3 5 3 1
+historical all cluster 3 3 3 6 3 1
+historical all cluster 3 5 5 5 3 1
+historical all cluster 4 2 3 6 3 1
+historical all cluster 4 3 4 4 4 1
+historical all cluster 4 4 3 6 3 1
+historical all cluster 4 4 4 4 4 1
+historical all cluster 4 4 4 5 4 2
+historical all cluster 5 6 6 6 5 1
+previous 101 old 23 40 54 23 23 18 0 546 48 18
+previous 101 250 23 40 54 25 18 25 1 600 48 18
+previous 101 500 23 40 54 25 18 25 1 600 48 18
+previous 101 750 23 40 54 25 18 25 1 600 48 18
+previous 101 1000 23 40 54 25 18 25 1 600 48 18
+previous 101 random 23 40 54 24 16 21 3 531 47 15
+previous 101 priority 23 40 54 24 16 21 3 521 47 15
+previous 101 skip 23 40 54 25 18 25 1 600 48 18
+previous 101 small 23 40 54 21 16 17 2 355 31 14
+previous 101 now 23 40 54 23 17 17 0 500 50 15
+previous 101 votes 15 11 20
+previous 101 features 21 21 21
+previous 101 agreement 33 18 16 16 33 0
+previous 101 four_one 14 3 6 6 10 6
+previous 101 three 5 1 1 1 3 1
+previous 101 split 2 1 2 2 2 2
+previous 101 proof1 4 3 3
+previous 101 proof17 6 5 5
+previous 101 proof65 9 9 9
+previous 101 proof513 4 1 1
+previous 102 old 19 33 49 19 19 18 0 510 42 15
+previous 102 250 19 33 49 23 15 22 2 571 38 15
+previous 102 500 19 33 49 25 18 25 2 600 39 15
+previous 102 750 19 33 49 25 18 25 2 600 39 15
+previous 102 1000 19 33 49 25 18 25 2 600 39 15
+previous 102 random 19 33 49 20 15 19 0 551 35 14
+previous 102 priority 19 33 49 20 14 18 0 549 37 13
+previous 102 skip 19 33 49 25 18 25 2 600 39 15
+previous 102 small 19 33 49 13 7 7 2 393 33 6
+previous 102 now 19 33 49 20 16 16 0 493 44 14
+previous 102 votes 22 19 27
+previous 102 features 27 27 27
+previous 102 agreement 22 11 14 14 22 0
+previous 102 four_one 13 5 6 6 9 5
+previous 102 three 12 3 4 4 7 3
+previous 102 split 2 0 1 1 1 0
+previous 102 proof1 2 2 2
+previous 102 proof17 6 6 6
+previous 102 proof65 9 8 8
+previous 102 proof513 2 2 2
+previous 103 old 21 43 64 21 21 20 0 535 52 20
+previous 103 250 21 43 64 23 20 23 0 562 49 20
+previous 103 500 21 43 64 24 20 24 0 585 49 20
+previous 103 750 21 43 64 24 20 24 0 585 49 20
+previous 103 1000 21 43 64 23 20 22 0 600 49 20
+previous 103 random 21 43 64 25 16 19 1 503 52 16
+previous 103 priority 21 43 64 25 17 19 0 515 51 17
+previous 103 skip 21 43 64 23 20 22 0 599 49 20
+previous 103 small 21 43 64 19 11 14 1 434 47 11
+previous 103 now 21 43 64 25 17 18 0 490 58 16
+previous 103 votes 22 18 26
+previous 103 features 27 27 27
+previous 103 agreement 37 17 19 19 37 0
+previous 103 four_one 9 1 2 1 3 3
+previous 103 three 14 3 3 3 7 4
+previous 103 split 4 0 0 0 2 3
+previous 103 proof1 2 2 2
+previous 103 proof17 8 8 8
+previous 103 proof65 8 7 7
+previous 103 proof513 3 3 3
+previous 1 old 31 51 68 31 31 29 0 525 60 25
+previous 1 250 31 51 68 30 25 29 0 586 60 25
+previous 1 500 31 51 68 35 29 35 1 569 60 25
+previous 1 750 31 51 68 32 27 31 1 587 60 25
+previous 1 1000 31 51 68 34 27 31 2 600 60 25
+previous 1 random 31 51 68 30 21 25 2 555 62 21
+previous 1 priority 31 51 68 28 20 24 1 556 62 19
+previous 1 skip 31 51 68 35 27 31 2 599 60 25
+previous 1 small 31 51 68 33 28 28 0 520 58 23
+previous 1 now 31 51 68 32 24 26 1 519 64 22
+previous 1 votes 18 15 22
+previous 1 features 22 22 22
+previous 1 agreement 46 25 29 29 46 0
+previous 1 four_one 12 3 2 3 8 6
+previous 1 three 9 3 3 2 5 4
+previous 1 split 1 0 1 0 1 0
+previous 1 proof1 4 4 3
+previous 1 proof17 8 8 8
+previous 1 proof65 12 10 9
+previous 1 proof513 7 7 7
+previous 2 old 32 46 56 32 32 27 1 514 50 26
+previous 2 250 32 46 56 38 31 34 2 555 50 26
+previous 2 500 32 46 56 38 27 38 2 566 50 26
+previous 2 750 32 46 56 37 27 35 2 600 49 26
+previous 2 1000 32 46 56 37 27 35 2 600 49 26
+previous 2 random 32 46 56 32 23 31 1 550 49 23
+previous 2 priority 32 46 56 31 22 31 2 544 48 22
+previous 2 skip 32 46 56 37 27 35 2 599 49 26
+previous 2 small 32 46 56 29 20 23 1 437 45 15
+previous 2 now 32 46 56 31 26 27 0 496 50 22
+previous 2 votes 23 19 30
+previous 2 features 30 30 30
+previous 2 agreement 26 15 23 22 26 0
+previous 2 four_one 13 10 10 10 12 8
+previous 2 three 15 7 4 4 10 7
+previous 2 split 2 0 1 1 1 1
+previous 2 proof1 1 1 1
+previous 2 proof17 9 7 7
+previous 2 proof65 11 11 11
+previous 2 proof513 11 8 8
+previous 3 old 56 87 101 56 56 52 2 530 96 48
+previous 3 250 56 87 101 61 53 58 2 544 96 48
+previous 3 500 56 87 101 67 52 67 2 549 97 48
+previous 3 750 56 87 101 67 52 63 4 557 100 48
+previous 3 1000 56 87 101 68 50 63 3 600 97 48
+previous 3 random 56 87 101 60 45 55 2 551 94 45
+previous 3 priority 56 87 101 56 43 51 1 538 91 43
+previous 3 skip 56 87 101 68 50 63 3 592 98 48
+previous 3 small 56 87 101 51 39 44 6 444 84 35
+previous 3 now 56 87 101 51 43 46 0 491 92 40
+previous 3 votes 28 16 40
+previous 3 features 42 42 42
+previous 3 agreement 59 31 37 39 59 0
+previous 3 four_one 21 13 16 16 19 11
+previous 3 three 18 9 12 11 16 12
+previous 3 split 3 3 2 2 3 2
+previous 3 proof1 7 7 6
+previous 3 proof17 12 12 12
+previous 3 proof65 18 16 14
+previous 3 proof513 19 17 18
+previous all cluster 0 0 0 0 0 442
+previous all cluster 0 0 0 1 0 41
+previous all cluster 0 0 0 2 0 9
+previous all cluster 0 0 0 3 0 2
+previous all cluster 0 0 0 4 0 1
+previous all cluster 0 0 1 1 0 2
+previous all cluster 0 0 1 2 0 2
+previous all cluster 0 1 0 1 0 1
+previous all cluster 0 1 0 2 0 3
+previous all cluster 0 1 1 1 0 5
+previous all cluster 0 1 1 2 0 3
+previous all cluster 0 1 1 3 0 1
+previous all cluster 0 1 1 5 0 1
+previous all cluster 0 1 2 4 0 1
+previous all cluster 0 2 2 2 0 1
+previous all cluster 0 2 2 3 0 1
+previous all cluster 1 0 0 1 0 1
+previous all cluster 1 0 0 2 0 1
+previous all cluster 1 0 0 3 0 1
+previous all cluster 1 0 1 1 1 1
+previous all cluster 1 0 1 5 0 1
+previous all cluster 1 1 0 1 0 1
+previous all cluster 1 1 1 1 1 8
+previous all cluster 1 1 1 2 1 10
+previous all cluster 1 1 1 3 1 1
+previous all cluster 1 1 1 4 1 1
+previous all cluster 1 1 2 2 1 1
+previous all cluster 1 2 1 3 0 1
+previous all cluster 1 2 2 2 1 1
+previous all cluster 1 2 2 3 1 3
+previous all cluster 1 2 2 4 1 2
+previous all cluster 2 1 1 2 1 1
+previous all cluster 2 1 2 4 2 1
+previous all cluster 2 2 1 4 0 1
+previous all cluster 2 2 1 4 1 1
+previous all cluster 2 2 2 2 2 4
+previous all cluster 2 2 2 3 1 1
+previous all cluster 2 2 2 3 2 2
+previous all cluster 2 2 2 4 2 1
+previous all cluster 2 2 2 5 2 1
+previous all cluster 2 3 2 3 2 1
+previous all cluster 2 3 2 5 1 1
+previous all cluster 2 3 3 3 2 3
+previous all cluster 2 3 3 4 2 1
+previous all cluster 2 3 4 4 2 1
+previous all cluster 2 4 2 4 2 1
+previous all cluster 2 4 4 4 2 1
+previous all cluster 2 4 4 5 2 1
+previous all cluster 2 4 5 5 2 1
+previous all cluster 3 2 1 5 1 1
+previous all cluster 3 2 2 3 2 1
+previous all cluster 3 3 3 3 3 2
+previous all cluster 3 3 3 4 3 3
+previous all cluster 3 3 3 5 3 2
+previous all cluster 3 4 4 5 3 1
+previous all cluster 3 5 5 5 3 2
+previous all cluster 4 2 2 4 2 1
+previous all cluster 4 3 3 5 3 2
+previous all cluster 4 4 4 5 4 1
+previous all cluster 4 4 4 6 4 2
+previous all cluster 4 5 5 5 4 1
+previous all cluster 5 4 4 5 4 1
+previous all cluster 5 4 4 6 4 2
+previous all cluster 5 5 5 5 5 1
+previous all cluster 5 5 5 6 5 1
+previous all cluster 5 6 6 6 5 1
+previous all cluster 6 6 6 6 6 1
+repeat1 101 old 30 47 60 30 30 27 0 551 53 27
+repeat1 101 250 30 47 60 31 27 31 1 600 53 27
+repeat1 101 500 30 47 60 31 27 31 1 600 53 27
+repeat1 101 750 30 47 60 31 27 31 1 600 53 27
+repeat1 101 1000 30 47 60 31 27 31 1 600 53 27
+repeat1 101 random 30 47 60 30 23 25 2 527 55 23
+repeat1 101 priority 30 47 60 31 23 25 1 529 55 22
+repeat1 101 skip 30 47 60 31 27 31 1 600 53 27
+repeat1 101 small 30 47 60 25 21 19 3 368 49 19
+repeat1 101 now 30 47 60 32 26 26 0 491 56 23
+repeat1 101 votes 17 12 24
+repeat1 101 features 24 24 24
+repeat1 101 agreement 36 19 21 21 36 0
+repeat1 101 four_one 12 5 4 4 6 6
+repeat1 101 three 12 6 6 6 11 10
+repeat1 101 split 0 0 0 0 0 0
+repeat1 101 proof1 3 3 3
+repeat1 101 proof17 14 12 12
+repeat1 101 proof65 10 9 9
+repeat1 101 proof513 3 3 3
+repeat1 102 old 16 31 49 16 16 12 0 515 44 12
+repeat1 102 250 16 31 49 20 12 15 2 567 41 12
+repeat1 102 500 16 31 49 17 12 17 3 600 39 12
+repeat1 102 750 16 31 49 17 12 17 3 600 39 12
+repeat1 102 1000 16 31 49 17 12 17 3 600 39 12
+repeat1 102 random 16 31 49 16 11 13 1 560 40 11
+repeat1 102 priority 16 31 49 17 11 13 2 552 39 11
+repeat1 102 skip 16 31 49 16 12 16 2 599 39 12
+repeat1 102 small 16 31 49 16 6 5 5 376 30 4
+repeat1 102 now 16 31 49 13 12 10 0 491 44 10
+repeat1 102 votes 18 18 18
+repeat1 102 features 18 18 18
+repeat1 102 agreement 31 13 14 14 31 0
+repeat1 102 four_one 6 1 1 1 3 2
+repeat1 102 three 10 2 2 2 4 3
+repeat1 102 split 2 0 0 0 1 1
+repeat1 102 proof1 3 2 2
+repeat1 102 proof17 7 6 6
+repeat1 102 proof65 6 4 4
+repeat1 102 proof513 0 0 0
+repeat1 103 old 28 57 82 28 28 23 0 535 73 21
+repeat1 103 250 28 57 82 29 22 26 0 571 71 21
+repeat1 103 500 28 57 82 28 23 28 0 585 72 21
+repeat1 103 750 28 57 82 28 23 28 0 585 72 21
+repeat1 103 1000 28 57 82 30 23 28 0 600 71 21
+repeat1 103 random 28 57 82 33 20 22 2 508 68 18
+repeat1 103 priority 28 57 82 34 21 23 3 513 69 19
+repeat1 103 skip 28 57 82 30 23 28 0 600 71 21
+repeat1 103 small 28 57 82 23 16 14 3 464 68 11
+repeat1 103 now 28 57 82 28 21 18 0 486 74 17
+repeat1 103 votes 17 8 31
+repeat1 103 features 33 33 33
+repeat1 103 agreement 49 18 21 23 49 0
+repeat1 103 four_one 21 5 3 3 13 6
+repeat1 103 three 9 3 3 3 8 4
+repeat1 103 split 3 2 1 1 1 1
+repeat1 103 proof1 4 4 4
+repeat1 103 proof17 7 6 6
+repeat1 103 proof65 13 10 10
+repeat1 103 proof513 4 3 3
+repeat1 1 old 27 52 75 27 27 25 1 519 66 20
+repeat1 1 250 27 52 75 26 21 25 1 572 64 20
+repeat1 1 500 27 52 75 29 25 29 1 566 65 20
+repeat1 1 750 27 52 75 31 22 25 1 583 63 20
+repeat1 1 1000 27 52 75 33 24 27 2 600 66 20
+repeat1 1 random 27 52 75 25 18 20 1 560 60 17
+repeat1 1 priority 27 52 75 25 17 19 1 554 59 16
+repeat1 1 skip 27 52 75 32 24 27 2 600 66 20
+repeat1 1 small 27 52 75 34 22 24 3 515 64 18
+repeat1 1 now 27 52 75 27 20 20 0 502 61 18
+repeat1 1 votes 24 16 31
+repeat1 1 features 33 33 33
+repeat1 1 agreement 42 21 21 24 42 0
+repeat1 1 four_one 13 4 6 6 10 4
+repeat1 1 three 19 1 1 3 14 6
+repeat1 1 split 1 1 1 0 0 1
+repeat1 1 proof1 5 5 5
+repeat1 1 proof17 6 5 4
+repeat1 1 proof65 8 8 7
+repeat1 1 proof513 8 7 8
+repeat1 2 old 24 36 53 24 24 19 1 512 49 18
+repeat1 2 250 24 36 53 20 18 19 1 553 46 18
+repeat1 2 500 24 36 53 22 19 22 1 567 45 18
+repeat1 2 750 24 36 53 23 19 19 3 600 45 18
+repeat1 2 1000 24 36 53 23 19 19 3 600 45 18
+repeat1 2 random 24 36 53 19 16 17 1 550 43 16
+repeat1 2 priority 24 36 53 22 17 18 1 539 45 17
+repeat1 2 skip 24 36 53 23 20 19 2 600 45 18
+repeat1 2 small 24 36 53 22 11 11 6 427 43 10
+repeat1 2 now 24 36 53 24 20 17 0 508 51 16
+repeat1 2 votes 14 10 18
+repeat1 2 features 18 18 18
+repeat1 2 agreement 35 21 19 21 35 0
+repeat1 2 four_one 13 3 3 2 8 5
+repeat1 2 three 5 0 0 0 2 2
+repeat1 2 split 0 0 0 0 0 0
+repeat1 2 proof1 2 1 2
+repeat1 2 proof17 9 9 9
+repeat1 2 proof65 9 7 7
+repeat1 2 proof513 4 2 1
+repeat1 3 old 54 81 103 54 54 48 0 538 91 46
+repeat1 3 250 54 81 103 56 52 50 0 556 94 46
+repeat1 3 500 54 81 103 53 48 53 2 565 90 46
+repeat1 3 750 54 81 103 56 48 52 3 567 92 46
+repeat1 3 1000 54 81 103 61 48 51 3 600 94 46
+repeat1 3 random 54 81 103 58 44 46 2 545 94 43
+repeat1 3 priority 54 81 103 59 43 46 4 531 93 41
+repeat1 3 skip 54 81 103 61 48 51 3 599 94 46
+repeat1 3 small 54 81 103 56 45 42 4 455 85 39
+repeat1 3 now 54 81 103 46 38 37 0 492 89 36
+repeat1 3 votes 26 16 40
+repeat1 3 features 44 44 44
+repeat1 3 agreement 59 36 35 40 59 0
+repeat1 3 four_one 19 7 7 8 15 8
+repeat1 3 three 22 11 11 12 19 14
+repeat1 3 split 3 0 0 1 1 0
+repeat1 3 proof1 7 7 7
+repeat1 3 proof17 10 9 9
+repeat1 3 proof65 22 18 18
+repeat1 3 proof513 15 14 14
+repeat1 all cluster 0 0 0 0 0 426
+repeat1 all cluster 0 0 0 1 0 43
+repeat1 all cluster 0 0 0 2 0 16
+repeat1 all cluster 0 0 0 3 0 5
+repeat1 all cluster 0 0 0 4 0 1
+repeat1 all cluster 0 0 1 2 0 3
+repeat1 all cluster 0 0 2 3 0 1
+repeat1 all cluster 0 1 0 2 0 1
+repeat1 all cluster 0 1 1 1 0 4
+repeat1 all cluster 0 1 1 2 0 2
+repeat1 all cluster 0 1 1 3 0 1
+repeat1 all cluster 0 1 2 2 0 1
+repeat1 all cluster 0 1 2 3 0 1
+repeat1 all cluster 1 0 0 1 0 3
+repeat1 all cluster 1 0 0 2 0 3
+repeat1 all cluster 1 0 0 3 0 1
+repeat1 all cluster 1 0 1 2 0 1
+repeat1 all cluster 1 0 1 2 1 1
+repeat1 all cluster 1 1 0 2 0 1
+repeat1 all cluster 1 1 1 1 1 10
+repeat1 all cluster 1 1 1 2 1 9
+repeat1 all cluster 1 1 1 3 1 10
+repeat1 all cluster 1 1 1 4 1 2
+repeat1 all cluster 1 1 2 2 1 1
+repeat1 all cluster 1 1 2 3 1 2
+repeat1 all cluster 1 1 2 4 1 1
+repeat1 all cluster 1 2 1 5 1 1
+repeat1 all cluster 1 2 2 3 1 1
+repeat1 all cluster 1 2 2 4 1 1
+repeat1 all cluster 1 3 3 5 1 1
+repeat1 all cluster 1 4 4 5 1 1
+repeat1 all cluster 2 1 0 3 0 1
+repeat1 all cluster 2 1 1 3 1 3
+repeat1 all cluster 2 1 1 4 1 1
+repeat1 all cluster 2 1 1 5 1 1
+repeat1 all cluster 2 1 2 4 2 1
+repeat1 all cluster 2 1 2 5 1 1
+repeat1 all cluster 2 2 1 3 1 1
+repeat1 all cluster 2 2 2 2 2 4
+repeat1 all cluster 2 2 2 3 2 4
+repeat1 all cluster 2 2 2 4 2 3
+repeat1 all cluster 2 2 3 3 2 1
+repeat1 all cluster 2 3 2 5 1 1
+repeat1 all cluster 2 3 4 4 2 1
+repeat1 all cluster 2 3 5 5 2 1
+repeat1 all cluster 3 2 2 5 2 1
+repeat1 all cluster 3 2 3 5 3 1
+repeat1 all cluster 3 3 3 4 3 2
+repeat1 all cluster 3 4 4 4 3 1
+repeat1 all cluster 3 4 4 5 3 1
+repeat1 all cluster 4 2 2 4 2 2
+repeat1 all cluster 4 3 3 5 3 1
+repeat1 all cluster 4 4 3 5 3 1
+repeat1 all cluster 4 4 4 4 4 2
+repeat1 all cluster 4 4 4 5 4 3
+repeat1 all cluster 4 4 4 6 4 1
+repeat1 all cluster 4 4 5 5 4 2
+repeat1 all cluster 4 6 6 6 4 1
+repeat1 all cluster 5 5 5 5 5 1
+repeat1 all cluster 6 6 6 6 6 1
+repeat2 101 old 33 43 57 33 33 26 0 536 48 26
+repeat2 101 250 33 43 57 27 26 27 0 600 51 26
+repeat2 101 500 33 43 57 27 26 27 0 600 51 26
+repeat2 101 750 33 43 57 27 26 27 0 600 51 26
+repeat2 101 1000 33 43 57 27 26 27 0 600 51 26
+repeat2 101 random 33 43 57 25 23 24 0 541 52 23
+repeat2 101 priority 33 43 57 22 21 21 0 540 52 21
+repeat2 101 skip 33 43 57 27 26 27 0 600 51 26
+repeat2 101 small 33 43 57 14 14 12 0 378 41 12
+repeat2 101 now 33 43 57 25 23 19 0 487 51 19
+repeat2 101 votes 13 9 17
+repeat2 101 features 17 17 17
+repeat2 101 agreement 40 27 23 23 40 0
+repeat2 101 four_one 10 5 3 3 7 7
+repeat2 101 three 5 1 1 1 2 0
+repeat2 101 split 2 0 0 0 2 0
+repeat2 101 proof1 6 6 6
+repeat2 101 proof17 9 5 5
+repeat2 101 proof65 11 9 9
+repeat2 101 proof513 7 6 6
+repeat2 102 old 12 31 45 12 12 11 0 524 37 9
+repeat2 102 250 12 31 45 17 9 12 1 571 35 9
+repeat2 102 500 12 31 45 15 11 15 0 600 34 9
+repeat2 102 750 12 31 45 15 11 15 0 600 34 9
+repeat2 102 1000 12 31 45 15 11 15 0 600 34 9
+repeat2 102 random 12 31 45 17 9 13 1 557 38 9
+repeat2 102 priority 12 31 45 18 7 11 2 552 37 7
+repeat2 102 skip 12 31 45 15 11 15 0 600 34 9
+repeat2 102 small 12 31 45 9 5 6 3 377 26 3
+repeat2 102 now 12 31 45 14 9 12 0 500 37 7
+repeat2 102 votes 16 13 19
+repeat2 102 features 21 21 21
+repeat2 102 agreement 24 8 8 8 24 0
+repeat2 102 four_one 11 3 5 5 6 3
+repeat2 102 three 8 1 2 2 4 2
+repeat2 102 split 2 0 0 0 0 0
+repeat2 102 proof1 3 2 2
+repeat2 102 proof17 2 2 2
+repeat2 102 proof65 6 6 6
+repeat2 102 proof513 1 1 1
+repeat2 103 old 20 36 55 20 20 15 0 550 46 14
+repeat2 103 250 20 36 55 19 16 17 2 565 46 14
+repeat2 103 500 20 36 55 17 15 17 2 582 45 14
+repeat2 103 750 20 36 55 17 15 17 2 582 45 14
+repeat2 103 1000 20 36 55 18 16 16 2 600 46 14
+repeat2 103 random 20 36 55 20 12 14 3 512 46 12
+repeat2 103 priority 20 36 55 20 14 16 2 515 47 14
+repeat2 103 skip 20 36 55 18 16 16 2 600 46 14
+repeat2 103 small 20 36 55 16 12 9 0 443 43 9
+repeat2 103 now 20 36 55 16 12 11 1 495 51 11
+repeat2 103 votes 13 11 14
+repeat2 103 features 15 15 15
+repeat2 103 agreement 40 17 14 14 40 0
+repeat2 103 four_one 6 2 1 2 4 1
+repeat2 103 three 7 1 2 2 2 1
+repeat2 103 split 2 0 0 0 0 1
+repeat2 103 proof1 5 5 5
+repeat2 103 proof17 5 3 4
+repeat2 103 proof65 6 5 5
+repeat2 103 proof513 4 2 2
+repeat2 1 old 23 37 58 23 23 22 0 517 51 22
+repeat2 1 250 23 37 58 27 22 23 0 574 50 22
+repeat2 1 500 23 37 58 24 22 24 1 565 50 22
+repeat2 1 750 23 37 58 27 22 23 1 586 51 22
+repeat2 1 1000 23 37 58 28 22 23 1 600 50 22
+repeat2 1 random 23 37 58 23 18 18 1 562 51 17
+repeat2 1 priority 23 37 58 24 19 19 1 557 50 18
+repeat2 1 skip 23 37 58 27 22 23 1 598 50 22
+repeat2 1 small 23 37 58 30 21 21 2 525 50 20
+repeat2 1 now 23 37 58 24 18 18 2 520 53 17
+repeat2 1 votes 18 14 23
+repeat2 1 features 24 24 24
+repeat2 1 agreement 34 20 20 23 34 0
+repeat2 1 four_one 13 2 2 4 10 5
+repeat2 1 three 11 1 2 1 6 4
+repeat2 1 split 0 0 0 0 0 0
+repeat2 1 proof1 7 7 7
+repeat2 1 proof17 7 7 7
+repeat2 1 proof65 7 6 6
+repeat2 1 proof513 2 2 2
+repeat2 2 old 24 37 53 24 24 22 0 511 46 22
+repeat2 2 250 24 37 53 24 22 24 0 565 45 22
+repeat2 2 500 24 37 53 28 22 28 2 583 47 22
+repeat2 2 750 24 37 53 27 22 26 1 600 45 22
+repeat2 2 1000 24 37 53 27 22 26 1 600 45 22
+repeat2 2 random 24 37 53 25 20 23 1 570 44 20
+repeat2 2 priority 24 37 53 25 20 23 2 563 45 20
+repeat2 2 skip 24 37 53 27 22 26 1 599 45 22
+repeat2 2 small 24 37 53 20 14 16 2 448 43 13
+repeat2 2 now 24 37 53 19 17 17 0 505 42 17
+repeat2 2 votes 15 10 19
+repeat2 2 features 21 21 21
+repeat2 2 agreement 32 18 19 18 32 0
+repeat2 2 four_one 13 3 5 5 7 2
+repeat2 2 three 7 2 4 4 6 2
+repeat2 2 split 1 1 0 0 0 1
+repeat2 2 proof1 2 2 2
+repeat2 2 proof17 8 6 6
+repeat2 2 proof65 7 7 7
+repeat2 2 proof513 7 7 7
+repeat2 3 old 37 60 79 37 37 29 0 554 69 26
+repeat2 3 250 37 60 79 36 35 29 0 569 69 26
+repeat2 3 500 37 60 79 31 29 31 0 572 70 26
+repeat2 3 750 37 60 79 35 33 29 1 570 71 26
+repeat2 3 1000 37 60 79 33 29 28 1 600 71 26
+repeat2 3 random 37 60 79 31 24 26 2 546 74 24
+repeat2 3 priority 37 60 79 31 24 26 1 536 74 24
+repeat2 3 skip 37 60 79 34 30 29 1 600 71 26
+repeat2 3 small 37 60 79 32 23 19 4 469 64 18
+repeat2 3 now 37 60 79 30 25 22 0 518 73 19
+repeat2 3 votes 22 18 26
+repeat2 3 features 27 27 27
+repeat2 3 agreement 52 29 22 23 52 0
+repeat2 3 four_one 13 5 4 5 9 5
+repeat2 3 three 13 3 5 5 9 5
+repeat2 3 split 1 0 0 0 1 0
+repeat2 3 proof1 2 2 2
+repeat2 3 proof17 10 9 9
+repeat2 3 proof65 10 8 8
+repeat2 3 proof513 15 10 10
+repeat2 all cluster 0 0 0 0 0 433
+repeat2 all cluster 0 0 0 1 0 51
+repeat2 all cluster 0 0 0 2 0 25
+repeat2 all cluster 0 0 0 3 0 3
+repeat2 all cluster 0 0 0 4 0 1
+repeat2 all cluster 0 1 0 1 0 2
+repeat2 all cluster 0 1 1 1 0 3
+repeat2 all cluster 0 1 1 3 0 1
+repeat2 all cluster 1 0 0 1 0 4
+repeat2 all cluster 1 0 0 2 0 3
+repeat2 all cluster 1 0 0 3 0 2
+repeat2 all cluster 1 0 1 1 1 1
+repeat2 all cluster 1 0 1 2 1 1
+repeat2 all cluster 1 0 1 3 0 1
+repeat2 all cluster 1 1 0 2 0 1
+repeat2 all cluster 1 1 1 1 1 13
+repeat2 all cluster 1 1 1 2 1 8
+repeat2 all cluster 1 1 1 3 1 2
+repeat2 all cluster 1 1 2 2 1 1
+repeat2 all cluster 1 2 1 2 1 1
+repeat2 all cluster 1 2 2 2 1 1
+repeat2 all cluster 1 2 2 4 1 2
+repeat2 all cluster 2 0 0 4 0 1
+repeat2 all cluster 2 1 1 2 1 2
+repeat2 all cluster 2 1 2 2 2 1
+repeat2 all cluster 2 1 2 3 2 1
+repeat2 all cluster 2 2 1 2 1 1
+repeat2 all cluster 2 2 1 4 1 1
+repeat2 all cluster 2 2 2 2 2 3
+repeat2 all cluster 2 2 2 3 1 1
+repeat2 all cluster 2 2 2 3 2 8
+repeat2 all cluster 2 2 2 4 2 1
+repeat2 all cluster 2 2 2 5 2 1
+repeat2 all cluster 2 2 3 5 2 1
+repeat2 all cluster 2 2 4 5 2 1
+repeat2 all cluster 2 3 3 5 2 1
+repeat2 all cluster 3 2 2 5 1 1
+repeat2 all cluster 3 2 2 5 2 1
+repeat2 all cluster 3 3 3 3 3 2
+repeat2 all cluster 3 3 3 4 3 1
+repeat2 all cluster 3 3 4 4 3 2
+repeat2 all cluster 3 4 4 5 2 1
+repeat2 all cluster 3 4 4 6 3 1
+repeat2 all cluster 4 3 3 5 3 1
+repeat2 all cluster 4 3 4 4 4 1
+repeat2 all cluster 4 4 4 4 4 1
+repeat2 all cluster 5 5 5 6 5 1
+repeat2 all cluster 5 6 6 6 5 2
+repeat2 all cluster 6 6 6 6 6 1
+repeat3 101 old 31 43 62 31 31 27 0 526 52 27
+repeat3 101 250 31 43 62 30 27 30 1 600 53 27
+repeat3 101 500 31 43 62 30 27 30 1 600 53 27
+repeat3 101 750 31 43 62 30 27 30 1 600 53 27
+repeat3 101 1000 31 43 62 30 27 30 1 600 53 27
+repeat3 101 random 31 43 62 25 20 21 1 522 51 20
+repeat3 101 priority 31 43 62 23 19 20 0 523 48 19
+repeat3 101 skip 31 43 62 30 27 30 1 600 53 27
+repeat3 101 small 31 43 62 13 11 10 1 364 45 10
+repeat3 101 now 31 43 62 23 19 20 0 478 55 18
+repeat3 101 votes 21 14 28
+repeat3 101 features 29 29 29
+repeat3 101 agreement 33 22 19 19 33 0
+repeat3 101 four_one 14 4 5 5 10 8
+repeat3 101 three 12 5 5 5 8 2
+repeat3 101 split 3 0 1 1 2 1
+repeat3 101 proof1 5 5 5
+repeat3 101 proof17 6 4 4
+repeat3 101 proof65 15 14 14
+repeat3 101 proof513 5 4 4
+repeat3 102 old 18 29 38 18 18 14 0 509 32 12
+repeat3 102 250 18 29 38 19 12 15 3 565 31 12
+repeat3 102 500 18 29 38 17 14 17 2 600 32 12
+repeat3 102 750 18 29 38 17 14 17 2 600 32 12
+repeat3 102 1000 18 29 38 17 14 17 2 600 32 12
+repeat3 102 random 18 29 38 19 11 14 4 551 30 11
+repeat3 102 priority 18 29 38 19 11 14 4 553 31 11
+repeat3 102 skip 18 29 38 17 14 17 2 598 32 12
+repeat3 102 small 18 29 38 15 8 10 2 381 25 7
+repeat3 102 now 18 29 38 15 11 11 1 500 33 9
+repeat3 102 votes 13 11 14
+repeat3 102 features 15 15 15
+repeat3 102 agreement 23 15 14 14 23 0
+repeat3 102 four_one 8 3 3 3 6 3
+repeat3 102 three 6 0 0 0 3 0
+repeat3 102 split 1 0 0 0 0 0
+repeat3 102 proof1 5 5 5
+repeat3 102 proof17 4 3 3
+repeat3 102 proof65 6 4 4
+repeat3 102 proof513 3 2 2
+repeat3 103 old 16 31 55 16 16 14 0 530 45 10
+repeat3 103 250 16 31 55 15 10 13 2 561 40 10
+repeat3 103 500 16 31 55 17 14 17 0 580 42 10
+repeat3 103 750 16 31 55 17 14 17 0 580 42 10
+repeat3 103 1000 16 31 55 17 12 15 1 600 42 10
+repeat3 103 random 16 31 55 14 9 11 1 516 41 9
+repeat3 103 priority 16 31 55 14 9 11 1 518 42 9
+repeat3 103 skip 16 31 55 17 12 15 1 600 42 10
+repeat3 103 small 16 31 55 20 9 10 4 445 36 7
+repeat3 103 now 16 31 55 14 10 10 0 470 46 9
+repeat3 103 votes 17 10 25
+repeat3 103 features 30 30 30
+repeat3 103 agreement 25 9 10 10 25 0
+repeat3 103 four_one 17 6 5 4 10 4
+repeat3 103 three 10 1 2 3 6 4
+repeat3 103 split 3 0 0 0 1 2
+repeat3 103 proof1 6 5 5
+repeat3 103 proof17 4 4 4
+repeat3 103 proof65 4 3 2
+repeat3 103 proof513 2 2 1
+repeat3 1 old 25 35 50 25 25 22 0 527 44 17
+repeat3 1 250 25 35 50 21 19 19 0 579 45 17
+repeat3 1 500 25 35 50 23 22 23 0 563 45 17
+repeat3 1 750 25 35 50 24 21 20 0 591 45 17
+repeat3 1 1000 25 35 50 26 22 21 1 600 46 17
+repeat3 1 random 25 35 50 20 17 16 0 552 45 15
+repeat3 1 priority 25 35 50 21 17 16 0 554 47 14
+repeat3 1 skip 25 35 50 24 21 21 0 600 46 17
+repeat3 1 small 25 35 50 26 19 17 4 520 44 15
+repeat3 1 now 25 35 50 19 16 15 1 514 44 13
+repeat3 1 votes 17 16 17
+repeat3 1 features 18 18 18
+repeat3 1 agreement 32 20 19 19 32 0
+repeat3 1 four_one 8 3 3 3 6 3
+repeat3 1 three 7 1 0 2 5 2
+repeat3 1 split 3 1 1 2 3 1
+repeat3 1 proof1 4 3 4
+repeat3 1 proof17 11 11 11
+repeat3 1 proof65 6 5 5
+repeat3 1 proof513 4 3 2
+repeat3 2 old 18 34 52 18 18 15 0 514 43 15
+repeat3 2 250 18 34 52 19 16 17 0 564 45 15
+repeat3 2 500 18 34 52 20 15 20 0 577 44 15
+repeat3 2 750 18 34 52 21 15 20 1 600 43 15
+repeat3 2 1000 18 34 52 21 15 20 1 600 43 15
+repeat3 2 random 18 34 52 25 16 20 1 553 46 15
+repeat3 2 priority 18 34 52 25 16 18 2 550 48 14
+repeat3 2 skip 18 34 52 22 15 20 1 599 43 15
+repeat3 2 small 18 34 52 23 13 15 3 452 39 12
+repeat3 2 now 18 34 52 20 17 16 0 494 43 15
+repeat3 2 votes 17 15 18
+repeat3 2 features 19 19 19
+repeat3 2 agreement 33 15 16 17 33 0
+repeat3 2 four_one 5 0 0 0 3 0
+repeat3 2 three 13 3 4 4 7 5
+repeat3 2 split 1 0 0 0 0 0
+repeat3 2 proof1 3 3 3
+repeat3 2 proof17 8 8 8
+repeat3 2 proof65 6 3 3
+repeat3 2 proof513 1 1 1
+repeat3 3 old 51 71 95 51 51 45 1 548 82 43
+repeat3 3 250 51 71 95 50 48 47 0 563 80 43
+repeat3 3 500 51 71 95 48 45 48 0 571 83 43
+repeat3 3 750 51 71 95 47 44 46 0 576 84 43
+repeat3 3 1000 51 71 95 50 45 46 1 600 82 43
+repeat3 3 random 51 71 95 42 36 38 0 541 77 35
+repeat3 3 priority 51 71 95 45 39 40 0 526 75 37
+repeat3 3 skip 51 71 95 51 46 47 1 599 82 43
+repeat3 3 small 51 71 95 45 38 36 4 440 73 33
+repeat3 3 now 51 71 95 48 40 40 1 504 84 37
+repeat3 3 votes 25 18 30
+repeat3 3 features 34 34 34
+repeat3 3 agreement 61 37 35 37 61 0
+repeat3 3 four_one 15 7 8 7 11 6
+repeat3 3 three 16 7 5 6 10 5
+repeat3 3 split 3 0 0 0 0 0
+repeat3 3 proof1 5 5 5
+repeat3 3 proof17 15 14 14
+repeat3 3 proof65 19 17 16
+repeat3 3 proof513 12 9 10
+repeat3 all cluster 0 0 0 0 0 444
+repeat3 all cluster 0 0 0 1 0 50
+repeat3 all cluster 0 0 0 2 0 15
+repeat3 all cluster 0 0 0 3 0 5
+repeat3 all cluster 0 0 0 4 0 2
+repeat3 all cluster 0 0 1 1 0 1
+repeat3 all cluster 0 0 1 2 0 1
+repeat3 all cluster 0 1 1 1 0 4
+repeat3 all cluster 0 1 1 3 0 1
+repeat3 all cluster 0 1 1 4 0 1
+repeat3 all cluster 1 0 0 1 0 1
+repeat3 all cluster 1 0 0 2 0 1
+repeat3 all cluster 1 0 0 3 0 1
+repeat3 all cluster 1 0 0 4 0 2
+repeat3 all cluster 1 0 1 4 0 1
+repeat3 all cluster 1 1 0 3 0 1
+repeat3 all cluster 1 1 1 1 1 13
+repeat3 all cluster 1 1 1 2 1 6
+repeat3 all cluster 1 1 1 3 1 1
+repeat3 all cluster 1 1 1 4 0 1
+repeat3 all cluster 1 1 1 4 1 2
+repeat3 all cluster 1 1 2 2 1 1
+repeat3 all cluster 1 2 2 2 1 1
+repeat3 all cluster 1 2 2 3 1 1
+repeat3 all cluster 1 2 2 4 1 1
+repeat3 all cluster 1 2 3 3 1 1
+repeat3 all cluster 2 0 0 2 0 1
+repeat3 all cluster 2 0 1 3 1 1
+repeat3 all cluster 2 1 1 3 1 1
+repeat3 all cluster 2 1 2 2 2 1
+repeat3 all cluster 2 2 0 3 0 1
+repeat3 all cluster 2 2 1 2 1 1
+repeat3 all cluster 2 2 1 4 1 1
+repeat3 all cluster 2 2 2 2 2 7
+repeat3 all cluster 2 2 2 3 2 2
+repeat3 all cluster 2 2 2 4 2 2
+repeat3 all cluster 2 2 3 4 2 1
+repeat3 all cluster 2 3 3 3 2 1
+repeat3 all cluster 2 3 3 4 2 1
+repeat3 all cluster 2 3 4 5 1 1
+repeat3 all cluster 3 2 3 3 3 1
+repeat3 all cluster 3 3 3 3 3 1
+repeat3 all cluster 3 3 3 4 3 1
+repeat3 all cluster 3 4 4 5 3 2
+repeat3 all cluster 3 4 5 5 3 1
+repeat3 all cluster 4 2 3 6 3 1
+repeat3 all cluster 4 3 2 5 2 1
+repeat3 all cluster 4 3 3 5 3 1
+repeat3 all cluster 4 4 4 5 4 2
+repeat3 all cluster 4 4 4 6 4 2
+repeat3 all cluster 5 4 4 5 4 1
+repeat3 all cluster 5 5 5 5 5 1
+repeat3 all cluster 6 4 4 6 4 1
+repeat3 all cluster 6 6 6 6 6 3

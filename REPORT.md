@@ -872,3 +872,9 @@ Twelve prospective 500-step runs compared learned and fixed-phase guidance. On t
 On 28 December 2026 SELECT replayed the previously evaluated SPECIALISE population as a historical comparison. SELECT-009 drew a [new stream](results/select/stream.txt) after [freezing the candidates](results/select/freeze.sha256). The prior reserved candidate pool was regenerated for exclusion only. These populations are now used.
 
 The [SELECT report](results/select/README.md) follows six histories for 500 more self-play updates with all five specialists fixed. Redirecting calls to newer specialists back to the earlier selector recovered 40 of 51 historical losses. The new qualified selector reached 145/362 on the historical panel and 214/392 on fresh roots. It retained 123/146 and 164/182 earlier guarantees respectively. Neither panel met both percentage targets. Direct play improved from 37.54% to 39.01% against MCTS 100 at about 1.94 times the cost per move. [Explore four complete strategies](results/select/case.html).
+
+## Generalisation with five frozen specialists
+
+On 28 December 2026 the [GENERALISE study](results/generalise/README.md) reproduced all 480 SELECT rules and continued the same learning process to 1,000 steps. It improved on three additional tactical samples by 27 guarantees in total. On a [separately drawn local holdout](results/generalise/sealed.txt) it improved from 177 to 185. The 95% paired board bootstrap interval on that last gain ran from −2 to +19. The new [stream](results/generalise/stream.txt) is spent.
+
+The primary player realised 46.8% of the available guarantees and retained 85.3% of the original identities on the holdout. Both missed target. Across the four new samples, 622 of 827 missed strategies still had a feasible continuation after the first move. Reducing the five policies to a 128-term imitation cut decision time from 4.92 to 0.92 microseconds while reducing score against MCTS 100 from 39.31% to 34.41%.

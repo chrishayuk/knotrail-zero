@@ -98,4 +98,17 @@ print("prior gaps 95%",[interval(list(v)) for v in zip(*diffs)])
 if "sealed" in clusters:
     draws=[rates(sample('sealed')) for _ in range(4000)]
     print("sealed 95%",[interval(list(v)) for v in zip(*draws)])
+def pool(names):
+    for key in methods+["agreement","four_one","three","split","features","votes","proof1","proof17","proof65","proof513"]:
+        print(key,totals(row for name in names for row in data[name][key]))
+if all("repeat"+str(i) in data for i in (1,2,3)):
+    print("Three replications")
+    repeats=["repeat1","repeat2","repeat3"]
+    pool(repeats)
+    rng.seed(1755005)
+    draws=[rates(totals(sample(k) for k in repeats)) for _ in range(4000)]
+    print("replications 95%",[interval(list(v)) for v in zip(*draws)])
+if "sealed" in data:
+    print("All new independent tactical samples")
+    pool(["repeat1","repeat2","repeat3","sealed"])
 print("Audit passed")
