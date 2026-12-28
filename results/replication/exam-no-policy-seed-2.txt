@@ -1,0 +1,17 @@
+1091 positions, of 6000 tried, in which some move gives value away; a random move keeps it in 0.3894
+| generation | part | 300 simulations | no search | squared error of the value | gained, lost since the holder before | gained, lost since generation 10 |
+|---:|---|---:|---:|---:|---:|---:|
+| 2 | evaluation | 0.8643 | 0.5958 | 0.5849 | 0, 0 | 40, 56 |
+| 3 | evaluation | 0.8708 | 0.6169 | 0.6444 | 33, 26 | 32, 41 |
+| 6 | evaluation | 0.8744 | 0.6242 | 0.7075 | 34, 30 | 24, 29 |
+| 7 | evaluation | 0.8836 | 0.6334 | 0.6438 | 27, 17 | 20, 15 |
+| 8 | evaluation | 0.8790 | 0.6434 | 0.6065 | 15, 20 | 0, 0 |
+| 11 | evaluation | 0.8818 | 0.6214 | 0.6071 | 42, 39 | 42, 39 |
+| 17 | evaluation | 0.8598 | 0.5802 | 0.5819 | 44, 68 | 49, 70 |
+| 18 | evaluation | 0.8524 | 0.5637 | 0.6618 | 42, 50 | 38, 67 |
+| 19 | evaluation | 0.8689 | 0.5857 | 0.6606 | 50, 32 | 52, 63 |
+| 20 | evaluation | 0.8625 | 0.6022 | 0.7351 | 42, 49 | 43, 61 |
+| 24 | evaluation | 0.8625 | 0.6086 | 0.6482 | 51, 51 | 41, 59 |
+| 25 | evaluation | 0.8708 | 0.5985 | 0.7632 | 37, 28 | 45, 54 |
+| 26 | evaluation | 0.8634 | 0.5866 | 0.7512 | 28, 36 | 41, 58 |
+| 29 | evaluation | 0.8598 | 0.5573 | 0.6687 | 45, 49 | 47, 68 |

@@ -556,7 +556,7 @@ Every candidate of run 1 plays the holder it met again, 4,000 games in place of 
 | Net change in steps that replaced the policy | -10 | -16 | -24 |
 
   Taken alone, runs 1 and 2 are beyond chance and run 3 is not (McNemar, z of 4.1, 2.6 and 1.7). Only run 1 ends below its first player, and only in run 1 does the error of the evaluation on these positions keep rising. So the loss of what generation 10 knew repeats, and the reason seen in run 1 does not explain the other two, where the policy lost more than the evaluation.
-- **Without its policy run 1 forgets as well**, from 0.877 in generation 7 to 0.850 in 29 (`exam --no-policy`). Runs 2 and 3 are not measured this way yet.
+- **Without the policy all three forget as well** (`exam --no-policy`): from the last evaluation up to generation 10 to the last of the run, 0.877 to 0.850, 0.879 to 0.860 and 0.873 to 0.860 (z of 3.0, 2.0 and 1.3). The last players do no better on this exam with their policy than without it (0.843 and 0.850, 0.860 and 0.860, 0.855 and 0.860). So the policy steering the search away is not the main reason: most of the loss is in the evaluation. The net changes by step in the table above do not show this, because what a new policy loses depends on the evaluation under it.
 - **Next, to tell the causes apart:** the same evaluations under old policies (`frozen-policy`), their error on games of all times and on solved positions (`replay`), both parts of a generation together (`joint`), all players against each other (`round-robin`), and the loop continued with one verdict reversed (`scripts/counterfactual.sh`).
 
 ### When Connect Four is done
