@@ -557,6 +557,15 @@ Every candidate of run 1 plays the holder it met again, 4,000 games in place of 
 
   Taken alone, runs 1 and 2 are beyond chance and run 3 is not (McNemar, z of 4.1, 2.6 and 1.7). Only run 1 ends below its first player, and only in run 1 does the error of the evaluation on these positions keep rising. So the loss of what generation 10 knew repeats, and the reason seen in run 1 does not explain the other two, where the policy lost more than the evaluation.
 - **Without the policy all three forget as well** (`exam --no-policy`): from the last evaluation up to generation 10 to the last of the run, 0.877 to 0.850, 0.879 to 0.860 and 0.873 to 0.860 (z of 3.0, 2.0 and 1.3). The last players do no better on this exam with their policy than without it (0.843 and 0.850, 0.860 and 0.860, 0.855 and 0.860). So the policy steering the search away is not the main reason: most of the loss is in the evaluation. The net changes by step in the table above do not show this, because what a new policy loses depends on the evaluation under it.
+- **All three runs lose the tactics, and there the policy is the main reason** (`zero tactics --folder`, `results/replication/tactics-seed-N.txt`; run 1 is in `results/regression`). First player, last player, and the last player without its policy:
+
+| | Run 1 | Run 2 | Run 3 | Conventional search, 300 |
+|---|---:|---:|---:|---:|
+| Does not prevent a double threat | 0.000, 0.130, 0.053 | 0.007, 0.103, 0.020 | 0.007, 0.090, 0.040 | 0.090 |
+| Makes the double threat | 0.997, 0.627, 0.917 | 0.990, 0.613, 0.963 | 1.000, 0.663, 0.933 | 0.867 |
+| Wins at once | 1.000, 0.897, 1.000 | 1.000, 0.883, 1.000 | 1.000, 0.900, 1.000 | 1.000 |
+
+  Most of the wins not made at once are only slower, as in run 1. So there are two losses: tactics, mostly through the policy, and late solved positions, mostly through the evaluation. A remedy for one need not help the other.
 - **Next, to tell the causes apart:** the same evaluations under old policies (`frozen-policy`), their error on games of all times and on solved positions (`replay`), both parts of a generation together (`joint`), all players against each other (`round-robin`), and the loop continued with one verdict reversed (`scripts/counterfactual.sh`).
 
 ### When Connect Four is done
