@@ -1,0 +1,6 @@
+panel roots contaminated
+historical 600 1
+repeat1 600 0
+repeat2 600 0
+repeat3 600 0
+spent 600 0
