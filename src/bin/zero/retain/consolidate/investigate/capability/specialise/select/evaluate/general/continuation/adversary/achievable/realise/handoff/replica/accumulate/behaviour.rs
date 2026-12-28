@@ -188,6 +188,7 @@ fn decode_plan(text: &str) -> Plan {
     assert_eq!(encode_plan(&p), text);
     p
 }
+pub(super) mod interfere;
 mod organise;
 pub(super) fn organise(d: &Dirs, threads: usize) {
     par::map(&ALL, threads, |_, &s| organise::one(d, s));

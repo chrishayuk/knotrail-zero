@@ -219,6 +219,7 @@ mod inventory;
 mod portable;
 pub(in super::super::super::super) fn run(d: &Dirs, threads: usize, action: &str, args: &[String]) {
     match action {
+        a if a.starts_with("inter-") => behaviour::interfere::run(d, threads, &a[6..], args),
         "organise" => behaviour::organise(d, threads),
         "qualify" => behaviour::qualify(d, threads),
         "compare" => behaviour::compare(d, threads, arg(args, "key", 237100u64)),

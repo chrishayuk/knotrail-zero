@@ -1,0 +1,2 @@
+roots ab union damaging survivors states valid best pairs overwrites compensated overwritten best_pair best_overwrite sparse
+3072 2695 3022 254 6 64 48 7 31507 1248 0 0 0 0 112.7,116.4,232.9,712.4,1045.1
