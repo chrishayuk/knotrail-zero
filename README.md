@@ -49,6 +49,8 @@ The [capability study](results/achievable/README.md) asks which theoretical wins
 
 In a [separate test of a sixth specialist](results/handoff-replica/README.md), two new fits kept all 1,473 guarantees of the entering player and gained 15 and 10. Both retained about 84% of the much earlier generation-100 wins. The one-pass selector remains the default.
 
+One [combined player](results/accumulate/README.md) kept the 1,473 entry wins and added all 23 distinct refit gains. On four new panels it kept 728 and added 13. The learned alternative preserved every protected training win over 500 proposals but lost five entry guarantees on the new panels. Repeated lossless acquisition remains open.
+
 ## What is in it
 
 | File | What it does | Knows a game? |
