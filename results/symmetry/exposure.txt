@@ -1,0 +1,5 @@
+wave source roots address leaf changed eligible_through_two changed_through_two visited_in_proofs gains losses opening_gains
+0 0 4096 56 1 1 5 5 19 1 0 1
+0 1 4096 301 29 29 67 67 104 26 0 24
+1 0 4096 60 3 3 11 11 25 1 0 1
+1 1 4096 290 19 19 58 58 82 19 0 18

@@ -1,0 +1,3 @@
+method wins sites unavailable original_exceptions reflected_exceptions owner_unavailable rows bytes
+repeat 3014 61490 7615 541 4436 4308 107750 1259
+augment 3014 61490 7615 541 4436 4308 107750 2944

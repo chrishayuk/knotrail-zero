@@ -1,0 +1,6 @@
+specialist roots same_move same_max_set disjoint_max tied unique_disagreement overlap_disagreement reversed_order_rescue pooled_same wins reflected both
+0 2400 1116 1116 1284 0 1284 0 0 2400 145 127 61
+1 2400 1196 1196 1204 0 1204 0 0 2400 139 109 54
+2 2400 1230 1230 1170 0 1170 0 0 2400 102 98 43
+3 2400 1160 1160 1240 0 1240 0 0 2400 96 94 33
+4 2400 1234 1234 1166 0 1166 0 0 2400 83 87 35

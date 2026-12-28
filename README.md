@@ -59,6 +59,8 @@ The [interference study](results/interfere/README.md) found that 1,526 of 1,529 
 
 The [generalisation study](results/trust/README.md) found that 11 learned exceptions had support from ten positions, but none had support from ten separate games. Only one of six drafts passed both qualification waves. Across four sealed panels the resulting player preserved all 769 A+B guarantees and gained none. [Explore the thresholds and individual histories](results/trust/explorer.html).
 
+The [symmetry study](results/symmetry/README.md) found that combining each frozen specialist’s scores across reflected boards increased search-free score against MCTS-100 from 40.34% to 47.11%. It gained 568 complete wins on fresh positions and lost 179 relative to A+B. [Inspect the proposals on 233 reflected failures](results/symmetry/explorer.html). The shared scorer remains experimental.
+
 ## What is in it
 
 | File | What it does | Knows a game? |

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knotrail Zero · Mirror lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1040px;padding:32px 4vw 60px;background:#f3f1e8;color:#102c33;font:16px/1.5 system-ui}
+header{font:bold 13px monospace;letter-spacing:.15em;color:#14635f}
+h1{font:600 clamp(35px,6vw,62px)/1 Georgia;margin:.3em 0;letter-spacing:-.04em}p{max-width:78ch}
+nav{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:1.4em 0}select,button{font:inherit;color:#103e42;border:1px solid #789995;background:white;border-radius:6px;padding:8px;min-height:42px}select{display:block}button{cursor:pointer}
+label,small{font-size:14px;color:#325557}section{display:grid;grid-template-columns:1fr 1fr;gap:4%}
+article{min-width:0}h2{font-size:clamp(15px,2vw,20px);margin:0}article p{margin:5px 0 10px;font-variant-numeric:tabular-nums}
+.board,.labels{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:10px;background:#123b49;border-radius:12px}
+.labels{background:transparent;padding:4px 10px;font:bold clamp(9px,1.3vw,13px) monospace;text-align:center;gap:1px;align-items:center}
+.labels b{padding:5px 1px;border-radius:4px}.chosen{background:#0f635c;color:white}
+.board span{background:#316070;border-radius:50%;aspect-ratio:1}.board .v2{background:#ffc84d}.board .v4{background:#fdede0}.board .landing{box-shadow:inset 0 0 0 3px #7bf2d6}.board .wanted{box-shadow:inset 0 0 0 3px #f0be44}
+aside{background:#dcede6;padding:16px;border-left:4px solid #126857;margin:18px 0}a{color:#175756}#note{font-weight:600}
+@media(max-width:650px){section{grid-template-columns:1fr;gap:18px}.labels{font-size:12px}body{padding-top:22px}}
+</style>
+<header>KNOTRAIL ZERO &nbsp; / &nbsp; SYMMETRY</header>
+<h1>Same position, different decision</h1>
+<p>A+B can win against any defence on the left. On the reflected board it chooses a different opening and can be stopped. Explore which moves the frozen specialists offered.</p>
+<nav><label>Spent example<select id="case"></select></label><button id="next">Next example</button><label>Inspect specialist<select id="expert"></select></label><label>Score calculation<select id="mode"><option value="raw">Original</option><option value="share">Shared across reflections</option></select></label></nav>
+<section><article id="left"></article><article id="right"></article></section>
+<p><small>Gold to move. Rings show the frozen A+B move in mint and its missing reflection in gold. The highlighted score is the specialist’s top choice. Scores are unnormalised and rounded for display. The five proposals are shown in specialist order.</small></p>
+<aside aria-live="polite"><div id="note"></div><div id="effect"></div></aside>
+<p id="detail"></p>
+<p><small id="scope"></small> <a href="README.md">Read the study</a></p>
+<script>
+const examples=__EXAMPLES__, $=id=>document.getElementById(id);
+examples.forEach((e,i)=>$('case').add(new Option('History '+e.seed+' · root '+e.root,i)));
+for(let i=0;i<5;i++)$('expert').add(new Option('Specialist '+(i+1),i));
+function show(){
+ const e=examples[+$('case').value], j=+$('expert').value, pooled=$('mode').value==='share';
+ const target=6-e.left.move;
+ function render(id,rev){
+  const side=rev?e.right:e.left, other=rev?e.left:e.right;
+  const board=e.board.map(row=>rev?row.slice().reverse():row);
+  const score=side.scores.map((v,i)=>v.map((x,c)=>x===null?null:pooled?x+other.scores[i][6-c]:x));
+  const proposals=score.map(v=>{
+   const top=Math.max(...v.filter(x=>x!==null));
+   return pooled && (e.reverse!==rev) ? v.lastIndexOf(top) : v.indexOf(top);
+  });
+  const labels=row=>'<div class="labels">'+row.map((x,c)=>'<b class="'+(c===proposals[j]?'chosen':'')+'">'+x+'</b>').join('')+'</div>';
+  const cells=board.map((row,y)=>row.map((v,c)=>{
+    const empty=v===1&&(y===0||board[y-1][c]!==1);
+    const cls=empty&&c===side.move?' landing':empty&&rev&&c===target?' wanted':'';
+    return '<span class="v'+v+cls+'"></span>';
+  }).join('')).reverse().join('');
+  $(id).innerHTML='<h2>'+(rev?'Reflected · defeatable':'Original · guaranteed')+'</h2><p>A+B plays '+(side.move+1)+' · address '+side.cell+'</p>'+labels([1,2,3,4,5,6,7])+'<div class="board">'+cells+'</div>'+labels(score[j].map(v=>v===null?'—':v.toFixed(2)))+'<small>Proposals &nbsp; '+proposals.map(v=>v+1).join(' · ')+'</small>';
+  return proposals[j];
+ }
+ const a=render('left',false), b=render('right',true);
+ $('note').textContent='The mirrored move is column '+(target+1)+'. '+(e.offer?'At least one original specialist offered it.':'None of the five original specialists offered it.');
+ $('effect').textContent='Forcing that move and its original next controller just once '+(e.fix?'restored the complete guarantee.':'still left a successful defence.');
+ $('detail').textContent='Specialist '+(j+1)+' chooses '+(a+1)+' and '+(b+1)+'. '+(a+b===6?'These moves mirror each other.':'They disagree after reflection.')+(pooled?' Sharing changes the displayed proposals. The rings and proof results continue to describe frozen A+B.':'');
+}
+$('scope').textContent=examples.length+' spent first-decision failures where both chosen columns can be reconstructed from the recorded vote masks. Root numbers are zero-based. No fresh exam boards are included.';
+for(const id of ['case','expert','mode'])$(id).onchange=show;
+$('next').onclick=()=>{$('case').value=(+$('case').value+1)%examples.length;show()};show();
+</script></html>

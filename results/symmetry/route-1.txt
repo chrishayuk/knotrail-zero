@@ -1,0 +1,2 @@
+roots symmetric same_proposals same_address same_context same_move same_owner same_move_owner order_rescue active same_leaf changed also_changed contextual_same wins mirrored both
+2400 0 857 1149 0 1383 1397 864 0 110 0 110 4 1365 130 124 56

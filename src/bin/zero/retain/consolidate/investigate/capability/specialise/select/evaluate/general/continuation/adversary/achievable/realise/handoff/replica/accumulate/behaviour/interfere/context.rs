@@ -77,7 +77,7 @@ fn purity(c: &Counts) -> u64 {
     let n = c.iter().sum::<u32>() as u64;
     c.iter().map(|&x| u64::from(x) * u64::from(x)).sum::<u64>() * 1_000_000 / n
 }
-fn grow(rows: &[Sample], limit: usize, votes: bool, min: usize) -> RuleTree {
+pub(super) fn grow(rows: &[Sample], limit: usize, votes: bool, min: usize) -> RuleTree {
     let label = rows[0].1;
     if rows.len() < min {
         return Use(DEFAULT);
