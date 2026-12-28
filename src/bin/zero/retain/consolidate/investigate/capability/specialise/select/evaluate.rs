@@ -305,6 +305,15 @@ fn games(
     key: u64,
     decide: impl Fn(State, usize) -> (u8, usize, bool) + Sync,
 ) -> Vec<([usize; 7], f64)> {
+    games_at(openings, threads, key, 100, decide)
+}
+fn games_at(
+    openings: &[Vec<u8>],
+    threads: usize,
+    key: u64,
+    sims: u32,
+    decide: impl Fn(State, usize) -> (u8, usize, bool) + Sync,
+) -> Vec<([usize; 7], f64)> {
     let results = par::map(openings, threads, |i, line| {
         let mut stats = [0; 7];
         let mut time = 0.;
@@ -332,7 +341,7 @@ fn games(
                     last = k;
                     m
                 } else {
-                    Player::rollout(100).choose(&C4, &s, &mut rng)
+                    Player::rollout(sims).choose(&C4, &s, &mut rng)
                 };
                 s = C4.play(&s, m);
             }

@@ -1,0 +1,5 @@
+panel roots symmetric excluded_after
+0 600 0 7215891
+1 600 0 7216491
+2 600 0 7217091
+3 600 0 7217691
