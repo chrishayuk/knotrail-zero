@@ -1,0 +1,11 @@
+method wins mirrored_wins both gains gains_still_win gains_still_gain changed_sites mirrored_change same_leaf mirrored_move same_owner_and_move
+ab 109 118 49 0 0 0 0 0 0 0
+full 100 114 45 3 0 0 7 0 0 3
+n1 101 115 45 3 0 0 6 0 0 3
+n2 107 117 47 0 0 0 0 0 0 0
+n5 109 117 49 0 0 0 0 0 0 0
+n10 109 118 49 0 0 0 0 0 0 0
+n25 109 118 49 0 0 0 0 0 0 0
+n50 109 118 49 0 0 0 0 0 0 0
+draft 109 118 49 0 0 0 0 0 0 0
+adaptive 109 118 49 0 0 0 0 0 0 0

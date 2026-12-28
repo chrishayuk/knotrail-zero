@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRUST · Which distinctions transfer?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:1080px;background:#f7f6ef;color:#16323d;font:17px/1.45 system-ui}
+h1{font:600 clamp(2em,5vw,3.6em)/1.05 Georgia;letter-spacing:-.04em;margin:.35em 0}
+header{font:bold 14px monospace;letter-spacing:.12em;color:#086758}
+p{max-width:77ch}label{display:inline-block;margin:0 1em 1em 0}select{display:block;padding:9px;font:inherit;color:inherit;background:white;border:1px solid #789598;border-radius:5px}
+table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:.6em;border-bottom:1px solid #bdcdc7}th:first-child,td:first-child{text-align:left;padding-left:0}
+th{font-size:.85em}.gain{color:#05694f}.loss{color:#a73828}small{color:#49616a}section{overflow-x:auto}
+output{display:block;background:#e5efe8;padding:1em;border-left:4px solid #086758;margin:1em 0}
+a{color:#086758}.bars{display:flex;min-width:140px;background:linear-gradient(to right,transparent 49.6%,#899695 49.6% 50.4%,transparent 50.4%);height:19px}
+.bars span{width:50%;display:flex}.bars span:first-child{justify-content:flex-end}.bars i{background:#a73828}.bars span+span i{background:#087959}
+</style>
+<header>KNOTRAIL ZERO &nbsp; / &nbsp; TRUST</header>
+<h1>Which distinctions transfer?</h1>
+<p>A guarantee means a direct player wins against every legal defence. Follow the same rule set from its training games through two qualification waves and the sealed examination. Every comparison uses frozen A+B on the same boards.</p>
+<label>Player<select id="method"></select></label>
+<label>Training history<select id="history"><option value="all">All six</option></select></label>
+<output id="message" aria-live="polite"></output>
+<section><table><thead><tr><th>Population</th><th class="loss">Lost</th><th>vs A+B</th><th class="gain">Gained</th><th>Net</th></tr></thead><tbody id="rows"></tbody></table></section>
+<p><small>Bars share a scale within the selected view. Counts are history–board pairs. The populations differ in size and difficulty. Each qualification source contains 4,096 roots per wave. The sealed set has 2,400 forced-win roots shared by all six histories.</small></p>
+<p id="reflection"></p>
+<p>The draft uses evidence from wave one. Wave two can veto it. Adaptive players revert to A+B in rejected histories. Only history 102 passed. A zero change with no active rules is abstention.</p>
+<a href="README.md">Research notes</a> &nbsp; <a href="summary.txt">Full counts</a>
+<script>
+const records={"101":{"full":[[335,0],[15,28],[8,66],[8,27],[9,55],[9,12],305,4,1],"n1":[[334,0],[14,24],[7,57],[6,24],[9,50],[6,8],244,3,1],"n2":[[142,0],[9,7],[6,27],[2,11],[4,21],[4,4],64,2,0],"n5":[[18,0],[0,1],[0,3],[0,1],[0,1],[0,0],4,0,0],"n10":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0],"n25":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0],"n50":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0],"draft":[[16,0],[11,0],[4,0],[3,1],[0,5],[0,1],13,0,0],"adaptive":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0]},"102":{"full":[[429,0],[6,24],[31,65],[9,22],[29,59],[7,14],325,1,0],"n1":[[429,0],[5,23],[30,61],[9,18],[28,52],[7,13],280,1,0],"n2":[[183,0],[4,14],[1,23],[6,9],[3,26],[1,6],69,0,0],"n5":[[26,0],[2,4],[0,5],[0,4],[0,4],[0,1],5,0,0],"n10":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0],"n25":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0],"n50":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0],"draft":[[19,0],[5,0],[27,0],[1,0],[19,0],[0,0],6,0,0],"adaptive":[[19,0],[5,0],[27,0],[1,0],[19,0],[0,0],6,0,0]},"103":{"full":[[520,0],[8,37],[6,67],[13,32],[8,72],[8,13],411,2,0],"n1":[[520,0],[8,36],[5,58],[13,26],[8,65],[8,13],339,2,0],"n2":[[263,0],[5,17],[4,30],[8,14],[6,34],[5,6],108,1,0],"n5":[[45,0],[1,3],[2,5],[3,2],[0,9],[1,1],9,0,0],"n10":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0],"n25":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0],"n50":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0],"draft":[[11,0],[3,0],[2,0],[0,0],[0,1],[0,0],6,0,0],"adaptive":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0]},"1":{"full":[[443,0],[12,29],[7,46],[1,24],[10,53],[8,14],323,6,0],"n1":[[443,0],[13,27],[7,44],[1,23],[11,50],[7,13],271,6,0],"n2":[[241,0],[10,14],[6,17],[1,14],[6,23],[1,9],87,1,0],"n5":[[41,0],[2,2],[0,1],[1,2],[1,0],[0,0],8,0,0],"n10":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0],"n25":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0],"n50":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0],"draft":[[23,0],[8,0],[3,0],[0,1],[1,1],[1,1],9,1,0],"adaptive":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0]},"2":{"full":[[327,0],[3,20],[1,35],[10,30],[8,51],[3,12],288,0,0],"n1":[[327,0],[3,16],[1,26],[10,25],[6,40],[3,11],244,0,0],"n2":[[112,0],[2,5],[0,5],[3,6],[0,8],[0,2],48,0,0],"n5":[[19,0],[0,1],[0,1],[0,0],[0,2],[0,0],4,0,0],"n10":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0],"n25":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0],"n50":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0],"draft":[[8,0],[2,1],[1,0],[0,0],[3,0],[0,0],4,0,0],"adaptive":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0]},"3":{"full":[[379,0],[9,33],[7,45],[7,31],[8,59],[7,15],277,5,0],"n1":[[379,0],[8,30],[6,43],[9,24],[8,54],[6,12],233,5,0],"n2":[[197,0],[5,9],[3,24],[5,12],[2,23],[1,5],70,0,0],"n5":[[44,0],[2,4],[0,8],[2,1],[0,8],[0,1],6,0,0],"n10":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0],"n25":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0],"n50":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0],"draft":[[29,0],[5,0],[3,1],[0,0],[0,1],[1,1],10,0,0],"adaptive":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],0,0,0]}}, $=id=>document.getElementById(id);
+const choices={full:'Unfiltered',n1:'At least 1 family',n2:'At least 2 families',n5:'At least 5 families',n10:'At least 10 families',n25:'At least 25 families',n50:'At least 50 families',draft:'Qualification draft',adaptive:'Adaptive'};
+for(const [k,n] of Object.entries(choices)) $('method').add(new Option(n,k));
+for(const k of Object.keys(records)) $('history').add(new Option(k,k));
+const labels=['Acquisition','Wave 1 · weak search','Wave 1 · uniform','Wave 2 · weak search','Wave 2 · uniform','Sealed'];
+function update(){
+ const s=$('history').value,m=$('method').value;
+ const items=(s==='all'?Object.values(records):[records[s]]).map(b=>b[m]);
+ const total=f=>items.reduce((t,v)=>t+f(v),0);
+ const pairs=labels.map((_,i)=>[total(v=>v[i][0]),total(v=>v[i][1])]);
+ const max=Math.max(1,...pairs.flat()), n=total(v=>v[6]);
+ const delta=x=>x>0?'+'+x:String(x);
+ $('message').textContent=n? n+' retained exception leaves across '+items.filter(v=>v[6]).length+' of '+items.length+' selected histories. Sealed net change '+delta(pairs[5][0]-pairs[5][1])+'.':'No exceptions qualify. This is A+B.';
+ $('rows').innerHTML=pairs.map(([g,l],i)=>`<tr><td>${labels[i]}</td><td class="loss">${l}</td><td><div class="bars"><span><i style="width:${100*l/max}%"></i></span><span><i style="width:${100*g/max}%"></i></span></div></td><td class="gain">${g}</td><td>${delta(g-l)}</td></tr>`).join('');
+ $('reflection').textContent=pairs[5][0]? 'On reflection, '+total(v=>v[7])+' of '+pairs[5][0]+' sealed gains still won. Of those, '+total(v=>v[8])+' still beat A+B on the reflected board.':'There were no new sealed wins to reflect.';
+}
+$('method').onchange=$('history').onchange=update;update();
+</script></html>
