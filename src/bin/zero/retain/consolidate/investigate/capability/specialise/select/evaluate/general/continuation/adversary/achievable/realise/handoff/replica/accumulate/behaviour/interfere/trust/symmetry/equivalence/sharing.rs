@@ -148,7 +148,7 @@ impl Player {
         }
     }
 }
-fn lessons(d: &Dirs, s: u64, kind: &str) -> Vec<(State, Vec<f64>)> {
+pub(super) fn lessons(d: &Dirs, s: u64, kind: &str) -> Vec<(State, Vec<f64>)> {
     let raw = fs::read_to_string(format!("{}/{kind}-{s}", d.work)).unwrap();
     assert_eq!(raw.lines().count(), 12800);
     raw.lines()
