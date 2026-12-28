@@ -26,7 +26,7 @@ impl Plan {
         p
     }
     fn act(&self, c: &Options) -> Move {
-        c.actions[self.0[c.key] as usize]
+        behaviour::choose(self, c)
     }
     fn save(&self, d: &Dirs, s: u64, label: &str) {
         let mut w = log(d, &format!("plan-{s}-{label}"), "cell action");
@@ -55,6 +55,7 @@ impl Plan {
 struct Options {
     key: usize,
     actions: [Move; 5],
+    solos: [Move; 5],
 }
 struct Extra {
     weights: Vec<f64>,
@@ -199,7 +200,11 @@ impl Shared {
         } else {
             1024 + 32 * (flags - 1) + mask
         };
-        Options { key, actions }
+        Options {
+            key,
+            actions,
+            solos: std::array::from_fn(|i| (tops[i].1, i)),
+        }
     }
 }
 fn stamp<F: Fn(State, usize) -> Move>(x: State, act: F) -> bool {
@@ -208,11 +213,17 @@ fn stamp<F: Fn(State, usize) -> Move>(x: State, act: F) -> bool {
     y
 }
 mod assess;
+mod behaviour;
 mod fit;
 mod inventory;
 mod portable;
 pub(in super::super::super::super) fn run(d: &Dirs, threads: usize, action: &str, args: &[String]) {
     match action {
+        "organise" => behaviour::organise(d, threads),
+        "qualify" => behaviour::qualify(d, threads),
+        "compare" => behaviour::compare(d, threads, arg(args, "key", 237100u64)),
+        "recommend" => behaviour::recommend(d, args),
+        "catalogue" => behaviour::catalogue(d, threads),
         "replay" => assess::run(d, threads, false),
         "sealed" => assess::run(d, threads, true),
         "play" => assess::play(d, threads, arg(args, "key", 236200u64)),
