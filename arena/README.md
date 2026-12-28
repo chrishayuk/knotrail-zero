@@ -13,10 +13,13 @@ It needs macOS 14, Rust and Xcode 15 or later.
 
 | Page | What it is for |
 |---|---|
-| **Match** | Any two of: you, a learned generation, the last generation with a learned move policy (the strongest), conventional search. The search tree, the visits and the expected moves are shown while a player thinks. The strip below goes back to any move, and play can go on from there |
+| **Match** | Any two of: you, a learned generation, the last generation with a learned move policy, conventional search. The search tree, the visits and the expected moves are shown while a player thinks. The strip below goes back to any move, and play can go on from there |
 | **Evolution** | The position of the match in front of all ten generations of a training run, and how strong each generation is (`Players/strength.txt`, measured by `zero ladder`) |
 | **Laboratory** | One position, two futures: the player with everything it learned, and the same player without the terms you switch off |
 | **Retention** | 1,091 solved positions against every player of a run of 30 generations: right from the start, learned, lost again, never right. A row opens as a board with the move that each player chose |
+| **Tournament** | [Frozen benchmark](../results/tournament/README.md) with 66 qualifiers, 15 finalists, a round robin and opponent ladders for Direct and Guided |
+
+Open **Tournament** with ⌘5. Choose an event, filter by track and select a player to see its match record, processor time, score interval and endgame accuracy. The round robin always counts all 14 opponents. The filter changes which players appear. For the largest comparison choose **All sequences • MCTS 100**. The table uses archived results in `Players/tournament.json`. The Match page retains its original roster.
 
 What is drawn is the search that chooses the move, not an illustration of it. A test compares its choice with the player that was measured in the [report](../REPORT.md).
 
@@ -38,7 +41,7 @@ The Laboratory begins with positions where one learned term decides: with it the
 | ⌘T, ⇧⌘P | Laboratory: let both think, play both on |
 | ⌘R, ⇧⌘R | Laboratory: rewind both, restore all terms |
 | ⇧⌘F | Recording layout: only the match |
-| ⌘1 to ⌘4 | Pages |
+| ⌘1 to ⌘5 | Pages |
 | ⌘N ⌘O ⌘S | New, open, save match |
 
 A saved match (`.zeromatch`, JSON) holds the players, the seed, the moves and every thought, so it is shown again without computing. Its moves are checked against the rules when it is opened.
@@ -58,4 +61,4 @@ A saved match (`.zeromatch`, JSON) holds the players, the seed, the moves and ev
 
 ## Not there yet
 
-Export to video, tournaments, other games, and other programs as opponents.
+Export to video, live tournaments, other games, and other programs as opponents.
