@@ -908,3 +908,9 @@ A [separate sixth specialist](results/realise/README.md) produced 95 guarantees 
 The [offline recovery test](results/archival/README.md) covers the inactive historical repositories, their database sidecars, the Git history at `9cfbc75` and vendored build inputs. Both the finished and interrupted benchmark histories reproduced all 31 expected hashes.
 
 On eight further panels both [historically qualified refits](results/handoff-replica/README.md) kept all 1,473 entry wins and added 15 and 10 respectively. Their direct playing score rose by 0.61 percentage points on average. Only two acquired wins were shared. Original retention stayed near 84%, and both refits used more CPU. This qualified a small improvement over the entering player while leaving the earlier loss unresolved. [Inspect the five-way results by history](results/achievable/explorer.html).
+
+## Can the two refits keep each other's gains?
+
+[ACCUMULATE](results/accumulate/README.md) gave A first refusal, then B, then the entering player. This direct rule kept all 1,473 entry wins and added all 23 refit gains. On four fresh panels it kept 728 and added 13. It scored 40.22% against MCTS-100 versus 39.20% for entry at 1.88 times the decision CPU. Adding the historical gate covered every gain of all three rules but brought back its eight losses on replay and seven on fresh boards. Earlier players from the same histories had won 35 of the 36 combined replay gains.
+
+The primary learner protected every training win through 500 proposals per history. On fresh boards it added ten guarantees and lost five, a net change with a paired 95% board interval of −2 to +13. Allowing training losses yielded 30 gains and 24 losses. Neither method achieved even two consecutive accepted revisions with positive gains and no losses on the fresh boards. The fixed rule's successful combination leaves sustained learning unresolved.

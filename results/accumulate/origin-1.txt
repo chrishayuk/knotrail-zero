@@ -1,0 +1,4 @@
+historical a b gen100 bank earlier_families count
+0 0 1 0 0 1 1
+0 0 1 0 0 33 2
+0 0 1 0 1 5 1

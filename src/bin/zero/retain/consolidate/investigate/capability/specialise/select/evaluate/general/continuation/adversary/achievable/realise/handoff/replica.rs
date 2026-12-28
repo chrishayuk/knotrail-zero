@@ -260,3 +260,4 @@ pub(in super::super::super) fn play(d: &Dirs, threads: usize, key: u64) {
         out.flush().unwrap()
     }
 }
+pub(in super::super::super) mod accumulate;

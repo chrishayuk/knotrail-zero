@@ -51,6 +51,9 @@ pub(super) fn run(threads: usize, action: &str, args: &[String]) {
     fs::create_dir_all(&d.work).unwrap();
     fs::create_dir_all(&d.out).unwrap();
     match action {
+        a if a.starts_with("acc-") => {
+            realise::handoff::replica::accumulate::run(&d, threads, &a[4..], args)
+        }
         "replica-sealed" => realise::handoff::replica::sealed(&d, threads),
         "replica-play" => realise::handoff::replica::play(&d, threads, arg(args, "key", 235010u64)),
         "replica-past" => realise::handoff::replica::past(&d, threads),
