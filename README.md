@@ -63,6 +63,8 @@ The [symmetry study](results/symmetry/README.md) found that combining each froze
 
 The [symmetry follow-up](results/equivalence/README.md) reproduced the advantage of shared scores across five opponent budgets. Fixing the orientation for a strategy transferred all 1,022 fresh guarantees to reflected boards but lost 176 A+B guarantees. One regression test shows how returning the same move with a different controller changes a complete strategy.
 
+The [historical access and controller study](results/context-access/README.md) tested nine memory conditions. With independent self-play, summaries using 9.04% of the old lesson payload retained 114 of 183 original guarantees, against 83 for full replay. They acquired 19 fewer guarantees. The learned controller did not beat the simpler controls.
+
 ## What is in it
 
 | File | What it does | Knows a game? |

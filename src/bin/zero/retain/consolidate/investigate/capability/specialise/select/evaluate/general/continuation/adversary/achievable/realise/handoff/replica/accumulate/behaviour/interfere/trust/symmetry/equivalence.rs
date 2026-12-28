@@ -1,6 +1,7 @@
 //! SYMMETRY 009–016. Diagnostic and prospective experience are disjoint.
 use super::*;
 mod assess;
+mod context;
 mod cost;
 mod forensic;
 mod prospective;
@@ -88,6 +89,7 @@ pub(super) fn run(d: &Dirs, threads: usize, action: &str, args: &[String]) {
         "spent" | "exam" => assess::evaluate(d, threads, action),
         "play" => assess::play(d, threads, arg(args, "key", 241110u64)),
         "cost" => cost::run(d),
+        t if t.starts_with("ctx-") => context::run(d, threads, &t[4..]),
         "prepare" => prepare(d, threads),
         "ladder" => ladder(d, threads, arg(args, "key", 241100u64)),
         _ => panic!("unknown equivalence stage"),
