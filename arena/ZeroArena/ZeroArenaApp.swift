@@ -29,6 +29,7 @@ final class Stage {
     case evolution = "Evolution"
     case laboratory = "Laboratory"
     case retention = "Retention"
+    case tournament = "Tournament"
     var id: String { rawValue }
   }
   var page = Page.match
@@ -88,6 +89,7 @@ struct StageView: View {
       case .evolution: EvolutionView(moves: stage.match.shownMoves) { stage.play($0, $1) }
       case .laboratory: LaboratoryView(laboratory: $stage.laboratory, moments: stage.moments, isCinema: stage.isCinema)
       case .retention: RetentionView { stage.open(position: $0) }
+      case .tournament: TournamentView()
       }
     }
     .padding(stage.isCinema ? 36 : 24)
@@ -107,7 +109,7 @@ struct StageView: View {
       Picker("Page", selection: $stage.page) {
         ForEach(Stage.Page.allCases) { Text($0.rawValue).tag($0) }
       }
-      .pickerStyle(.segmented).labelsHidden().frame(width: 440)
+      .pickerStyle(.segmented).labelsHidden().frame(width: 560)
     }
   }
 }

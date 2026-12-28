@@ -6,6 +6,7 @@ mod cost;
 mod forensic;
 mod prospective;
 mod sharing;
+mod tournament;
 fn parent_study() -> Dirs {
     Dirs {
         out: "results/symmetry".into(),
@@ -90,6 +91,7 @@ pub(super) fn run(d: &Dirs, threads: usize, action: &str, args: &[String]) {
         "play" => assess::play(d, threads, arg(args, "key", 241110u64)),
         "cost" => cost::run(d),
         t if t.starts_with("ctx-") => context::run(d, threads, &t[4..]),
+        t if t.starts_with("cup-") => tournament::run(d, threads, &t[4..], args),
         "prepare" => prepare(d, threads),
         "ladder" => ladder(d, threads, arg(args, "key", 241100u64)),
         _ => panic!("unknown equivalence stage"),
