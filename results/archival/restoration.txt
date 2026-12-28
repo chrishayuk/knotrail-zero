@@ -1,0 +1,17 @@
+verified restored files 14874 revision 9cfbc75ba8630a765956cecb479936ee646d22a3
+SQLite 3.45.1 integrity and foreign key checks 236 including nonempty WAL 3
+31 generations in work/export
+9af7f9c2c30124de5ea36e71a984b356663a5cacd1c70c3f3ea6bdb8679151b5  work/recheck/interventions.txt
+c4-stored-2 logged 10 last complete 9
+37b3bef3981a8bf9dcdc6be1645b53f2291b4b32ab7dff682c17e259af0f618c  work/recovery-test/c4-stored-2/text/final.model
+c4-stored-3 logged 9 last complete 9
+34cf68038af4914f2ba151efa6ead5456d921c6f3726133c437f58abe6d564eb  work/recovery-test/c4-stored-3/text/final.model
+full-loop-again logged 10 last complete 9
+a3028a4eaede996f276a15393b6b008e635d9492f5a699e79ec3a582a63d7bad  work/recovery-test/full-loop-again/text/final.model
+work/recovery-test/full-loop-again/learning.knotrail: opened in 45.0 ms with 12656640 bytes, 10 generations finished, 30 asked for
+done: 160 terms, policy 328 terms, commit 23b1067f53efaba3aa7e58e299bf61def40e6babdddfcf059b36d82f34e6f684
+31 generations in work/recovery-test/full-loop-again/complete
+Stored full run and restored partial run after resuming to 30
+31
+31
+Recreated all rules, gates, extension columns, training ledgers, allocation and exclusions
