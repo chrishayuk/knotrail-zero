@@ -8,7 +8,7 @@ struct Target {
     good: u8,
     known: u8,
 }
-fn label(b: &Bank, s: State, calls: &mut usize) -> Option<Target> {
+fn label(b: &Bank, s: State, calls: &mut usize, limit: usize) -> Option<Target> {
     let choices = b.choices(s);
     if choices.len() < 2 {
         return None;
@@ -26,7 +26,7 @@ fn label(b: &Bank, s: State, calls: &mut usize) -> Option<Target> {
                         b.dict.choose(&C4, &x, j)
                     }
                 },
-                512,
+                512.min(limit - *calls),
             );
             *calls += n;
             if z == 'W' {
@@ -89,7 +89,7 @@ impl Fit {
     }
 }
 type Panel = Vec<(State, bool)>;
-fn panel(b: &Bank, s: u64) -> (Panel, HashSet<State>) {
+pub(super) fn panel(b: &Bank, s: u64) -> (Panel, HashSet<State>) {
     let mut seen = HashSet::new();
     let mut out = vec![];
     for line in fs::read_to_string(format!("work/specialise/teacher-{s}-500/boards"))
@@ -156,7 +156,7 @@ impl Cache {
         (kept, added)
     }
 }
-fn train(d: &Dirs, seed: u64) {
+fn train(d: &Dirs, seed: u64, end: u32) {
     let b = bank(seed);
     let (panel, blocked) = panel(&b, seed);
     let protected = panel.iter().filter(|v| v.1).count();
@@ -175,7 +175,15 @@ fn train(d: &Dirs, seed: u64) {
     let mut set = Fit::new(b.width());
     let mut one = Fit::new(b.width());
     let mut selected = log(d, &format!("gates-{seed}"), "g margin carry kept acquired");
-    for g in 1..=500u32 {
+    let mut priority = Fit::new(b.width());
+    let mut budgets = (end > 500).then(|| {
+        log(
+            d,
+            &format!("budget-{seed}"),
+            "step calls random_contrasts priority_calls priority_contrasts priority_probes",
+        )
+    });
+    for g in 1..=end {
         let mut rng = Rng::of(1600001, seed, g.into());
         let mut positions = vec![];
         let mut distinct = HashSet::new();
@@ -222,7 +230,7 @@ fn train(d: &Dirs, seed: u64) {
             targets.entry(x).or_insert_with(|| {
                 writeln!(boards, "{} {}", x.mine, x.theirs).unwrap();
                 let before = calls;
-                let target = label(&b, x, &mut calls);
+                let target = label(&b, x, &mut calls, usize::MAX);
                 (target, calls - before)
             });
         }
@@ -253,6 +261,36 @@ fn train(d: &Dirs, seed: u64) {
             "{g} {cu} {ca} {contrast_u} {contrast_a} {later_same}"
         )
         .unwrap();
+        if let Some(out) = &mut budgets {
+            // Uniform roots consume no verifier calls on consensus. With an
+            // equal budget they reach exactly the first n disputes above.
+            let mut ranked: Vec<_> = positions.iter().filter(|x| x.1).map(|x| x.0).collect();
+            ranked.sort_by_cached_key(|x| {
+                b.dict
+                    .votes(&C4, x)
+                    .iter()
+                    .map(|mask| mask.count_ones())
+                    .max()
+                    .unwrap()
+            });
+            let (mut cost, mut useful, mut probes) = (0, 0, 0);
+            for root in ranked {
+                if cost == ca {
+                    break;
+                }
+                writeln!(boards, "{} {}", root.mine, root.theirs).unwrap();
+                probes += 1;
+                if let Some(t) = label(&b, root, &mut cost, ca) {
+                    useful += usize::from(t.good != t.known);
+                    priority.update(&t, false);
+                }
+            }
+            assert_eq!(cost, ca);
+            writeln!(out, "{g} {ca} {contrast_a} {cost} {useful} {probes}").unwrap();
+            if g % 250 == 0 {
+                fs::write(file(d, seed, g, "priority"), priority.rule().text()).unwrap();
+            }
+        }
         if g % 25 == 0 {
             let cache = Cache {
                 states: RefCell::new(HashMap::new()),
@@ -290,9 +328,14 @@ fn train(d: &Dirs, seed: u64) {
 }
 pub(super) fn run(d: &Dirs, threads: usize) {
     fs::create_dir_all(format!("{}/rules", d.out)).unwrap();
-    par::map(&ALL, threads, |_, &s| train(d, s));
+    par::map(&ALL, threads, |_, &s| train(d, s, 500));
 }
 
+pub(super) fn extend(d: &Dirs, threads: usize) {
+    assert_ne!(d.out, "results/select");
+    fs::create_dir_all(format!("{}/rules", d.out)).unwrap();
+    par::map(&ALL, threads, |_, &s| train(d, s, 1000));
+}
 #[cfg(test)]
 mod tests {
     use super::*;

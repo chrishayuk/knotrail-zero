@@ -1,4 +1,5 @@
 use super::*;
+pub(super) mod general;
 use knotrail_zero::arena::shuffled_openings;
 const NAMES: [&str; 8] = [
     "old",
@@ -76,38 +77,9 @@ pub(super) fn matches(d: &Dirs, threads: usize) {
         let b = bank(seed);
         for name in NAMES {
             let rule = read_rule(d, seed, 500, name, &b);
-            let results = par::map(&openings, threads, |i, line| {
-                let mut stats = [0; 6];
-                let mut time = 0.;
-                for side in 0..2 {
-                    let mut rng = Rng::of(key, 2, (i * 2 + side) as u64);
-                    let mut s = line.iter().fold(C4.start(), |s, &m| C4.play(&s, m));
-                    let mut last = NONE;
-                    loop {
-                        let own = C4.ply(&s) as usize % 2 == side;
-                        if let Some(value) = C4.outcome(&s) {
-                            let z = if own { value } else { -value };
-                            stats[(1. - z) as usize] += 1;
-                            break;
-                        }
-                        let m = if own {
-                            let start = cpu();
-                            let (m, k) = act(&b, &rule, name == "now", s, last);
-                            time += cpu() - start;
-                            stats[3] += 1;
-                            if last != NONE {
-                                stats[4] += usize::from(k != last);
-                                stats[5] += 1
-                            }
-                            last = k;
-                            m
-                        } else {
-                            Player::rollout(100).choose(&C4, &s, &mut rng)
-                        };
-                        s = C4.play(&s, m);
-                    }
-                }
-                (stats, time)
+            let results = games(&openings, threads, key, |s, last| {
+                let (m, k) = act(&b, &rule, name == "now", s, last);
+                (m, k, false)
             });
             let sum = |j: usize| results.iter().map(|r| r.0[j]).sum::<usize>();
             writeln!(
@@ -135,9 +107,9 @@ struct Cross<'a> {
 }
 impl Cross<'_> {
     fn test(&self, s: State, last: usize, seen: &mut HashMap<(State, usize), bool>) -> bool {
-        if let Some(&v) = seen.get(&(s, last)) {
-            return v;
-        }
+        backward(s, last, seen, &|x, j| self.decision(x, j))
+    }
+    fn decision(&self, s: State, last: usize) -> (u8, usize) {
         let old = self.b.old.select(&self.b.dict, &C4, &s);
         let (m, owner) = if self.rules.weights.is_empty() {
             let i = if self.current {
@@ -186,27 +158,39 @@ impl Cross<'_> {
             }
             result
         };
-        let four = |x: u64| {
-            [1, 7, 8, 9]
-                .into_iter()
-                .any(|i| x & (x >> i) & (x >> (2 * i)) & (x >> (3 * i)) != 0)
-        };
-        let land = |b: u64, c: u8| (0..6).map(|y| 1u64 << (8 * y + c)).find(|&v| v & b == 0);
-        let mine = s.mine | land(s.mine | s.theirs, m).unwrap();
-        let ok = four(mine)
-            || ((mine | s.theirs).count_ones() < 42
-                && (0..7).rev().all(|c| {
-                    let Some(bit) = land(mine | s.theirs, c) else {
-                        return true;
-                    };
-                    let theirs = s.theirs | bit;
-                    !four(theirs)
-                        && (mine | theirs).count_ones() < 42
-                        && self.test(State { mine, theirs }, owner, seen)
-                }));
-        seen.insert((s, last), ok);
-        ok
+        (m, owner)
     }
+}
+fn backward(
+    s: State,
+    last: usize,
+    seen: &mut HashMap<(State, usize), bool>,
+    decide: &impl Fn(State, usize) -> (u8, usize),
+) -> bool {
+    if let Some(&v) = seen.get(&(s, last)) {
+        return v;
+    }
+    let (m, owner) = decide(s, last);
+    let four = |x: u64| {
+        [1, 7, 8, 9]
+            .into_iter()
+            .any(|i| x & (x >> i) & (x >> (2 * i)) & (x >> (3 * i)) != 0)
+    };
+    let land = |b: u64, c: u8| (0..6).map(|y| 1u64 << (8 * y + c)).find(|&v| v & b == 0);
+    let mine = s.mine | land(s.mine | s.theirs, m).unwrap();
+    let ok = four(mine)
+        || ((mine | s.theirs).count_ones() < 42
+            && (0..7).rev().all(|c| {
+                let Some(bit) = land(mine | s.theirs, c) else {
+                    return true;
+                };
+                let theirs = s.theirs | bit;
+                !four(theirs)
+                    && (mine | theirs).count_ones() < 42
+                    && backward(State { mine, theirs }, owner, seen, decide)
+            }));
+    seen.insert((s, last), ok);
+    ok
 }
 fn run(d: &Dirs, roots: &[State], threads: usize, out: &mut impl Write) {
     writeln!(out,"seed step method old now whole possible kept lost gained total common_now outside_bank continuous").unwrap();
@@ -313,4 +297,47 @@ pub(super) fn qualify(d: &Dirs, threads: usize, key: u64) {
         let fresh = draw(&mut seen, key, threads);
         run(d, &fresh, threads, &mut out);
     }
+}
+
+fn games(
+    openings: &[Vec<u8>],
+    threads: usize,
+    key: u64,
+    decide: impl Fn(State, usize) -> (u8, usize, bool) + Sync,
+) -> Vec<([usize; 7], f64)> {
+    let results = par::map(openings, threads, |i, line| {
+        let mut stats = [0; 7];
+        let mut time = 0.;
+        for side in 0..2 {
+            let mut rng = Rng::of(key, 2, (i * 2 + side) as u64);
+            let mut s = line.iter().fold(C4.start(), |s, &m| C4.play(&s, m));
+            let mut last = NONE;
+            loop {
+                let own = C4.ply(&s) as usize % 2 == side;
+                if let Some(value) = C4.outcome(&s) {
+                    let z = if own { value } else { -value };
+                    stats[(1. - z) as usize] += 1;
+                    break;
+                }
+                let m = if own {
+                    let start = cpu();
+                    let (m, k, skip) = decide(s, last);
+                    time += cpu() - start;
+                    stats[3] += 1;
+                    stats[6] += usize::from(skip);
+                    if last != NONE {
+                        stats[4] += usize::from(k != last);
+                        stats[5] += 1
+                    }
+                    last = k;
+                    m
+                } else {
+                    Player::rollout(100).choose(&C4, &s, &mut rng)
+                };
+                s = C4.play(&s, m);
+            }
+        }
+        (stats, time)
+    });
+    results
 }

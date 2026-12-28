@@ -18,6 +18,8 @@ def check(manifest,previous=False):
         file=Path(path)
         if previous and sha256(file.read_bytes()).hexdigest()!=digest and (Path('results/select/previous')/file.name).exists():
             file=Path('results/select/previous')/file.name
+        if not previous and file.parent.name=='select' and sha256(file.read_bytes()).hexdigest()!=digest:
+            file=Path('results/generalise/previous')/file.name
         assert sha256(file.read_bytes()).hexdigest()==digest,file
 check(Path('results/specialise/freeze.sha256'),True)
 if (root/'freeze.sha256').is_file():

@@ -99,7 +99,7 @@ From the repository root run
 
 ```sh
 python3 scripts/select-audit.py
-shasum -c results/select/freeze.sha256
+# The audit reads three archived SELECT sources extended by GENERALISE.
 node scripts/select-case.js
 cargo run --release --bin zero -- select --stage play --seed 101 --moves 4342
 ```

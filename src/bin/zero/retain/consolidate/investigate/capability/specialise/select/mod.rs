@@ -128,14 +128,22 @@ fn swap(d: &Dirs, threads: usize) {
     }
 }
 pub fn run(args: &[String]) {
+    let stage = arg(args, "stage", String::from("swap"));
+    let id = if stage.starts_with("general-") {
+        "generalise"
+    } else {
+        "select"
+    };
     let d = Dirs {
-        work: arg(args, "work", "work/select".into()),
-        out: arg(args, "out", "results/select".into()),
+        work: arg(args, "work", format!("work/{id}")),
+        out: arg(args, "out", format!("results/{id}")),
     };
     fs::create_dir_all(&d.work).unwrap();
     fs::create_dir_all(&d.out).unwrap();
     let threads = arg(args, "threads", 8);
-    match arg(args, "stage", String::from("swap")).as_str() {
+    match stage.as_str() {
+        "general-train" => learn::extend(&d, threads),
+        s if s.starts_with("general-") => evaluate::general::run(&d, threads, s, args),
         "swap" => swap(&d, threads),
         "matches" => evaluate::matches(&d, threads),
         "play" => evaluate::play(&d, args),
