@@ -39,6 +39,8 @@ The [frozen specialist study](results/select/README.md) trained only the selecto
 
 The [1,000-step selector study](results/generalise/README.md) found improvements over step 500 on four new tactical samples. On the final holdout the selector won 185 of 395 available strategies and retained 151 of 177 original wins. Three quarters of missed opportunities across the new samples still had a winning continuation after the first decision.
 
+The [continuation study](results/continue/README.md) compared three training schedules with five frozen specialists. Intermediate and random starts tied at 328 complete strategies on two fresh populations. In a separate [guided pilot](results/continue/curve.txt), one simulated continuation at disagreements raised match points from 42.58% to 46.41%.
+
 ## What is in it
 
 | File | What it does | Knows a game? |
