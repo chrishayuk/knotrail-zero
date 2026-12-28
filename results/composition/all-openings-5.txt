@@ -1,0 +1,7 @@
+# Direct policy. Fixed four-ply openings, both colours.
+# run generation simulations points wins draws losses direct_us search_us
+starts-3-15-600/learning.knotrail 5 30 0.7688 3651 82 1069 0.821 13.830
+starts-3-15-600/learning.knotrail 5 50 0.6961 3286 113 1403 0.865 22.769
+starts-3-15-600/learning.knotrail 5 100 0.5208 2398 206 2198 0.985 44.702
+starts-3-15-600/learning.knotrail 5 300 0.3228 1436 228 3138 1.042 130.292
+starts-3-15-600/learning.knotrail 5 1000 0.2145 937 186 3679 1.117 436.360

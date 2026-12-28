@@ -75,8 +75,8 @@ pub fn weak_position(
     game.outcome(&s).is_none().then_some((moves, s))
 }
 
-fn question(game: &Game, limit: u64, i: u64) -> Option<Question> {
-    let (moves, s) = weak_position(game, FIRST_PLY..FIRST_PLY + PLIES, GAME_SEED, i)?;
+fn question(game: &Game, limit: u64, i: u64, seed: u64) -> Option<Question> {
+    let (moves, s) = weak_position(game, FIRST_PLY..FIRST_PLY + PLIES, seed, i)?;
     let mut solver = Solver::new(*game, limit);
     let value = solver.solve(&s)?;
     let mut keeps = vec![];
@@ -94,8 +94,18 @@ fn question(game: &Game, limit: u64, i: u64) -> Option<Question> {
 /// Up to `want` solved positions, and how many were tried. `limit` bounds the
 /// solver, in nodes for a position. The same for every number of threads.
 pub fn questions(game: &Game, want: usize, limit: u64, threads: usize) -> (Vec<Question>, usize) {
+    questions_from(game, want, limit, threads, GAME_SEED)
+}
+/// A separate population for verification after training.
+pub fn questions_from(
+    game: &Game,
+    want: usize,
+    limit: u64,
+    threads: usize,
+    seed: u64,
+) -> (Vec<Question>, usize) {
     let tries: Vec<u64> = (0..want as u64 * TRIES).collect();
-    let found = par::map(&tries, threads, |_, &i| question(game, limit, i));
+    let found = par::map(&tries, threads, |_, &i| question(game, limit, i, seed));
     let tried = found.len();
     (found.into_iter().flatten().take(want).collect(), tried)
 }

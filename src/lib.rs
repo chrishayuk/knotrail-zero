@@ -19,5 +19,6 @@ pub mod selfplay;
 pub mod setup;
 pub mod solve;
 pub mod starts;
+pub mod strategy;
 pub mod tactics;
 pub mod teach;

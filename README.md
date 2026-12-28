@@ -9,7 +9,33 @@ It has two aims:
 
 A research project begun on 27 December 2026. It plays games against itself, searches with Monte Carlo tree search, and learns an evaluation that is a small graph of generic operations. No neural network, no human games, and no tactic written by hand. The learning loop keeps its state in Knotrail v0.8.0, one published commit for each step, and Knotrail can run what was learned.
 
-**This is an experiment, not a library.** Results, failures and limits are in [REPORT.md](REPORT.md). In short: on tic-tac-toe and Connect Four the loop works, and on Connect Four the learned player is slightly ahead of conventional search at equal processor time (0.53 to 0.59 of the points, by training run). Training three times as long lost that lead. An order of magnitude less search for the same strength has not been reached.
+**This is an experiment, not a library.** Results, failures and limits are in [REPORT.md](REPORT.md). In short: on tic-tac-toe and Connect Four the loop works, and on Connect Four the learned player is slightly ahead of conventional search at equal processor time (0.53 to 0.59 of the points, by training run). Training three times as long lost that lead. In a [shorter trial with varied starting positions](REPORT.md#starting-some-games-from-a-position-already-in-play), the learned player averaged 49.75% of the points against conventional search with ten times the simulations. Only one of three seeds reached 50%.
+
+**What did Zero learn to do without search?** Across every four-move opening played in both colours, the three mixed-start policies averaged 64.60% against 30 simulations per move and 40.46% against 100. One earlier checkpoint scored 52.14% against 100 across five fresh match seeds. The [search-free study](results/composition/README.md) also tests recursive composition, tactical retention and what happens when the teacher gets more search.
+
+## Current research question
+
+**Can Zero keep earlier abilities as it learns new ones?** Cumulative learning is the priority. One search-free Connect Four policy cleared all three original retention targets and scored 54.79% against 100 simulations per move on fresh four-move match streams. On unseen positions it lost nine solved answers relative to the later player. The [retention study](results/retention/README.md) traces 202 lost answers, tests five interventions and follows six training runs for 100 generations each. The [offline explorer](results/retention/explorer.html) shows how individual weight changes affected play.
+
+The [30-generation comparison](results/context/README.md) separates weight drift from the effect of added patterns. Averaging the policy and evaluation beat both endpoints in follow-up matches with search, while losing 88 of 207 newly correct answers. The first learned context conditions offered no clear advantage over ordinary growth.
+
+In a separate [bounded replay study](results/rehearsal/README.md), Zero tested private revisions for 120 steps per method and training seed. Looking up affected terms found 31.86% of historical examples harmed by a proposal, versus 13.00% for uniform sampling. The system could repair agreement with earlier search while still losing forced wins.
+
+The [future value study](results/future/README.md) tested 576 pairs of memory choices in 2,304 private branches. Their effect on subsequent games was hard to predict. In 112 of 152 forced wins lost by uniform replay, Zero chose a winning first move and failed later. Averaging the starting and final policies scored 44.50% against MCTS 100 on three fresh opponent streams, up from 40.47% at the start. Forced wins still declined.
+
+The [conditional strategy study](results/strategy/README.md) checks every legal defence against frozen direct policies. Sixteen of 27 lost guarantees still passed the original sampled-line test. Restoring the historical continuation recovered 20 of the 25 losses where the opening move remained winning. The [offline case explorer](results/strategy/case.html) shows how two learned computations changed a move and why the resulting policy could still lose. A separate 1% moving average scored 45.29% against MCTS 100 on fresh streams.
+
+In the [wake and sleep study](results/consolidate/README.md), five-generation sleep sometimes improved the direct player during a session. Every schedule extended to 500 steps still lost earlier guarantees. A private repair that searched the first differing decision on defensive counterexamples improved fresh guarantees from 25 to 41 across three seeds. [Try a defence against the before, after and repaired players](results/consolidate/case.html).
+
+The [counterexample repair study](results/repair/README.md) found that the first divergence still preserved a forced win in 85 of 172 failures. Repeated repair held more guarantees after 500 steps but weakened ordinary play. [Try two interventions separately and together](results/repair/case.html) on the same board.
+
+In the [complete strategy study](results/capability/README.md), a learned handoff between two direct policies retained 71/71 original guarantees and won three positions that defeated both policies separately. The second cohort retained 68/80. [Play the three positions and remove a shared computation](results/capability/case.html).
+
+The [routing study](results/route/README.md) recovered all 21 training strategies affected by term 176 using five learned tests. On the sealed population it lost four earlier wins and gained none. [Try the contextual switch and compare handoff times](results/route/case.html). A shared template dictionary preserved the full handoff with 46.6% less compiled storage.
+
+The [specialist study](results/specialise/README.md) measured how much the historical players could achieve with perfect selection. On fresh positions the available ceiling grew from 221 to 362 guarantees while the learned selector went from 146 to 117. [Explore all 600 historical policies and six prospective histories](results/specialise/explorer.html).
+
+The [frozen specialist study](results/select/README.md) trained only the selector for 500 steps. On a fresh panel it raised guaranteed wins from 182 to 214 across six histories, reaching 54.6% of the switching ceiling. [Try four positions](results/select/case.html) where every specialist can be beaten separately.
 
 ## What is in it
 
@@ -21,11 +47,13 @@ A research project begun on 27 December 2026. It plays games against itself, sea
 | `src/learn.rs` | Fits weights, grows templates by beam search, keeps what held-out games confirm | No |
 | `src/policy.rs` | The learned move policy: which moves deserve a look | No |
 | `src/teach.rs` | Teaches the policy from the searches of self-play | No |
+| `src/teach/compose.rs` | Learns how a pattern at one legal move changes the score of another | No |
 | `src/cycle.rs` | The learning loop, step by step. Its state is a Knotrail repository, and a stopped loop goes on | No |
 | `src/setup.rs` | Everything that decides how a loop goes, the version of its rules, and how both are stored | No |
 | `src/gate.rs` | Whether a candidate replaces the holder: a fixed match, or games until the answer is clear | No |
 | `src/mind.rs` | What a player has learned, evaluation and policy together | No |
 | `src/selfplay.rs` | Self-play, the only source of experience | No |
+| `src/starts.rs` | Starting positions drawn from random play, earlier players and their disagreements | No |
 | `src/arena.rs` | Matches with processor time per move | No |
 | `src/solve.rs` | Ground truth: full solution of tic-tac-toe, late Connect Four positions | A measuring instrument, never shown to the learner |
 | `src/exam.rs` | Solved late positions as a test without an opponent | A measuring instrument, never shown to the learner |
@@ -47,6 +75,17 @@ cargo run --release --bin zero -- learn --policy --game connect-four --seed 1 --
 cargo run --release --bin zero -- learn --policy --adaptive --game connect-four --seed 1 --out work/adaptive-1  # the adaptive gate; also --window and --past
 cargo run --release --bin zero -- rejudge --file work/closed-1/learning.knotrail --pairs 2000  # ZERO-014, every candidate again; also exam, against-fixed, round-robin, experience
 scripts/diagnose.sh 1 work/c4-stored-1/learning.knotrail  # ZERO-014, everything about where a loop stopped getting better
+scripts/experiment.sh --train-only baseline 1 15 600
+scripts/experiment.sh --train-only starts 1 15 600
+target/release/zero compare --files work/experiments/baseline-1-15-600/learning.knotrail,work/experiments/starts-1-15-600/learning.knotrail --reference 10 --generation 15
+target/release/zero direct --files work/experiments/starts-1-15-600/learning.knotrail  # every generation without search
+target/release/zero direct --files results/depth/seed-1-gen-15.composition  # saved policy with and without its links
+scripts/depth.sh  # after training both pilots for seeds 1, 2 and 3
+scripts/composition.sh all 8  # after the three mixed-start pilots
+scripts/composition.sh withdraw 8  # just the saved students, 100 down to zero simulations
+target/release/zero direct-ladder --files results/retention/models/3-confirmed.policy --budgets 100 --match-pairs 2401 --match-seed 82001
+python3 scripts/retention-audit.py  # cross-check the saved evidence
+scripts/retention.sh all 8  # regenerate after the three mixed-start pilots
 scripts/counterfactual.sh 1 COPY_OF_A_REPOSITORY 2 1  # ZERO-014, the loop goes on as if one verdict had been the other
 scripts/full-loop.sh work/full-loop                   # the loop at full size against bench/full-loop, half an hour
 scripts/baseline.sh > results/perf-baseline.txt      # ZERO-PERF-006, our evaluator on recorded positions
@@ -57,6 +96,8 @@ scripts/perf.sh NAME [KNOTRAIL_CHECKOUT]          # ZERO-PERF, benchmarks of the
 ```
 
 Every run is deterministic for a seed, whatever the number of threads. Processor times are not.
+
+`zero compare` reads completed Connect Four generations. It tests the players on the same solved positions and open tactics, then repeats those tests with the learned policy switched off. The match scores use the full player against conventional search with ten times the simulations. Omit `--train-only` from `scripts/experiment.sh` for the full tactics and learning curves of a single run.
 
 ## Reading a template
 

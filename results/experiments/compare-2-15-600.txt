@@ -1,0 +1,13 @@
+# 300 simulations against playouts 3000. Matches use the trained policy.
+# 742 solved positions. Gains and losses since generation 10 with the same policy setting.
+# Open tactics, 300 per level. Counts are right / slower / wrong / unresolved.
+| file | generation | policy | points (W/D/L) | kept | gained | lost | win at once | block a threat | make a double threat | prevent a double threat | prepare a win in five plies | force a longer win to the end |
+|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| baseline-2-15-600/learning.knotrail | 10 | trained | 0.4370 (411/52/537) | 645 | 0 | 0 | 277/23/0/0 | 296/0/4/0 | 275/18/1/6 | 288/0/12/0 | 175/104/14/7 | 200/0/100/0 |
+| baseline-2-15-600/learning.knotrail | 15 | trained | 0.4180 (379/78/543) | 641 | 23 | 27 | 270/30/0/0 | 296/0/4/0 | 259/30/2/9 | 279/0/21/0 | 166/109/19/6 | 199/0/101/0 |
+| baseline-2-15-600/learning.knotrail | 10 | off | - | 641 | 0 | 0 | 300/0/0/0 | 295/0/5/0 | 298/2/0/0 | 296/0/4/0 | 205/84/9/2 | 192/0/108/0 |
+| baseline-2-15-600/learning.knotrail | 15 | off | - | 641 | 0 | 0 | 300/0/0/0 | 295/0/5/0 | 298/2/0/0 | 296/0/4/0 | 205/84/9/2 | 192/0/108/0 |
+| starts-2-15-600/learning.knotrail | 10 | trained | 0.4515 (426/51/523) | 651 | 0 | 0 | 282/18/0/0 | 295/0/5/0 | 280/10/1/9 | 287/0/13/0 | 181/96/15/8 | 203/0/97/0 |
+| starts-2-15-600/learning.knotrail | 15 | trained | 0.4790 (444/70/486) | 652 | 28 | 27 | 280/20/0/0 | 300/0/0/0 | 269/27/1/3 | 291/0/9/0 | 178/104/11/7 | 197/0/103/0 |
+| starts-2-15-600/learning.knotrail | 10 | off | - | 657 | 0 | 0 | 300/0/0/0 | 296/0/4/0 | 292/7/0/1 | 295/0/5/0 | 216/74/8/2 | 192/0/108/0 |
+| starts-2-15-600/learning.knotrail | 15 | off | - | 670 | 37 | 24 | 300/0/0/0 | 295/0/5/0 | 294/6/0/0 | 296/0/4/0 | 202/85/8/5 | 194/0/106/0 |

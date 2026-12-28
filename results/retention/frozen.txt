@@ -1,0 +1,4 @@
+# seed arm terms private_trial order
+1 confirmed 168 a18a13cdee1a64fd4cb30054b4cccf92d032caaacc3033a0de8b32dd212ec7cc 3
+2 confirmed 232 6a5d2a42320c92df06dfbd53b640a92b438cb51a7b0cea4876866e36ca449446 3
+3 confirmed 240 80eb6c59b175e6f212c8004616fe380e7c13eb69bc3f889f6d265c107b065d1d 3

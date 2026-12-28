@@ -1,0 +1,7 @@
+# seed arm wins draws losses solved double force
+1 Scattered 1537 70 3195 495 138 67
+1 Whole 1475 50 3277 472 148 49
+2 Scattered 1766 89 2947 497 182 71
+2 Whole 1757 96 2949 509 178 79
+3 Scattered 2468 85 2249 535 172 91
+3 Whole 2401 102 2299 529 180 94

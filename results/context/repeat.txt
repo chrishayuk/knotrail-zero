@@ -1,0 +1,13 @@
+# seed arm opponent points wins draws losses
+1 average early 0.530000 446 168 386
+1 average late 0.572500 481 183 336
+1 combined early 0.472500 389 167 444
+1 combined late 0.485500 396 179 425
+2 average early 0.524500 426 197 377
+2 average late 0.552500 422 261 317
+2 combined early 0.526000 419 214 367
+2 combined late 0.517000 393 248 359
+3 average early 0.536000 452 168 380
+3 average late 0.553000 435 236 329
+3 combined early 0.500500 419 163 418
+3 combined late 0.531500 398 267 335

@@ -1,0 +1,45 @@
+# match seed 81001
+# Direct policy. Fixed four-ply openings, both colours.
+# run generation simulations points wins draws losses direct_us search_us
+starts-1-15-600/learning.knotrail 15 100 0.2902 1304 179 3319 2.080 86.528
+starts-2-15-600/learning.knotrail 15 100 0.4071 1846 218 2738 2.922 83.916
+starts-3-15-600/learning.knotrail 15 100 0.4940 2291 162 2349 3.464 81.131
+# Direct policy. Fixed four-ply openings, both colours.
+# run generation simulations points wins draws losses direct_us search_us
+starts-3-15-600/learning.knotrail 5 100 0.5193 2390 207 2205 2.291 77.705
+# match seed 81002
+# Direct policy. Fixed four-ply openings, both colours.
+# run generation simulations points wins draws losses direct_us search_us
+starts-1-15-600/learning.knotrail 15 100 0.3041 1387 147 3268 2.889 77.197
+starts-2-15-600/learning.knotrail 15 100 0.4196 1900 230 2672 3.201 75.977
+starts-3-15-600/learning.knotrail 15 100 0.4949 2282 189 2331 3.338 76.665
+# Direct policy. Fixed four-ply openings, both colours.
+# run generation simulations points wins draws losses direct_us search_us
+starts-3-15-600/learning.knotrail 5 100 0.5239 2418 196 2188 1.908 76.176
+# match seed 81003
+# Direct policy. Fixed four-ply openings, both colours.
+# run generation simulations points wins draws losses direct_us search_us
+starts-1-15-600/learning.knotrail 15 100 0.2903 1325 138 3339 2.050 76.126
+starts-2-15-600/learning.knotrail 15 100 0.4182 1904 208 2690 2.642 75.082
+starts-3-15-600/learning.knotrail 15 100 0.4838 2235 176 2391 3.173 76.391
+# Direct policy. Fixed four-ply openings, both colours.
+# run generation simulations points wins draws losses direct_us search_us
+starts-3-15-600/learning.knotrail 5 100 0.5195 2390 209 2203 1.743 75.837
+# match seed 81004
+# Direct policy. Fixed four-ply openings, both colours.
+# run generation simulations points wins draws losses direct_us search_us
+starts-1-15-600/learning.knotrail 15 100 0.3006 1374 139 3289 1.958 76.311
+starts-2-15-600/learning.knotrail 15 100 0.3965 1783 242 2777 2.675 75.144
+starts-3-15-600/learning.knotrail 15 100 0.4909 2269 177 2356 3.095 75.615
+# Direct policy. Fixed four-ply openings, both colours.
+# run generation simulations points wins draws losses direct_us search_us
+starts-3-15-600/learning.knotrail 5 100 0.5272 2424 215 2163 1.726 75.720
+# match seed 81005
+# Direct policy. Fixed four-ply openings, both colours.
+# run generation simulations points wins draws losses direct_us search_us
+starts-1-15-600/learning.knotrail 15 100 0.2945 1335 158 3309 2.039 78.031
+starts-2-15-600/learning.knotrail 15 100 0.4133 1861 247 2694 2.812 75.466
+starts-3-15-600/learning.knotrail 15 100 0.4922 2280 167 2355 3.144 75.439
+# Direct policy. Fixed four-ply openings, both colours.
+# run generation simulations points wins draws losses direct_us search_us
+starts-3-15-600/learning.knotrail 5 100 0.5171 2382 202 2218 1.765 75.226

@@ -166,11 +166,29 @@ impl Cycle {
     }
     /// The games that a mind plays at the end of its generation.
     fn play(&self, generation: u32, mind: &Mind) -> Result<Vec<Sample>, String> {
+        let history = if self.setup.variant.past > 0.0 || self.setup.variant.starts.is_some() {
+            self.generations()?
+        } else {
+            BTreeMap::new()
+        };
+        Ok(self.play_with(generation, mind, &history))
+    }
+    /// Replay a whole training population for overlap audits. Read the
+    /// revision history once and keep just one generation of games at a time.
+    pub fn replay_samples(&self, mut observe: impl FnMut(u32, &[Sample])) -> Result<(), String> {
+        let history = self.generations()?;
+        let last = *history.keys().next_back().ok_or("no complete generation")?;
+        for g in 0..last {
+            let mind = history.get(&g).ok_or("incomplete history")?;
+            observe(g, &self.play_with(g, mind, &history));
+        }
+        Ok(())
+    }
+    fn play_with(&self, generation: u32, mind: &Mind, all: &BTreeMap<u32, Mind>) -> Vec<Sample> {
         let s = &self.setup;
         let me = Compiled::of(&s.game, mind);
         let mut earlier = vec![];
         if s.variant.past > 0.0 || s.variant.starts.is_some() {
-            let all = self.generations()?;
             let learned = all.range(..generation).map(|m| m.1);
             earlier.extend(
                 learned
@@ -201,7 +219,7 @@ impl Cycle {
             prove: s.prove,
             noise: s.variant.noise,
         };
-        Ok(self_play(
+        self_play(
             &s.game,
             me.side(),
             past,
@@ -209,7 +227,7 @@ impl Cycle {
             &play,
             seed,
             generation * s.games as u32,
-        ))
+        )
     }
     /// The games of a finished generation, played again if they are not held.
     pub fn experience(&mut self, generation: u32) -> Result<&[Sample], String> {

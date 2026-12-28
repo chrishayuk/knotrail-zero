@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
+<title id="title">Zero against conventional Monte Carlo tree search</title>
+<desc id="desc">The direct Connect Four policy scores above half in all three runs at 30 simulations, two at 50, and one by a narrow margin at 100.</desc>
+<rect width="1600" height="900" fill="#0f1c2c"/>
+<g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="72" y="66" fill="#48e1bb" font-size="23" font-weight="700" text-anchor="start">KNOTRAIL ZERO     /     CONNECT FOUR</text>
+<text x="72" y="148" fill="#f6f9fd" font-size="60" font-weight="700" text-anchor="start">How far can Zero go without search?</text>
+<text x="72" y="202" fill="#b4c4d8" font-size="30" font-weight="400" text-anchor="start">Zero plays directly from its learned policy. Only its opponent searches ahead.</text>
+<text x="73" y="278" fill="#b4c4d8" font-size="24" font-weight="500" text-anchor="start">Share of match points</text>
+<line x1="142" y1="708" x2="1038" y2="708" stroke="#314357" stroke-width="2" stroke-dasharray="none"/>
+<text x="119" y="716" fill="#b4c4d8" font-size="22" font-weight="500" text-anchor="end">0%</text>
+<line x1="142" y1="609.2" x2="1038" y2="609.2" stroke="#314357" stroke-width="2" stroke-dasharray="none"/>
+<text x="119" y="617.2" fill="#b4c4d8" font-size="22" font-weight="500" text-anchor="end">20%</text>
+<line x1="142" y1="510.4" x2="1038" y2="510.4" stroke="#314357" stroke-width="2" stroke-dasharray="none"/>
+<text x="119" y="518.4" fill="#b4c4d8" font-size="22" font-weight="500" text-anchor="end">40%</text>
+<line x1="142" y1="461.0" x2="1038" y2="461.0" stroke="#9baabc" stroke-width="2" stroke-dasharray="9 9"/>
+<text x="119" y="469.0" fill="#f6f9fd" font-size="22" font-weight="500" text-anchor="end">50%</text>
+<line x1="142" y1="411.6" x2="1038" y2="411.6" stroke="#314357" stroke-width="2" stroke-dasharray="none"/>
+<text x="119" y="419.6" fill="#b4c4d8" font-size="22" font-weight="500" text-anchor="end">60%</text>
+<line x1="142" y1="312.8" x2="1038" y2="312.8" stroke="#314357" stroke-width="2" stroke-dasharray="none"/>
+<text x="119" y="320.8" fill="#b4c4d8" font-size="22" font-weight="500" text-anchor="end">80%</text>
+<text x="147.0" y="750" fill="#f6f9fd" font-size="24" font-weight="500" text-anchor="middle">30</text>
+<text x="269.7" y="750" fill="#f6f9fd" font-size="24" font-weight="500" text-anchor="middle">50</text>
+<text x="436.1" y="750" fill="#f6f9fd" font-size="24" font-weight="500" text-anchor="middle">100</text>
+<text x="699.9" y="750" fill="#f6f9fd" font-size="24" font-weight="500" text-anchor="middle">300</text>
+<text x="989.0" y="750" fill="#f6f9fd" font-size="24" font-weight="500" text-anchor="middle">1,000</text>
+<line x1="436.1" y1="312.8" x2="436.1" y2="708" stroke="#63748a" stroke-width="1" stroke-dasharray="6 7"/>
+<polyline points="147.0,438.5 269.7,483.2 436.1,558.5 699.9,618.7 989.0,636.2" fill="none" stroke="#f4b765" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="147.0" cy="438.5" r="9" stroke="#0f1c2c" stroke-width="3" fill="#f4b765"><title>Seed 1 · 30 simulations · 54.56%</title></circle>
+<circle cx="269.7" cy="483.2" r="9" stroke="#0f1c2c" stroke-width="3" fill="#f4b765"><title>Seed 1 · 50 simulations · 45.50%</title></circle>
+<circle cx="436.1" cy="558.5" r="9" stroke="#0f1c2c" stroke-width="3" fill="#f4b765"><title>Seed 1 · 100 simulations · 30.27%</title></circle>
+<circle cx="699.9" cy="618.7" r="9" stroke="#0f1c2c" stroke-width="3" fill="#f4b765"><title>Seed 1 · 300 simulations · 18.08%</title></circle>
+<circle cx="989.0" cy="636.2" r="9" stroke="#0f1c2c" stroke-width="3" fill="#f4b765"><title>Seed 1 · 1000 simulations · 14.53%</title></circle>
+<polyline points="147.0,382.9 269.7,431.4 436.1,506.1 699.9,574.0 989.0,612.4" fill="none" stroke="#75a9ff" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="147.0" cy="382.9" r="9" stroke="#0f1c2c" stroke-width="3" fill="#75a9ff"><title>Seed 2 · 30 simulations · 65.82%</title></circle>
+<circle cx="269.7" cy="431.4" r="9" stroke="#0f1c2c" stroke-width="3" fill="#75a9ff"><title>Seed 2 · 50 simulations · 55.99%</title></circle>
+<circle cx="436.1" cy="506.1" r="9" stroke="#0f1c2c" stroke-width="3" fill="#75a9ff"><title>Seed 2 · 100 simulations · 40.88%</title></circle>
+<circle cx="699.9" cy="574.0" r="9" stroke="#0f1c2c" stroke-width="3" fill="#75a9ff"><title>Seed 2 · 300 simulations · 27.12%</title></circle>
+<circle cx="989.0" cy="612.4" r="9" stroke="#0f1c2c" stroke-width="3" fill="#75a9ff"><title>Seed 2 · 1000 simulations · 19.36%</title></circle>
+<polyline points="147.0,345.3 269.7,388.2 436.1,459.9 699.9,547.7 989.0,590.2" fill="none" stroke="#48e1bb" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="147.0" cy="345.3" r="9" stroke="#0f1c2c" stroke-width="3" fill="#48e1bb"><title>Seed 3 · 30 simulations · 73.43%</title></circle>
+<circle cx="269.7" cy="388.2" r="9" stroke="#0f1c2c" stroke-width="3" fill="#48e1bb"><title>Seed 3 · 50 simulations · 64.74%</title></circle>
+<circle cx="436.1" cy="459.9" r="9" stroke="#0f1c2c" stroke-width="3" fill="#48e1bb"><title>Seed 3 · 100 simulations · 50.23%</title></circle>
+<circle cx="699.9" cy="547.7" r="9" stroke="#0f1c2c" stroke-width="3" fill="#48e1bb"><title>Seed 3 · 300 simulations · 32.44%</title></circle>
+<circle cx="989.0" cy="590.2" r="9" stroke="#0f1c2c" stroke-width="3" fill="#48e1bb"><title>Seed 3 · 1000 simulations · 23.84%</title></circle>
+<text x="572" y="800" fill="#b4c4d8" font-size="24" font-weight="400" text-anchor="middle">Opponent simulations per move  ·  log scale</text>
+<rect x="1100" y="268" width="426" height="483" rx="12" fill="#192b40"/>
+<text x="1136" y="323" fill="#f6f9fd" font-size="29" font-weight="700" text-anchor="start">Against 100 simulations</text>
+<line x1="1138" y1="390" x2="1179" y2="390" stroke="#48e1bb" stroke-width="6" stroke-dasharray="none"/>
+<text x="1200" y="399" fill="#48e1bb" font-size="28" font-weight="500" text-anchor="start">Seed 3</text>
+<text x="1480" y="399" fill="#f6f9fd" font-size="30" font-weight="600" text-anchor="end">50.23%</text>
+<line x1="1138" y1="454" x2="1179" y2="454" stroke="#75a9ff" stroke-width="6" stroke-dasharray="none"/>
+<text x="1200" y="463" fill="#75a9ff" font-size="28" font-weight="500" text-anchor="start">Seed 2</text>
+<text x="1480" y="463" fill="#f6f9fd" font-size="30" font-weight="600" text-anchor="end">40.88%</text>
+<line x1="1138" y1="518" x2="1179" y2="518" stroke="#f4b765" stroke-width="6" stroke-dasharray="none"/>
+<text x="1200" y="527" fill="#f4b765" font-size="28" font-weight="500" text-anchor="start">Seed 1</text>
+<text x="1480" y="527" fill="#f6f9fd" font-size="30" font-weight="600" text-anchor="end">30.27%</text>
+<line x1="1137" y1="569" x2="1484" y2="569" stroke="#435468" stroke-width="2" stroke-dasharray="none"/>
+<text x="1137" y="620" fill="#b4c4d8" font-size="23" font-weight="400" text-anchor="start">Three-seed mean</text>
+<text x="1135" y="702" fill="#f6f9fd" font-size="65" font-weight="650" text-anchor="start">40.46%</text>
+<text x="72" y="864" fill="#b4c4d8" font-size="22" font-weight="400" text-anchor="start">Generation 15   /   Mixed starts   /   Each policy played both colours on all 2,401 four-move openings per budget.</text>
+</g></svg>

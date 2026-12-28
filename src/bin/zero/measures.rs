@@ -15,7 +15,7 @@ use knotrail_zero::tactics::{masters, tasks, Answer, Level, Set, Task};
 use std::sync::Arc;
 
 /// Simulations of the opponent for one of the player.
-const TIMES: u32 = 10;
+pub const TIMES: u32 = 10;
 
 /// One line for each generation, for people and for Zero Arena: the training
 /// run, the generation, the points against conventional search with ten times
@@ -64,6 +64,25 @@ pub fn curves(args: &[String]) {
     }
 }
 
+/// In order: right, slower, wrong, unresolved. Both reports keep all tasks
+/// in the denominator, even when the solver ran out of nodes.
+pub fn tactic_counts(all: &[Task], done: &[Answer], level: Level) -> [usize; 4] {
+    assert_eq!(all.len(), done.len());
+    let mut counts = [0; 4];
+    for (task, answer) in all.iter().zip(done) {
+        if task.level == level {
+            let index = match answer {
+                Answer::Right => 0,
+                Answer::Slower => 1,
+                Answer::Wrong => 2,
+                Answer::Unknown => 3,
+            };
+            counts[index] += 1;
+        }
+    }
+    counts
+}
+
 /// Every holder of a loop on the ladder of tactics, with search and without,
 /// and conventional search beside it.
 pub fn ladder_of_tactics(args: &[String]) {
@@ -104,20 +123,10 @@ pub fn ladder_of_tactics(args: &[String]) {
         let done = masters(game, player, &all, limit, threads);
         let cells: Vec<String> = (Level::ALL.iter())
             .map(|level| {
-                let those: Vec<Answer> = (all.iter().zip(&done))
-                    .filter(|t| t.0.level == *level)
-                    .map(|t| *t.1)
-                    .collect();
-                let share = |answer: Answer| {
-                    let n = those.iter().filter(|a| **a == answer).count();
-                    n as f64 / those.len().max(1) as f64
-                };
-                format!(
-                    "{:.3}, {:.3}, {:.3}",
-                    share(Answer::Right),
-                    share(Answer::Slower),
-                    share(Answer::Wrong)
-                )
+                let counts = tactic_counts(&all, &done, *level);
+                let total = counts.iter().sum::<usize>().max(1) as f64;
+                let [right, slower, wrong, _] = counts.map(|n| n as f64 / total);
+                format!("{right:.3}, {slower:.3}, {wrong:.3}")
             })
             .collect();
         println!("| {name} | {} |", cells.join(" | "));
@@ -155,5 +164,26 @@ pub fn ladder_of_tactics(args: &[String]) {
             let alone = Player::Greedy(Arc::new(mind.model.compile(game)));
             row(format!("{name}, no search"), &alone);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tactics_keep_slow_wins_and_unresolved_answers_separate() {
+        let task = |level| Task {
+            level,
+            s: Default::default(),
+            right: vec![0],
+            moves: 2,
+        };
+        let mut all = vec![task(Level::Double); 5];
+        all.push(task(Level::Block));
+        use Answer::*;
+        let done = [Unknown, Right, Slower, Right, Unknown, Wrong];
+        assert_eq!(tactic_counts(&all, &done, Level::Double), [2, 1, 0, 2]);
+        assert_eq!(tactic_counts(&all, &done, Level::Block), [0, 0, 1, 0]);
     }
 }

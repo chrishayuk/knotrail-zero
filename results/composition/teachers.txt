@@ -1,0 +1,27 @@
+# No search. Opponent uses 30 playouts. 742 solved positions. 300 open tasks per level.
+# run generation player points wins draws losses kept win block double prevent prepare force
+# Each student starts empty. 6000 training boards, 512 held out, 16 rounds of 8 terms.
+# 1 300 KL 0.221883 agreement 0.4609 teacher_kept 632 student_only 38 teacher_only 196 vs100 0.3065 300/13/687
+1 300 direct 0.6645 658 13 329 474 159 193 114 233 132 59
+# 1 1000 KL 0.315610 agreement 0.4707 teacher_kept 655 student_only 34 teacher_only 223 vs100 0.2055 197/17/786
+1 1000 direct 0.5455 541 9 450 466 120 177 133 223 98 56
+# 1 3000 KL 0.436056 agreement 0.4863 teacher_kept 673 student_only 29 teacher_only 260 vs100 0.2030 192/22/786
+1 3000 direct 0.4305 426 9 565 442 63 203 123 221 110 58
+# 1 10000 KL 0.557366 agreement 0.5059 teacher_kept 679 student_only 23 teacher_only 246 vs100 0.2295 222/15/763
+1 10000 direct 0.4670 463 8 529 456 100 184 114 230 102 51
+# 2 300 KL 0.207230 agreement 0.4570 teacher_kept 632 student_only 36 teacher_only 178 vs100 0.3195 308/23/669
+2 300 direct 0.6515 646 11 343 490 175 241 131 233 113 88
+# 2 1000 KL 0.280805 agreement 0.4980 teacher_kept 655 student_only 35 teacher_only 189 vs100 0.3800 361/38/601
+2 1000 direct 0.7270 720 14 266 501 131 236 92 233 122 82
+# 2 3000 KL 0.392956 agreement 0.5215 teacher_kept 673 student_only 17 teacher_only 214 vs100 0.3150 308/14/678
+2 3000 direct 0.6195 616 7 377 476 135 244 154 241 129 61
+# 2 10000 KL 0.525184 agreement 0.5117 teacher_kept 679 student_only 19 teacher_only 251 vs100 0.2260 215/22/763
+2 10000 direct 0.4825 472 21 507 447 53 197 97 233 100 48
+# 3 300 KL 0.238102 agreement 0.4160 teacher_kept 632 student_only 40 teacher_only 220 vs100 0.1575 148/19/833
+3 300 direct 0.4360 429 14 557 452 154 210 93 224 97 64
+# 3 1000 KL 0.341982 agreement 0.4668 teacher_kept 655 student_only 31 teacher_only 235 vs100 0.1855 178/15/807
+3 1000 direct 0.4455 439 13 548 451 70 190 108 235 119 56
+# 3 3000 KL 0.431744 agreement 0.4824 teacher_kept 673 student_only 24 teacher_only 204 vs100 0.3165 300/33/667
+3 3000 direct 0.5940 584 20 396 493 75 246 115 236 125 72
+# 3 10000 KL 0.559356 agreement 0.4863 teacher_kept 679 student_only 23 teacher_only 255 vs100 0.2175 206/23/771
+3 10000 direct 0.4775 470 15 515 447 53 210 96 226 102 77

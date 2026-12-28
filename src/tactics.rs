@@ -164,11 +164,7 @@ fn classify(game: &Game, s: &State) -> Option<(Level, Vec<u8>)> {
     }
     None
 }
-fn task(game: &Game, set: Set, i: u64, limit: u64, is_wanted: &[bool]) -> Option<Task> {
-    let seed = match set {
-        Set::Open => OPEN_SEED,
-        Set::Sealed => SEALED_SEED,
-    };
+fn task(game: &Game, seed: u64, i: u64, limit: u64, is_wanted: &[bool]) -> Option<Task> {
     let (_, s) = weak_position(game, FIRST_PLY..LAST_PLY, seed, i)?;
     let moves = game.moves(&s).n as usize;
     let (level, right) = match classify(game, &s) {
@@ -200,6 +196,14 @@ fn task(game: &Game, set: Set, i: u64, limit: u64, is_wanted: &[bool]) -> Option
 /// So many different positions of each level, or as many as were found.
 /// `limit` bounds the solver, in nodes for a position.
 pub fn tasks(game: &Game, set: Set, each: usize, limit: u64, threads: usize) -> Vec<Task> {
+    let seed = match set {
+        Set::Open => OPEN_SEED,
+        Set::Sealed => SEALED_SEED,
+    };
+    tasks_from(game, seed, each, limit, threads)
+}
+/// Additional populations are for replication, separate from the sealed set.
+pub fn tasks_from(game: &Game, seed: u64, each: usize, limit: u64, threads: usize) -> Vec<Task> {
     let mut out: Vec<Task> = vec![];
     let mut seen = std::collections::HashSet::new();
     let mut count = [0; Level::ALL.len()];
@@ -207,7 +211,7 @@ pub fn tasks(game: &Game, set: Set, each: usize, limit: u64, threads: usize) -> 
         let tries: Vec<u64> = (batch * BATCH..(batch + 1) * BATCH).collect();
         let is_wanted = count.map(|n| n < each);
         for t in par::map(&tries, threads, |_, &i| {
-            task(game, set, i, limit, &is_wanted)
+            task(game, seed, i, limit, &is_wanted)
         }) {
             let Some(t) = t else { continue };
             let n = &mut count[t.level as usize];
@@ -245,10 +249,37 @@ fn longest(game: &Game, s: &State, rng: &mut Rng) -> u8 {
 }
 /// Play a won position to the end. None if the solver gave up.
 fn forces(game: &Game, player: &Player, s: &State, limit: u64, rng: &mut Rng) -> Option<bool> {
+    force_line(game, s, limit, rng, |s, rng| player.choose(game, s, rng))
+}
+
+/// Replay an open task with the same defender stream as right_moves. The
+/// callback records every decision, including ones after the first move.
+pub fn trace_force(
+    game: &Game,
+    s: &State,
+    limit: u64,
+    index: usize,
+    mut choose: impl FnMut(&State) -> u8,
+) -> Option<bool> {
+    force_line(
+        game,
+        s,
+        limit,
+        &mut Rng::of(ANSWER_SEED, ANSWER_STREAM, index as u64),
+        |s, _| choose(s),
+    )
+}
+fn force_line(
+    game: &Game,
+    s: &State,
+    limit: u64,
+    rng: &mut Rng,
+    mut choose: impl FnMut(&State, &mut Rng) -> u8,
+) -> Option<bool> {
     let mut solver = Solver::new(*game, limit);
     let mut s = *s;
     loop {
-        s = game.play(&s, player.choose(game, &s, rng));
+        s = game.play(&s, choose(&s, rng));
         if let Some(v) = game.outcome(&s) {
             return Some(v < 0.0);
         }
@@ -280,6 +311,24 @@ impl Answer {
         }
     }
 }
+/// Whether the task is mastered. For a miss at a specified depth we do
+/// not need to solve the rest of the game to distinguish a slower win.
+pub fn right_moves(
+    game: &Game,
+    player: &Player,
+    tasks: &[Task],
+    limit: u64,
+    threads: usize,
+) -> Vec<bool> {
+    par::map(tasks, threads, |i, t| {
+        let mut rng = Rng::of(ANSWER_SEED, ANSWER_STREAM, i as u64);
+        match t.level {
+            Level::Force => forces(game, player, &t.s, limit, &mut rng) == Some(true),
+            _ => t.right.contains(&player.choose(game, &t.s, &mut rng)),
+        }
+    })
+}
+
 /// How a player does on each task.
 pub fn masters(
     game: &Game,
@@ -384,6 +433,11 @@ mod tests {
         assert_eq!(
             masters(&C4, &weak, &all, LIMIT, 4),
             masters(&C4, &weak, &all, LIMIT, 1)
+        );
+        let full = masters(&C4, &weak, &all, LIMIT, 2);
+        assert_eq!(
+            right_moves(&C4, &weak, &all, LIMIT, 3),
+            full.iter().map(|a| *a == Answer::Right).collect::<Vec<_>>()
         );
         // A searcher with a large budget wins at once wherever it can.
         let strong = Player::rollout(3000);

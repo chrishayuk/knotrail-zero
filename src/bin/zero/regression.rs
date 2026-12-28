@@ -212,7 +212,8 @@ fn share(right: &[bool]) -> f64 {
     right.iter().filter(|r| **r).count() as f64 / right.len().max(1) as f64
 }
 /// Questions right in `now` and wrong in `then`, and the other way round.
-fn changes(then: &[bool], now: &[bool]) -> (usize, usize) {
+pub fn changes(then: &[bool], now: &[bool]) -> (usize, usize) {
+    assert_eq!(then.len(), now.len());
     let count = |a: bool, b: bool| {
         let pairs = then.iter().zip(now);
         pairs.filter(|p| *p.0 == a && *p.1 == b).count()

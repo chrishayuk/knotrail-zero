@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knotrail Zero · Five specialists</title>
+<style>
+*{box-sizing:border-box}body{background:#081e29;color:#e8f1f1;max-width:980px;margin:auto;padding:32px 20px;font:16px/1.45 system-ui}
+small{letter-spacing:2px;color:#8edbc9}h1{font-size:clamp(28px,4.7vw,44px);line-height:1.1;margin:12px 0}
+p{margin:12px 0 18px;color:#c2d7dc}main{display:grid;grid-template-columns:1.18fr 1fr;gap:24px}section,aside{min-width:0}
+nav{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}button,select{cursor:pointer;border:1px solid #557686;background:#133243;color:#e7edef;padding:10px 12px;border-radius:8px;font:inherit;max-width:100%}
+button:enabled:hover,select:hover,button.primary{background:#96e3cb;color:#0b252b}button:disabled{opacity:.45;cursor:default}
+#grid,#columns{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;background:#214a5d;padding:10px;border-radius:12px}
+#columns{margin-top:4px;background:none;padding:5px}#columns button{padding:7px 0}
+i{aspect-ratio:1;border-radius:50%;background:#081e29}i.x2{background:#ffc555}i.x4{background:#69bffe}i.last{box-shadow:inset 0 0 0 4px #f8ffff}
+#verdict{font-weight:650;color:#8ae4c9;font-size:22px}#proof,footer,#owner{color:#afc8d0;font-size:14px}
+#turn{min-height:48px;margin-top:16px;font-size:17px}
+#row{display:flex;gap:6px;margin:10px 0}#row span{flex:1;text-align:center;background:#173746;padding:8px 2px;border-radius:7px;font-size:13px}#row b{display:block;font:600 20px system-ui}
+#row .chosen{background:#ffc555;color:#081e29}#trace{overflow-wrap:anywhere;font-family:monospace;color:#acd5de}
+footer{border-top:1px solid #335364;padding:15px 0;margin-top:20px}
+@media(max-width:680px){main{display:block}body{padding:20px 12px}#turn{min-height:0}aside{margin-top:12px}}
+</style>
+<small>KNOTRAIL ZERO &nbsp; / &nbsp; SELECT</small>
+<h1>Five specialists. One winning continuation.</h1>
+<p>Each specialist can be defeated here. The new selector can win against every legal defence by choosing among their proposals. Try a different reply after any of Zero’s moves.</p>
+<nav><select id="examples" aria-label="Position"></select><select id="mode" aria-label="Player"></select></nav>
+<main><section><div id="grid"></div><div id="columns"></div>
+<p><strong style="color:#ffc555">● Zero</strong> &nbsp; <strong style="color:#69bffe">● Your defence</strong> &nbsp; White ring marks the last move.</p>
+</section><aside><div id="verdict"></div><div id="proof"></div>
+<div id="turn" aria-live="polite"></div><p id="owner"></p><div id="row"></div>
+<nav><button class="primary" id="next">Next move</button><button id="undo">Back</button><button id="reset">Reset</button></nav>
+<div id="trace"></div>
+<p id="hint"></p>
+</aside></main>
+<footer>These four examples come from the earlier open A/B panels. They were selected to illustrate successful composition. The direct player sees only the current board and previous specialist. A separate local verifier checks every legal reply, stopping at the first refutation. Each specialist is identified by its training step.</footer>
+<script>
+ENGINE
+const [banks,examples]=EXAMPLES;
+const $=id=>document.getElementById(id),ages=[0,100,200,300,500];
+const options=(items)=>items.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join("");
+$("examples").innerHTML=options(examples.map(f=>f.label));
+$("mode").innerHTML=options(ages.map(v=>"Specialist "+v).concat(["Earlier selector · 100","Later selector · 500","New selector · SELECT"]));
+$("mode").value="7";
+let path="",item,lab,proof,mode;
+function start(){
+ path="";item=examples[+$("examples").value];mode=+$("mode").value;lab=engine(banks[item.s]);
+ proof=lab.verify(item.board,mode);
+ if(proof.fail!==item.proof[mode].fail||proof.calls!==item.proof[mode].calls)throw Error("Trace mismatch");
+ $("verdict").textContent=proof.fail?"Defence found":"Guaranteed win";
+ $("proof").textContent=proof.calls.toLocaleString()+" decisions checked from the starting position";
+ $("hint").textContent=proof.fail?"Next move follows a refutation from the starting position. You can also choose another legal reply.":"Play Next move for Zero, then defend by clicking any available column.";
+ draw()
+}
+function draw(){
+ let b=item.board,w=0,last=-1,owner=5,d;
+ for(let j=0;j<path.length;j++){
+  if(j%2===0){d=lab.decision(b,owner,mode);owner=d.k}
+  [b,w,last]=play(b,+path[j]-1,j%2?4:2);
+ }
+ const defence=path.length%2===1;
+ const follow=proof.fail.startsWith(path)&&path.length<proof.fail.length;
+ if(!defence&&!w)d=lab.decision(b,owner,mode);
+ const m=w?-1:defence?(follow?+proof.fail[path.length]-1:-1):d.x;
+ $("grid").innerHTML=Array.from({length:42},(_,j)=>{const z=35-7*Math.floor(j/7)+j%7;return '<i class="x'+b[z]+(last===z?' last':'')+'"></i>'}).join("");
+ $("columns").replaceChildren();
+ for(let x=0;x<7;x++){
+  const btn=document.createElement("button");btn.textContent=x+1;
+  btn.disabled=!!w||!defence||landing(b,x)<0;
+  btn.onclick=()=>{path+=x+1;draw()};$("columns").append(btn)
+ }
+ $("turn").textContent=w?["","Draw","Zero wins","","Defence wins"][w]:defence?(follow?"The recorded defence plays "+(m+1)+".":"Choose a legal reply."):"Specialist "+ages[d.k]+" proposes column "+(m+1)+".";
+ $("owner").textContent=(defence||w?"Last proposals":"Current proposals")+" · selected specialist in gold";
+ $("row").innerHTML=d.votes.map((x,j)=>'<span class="'+(j===d.k?'chosen':'')+'">'+ages[j]+'<b>'+(x+1)+'</b></span>').join("");
+ $("trace").textContent="Moves "+(path||"—");
+ $("next").disabled=m<0;$("undo").disabled=!path;
+ $("next").onclick=()=>{if(m>=0){path+=m+1;draw()}}
+}
+$("undo").onclick=()=>{path=path.slice(0,-1);draw()};
+$("reset").onclick=()=>{path="";draw()};
+$("examples").onchange=$("mode").onchange=start;start();
+</script></html>

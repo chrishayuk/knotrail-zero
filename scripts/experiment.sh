@@ -2,11 +2,17 @@
 # One way of learning against the others: train, then measure what every
 # generation can do. All arms have the same games, simulations and seeds, and
 # differ in one thing.
-# usage: scripts/experiment.sh ARM SEED [GENERATIONS [GAMES [THREADS]]]
+# usage: scripts/experiment.sh [--train-only] ARM SEED [GENERATIONS [GAMES [THREADS]]]
+# With --train-only, leave measurement to zero compare across several runs.
 # Results are chosen between by the open set of tactics. The sealed one is not
 # touched here.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+train_only=false
+if [[ ${1:-} == --train-only ]]; then
+  train_only=true
+  shift
+fi
 arm=$1
 seed=$2
 generations=${3:-30}
@@ -34,6 +40,10 @@ mkdir -p "$folder" $out
 options=(--policy --game connect-four --seed "$seed" --games "$games" --sims 300
   --threads "$threads" --out "$folder" ${way[@]+"${way[@]}"})
 $zero learn "${options[@]}" --generations "$generations" >> "$folder/learn.log"
-$zero tactics --file "$folder/learning.knotrail" --each 300 --limit 1000000 --threads "$threads" > "$out/$name-tactics.txt"
-$zero curves "${options[@]}" --match-pairs 500 > "$out/$name-curves.txt"
+if ! $train_only; then
+  $zero tactics --file "$folder/learning.knotrail" --each 300 --limit 1000000 --threads "$threads" > "$out/$name-tactics.txt.part"
+  mv "$out/$name-tactics.txt.part" "$out/$name-tactics.txt"
+  $zero curves "${options[@]}" --match-pairs 500 > "$out/$name-curves.txt.part"
+  mv "$out/$name-curves.txt.part" "$out/$name-curves.txt"
+fi
 echo "$name"

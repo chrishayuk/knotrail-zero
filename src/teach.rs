@@ -3,6 +3,8 @@
 //! steps on the cross entropy, and structure by growing a template one cell
 //! at a time where that explains most of the error that is left. As with the
 //! evaluation, held-out games decide what stays.
+pub mod compose;
+pub mod sets;
 use crate::game::{Game, State, EMPTY, MINE, OFF, THEIRS};
 use crate::model::{Pred, Template, Term};
 use crate::policy::{cell_of, softmax, Policy};
@@ -168,9 +170,38 @@ pub fn first(x: &[f64]) -> usize {
     (0..x.len()).fold(0, |best, i| if x[i] > x[best] { i } else { best })
 }
 
-fn fit(game: &Game, policy: &mut Policy, lessons: &[Lesson], cfg: &Cfg, seed: u64) {
+/// Refit a fixed vocabulary, without growing or dropping terms.
+pub fn fit(game: &Game, policy: &mut Policy, lessons: &[Lesson], cfg: &Cfg, seed: u64) {
     let f = Fitting::new(game, policy, lessons, cfg.threads);
     let mut w = weights(policy);
+    optimize(&f, &mut w, cfg, seed);
+    for (t, w) in policy.terms.iter_mut().zip(w) {
+        t.weight = w;
+    }
+}
+
+fn optimize(f: &Fitting, w: &mut [f64], cfg: &Cfg, seed: u64) {
+    optimize_masked(f, w, cfg, seed, &[])
+}
+/// Keep a selected subset fixed throughout fitting. Their scores enter
+/// the softmax, so the other terms can compensate during the update.
+pub fn fit_except(
+    game: &Game,
+    policy: &mut Policy,
+    ls: &[Lesson],
+    cfg: &Cfg,
+    seed: u64,
+    frozen: &[bool],
+) {
+    assert_eq!(policy.terms.len(), frozen.len());
+    let f = Fitting::new(game, policy, ls, cfg.threads);
+    let mut w = weights(policy);
+    optimize_masked(&f, &mut w, cfg, seed, frozen);
+    for (t, a) in policy.terms.iter_mut().zip(w) {
+        t.weight = a
+    }
+}
+fn optimize_masked(f: &Fitting, w: &mut [f64], cfg: &Cfg, seed: u64, frozen: &[bool]) {
     let n = w.len();
     let (mut m, mut v, mut grad) = (vec![0.0; n], vec![0.0; n], vec![0.0; n]);
     let mut order: Vec<u32> = (0..f.lessons() as u32).collect();
@@ -184,7 +215,7 @@ fn fit(game: &Game, policy: &mut Policy, lessons: &[Lesson], cfg: &Cfg, seed: u6
         for batch in order.chunks(cfg.batch) {
             grad.fill(0.0);
             for &i in batch {
-                f.chances(&w, i as usize, &mut p);
+                f.chances(w, i as usize, &mut p);
                 for (mv, p) in f.moves(i as usize).zip(&p) {
                     let d = p - f.share[mv];
                     for &t in f.terms(mv) {
@@ -195,15 +226,15 @@ fn fit(game: &Game, policy: &mut Policy, lessons: &[Lesson], cfg: &Cfg, seed: u6
             step += 1;
             let (c1, c2) = (1.0 - BETA_1.powi(step), 1.0 - BETA_2.powi(step));
             for k in 0..n {
+                if frozen.get(k) == Some(&true) {
+                    continue;
+                }
                 let g = grad[k] / batch.len() as f64 + cfg.decay * w[k];
                 m[k] = BETA_1 * m[k] + (1.0 - BETA_1) * g;
                 v[k] = BETA_2 * v[k] + (1.0 - BETA_2) * g * g;
                 w[k] -= rate * (m[k] / c1) / ((v[k] / c2).sqrt() + TINY);
             }
         }
-    }
-    for (t, w) in policy.terms.iter_mut().zip(w) {
-        t.weight = w;
     }
 }
 
@@ -382,6 +413,25 @@ pub struct Progress {
     pub held_out: f64,
 }
 
+/// One ordinary growth and fit step, with no validation or gate.
+pub fn grow_fixed(
+    game: &Game,
+    policy: &mut Policy,
+    lessons: &[Lesson],
+    cfg: &Cfg,
+    generation: u32,
+    seed: u64,
+) {
+    for template in induce(game, policy, lessons, cfg) {
+        policy.terms.push(Term {
+            template,
+            weight: 0.,
+            born: generation,
+        });
+    }
+    fit(game, policy, lessons, cfg, seed);
+}
+
 /// One revision: fit the weights to the new lessons, then grow in rounds for
 /// as long as held-out games agree.
 pub fn revise(
@@ -402,14 +452,14 @@ pub fn revise(
     }];
     for round in 0..cfg.rounds {
         let mut trial = current.clone();
-        for template in induce(game, &current, lessons, cfg) {
-            trial.terms.push(Term {
-                template,
-                weight: 0.0,
-                born: generation,
-            });
-        }
-        fit(game, &mut trial, lessons, cfg, seed + 1 + round as u64);
+        grow_fixed(
+            game,
+            &mut trial,
+            lessons,
+            cfg,
+            generation,
+            seed + 1 + round as u64,
+        );
         let after = judge(game, &trial, held_out, cfg.threads).0;
         if after > best - cfg.better {
             break;

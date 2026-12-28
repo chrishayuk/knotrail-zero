@@ -568,20 +568,154 @@ Every candidate of run 1 plays the holder it met again, 4,000 games in place of 
   Most of the wins not made at once are only slower, as in run 1. So there are two losses: tactics, mostly through the policy, and late solved positions, mostly through the evaluation. A remedy for one need not help the other.
 - **Next, to tell the causes apart:** the same evaluations under old policies (`frozen-policy`), their error on games of all times and on solved positions (`replay`), both parts of a generation together (`joint`), all players against each other (`round-robin`), and the loop continued with one verdict reversed (`scripts/counterfactual.sh`).
 
+### Starting some games from a position already in play
+
+**Mixed starts raised the match score in all three runs.** At generation 15 the mean share of points against conventional search with ten times the simulations rose from 0.4163 to 0.4975. Only seed 3 scored above half. The three runs still lost ground on making double threats.
+
+This was a shorter test of ZERO-014, with 15 generations of 600 games each. The baseline always began on an empty board. In the other loop, half the games began after 2 to 25 moves. Of those starts, a third came from random play, a third from earlier players with some random moves, and a third from choosing the largest disagreement between two earlier evaluations among eight positions. Until earlier evaluations were available, all these starts were random. The learner received no answers with them.
+
+Each player had 300 simulations per move. The match used 500 openings with both colours against conventional search at 3,000 simulations. The exam used the same 742 solved positions throughout. The arrows go from generation 10 to 15. For the last column we switched off the learned policy and kept all 300 simulations.
+
+| Seed | Start | Match points | Positions kept | Gained / lost | Kept without policy |
+|---:|---|---:|---:|---:|---:|
+| 1 | Empty | 0.4505 → 0.4400 | 642 → 628 | 21 / 35 | 639 → 644 |
+| 1 | Mixed | 0.4175 → 0.4895 | 650 → 654 | 22 / 18 | 654 → 647 |
+| 2 | Empty | 0.4370 → 0.4180 | 645 → 641 | 23 / 27 | 641 → 641 |
+| 2 | Mixed | 0.4515 → 0.4790 | 651 → 652 | 28 / 27 | 657 → 670 |
+| 3 | Empty | 0.3935 → 0.3910 | 658 → 649 | 22 / 31 | 646 → 653 |
+| 3 | Mixed | 0.5010 → 0.5240 | 655 → 657 | 28 / 26 | 648 → 654 |
+
+The baseline lost more answers than it gained in every run. Mixed starts gained a net 4, 1 and 2 answers, small changes beside the 18, 27 and 26 positions each player forgot. Switching off the policy leaves a final advantage of 3, 29 and 1 answers for mixed starts. The contribution of the policy varies by run.
+
+On the open tactics, the mixed players made the double threat in 261 → 234, 280 → 269 and 262 → 241 positions out of 300. At generation 15, taking the policy away raised those counts to 293, 294 and 288. Many missed moves still win more slowly. On defence the mixed players allowed a double threat 16, 9 and 18 times, against 23, 21 and 26 for the baseline. The sealed set stayed closed.
+
+**Limits.** Starting later shortened games. The mixed runs supplied 25–28% fewer training positions at the same game count. The matches measure simulation budgets, and the difference in processor time is unknown. The same openings and questions recur across seeds. The near-even mean leaves open whether the gain lasts to generation 30 or holds at equal time.
+
+The [results](results/experiments/) include every generation for seed 1, the two checkpoints for all seeds and the final Knotrail commit of each run. Training counts sum the five non-overlapping windows ending at generations 3, 6, 9, 12 and 15. To repeat the comparison after a release build, run
+
+```sh
+for seed in 1 2 3; do
+  scripts/experiment.sh --train-only baseline "$seed" 15 600
+  scripts/experiment.sh --train-only starts "$seed" 15 600
+  (cd work/experiments && ../../target/release/zero compare \
+    --files "baseline-$seed-15-600/learning.knotrail,starts-$seed-15-600/learning.knotrail" \
+    --reference 10 --generation 15)
+done
+```
+
 ### When Connect Four is done
 
 The owner's criteria of 27 December 2026 for moving on to another game. How each is measured is a proposal.
 
 | Criterion | Measured by | Today |
 |---|---|---|
-| Sustained learning over 50 to 100 generations | Later players beat those 25 generations older, beyond the margin of 4,000 games | No: it stops at about 10 |
-| Three independent training seeds | Every criterion holds in each run by itself | Three runs, with the same decline |
+| Sustained learning over 50 to 100 generations | Later players beat those 25 generations older, beyond the margin of 4,000 games | The original runs stalled around generation 10. Mixed starts have only been tested to 15 |
+| Three independent training seeds | Every criterion holds in each run by itself | Only one of three mixed runs reached half the match points at generation 15 |
 | Ahead of tuned search at equal compute | `every-exploration`, against the best setting of the opponent | At 10 generations by a little, at 30 no |
-| As strong with 10 times fewer simulations | 0.50 or more against 10 times the playouts | Close: about 0.43 to 0.48 |
-| Keeps what it knew | Solved positions once answered and lost again, and games against all earlier players | No: solved positions are lost after generation 10 (three runs), tactics too (run 1) |
-| Better on solved positions never seen | `exam` | Up to about generation 10, then worse again (three runs) |
-| Tactics of growing depth | The six levels of `zero tactics`, with search and without | No level gets better with training (run 1) |
+| As strong with 10 times fewer simulations | 0.50 or more against 10 times the playouts | Mixed starts at generation 15 scored 0.4895, 0.4790 and 0.5240 |
+| Keeps what it knew | Solved positions once answered and lost again, and games against all earlier players | All three mixed runs still lost individual answers and missed more double threats |
+| Better on solved positions never seen | `exam` | The 30-generation runs declined after generation 10. Mixed starts held roughly level to 15 |
+| Tactics of growing depth | The six levels of `zero tactics`, with search and without | No consistent improvement in forcing longer wins |
 | Learned terms are shown to matter | Removal and restoring, in matches and in single positions | Shown for the first players and in 36 chosen positions |
+
+## Playing without search
+
+**The move policy learned to play on its own.** At generation 15 it outscored the greedy value in all six runs against the same opponent. Among the mixed starts, its mean score rose from 61.80% at generation 10 to 64.93% at 15. Among the empty starts it fell from 62.10% to 59.87%. Sustained improvement remains an open question.
+
+![Points without search across all 15 generations of six Connect Four runs](results/depth/direct.svg)
+
+The [generation records](results/depth/direct.txt) compare two decisions. The **direct policy** takes the highest learned score among legal moves on the board as it stands. It never plays out a move, even to check for a win. The **greedy value** evaluates each immediate successor and uses the rules for terminal outcomes. Both take the first highest score in move order and run zero simulations. The greedy player's perfect immediate wins follow from that terminal check.
+
+I used a fixed conventional opponent with **30 simulations per move** so that both players had room to improve. Random play scored 6.0%. Each checkpoint played both colours from the same 500 four-move openings. This is a different match from the 300 against 3,000 simulations above. The exam and the open tactics are the same. The chart repeats unchanged holders and leaves the line blank before the first accepted revision of that component.
+
+| Mixed start | First direct policy | Peak direct policy | Generation 15 | Greedy value at 15 | Direct moves keeping value at 15 |
+|---|---:|---:|---:|---:|---:|
+| Seed 1 | 24.20% at 7 | 56.60% at 14 | 55.50% | 49.60% | 471 / 742 |
+| Seed 2 | 33.00% at 2 | 66.10% at 14 | 65.20% | 48.40% | 496 / 742 |
+| Seed 3 | 46.90% at 1 | 78.55% at 5 | 74.10% | 45.50% | 533 / 742 |
+
+**Which skills transferred?** Across the three mixed players at 15, the policy blocked 652 of 900 immediate threats. The greedy value blocked 197. The policy finished 314 longer forced wins against the test defence, compared with 118 for the greedy value. Yet it took only 476 immediate wins and created 379 double threats, compared with 900 and 442 for the greedy value. Each total covers the same 300 tasks answered by three players. It counts moves meeting the specified tactic, so a slower winning move can miss the target.
+
+Seed 3 is a useful warning. From generation 5 to 15, its direct policy improved from 517 to 533 correct exam answers while the number of double threats it made fell from 149 to 132. Its match score fell by 4.45 percentage points. Tracking one of these measures alone would miss part of what changed.
+
+### A first test of compositional learning
+
+**Can an existing pattern change the meaning of another?** The experiment in [compose.rs](src/teach/compose.rs) gives the policy one extra operation. A learned weight contributes to the score of a move when pattern A fits there and pattern B fits at least one *different* legal move. A and B can be the same pattern. The operation compares legal moves on one board. It has no definition of a line, threat or reply.
+
+Each of the three mixed runs supplied separate trials at generations 10 and 15. Each trial used the 600 games the checkpoint plays next. We taught on search visit shares from 540 games and reserved every tenth game for measuring prediction. No solved positions or tactic labels entered the fit. The trials started independently from their saved policies. No change was fed back into self-play or qualification.
+
+1. Fit the existing weights. Among moves where A fired, compare the mean difference between visit share and predicted probability with and without B elsewhere. Require at least 32 examples on each side. Rank pairs by the squared difference weighted by the two sample sizes.
+2. From that common fit, either refit the weights alone, add 32 ordinary move templates using the existing learner, or add 32 of the ranked relationships. Fit all weights again with the same examples, batches and passes in each case. Each new term adds one adjustable weight.
+3. Remove the 32 relationships after fitting, keeping all the other weights unchanged. This tests whether those relationships contribute at inference. Also play the composed policy directly against the two controls, without search.
+
+| Policy | Mean error predicting search visits, lower is better | Mean points against 30 simulations |
+|---|---:|---:|
+| Stored checkpoint | 0.259980 | 63.37% |
+| Refit existing weights | 0.247982 | 61.67% |
+| Add 32 ordinary templates | **0.242415** | 62.88% |
+| Add 32 relationships | 0.244918 | 62.71% |
+| Remove those relationships after fitting | 0.249898 | 61.99% |
+
+Error is mean KL divergence from the search visit distribution on held-out games. Each checkpoint carries equal weight. [Seed 1](results/depth/depth-1.txt), [seed 2](results/depth/depth-2.txt) and [seed 3](results/depth/depth-3.txt) include the counts and matches.
+
+**The relationships helped predict search visits in all six trials** compared with both the refit and the removal. They beat extra ordinary templates on that measure in only two trials. In direct matches the composed players scored 49.34% against extra templates and 49.71% against refitting. The six trials reuse openings and two checkpoints per training seed. These scores give no clear evidence of a playing advantage.
+
+The [first seed at generation 10](results/depth/seed-1-gen-10.composition) used just eight distinct patterns in its 32 relationships. All eight came from generation 10 and shared two cell tests. Each `elsewhere A B weight` indexes the move terms from zero. The concentration suggests testing whether relationships between *different* computations are more useful. A next experiment could let the learner combine its own earlier relationships and compare against the same number of ordinary terms, with removal at each depth. The current pilot establishes one layer of reuse. It has yet to show discovery of a forcing sequence.
+
+Run `scripts/depth.sh` after building and training the six pilots above. The saved compositions are standalone experimental files outside the Knotrail learning graph. To repeat the removal test without training, run
+
+```sh
+target/release/zero direct --files results/depth/seed-1-gen-15.composition
+```
+
+### How much search can the policy replace?
+
+The [search-free study](results/composition/README.md) covers all 2,401 four-move sequences in both colours. The three generation 15 mixed-start policies averaged 64.60%, 55.41%, 40.46%, 25.88% and 19.24% against conventional MCTS at 30, 50, 100, 300 and 1,000 simulations respectively.
+
+Seed 3's generation 5 policy, selected earlier against 30, scored above half against 100 on each of five fresh match seeds. Its mean was 52.14%. By generation 15 that fell to 49.11%. No final policy cleared 50% on any repeat. The next milestone is to beat 100 without search across all three training seeds while retaining earlier tactical skills.
+
+Recursive relationships reached depth eight on replay. Ordinary templates still won the average head-to-head comparison against every depth. In a separate imitation study the teacher improved from 632 to 679 correct answers on 742 solved positions as search rose from 300 to 10,000 simulations. The direct students showed no consistent improvement. The linked study includes individual removals, timing limitations and results as student search was withdrawn.
+
+### Cumulative learning and retention
+
+The [retention investigation](results/retention/README.md) follows the structural, activation, causal and behavioural effects of every published change to seed 3's move policy from generations 5 to 15. All 136 early terms survived. Across the solved and tactical tests 202 earlier answers were lost and 187 new ones appeared. The [decision explorer](results/retention/explorer.html) shows each loss and the effects of reversing individual changes.
+
+One of five training orders in RETAIN-001 reached the three original targets simultaneously, with 54.88% against 100 simulations, 536 solved answers and 150 double threats. The frozen policy scored 54.79% on five new opponent streams. On the new position population it made 141 double threats against 139 early and 125 late, but kept 528 solved answers against 537 late. The other two training seeds improved their match scores and stayed below half. The reserved sealed set stayed closed.
+
+In six smaller 100-generation runs, extending replay from three to six generations improved final direct strength in all three seed pairs. Tactical performance still deteriorated in the later generations. The priority is to preserve earlier capabilities as new ones are learned. Recursive depth expansion is on hold.
+
+### When should an old computation influence a move?
+
+The [30-generation study](results/context/README.md) tested three histories with 300 simulations per move. Changing only old policy weights reduced mean open double-threat creation from 254 to 197 out of 300. Adding only new terms reduced it to 231. Changing both reduced it to 190. Among 1,793 separately sampled solved positions, 117 defeated all three final players. Just five were correct early and lost later in all three runs.
+
+Averaging both the policy and evaluation scored 53.02% against the earlier players and 55.93% against the later ones in follow-up matches. It recovered 154 of 288 lost answers and surrendered 88 of 207 new ones. Giving 24 old patterns a learned second weight conditional on a nearby observation failed to outperform 24 ordinary patterns on solved accuracy with the same replay and fitting budget.
+
+The [bounded replay study](results/rehearsal/README.md) follows a separate experiment with six methods, three seeds and 120 policy-only updates per run. Using the affected terms to select historical examples more than doubled recall of drops in teacher support. Even retrieving every observed drop failed to preserve mean solved accuracy and forced wins. Agreement with earlier search alone is a weak test of cumulative learning.
+
+### What should Zero remember?
+
+The [future value study](results/future/README.md) measured the effect of exchanging one replay slot while holding subsequent training data and fitting budgets fixed. Across 576 pairs the correlation of effects under different training and evaluation samples was −0.022. Predicting terminal game outcomes on two seeds and deploying the ranker on the third produced 37.95% against MCTS 100 after 100 policy updates, versus 39.87% for uniform replay. The strongest control averaged the starting policy and the uniform endpoint. It reached 44.50% on three fresh match streams, improving over the start in all three training seeds. The joint retention goal remains open.
+
+In 112 of the 152 previously completed forced wins that Uniform lost, Zero chose a winning first move and broke the line later. Keeping its first move and restoring the original player for subsequent turns recovered 94. A follow-up trained two students on identical self-play streams with a shared memory of complete games. Retrieving neighbouring decisions together had no consistent advantage over sampling individual decisions. The next question is whether a learner can discover the value of preserving related decisions together from their later consequences.
+
+### Can Zero complete a strategy against every legal defence?
+
+The [strategy investigation](results/strategy/README.md) revisits the sampled forced wins above. Across three seeds and 300 positions, the original direct policies completed 293 sampled lines but won against every possible defence on only 55. After 100 uniform-replay updates, 27 guarantees had been lost and eight gained. Sixteen of those 27 losses were invisible to the sampled test. The [interactive example](results/strategy/case.html) demonstrates the difference between restoring a particular continuation and covering every reply.
+
+On a separate fresh population a 1% moving average retained 51 of 63 starting guarantees and gained 11. Its confirmed search-free score against MCTS 100 was 45.29%, compared with 44.54% for the two-checkpoint average and 39.59% for the experimental player. A learned relationship over two consecutive turns changed individual moves but gave no demonstrated gain in complete strategies. Both forms of averaging remain controls.
+
+### Research targets
+
+These are ambitions for Connect Four. The search budget and the direct policy should be reported separately so that increased deliberation cannot hide lost knowledge.
+
+| Measure | Next | Stretch |
+|---|---:|---:|
+| Points against ten times the simulations | 60% | 75% |
+| Points against a hundred times the simulations | 40% | 50% |
+| Points at equal processor time | 65% | 80% |
+| Solved positions kept | 95% | 99% |
+| Double threats made | 95% | 99% |
+| Generations of sustained learning | 100 | 1,000 |
 
 ## ZERO-015: Knotrail as the only place of the loop's state
 
@@ -700,3 +834,41 @@ done
 ```
 
 The outputs of this run are in `results/`. A run is deterministic for its seed. Times are not.
+
+## Prospective consolidation and offline sleep
+
+The [consolidation report](results/consolidate/README.md) compares six self-play configurations and seven learning schedules sharing continuous controls. At 100 additional steps, slow policy guidance retained 45 of 50 guarantees and acquired nine. At 500 it retained 21 and acquired 13. Five-generation sleep improved the direct score by 0.37 percentage points in the last session at step 100 on repeated match streams, with a gain in one training seed. That session lost ten guarantees and acquired five.
+
+A separate private search at the first divergent decision on each historical refutation raised the guarantee count on a second population from 25 to 41. The gain in match score varied across seeds and opponent streams. All checks used open populations. [Replay the defensive witnesses](results/consolidate/case.html).
+
+## Counterexample-directed repair
+
+On three different training histories, first-divergence repair raised fresh guarantees from 51 to 71, compared with 60 for revisiting the failed roots. The first exact error occurred later than the first divergence in 85 of 172 training failures. Repeated repair had 69 guarantees at step 500 versus 49 without repair, while scoring 32.35% versus 36.25% against MCTS 100. The [research report](results/repair/README.md) tracks turnover and later acquisitions separately. The [interactive example](results/repair/case.html) shows why one corrected decision can expose a different refutation. All panels were open.
+
+## Complete repair sets and strategy qualification
+
+[STRATEGY-001 through 007](results/capability/README.md) compared joint fitting with independent decisions and five matched permutations. Joint fitting copied all historical corrections in 145 of 170 sets, but still lost 23 of those 145 when the refit played the rest of the game. True group membership showed no reliable advantage over shuffling.
+
+At step 500 a learned handoff retained 71/71 reference guarantees across the original three histories, added three, and scored 36.61% against MCTS 100. [Both component policies could be defeated separately on each new win](results/capability/case.html). The lead over sleep varied across opponent streams. Three independent histories kept 68/80, below the 90% goal. On fresh panels the two cohorts kept 132/140 and 177/202, adding eight and 17. None of the final handoffs selected a joint fit. All panels were open.
+
+## Routing qualification
+
+On 28 December 2026 ROUTE-009 used one evaluation of the repository's reserved Sealed population after freezing the [protocol](results/route/protocol.md), six sets of players and [source and player fingerprints](results/route/freeze.sha256). This consumes the independent holdout for these comparisons. The players receive no solver labels or search during play.
+
+Two local verifiers agreed on all 99,000 checks over 600 forced-win roots. The hierarchical player kept 60/61 original guarantees and added one in histories 101–103. In histories 1–3 it kept 71/80 and added four. All five additions defeated every defence on positions where both component policies could be refuted. Ten original guarantees were lost. The seed-101 contextual intervention on term 176 won all 21 target strategies during fitting, then kept 22/26 and added none on the reserved population.
+
+A fixed switch at 24 stones also covers all three original showcase wins. This comparison emerged from reviewing the threshold sweep. The predetermined midpoint of 21 covered one. The [ROUTE report](results/route/README.md) compares simpler controls and storage costs. [Inspect the handoffs and learned activation](results/route/case.html). Future independent qualification requires a new population.
+
+## New specialist qualification
+
+On 28 December 2026 SPECIALISE-008 reserved a fresh independent stream after [freezing the players and protocol](results/specialise/freeze.sha256). The previous candidate population was regenerated solely to exclude its boards. The [new stream](results/specialise/stream.txt) is now reserved for reproducing this assessment and cannot serve as another independent test.
+
+The [SPECIALISE report](results/specialise/README.md) compares two diagnostic ceilings. Across six histories on 600 open roots, choosing one of 100 experts perfectly at each root covered 457 wins. Reconsidering the choice at each decision covered 1,093. Sharing compiled templates lowered mean storage for 100 policies from 22.68 MB to 531 KB.
+
+Twelve prospective 500-step runs compared learned and fixed-phase guidance. On the fresh holdout, the learned selector kept 95/146 step-100 guarantees and acquired 22. The five-specialist bank at step 500 allowed 251 wins with perfect root choice and 362 with perfect switching. The search-free player secured 117, with only one outside its specialists’ union. All 144,000 deployed verdicts agreed across two local verification implementations. [Inspect the trajectories](results/specialise/explorer.html).
+
+## Selection with frozen specialists
+
+On 28 December 2026 SELECT replayed the previously evaluated SPECIALISE population as a historical comparison. SELECT-009 drew a [new stream](results/select/stream.txt) after [freezing the candidates](results/select/freeze.sha256). The prior reserved candidate pool was regenerated for exclusion only. These populations are now used.
+
+The [SELECT report](results/select/README.md) follows six histories for 500 more self-play updates with all five specialists fixed. Redirecting calls to newer specialists back to the earlier selector recovered 40 of 51 historical losses. The new qualified selector reached 145/362 on the historical panel and 214/392 on fresh roots. It retained 123/146 and 164/182 earlier guarantees respectively. Neither panel met both percentage targets. Direct play improved from 37.54% to 39.01% against MCTS 100 at about 1.94 times the cost per move. [Explore four complete strategies](results/select/case.html).

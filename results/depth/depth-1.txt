@@ -1,0 +1,28 @@
+# No search. Opponent uses 30 playouts. 742 solved positions. 300 open tasks per level.
+# run generation player points wins draws losses kept win block double prevent prepare force
+# 1 10 lessons 13350 held-out 1599 terms 104 additions 32
+# 1 10 stored held-out KL 0.274758
+1 10 stored 0.5000 490 20 490 447 135 172 85 230 110 80
+# 1 10 refit held-out KL 0.264156
+1 10 refit 0.5140 507 14 479 450 144 168 88 229 110 85
+# 1 10 flat held-out KL 0.248112
+1 10 flat 0.5320 520 24 456 457 142 178 84 228 109 84
+# 1 10 removed held-out KL 0.266019
+1 10 removed 0.5080 501 14 485 450 144 165 87 228 108 81
+# 1 10 composed held-out KL 0.261648
+1 10 composed 0.5215 515 13 472 449 142 170 85 230 112 82
+# 1 10 composed vs flat W/D/L 365/226/409 points 0.4780
+# 1 10 composed vs refit W/D/L 381/241/378 points 0.5015
+# 1 15 lessons 14065 held-out 1504 terms 168 additions 32
+# 1 15 stored held-out KL 0.240695
+1 15 stored 0.5550 547 16 437 471 159 170 97 230 111 105
+# 1 15 refit held-out KL 0.232221
+1 15 refit 0.5535 545 17 438 466 160 164 86 232 100 92
+# 1 15 flat held-out KL 0.229263
+1 15 flat 0.5700 562 16 422 473 159 170 92 230 97 91
+# 1 15 removed held-out KL 0.235231
+1 15 removed 0.5475 540 15 445 466 166 167 87 233 103 98
+# 1 15 composed held-out KL 0.226636
+1 15 composed 0.5665 559 15 426 471 162 163 87 234 100 95
+# 1 15 composed vs flat W/D/L 374/261/365 points 0.5045
+# 1 15 composed vs refit W/D/L 361/267/372 points 0.4945

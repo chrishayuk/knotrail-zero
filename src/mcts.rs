@@ -37,6 +37,8 @@ fn mix(a: u64, b: u64, c: u64) -> u64 {
 pub enum Leaf<'a> {
     /// Play random moves to the end.
     Rollout,
+    /// The direct student's prior with conventional random leaf playouts.
+    Prior(&'a CompiledPolicy),
     /// The learned value of the leaf: one evaluation.
     Value(&'a Compiled),
     /// The learned value after each move from the leaf: one evaluation per
@@ -238,7 +240,7 @@ impl<'a> Search<'a> {
             })
             .collect();
         let value = match self.leaf {
-            Leaf::Rollout => self.playout(state),
+            Leaf::Rollout | Leaf::Prior(_) => self.playout(state),
             Leaf::Value(model) => {
                 self.evals += 1;
                 model.value(&state)
@@ -287,7 +289,7 @@ impl<'a> Search<'a> {
     fn order(&mut self, at: u32) {
         let Node { state, edges, .. } = &mut self.nodes[at as usize];
         match self.leaf {
-            Leaf::Policy(_, policy) | Leaf::Ordered(_, policy) => {
+            Leaf::Prior(policy) | Leaf::Policy(_, policy) | Leaf::Ordered(_, policy) => {
                 for e in edges.iter_mut() {
                     e.prior = policy.raw(state, self.game.landing(state, e.mv));
                 }

@@ -4,8 +4,37 @@
 use crate::args::*;
 use crate::regression::{book_of, holders};
 use knotrail_zero::game::{Game, C4};
+use knotrail_zero::knot::Evaluator;
 use knotrail_zero::mind::Mind;
+use std::collections::BTreeMap;
 use std::path::Path;
+
+/// The end of every finished Connect Four generation, including unchanged
+/// holders. The initial progress records which part ends a generation.
+pub fn finished(file: &str) -> Result<BTreeMap<u32, Mind>, String> {
+    let path = Path::new(file);
+    if !path.is_file() {
+        return Err("no repository at this path".into());
+    }
+    let book = Evaluator::open(path)?;
+    if book.game != C4 {
+        return Err("expected Connect Four".into());
+    }
+    let mut last_part = None;
+    let mut all = BTreeMap::new();
+    for revision in book.history()? {
+        let Some(at) = book.progress(revision.commit)? else {
+            continue;
+        };
+        if at.generation == 0 {
+            last_part = Some(at.part);
+        }
+        if Some(at.part) == last_part {
+            all.insert(at.generation, book.mind(revision.commit)?);
+        }
+    }
+    Ok(all)
+}
 
 /// The generation, the part that was replaced (see `PARTS`), and the player.
 pub type Holder = (u32, u32, Mind);

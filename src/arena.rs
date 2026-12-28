@@ -21,6 +21,7 @@ pub fn cpu() -> f64 {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Kind {
     Rollout,
+    Prior,
     Value,
     Lookahead,
     Mixed,
@@ -38,7 +39,8 @@ impl Kind {
         policy: Option<&'a CompiledPolicy>,
     ) -> Leaf<'a> {
         match (self, model, policy) {
-            (Kind::Rollout, _, _) | (_, None, _) => Leaf::Rollout,
+            (Kind::Prior, _, Some(p)) => Leaf::Prior(p),
+            (Kind::Prior | Kind::Rollout, _, _) | (_, None, _) => Leaf::Rollout,
             (Kind::Value, Some(m), _) => Leaf::Value(m),
             (Kind::Mixed, Some(m), _) => Leaf::Mixed(m),
             (Kind::Policy, Some(m), Some(p)) => Leaf::Policy(m, p),
@@ -51,6 +53,30 @@ impl Kind {
 #[derive(Clone)]
 pub enum Player {
     Random,
+    /// Highest learned move score on the current board. No successor or terminal test.
+    Direct(Arc<CompiledPolicy>),
+    Regions(Arc<crate::policy::regions::Regions>),
+    Specialists(
+        Arc<crate::policy::specialists::Dictionary>,
+        crate::policy::specialists::Selector,
+    ),
+    /// A policy that also relates the patterns at different legal moves.
+    Composed(Arc<crate::teach::compose::Composition>),
+    Graph(Arc<crate::teach::compose::recursive::Graph>),
+    /// A decision tree over learned templates. Select one child on the
+    /// current board, before spending any work on its policy.
+    Conditional {
+        test: Arc<CompiledPolicy>,
+        yes: Arc<Player>,
+        no: Arc<Player>,
+    },
+    /// A fitted split on the number of moves already played. Both
+    /// policies are evaluated directly, and only one runs per decision.
+    Phase {
+        switch: u32,
+        early: Arc<CompiledPolicy>,
+        late: Arc<CompiledPolicy>,
+    },
     /// The move with the best learned value after it: no search.
     Greedy(Arc<Compiled>),
     Mcts {
@@ -69,6 +95,19 @@ impl Player {
             kind: Kind::Rollout,
             model: None,
             policy: None,
+            c: None,
+        }
+    }
+    /// With no search left, the policy alone must choose the move.
+    pub fn student(sims: u32, policy: &Arc<CompiledPolicy>) -> Player {
+        if sims == 0 {
+            return Player::Direct(policy.clone());
+        }
+        Player::Mcts {
+            sims,
+            kind: Kind::Prior,
+            model: None,
+            policy: Some(policy.clone()),
             c: None,
         }
     }
@@ -106,7 +145,18 @@ impl Player {
     pub fn name(&self) -> String {
         match self {
             Player::Random => "random".into(),
+            Player::Graph(_) | Player::Composed(_) => "composed policy, no search".into(),
+            Player::Conditional { .. } => "conditional policy, no search".into(),
+            Player::Specialists(_, _)
+            | Player::Regions(_)
+            | Player::Phase { .. }
+            | Player::Direct(_) => "policy, no search".into(),
             Player::Greedy(_) => "learned, no search".into(),
+            Player::Mcts {
+                sims,
+                kind: Kind::Prior,
+                ..
+            } => format!("move prior and playouts {sims}"),
             Player::Mcts {
                 sims,
                 kind: Kind::Rollout,
@@ -144,6 +194,37 @@ impl Player {
             Player::Random => {
                 let moves = game.moves(s);
                 moves.m[rng.below(moves.n as usize)]
+            }
+            Player::Conditional { test, yes, no } => {
+                let active = game
+                    .moves(s)
+                    .as_slice()
+                    .iter()
+                    .any(|&m| test.raw(s, game.landing(s, m)) != 0.);
+                (if active { yes } else { no }).choose(game, s, rng)
+            }
+            Player::Specialists(d, r) => d.choose(game, s, r.select(d, game, s)),
+            Player::Regions(p) => p.choose(game, s),
+            Player::Graph(graph) => graph.choose(game, s),
+            Player::Composed(policy) => policy.choose(game, s),
+            Player::Phase {
+                switch,
+                early,
+                late,
+            } => {
+                let selected = if game.ply(s) < *switch { early } else { late };
+                Player::Direct(selected.clone()).choose(game, s, rng)
+            }
+            Player::Direct(policy) => {
+                let moves = game.moves(s);
+                let mut best = (moves.m[0], f64::NEG_INFINITY);
+                for &mv in moves.as_slice() {
+                    let score = policy.raw(s, game.landing(s, mv));
+                    if score > best.1 {
+                        best = (mv, score);
+                    }
+                }
+                best.0
             }
             Player::Greedy(model) => greedy(game, model, s).0,
             Player::Mcts {
@@ -257,6 +338,16 @@ pub fn openings(game: &Game, plies: usize) -> Vec<Vec<u8>> {
     out
 }
 
+/// Opening order for the fixture and for replay of individual games.
+pub fn shuffled_openings(game: &Game, opening: usize, seed: u64) -> Vec<Vec<u8>> {
+    let mut lines = openings(game, opening);
+    let mut shuffle = Rng::of(seed, 1, 0);
+    for i in (1..lines.len()).rev() {
+        lines.swap(i, shuffle.below(i + 1));
+    }
+    lines
+}
+
 /// Games come in pairs: the same opening, once with each player first. The
 /// openings of one match are all different, drawn from every sequence of
 /// `opening` moves, so that two players who never draw a random number
@@ -300,11 +391,7 @@ impl Fixture {
             threads,
         } = *self;
         let game = &game;
-        let mut lines = openings(game, opening);
-        let mut shuffle = Rng::of(seed, 1, 0);
-        for i in (1..lines.len()).rev() {
-            lines.swap(i, shuffle.below(i + 1));
-        }
+        let lines = shuffled_openings(game, opening, seed);
         let end = pairs.end.min(lines.len());
         let lines = &lines;
         let next = AtomicUsize::new(pairs.start * 2);

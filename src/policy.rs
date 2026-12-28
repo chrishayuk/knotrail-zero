@@ -9,6 +9,7 @@
 //!
 //! Nothing in here knows a game. That a move wins, blocks or prepares
 //! something is for the learner to find.
+pub mod regions;
 use crate::game::{Game, State, EMPTY, MINE, OFF, THEIRS};
 use crate::model::{Pred, Template, Term};
 
@@ -100,16 +101,22 @@ impl Policy {
 }
 
 #[derive(Clone, Copy, Debug)]
-struct Test {
+pub(crate) struct Test {
     not_mine: u64,
     not_theirs: u64,
     not_empty: u64,
     weight: f64,
 }
 impl Test {
+    #[inline]
+    pub(crate) fn passes(&self, s: &State) -> bool {
+        let empty = !(s.mine | s.theirs);
+        (s.mine & self.not_mine) | (s.theirs & self.not_theirs) | (empty & self.not_empty) == 0
+    }
+
     /// None where the template cannot fit, because a cell outside the board
     /// has to be inside.
-    fn new(game: &Game, term: &Term, x: i32, y: i32) -> Option<Test> {
+    pub(crate) fn new(game: &Game, term: &Term, x: i32, y: i32) -> Option<Test> {
         let mut test = Test {
             not_mine: 0,
             not_theirs: 0,
@@ -147,17 +154,24 @@ pub struct CompiledPolicy {
     at: Vec<Vec<Test>>,
 }
 impl CompiledPolicy {
+    /// Logical compiled payload excluding allocator and spare capacity.
+    pub fn bytes(&self) -> usize {
+        std::mem::size_of::<Self>()
+            + self
+                .at
+                .iter()
+                .map(|r| std::mem::size_of::<Vec<Test>>() + std::mem::size_of_val(r.as_slice()))
+                .sum::<usize>()
+    }
     pub fn terms(&self) -> usize {
         self.terms
     }
     /// The sum for the move that fills `landing`.
     #[inline]
     pub fn raw(&self, s: &State, landing: u64) -> f64 {
-        let empty = !(s.mine | s.theirs);
         let mut sum = 0.0;
         for t in &self.at[landing.trailing_zeros() as usize] {
-            let wrong = (s.mine & t.not_mine) | (s.theirs & t.not_theirs) | (empty & t.not_empty);
-            if wrong == 0 {
+            if t.passes(s) {
                 sum += t.weight;
             }
         }
@@ -223,3 +237,4 @@ mod tests {
         }
     }
 }
+pub mod specialists;
