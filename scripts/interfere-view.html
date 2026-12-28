@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One address, two decisions · Knotrail Zero</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#172f35;font:16px/1.48 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:38px 22px 70px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #a4b4b3;padding-bottom:14px;gap:8px;flex-wrap:wrap}
+h1,h2,p{margin:0 0 12px}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.1;letter-spacing:-.03em}h1{font-size:clamp(35px,6vw,56px);margin-top:28px}h2{font-size:36px;margin-top:38px}small,header{font:bold 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}p{max-width:800px}
+nav,.boards{display:flex;gap:14px;align-items:center;justify-content:space-between}nav{flex-wrap:wrap;margin:22px 0 12px}
+select,button{font:inherit;color:inherit;padding:6px 10px;border:1px solid #9fb3b0;background:white;border-radius:6px;cursor:pointer}button:hover{background:#def2eb}article{border:1px solid #d2dcd7;padding:16px;background:white;flex:1;border-radius:14px}svg{width:100%;max-height:296px;display:block}strong{font-size:21px}.teal{color:#006e5e}.rust{color:#a33e22}.muted{color:#466066;font-size:14px;margin:12px 0}.plot{display:grid;grid-template-columns:1fr 1.8fr 1fr 1fr 44px;align-items:center;gap:7px 12px;font:14px ui-monospace,monospace;margin:22px 0}.bar{position:relative;height:22px;background:#e4e7e1;border-radius:3px}.bar i{display:block;height:100%;border-radius:3px}.bar b{position:absolute;right:4px;top:3px;color:#102c32}.plot small{letter-spacing:0}.boards article p{margin:5px 0}#total{font-weight:600;margin:12px 0}footer{border-top:1px solid #adbebb;margin-top:30px;padding-top:14px}
+@media(max-width:650px){.boards{display:block}article{margin:10px 0}.plot{grid-template-columns:58px 1.4fr 1fr 1fr 32px;gap:7px 4px;font-size:12px}.plot small{font-size:10px}main{padding:18px 12px}nav{gap:8px}}
+</style>
+<main><header><span>Knotrail Zero &nbsp; / &nbsp; Interfere 001–009</span><span>Connect Four · Direct</span></header>
+<h1>One address, two decisions</h1>
+<p>Each pair comes from a single training revision. Changing the highlighted decision alone can break the winning strategy on either side. Both situations share the same routing address.</p>
+<nav><label>History <select id="history"></select></label><label>Proposal <select id="trial"></select></label><div><button id="prev" aria-label="Previous proposal">←</button> <button id="next" aria-label="Next proposal">→</button></div></nav>
+<div id="total"></div><section class="boards" id="boards"></section>
+<p class="muted">Gold moves next. Blue is the opponent. The ring marks the landing square of the choice that preserves a win under the winning policy. Only training positions are displayed. A root is the starting position of a verified strategy.</p>
+<h2>What transfers to fresh boards?</h2>
+<p>Each row compares a player with A+B. Training gains use a separate scale. Fresh gains and losses share a scale. Depth is the maximum number of condition tests along a path.</p>
+<label>Show <select id="filter"><option value="all">All histories</option></select></label>
+<div class="plot" id="plot"></div>
+<p class="muted">Full uses the final basic tree. Locked replays the previously accepted player's winning strategies before each of ten training updates. Each fresh board is tested across all six histories.</p>
+<footer>1,526 revisions with a two-sided conflict · 2,400 independent evaluation boards · 6 training histories</footer></main>
+<script>
+const data=/*DATA*/, el=id=>document.getElementById(id)
+const historySelect=el('history'),trial=el('trial'),group=el('filter')
+for(const s of Object.keys(data)){historySelect.add(new Option(s,s));group.add(new Option('History '+s,s))}
+function board(a,gain){
+ const [grid,k,root,turn,old,edit]=a,m=gain?edit:old
+ const color=gain?'#006e5e':'#a33e22'
+ let svg='<svg viewBox="0 0 280 272" role="img" aria-label="Board at decision '+turn+', winning policy plays column '+m+'"><rect x="1" y="1" width="278" height="238" rx="12" fill="#163a48"/>'
+ for(let c=0;c<7;c++){
+ let ring=false
+ for(let r=0;r<6;r++){
+ const v=grid[7*r+c],show=!ring&&c===m-1&&v==='0'
+ if(show)ring=true
+ svg+='<circle cx="'+(20+c*40)+'" cy="'+(220-r*40)+'" r="15" fill="'+['#f5f4ef','#ffc95c','#55b5dc'][v]+'" stroke="'+(show?'#da770c':'none')+'" stroke-width="5"/>'
+ }
+ svg+='<text x="'+(20+c*40)+'" y="260" fill="#17353c" font-size="13" text-anchor="middle">'+(c+1)+'</text>'
+ }
+ return '<article><small style="color:'+color+'">'+(gain?'Strategy gained':'Strategy lost')+'</small><p><strong>Column '+old+' → '+edit+'</strong></p>'+svg+'</svg><p>Winning choice <b>'+m+'</b> · '+(gain?'Revised player':'Earlier player')+'</p><small>Root '+root+' · decision '+turn+' · '+(k===5?'no owner':'owner '+k)+'</small></article>'
+}
+function draw(){
+ const [j,k,g,l,a,b]=data[historySelect.value][0][trial.selectedIndex]
+ el('total').textContent='Address '+k+' · Whole proposal gained '+g+' and lost '+l+' guarantees'
+ el('boards').innerHTML=board(a,true)+board(b,false)
+}
+function list(){trial.replaceChildren();for(const a of data[historySelect.value][0])trial.add(new Option(a[0],a[0]));draw()}
+function step(n){trial.selectedIndex=(trial.selectedIndex+n+trial.length)%trial.length;draw()}
+function chart(){
+ const ids=group.value==='all'?Object.keys(data):[group.value]
+ let rows=[0,1,2,3,4,6,8,12,16,'Full','Locked'].map(n=>{
+ const key=n==='Full'?'step10':n==='Locked'?'lock10':'depth'+n
+ return [n,...[0,1,2].map(i=>ids.reduce((a,s)=>a+data[s][1][key][i],0))]
+ })
+ const top=Math.max(1,...rows.map(r=>r[1])),side=Math.max(1,...rows.flatMap(r=>r.slice(2)))
+ const bar=(n,max,c)=>'<div class="bar"><i style="width:'+100*n/max+'%;background:'+c+'"></i><b>'+n+'</b></div>'
+ el('plot').innerHTML=['Depth','Training +','Fresh +','Fresh −','Net'].map(s=>'<small>'+s+'</small>').join('')+rows.map(([n,t,g,l])=>'<span>'+n+'</span>'+bar(t,top,'#90bfd2')+bar(g,side,'#88cdb3')+bar(l,side,'#efac95')+'<span class="'+(g>=l?'teal':'rust')+'">'+(g>l?'+':'')+(g-l)+'</span>').join('')
+}
+historySelect.onchange=list;trial.onchange=draw;group.onchange=chart;el('prev').onclick=()=>step(-1);el('next').onclick=()=>step(1);list();chart()
+</script></html>

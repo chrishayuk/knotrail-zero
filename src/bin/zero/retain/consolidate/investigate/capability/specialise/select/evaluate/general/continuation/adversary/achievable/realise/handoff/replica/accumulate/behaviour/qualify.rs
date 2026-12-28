@@ -10,7 +10,7 @@ fn keys(d: &Dirs) -> Vec<u64> {
     assert_eq!(v.iter().collect::<BTreeSet<_>>().len(), 4);
     v
 }
-fn previous_tables(s: u64) -> Vec<Plan> {
+pub(super) fn previous_tables(s: u64) -> Vec<Plan> {
     let d = previous_run();
     let mut past = vec![ab(), Plan::fixed(&[1, 2, 3])];
     for arm in ["strict", "free"] {

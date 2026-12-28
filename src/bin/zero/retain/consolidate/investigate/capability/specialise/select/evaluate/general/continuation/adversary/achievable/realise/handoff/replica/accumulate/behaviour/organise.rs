@@ -196,7 +196,7 @@ impl Ledger<'_> {
         self.save("prune", 0, &p)
     }
 }
-fn ranked(d: &Dirs, s: u64, n: usize) -> Vec<Patch> {
+pub(super) fn ranked(d: &Dirs, s: u64, n: usize) -> Vec<Patch> {
     let mut map = BTreeMap::<Patch, BTreeSet<usize>>::new();
     for line in fs::read_to_string(format!("{}/patches-{s}.txt", d.out))
         .unwrap()
