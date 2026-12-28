@@ -357,12 +357,7 @@ mod tests {
     #[test]
     fn a_cut_short_line_cannot_update_the_challenger() {
         let policies = vec![Policy::default(); 5];
-        let b = Bank {
-            dict: Arc::new(Dictionary::new(&C4, &policies)),
-            ps: policies,
-            old: Selector::Expert(0),
-            now: Selector::Expert(0),
-        };
+        let b = Bank::new(policies, Selector::Expert(0), Selector::Expert(0));
         let mut p = Play {
             bank: &b,
             rule: Rule::base(),

@@ -11,6 +11,21 @@ impl Choice {
     }
 }
 impl Bank {
+    pub fn new(ps: Vec<Policy>, old: Selector, now: Selector) -> Self {
+        let dict = Arc::new(Dictionary::new(&C4, &ps));
+        let longest = ps.iter().map(|p| p.terms.len()).max().unwrap();
+        let weight = |i: usize, j: usize| Some(ps.get(j)?.terms.get(i)?.weight);
+        let weights = (0..longest)
+            .map(|i| std::array::from_fn(|j| weight(i, j).unwrap_or(0.)))
+            .collect();
+        Self {
+            ps,
+            dict,
+            weights,
+            old,
+            now,
+        }
+    }
     pub fn width(&self) -> usize {
         self.ps[4].terms.len() * 2 + 32
     }
@@ -83,8 +98,80 @@ impl Rule {
         if self.weights.is_empty() {
             return (b.dict.choose(&C4, &s, old), old);
         }
-        let choices = b.choices(s);
-        self.pick(&choices, old, last)
+        self.decide(b, s, old, last)
+    }
+    /// The definition that `act` must equal to the bit. It looks for the
+    /// active templates twice, once for the votes and once for the scores.
+    /// The published timings are of this form.
+    pub fn reference(&self, b: &Bank, s: State, last: usize) -> (u8, usize) {
+        let old = b.old.select(&b.dict, &C4, &s);
+        if self.weights.is_empty() {
+            return (b.dict.choose(&C4, &s, old), old);
+        }
+        self.pick(&b.choices(s), old, last)
+    }
+    /// The complete selector, given the original choice already made. The
+    /// templates that a move activates are found once and serve the votes as
+    /// well as the scores. Additions keep the order of `Rule::pick`, so that
+    /// the result is the same to the bit.
+    pub fn decide(&self, b: &Bank, x: State, old: usize, last: usize) -> (u8, usize) {
+        let dict = &b.dict;
+        let mut ids = Vec::with_capacity(256);
+        let mut ends = [(0, 0); 7];
+        let mut best = [(f64::NEG_INFINITY, 0u8); NONE];
+        for &m in C4.moves(&x).as_slice() {
+            let start = ids.len();
+            let mut sums = [0.; NONE];
+            dict.active_at(&C4, &x, m, |i| {
+                ids.push(i);
+                for (s, w) in sums.iter_mut().zip(&b.weights[i]) {
+                    *s += w
+                }
+            });
+            ends[m as usize] = (start, ids.len());
+            for (top, s) in best.iter_mut().zip(sums) {
+                if s > top.0 {
+                    *top = (s, m)
+                }
+            }
+        }
+        if best.iter().all(|b| b.1 == best[0].1) {
+            return (best[0].1, if last == NONE { old } else { last });
+        }
+        let mut masks = [0usize; 7];
+        for (i, b) in best.iter().enumerate() {
+            masks[b.1 as usize] |= 1 << i
+        }
+        let Rule {
+            weights,
+            margin,
+            carry,
+        } = self;
+        let turned = x.turned();
+        let mut high = f64::NEG_INFINITY;
+        let mut result = (0, 0);
+        for (m, &mask) in masks.iter().enumerate().filter(|(_, v)| **v != 0) {
+            let supports = |i: usize| mask & (1 << i) != 0;
+            let mut score = weights[mask];
+            for &i in &ids[ends[m].0..ends[m].1] {
+                score += weights[32 + 2 * i]
+            }
+            dict.active_at(&C4, &turned, m as u8, |i| score += weights[33 + 2 * i]);
+            score += if supports(old) { *margin } else { 0. };
+            score += if supports(last) { *carry } else { 0. };
+            if score > high || score == high && supports(old) {
+                high = score;
+                let owner = if supports(last) {
+                    last
+                } else if supports(old) {
+                    old
+                } else {
+                    mask.trailing_zeros() as usize
+                };
+                result = (m as u8, owner)
+            }
+        }
+        result
     }
     pub fn pick(&self, choices: &[Choice], old: usize, last: usize) -> (u8, usize) {
         let mut best = f64::NEG_INFINITY;

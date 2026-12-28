@@ -196,6 +196,9 @@ impl Suite {
             if gap >= self.threshold {
                 return (m, j, true);
             }
+            // As published, for the timing of the original shortcut.
+            let (m, j) = self.rules[i].reference(b, x, last);
+            return (m, j, false);
         }
         let (m, j) = act(b, &self.rules[i], id == "now", x, last);
         (m, j, false)
@@ -274,6 +277,39 @@ mod tests {
         examples.extend([(2., true), (2., false), (2., false)]);
         assert_eq!(calibrate(&mut examples), (4., 100, 0));
         assert_eq!(calibrate(&mut [(0., false)]).1, 0);
+    }
+    /// The default against its definition, for every kind of saved rule in
+    /// every history, on boards from play as well as random ones.
+    #[test]
+    fn the_default_decides_as_the_definition_does() {
+        let d = Dirs {
+            work: "work/generalise".into(),
+            out: "results/generalise".into(),
+        };
+        let mut disputed = 0;
+        for seed in ALL {
+            let a = Suite::new(&d, seed);
+            for (i, rule) in a.rules.iter().enumerate() {
+                for mut x in starts(&C4, Kind::Random, &[], 60, 1907001 + i as u64) {
+                    let mut owners = [NONE; 2];
+                    for turn in 0..42 {
+                        let last = owners[turn % 2];
+                        for k in 0..=NONE {
+                            let want = rule.reference(&a.bank, x, k);
+                            assert_eq!(rule.act(&a.bank, x, k), want);
+                        }
+                        disputed += usize::from(a.bank.choices(x).len() > 1);
+                        let (m, k) = rule.act(&a.bank, x, last);
+                        owners[turn % 2] = k;
+                        x = C4.play(&x, m);
+                        if C4.outcome(&x).is_some() {
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        assert!(disputed > 1000, "{disputed}");
     }
     #[test]
     fn tied_proposals_have_no_gap() {

@@ -36,8 +36,6 @@ struct Quick {
     a: Suite,
     // The original selector only ever names these two.
     early: [CompiledPolicy; 2],
-    // One row of five specialist weights per template.
-    weights: Vec<[f64; NONE]>,
     exit: f64,
     first: f64,
 }
@@ -45,14 +43,9 @@ impl Quick {
     fn new(seed: u64, exit: f64, first: f64) -> Self {
         let a = Suite::new(&source(), seed);
         let early = [0, 1].map(|i| a.bank.ps[i].compile(&C4));
-        let ps = &a.bank.ps;
-        let weights = (0..ps[4].terms.len())
-            .map(|i| std::array::from_fn(|j| ps[j].terms.get(i).map_or(0., |t| t.weight)))
-            .collect();
         Self {
             a,
             early,
-            weights,
             exit,
             first,
         }
@@ -73,68 +66,9 @@ impl Quick {
     fn old(&self, x: State) -> usize {
         self.a.bank.old.select(&self.a.bank.dict, &C4, &x)
     }
-    /// The complete selector, given the original choice already made. The
-    /// templates that a move activates are found once and serve the votes as
-    /// well as the scores. Additions keep the order of `Rule::pick`, so that
-    /// the result is the same to the bit.
+    /// The complete selector, given the original choice already made.
     fn full(&self, x: State, old: usize, last: usize) -> (u8, usize) {
-        let dict = &self.a.bank.dict;
-        let mut ids = Vec::with_capacity(256);
-        let mut ends = [(0, 0); 7];
-        let mut best = [(f64::NEG_INFINITY, 0u8); NONE];
-        for &m in C4.moves(&x).as_slice() {
-            let start = ids.len();
-            let mut sums = [0.; NONE];
-            dict.active_at(&C4, &x, m, |i| {
-                ids.push(i);
-                for (s, w) in sums.iter_mut().zip(&self.weights[i]) {
-                    *s += w
-                }
-            });
-            ends[m as usize] = (start, ids.len());
-            for (b, s) in best.iter_mut().zip(sums) {
-                if s > b.0 {
-                    *b = (s, m)
-                }
-            }
-        }
-        if best.iter().all(|b| b.1 == best[0].1) {
-            return (best[0].1, if last == NONE { old } else { last });
-        }
-        let mut masks = [0usize; 7];
-        for (i, b) in best.iter().enumerate() {
-            masks[b.1 as usize] |= 1 << i
-        }
-        let Rule {
-            weights,
-            margin,
-            carry,
-        } = self.rule();
-        let turned = x.turned();
-        let mut high = f64::NEG_INFINITY;
-        let mut result = (0, 0);
-        for (m, &mask) in masks.iter().enumerate().filter(|(_, v)| **v != 0) {
-            let supports = |i: usize| mask & (1 << i) != 0;
-            let mut score = weights[mask];
-            for &i in &ids[ends[m].0..ends[m].1] {
-                score += weights[32 + 2 * i]
-            }
-            dict.active_at(&C4, &turned, m as u8, |i| score += weights[33 + 2 * i]);
-            score += if supports(old) { *margin } else { 0. };
-            score += if supports(last) { *carry } else { 0. };
-            if score > high || score == high && supports(old) {
-                high = score;
-                let owner = if supports(last) {
-                    last
-                } else if supports(old) {
-                    old
-                } else {
-                    mask.trailing_zeros() as usize
-                };
-                result = (m as u8, owner)
-            }
-        }
-        result
+        self.rule().decide(&self.a.bank, x, old, last)
     }
     fn vote(&self, i: usize, x: State) -> u8 {
         match self.early.get(i) {
@@ -173,6 +107,11 @@ impl Quick {
     }
     fn act(&self, id: usize, x: State, last: usize) -> (u8, usize, bool) {
         match id {
+            // The published selector, as it was timed.
+            FULL => {
+                let (m, k) = self.rule().reference(&self.a.bank, x, last);
+                (m, k, false)
+            }
             EXIT => self.exit(x, last, self.exit),
             FIRST => self.first(x, last, self.first),
             EXACT => {

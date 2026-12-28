@@ -1,6 +1,6 @@
 """Validate the aggregate ledgers and compute board-clustered intervals."""
 from collections import defaultdict
-from hashlib import sha256
+from frozen import check
 from pathlib import Path
 from random import Random
 import sys
@@ -16,12 +16,7 @@ def read(name):
     return [line.split() for line in (out/(name+".txt")).read_text().splitlines()[1:]]
 
 if (out/"freeze.sha256").exists():
-    for row in (out/"freeze.sha256").read_text().splitlines():
-        digest,path=row.split(maxsplit=1)
-        f=Path(path)
-        if sha256(f.read_bytes()).hexdigest()!=digest and '/specialise/select/' in path:
-            f=Path("results/continue/previous")/f.name
-        assert sha256(f.read_bytes()).hexdigest()==digest,path
+    check(out/"freeze.sha256")
 overlap=[list(map(int,r[2:])) for r in read("overlap")]
 assert len(overlap)==12 and totals(overlap)==[1,0]
 print("training probes on exposed panels, historical and previous",totals(overlap))

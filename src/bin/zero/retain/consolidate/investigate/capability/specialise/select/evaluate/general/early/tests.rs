@@ -9,7 +9,7 @@ fn a_shortcut_with_the_right_move_leaves_the_right_controller() {
     let (mut right, mut kept, mut lost) = (0, 0, 0);
     for x in starts(&C4, Kind::Random, &[], 400, 1905001) {
         for last in 0..=NONE {
-            let want = q.rule().act(&q.a.bank, x, last);
+            let want = q.rule().reference(&q.a.bank, x, last);
             let (m, k, short) = q.exit(x, last, 0.);
             assert!(short);
             if m == want.0 {
@@ -35,7 +35,7 @@ fn without_a_shortcut_every_method_is_the_full_selector() {
             continue;
         }
         for last in 0..=NONE {
-            let (m, k) = q.rule().act(&q.a.bank, x, last);
+            let (m, k) = q.rule().reference(&q.a.bank, x, last);
             assert_eq!(q.exit(x, last, q.exit), (m, k, false));
             assert_eq!(q.first(x, last, q.first), (m, k, false));
         }
@@ -50,7 +50,9 @@ fn one_pass_over_the_templates_gives_the_same_decision() {
         for x in starts(&C4, Kind::Random, &[], 1000, 1905004) {
             let old = q.old(x);
             for last in 0..=NONE {
-                assert_eq!(q.full(x, old, last), q.rule().act(&q.a.bank, x, last));
+                let want = q.rule().reference(&q.a.bank, x, last);
+                assert_eq!(q.full(x, old, last), want);
+                assert_eq!(q.rule().act(&q.a.bank, x, last), want);
             }
         }
     }
@@ -61,8 +63,8 @@ fn the_controller_matters_only_with_a_carry_bonus() {
     let q = Quick::new(101, 0., 0.);
     assert_eq!(q.rule().carry, 0.);
     for x in starts(&C4, Kind::Random, &[], 200, 1905003) {
-        let m = q.rule().act(&q.a.bank, x, NONE).0;
-        assert!((0..NONE).all(|k| q.rule().act(&q.a.bank, x, k).0 == m));
+        let m = q.rule().reference(&q.a.bank, x, NONE).0;
+        assert!((0..NONE).all(|k| q.rule().reference(&q.a.bank, x, k).0 == m));
     }
     let q = Quick::new(102, 0., 0.);
     assert!(!q.unsafe_((3, 1), (3, 1)) && q.unsafe_((3, 1), (3, 0)) && q.unsafe_((2, 1), (3, 1)));

@@ -3,3 +3,4 @@ target-*/
 *.sqlite
 *.sqlite-*
 work/
+__pycache__/
