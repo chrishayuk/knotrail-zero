@@ -22,6 +22,9 @@ if (out/"freeze.sha256").exists():
         if sha256(f.read_bytes()).hexdigest()!=digest and '/specialise/select/' in path:
             f=Path("results/continue/previous")/f.name
         assert sha256(f.read_bytes()).hexdigest()==digest,path
+overlap=[list(map(int,r[2:])) for r in read("overlap")]
+assert len(overlap)==12 and totals(overlap)==[1,0]
+print("training probes on exposed panels, historical and previous",totals(overlap))
 rules=list((prev/"rules").glob("*.txt"))
 assert len(rules)==480
 for f in rules:

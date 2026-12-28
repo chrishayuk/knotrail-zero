@@ -1,6 +1,7 @@
 //! GENERALISE. Conditional early exit and one small imitation policy.
 //! Only self-play labels enter either fit.
 mod continuation;
+mod early;
 mod panels;
 use super::*;
 use knotrail_zero::{
@@ -207,6 +208,7 @@ impl Suite {
 pub(in super::super) fn run(d: &Dirs, threads: usize, stage: &str, args: &[String]) {
     match stage {
         s if s.starts_with("continue-") => continuation::run(d, threads, s, args),
+        s if s.starts_with("early-") => early::run(d, threads, s, args),
         "general-panels" => panels::run(d, threads, arg(args, "key", 0u64)),
         "general-games" => matches(d, threads),
         "general-fit" => {
