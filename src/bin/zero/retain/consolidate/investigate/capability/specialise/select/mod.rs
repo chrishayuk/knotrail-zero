@@ -129,7 +129,9 @@ fn swap(d: &Dirs, threads: usize) {
 }
 pub fn run(args: &[String]) {
     let stage = arg(args, "stage", String::from("swap"));
-    let id = if stage.starts_with("general-") {
+    let id = if stage.starts_with("continue-") {
+        "continue"
+    } else if stage.starts_with("general-") {
         "generalise"
     } else {
         "select"
@@ -143,7 +145,9 @@ pub fn run(args: &[String]) {
     let threads = arg(args, "threads", 8);
     match stage.as_str() {
         "general-train" => learn::extend(&d, threads),
-        s if s.starts_with("general-") => evaluate::general::run(&d, threads, s, args),
+        s if s.starts_with("general-") || s.starts_with("continue-") => {
+            evaluate::general::run(&d, threads, s, args)
+        }
         "swap" => swap(&d, threads),
         "matches" => evaluate::matches(&d, threads),
         "play" => evaluate::play(&d, args),

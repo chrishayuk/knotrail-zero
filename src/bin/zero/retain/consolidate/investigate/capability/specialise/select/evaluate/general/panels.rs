@@ -11,7 +11,7 @@ struct Row {
     wins: [bool; 10],
     first: [u8; 10],
 }
-fn acceptable(b: &Bank, x: State, m: u8) -> bool {
+pub(super) fn acceptable(b: &Bank, x: State, m: u8) -> bool {
     let t = C4.play(&x, m);
     if let Some(z) = C4.outcome(&t) {
         return z < 0.;
@@ -244,7 +244,12 @@ fn independent(used: &mut HashSet<State>, a: &Suite, seed: u64) -> Vec<State> {
     }
     panic!("too few independent wins")
 }
-pub(super) fn run(d: &Dirs, threads: usize, key: u64) {
+pub(super) struct Archive {
+    pub used: HashSet<State>,
+    pub panels: Vec<(&'static str, Vec<State>)>,
+    pub independent_roots: Vec<Vec<State>>,
+}
+pub(super) fn archive(d: &Dirs, threads: usize, key: u64) -> Archive {
     let (mut used, old) = original(threads);
     for s in ALL {
         add(&mut used, format!("work/select/boards-{s}"))
@@ -281,6 +286,18 @@ pub(super) fn run(d: &Dirs, threads: usize, key: u64) {
     for s in ALL {
         independent_roots.push(independent(&mut used, &Suite::new(d, s), s))
     }
+    Archive {
+        used,
+        panels,
+        independent_roots,
+    }
+}
+pub(super) fn run(d: &Dirs, threads: usize, key: u64) {
+    let Archive {
+        mut used,
+        mut panels,
+        independent_roots,
+    } = archive(d, threads, key);
     let mut out = if key == 0 {
         fs::File::create(format!("{}/panels.txt", d.out)).unwrap()
     } else {
