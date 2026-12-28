@@ -3,6 +3,7 @@ use super::*;
 mod compare;
 mod diagnose;
 mod discover;
+mod equivalence;
 mod learn;
 fn trust_dir() -> Dirs {
     Dirs {
@@ -105,6 +106,7 @@ fn exposure(d: &Dirs, threads: usize) {
 }
 pub(super) fn run(d: &Dirs, threads: usize, action: &str, args: &[String]) {
     match action {
+        a if a.starts_with("eq-") => equivalence::run(d, threads, &a[3..], args),
         "diagnose" => {
             let xs = read_states(&format!("{}/spent", d.work));
             assert_eq!(xs.len(), 2400);

@@ -61,6 +61,8 @@ The [generalisation study](results/trust/README.md) found that 11 learned except
 
 The [symmetry study](results/symmetry/README.md) found that combining each frozen specialist’s scores across reflected boards increased search-free score against MCTS-100 from 40.34% to 47.11%. It gained 568 complete wins on fresh positions and lost 179 relative to A+B. [Inspect the proposals on 233 reflected failures](results/symmetry/explorer.html). The shared scorer remains experimental.
 
+The [symmetry follow-up](results/equivalence/README.md) reproduced the advantage of shared scores across five opponent budgets. Fixing the orientation for a strategy transferred all 1,022 fresh guarantees to reflected boards but lost 176 A+B guarantees. One regression test shows how returning the same move with a different controller changes a complete strategy.
+
 ## What is in it
 
 | File | What it does | Knows a game? |

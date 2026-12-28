@@ -1,0 +1,13 @@
+games surviving_relative_maps remaining_pairs_before_terminal_test
+1 1 5040
+2 1 5040
+4 1 5040
+8 1 5040
+16 1 5040
+32 1 5040
+64 1 5040
+128 1 5040
+256 1 5040
+first second held_out_failures
+0123456 0123456 0
+6543210 6543210 0

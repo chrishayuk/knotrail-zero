@@ -124,6 +124,18 @@ impl Shared {
         reverse: bool,
         proposals: Option<[u8; 5]>,
     ) -> Options {
+        self.rank(x, k, reverse, proposals, None)
+    }
+    // Optional reflected scores reuse the native sums already needed for
+    // routing. Tie direction only changes for the first five specialists.
+    fn rank(
+        &self,
+        x: State,
+        k: usize,
+        reverse: bool,
+        proposals: Option<[u8; 5]>,
+        reflected: Option<(&[[f64; 5]; 7], bool)>,
+    ) -> Options {
         let b = &self.a.b;
         let old = b.old.select(&b.dict, &C4, &x);
         let mut ids = Vec::with_capacity(256);
@@ -144,8 +156,14 @@ impl Shared {
                 }
             });
             spans[m as usize] = (start, ids.len());
-            for (top, v) in tops.iter_mut().zip(sum) {
-                if v > top.0 || (reverse && v == top.0) {
+            if let Some((other, _)) = reflected {
+                for (a, b) in sum.iter_mut().zip(other[6 - m as usize]) {
+                    *a += b
+                }
+            }
+            for (j, (top, v)) in tops.iter_mut().zip(sum).enumerate() {
+                let high = reverse || (j < 5 && reflected.is_some_and(|(_, high)| high));
+                if v > top.0 || (high && v == top.0) {
                     *top = (v, m)
                 }
             }
