@@ -32,6 +32,7 @@ fn archive(d: &Dirs, threads: usize) {
 }
 pub(super) fn run(d: &Dirs, threads: usize, stage: &str, _args: &[String]) {
     match stage {
+        s if s.starts_with("continue-adv-") => adversary::run(threads, s, _args),
         "continue-archive" => archive(d, threads),
         "continue-sealed" => examine::sealed(d, threads),
         "continue-curve" => guided::curve(d, threads),
@@ -56,5 +57,6 @@ const ARMS: [&str; 3] = ["middle", "random", "reverse"];
 fn path(d: &Dirs, id: &str, s: u64, g: usize) -> String {
     format!("{}/rules/{id}-{s}-{g}.txt", d.out)
 }
+mod adversary;
 mod examine;
 mod guided;

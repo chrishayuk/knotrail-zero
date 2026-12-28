@@ -884,3 +884,9 @@ The primary player realised 46.8% of the available guarantees and retained 85.3%
 On 28 December 2026 [CONTINUE](results/continue/README.md) located the first loss of switching potential on each of 827 prior failures. Of 622 later failures, 375 occurred while the same specialist still controlled the decision. Three self-play schedules trained for 1,000 additional updates per history without changing the five underlying specialists. The two [new streams](results/continue/streams.txt) were used after the [freeze](results/continue/freeze.sha256) and are spent.
 
 The entry selector held 327 guarantees. Intermediate and random starts each gave 328, reverse training 324. The intermediate player kept 309 of the entry wins. Its intention memory gave no net benefit over keeping just the previous owner. Neither independent population met both targets. Of 380 remaining misses, 278 still had a viable opening. A separate guided pilot rose from 42.58% to 51.30% against MCTS 100 as the rollout cap at disagreements rose from zero to 100, with about 204 times the CPU cost per move.
+
+## Adversarial responses and achievable wins
+
+On 28 December 2026 [ADVERSARY](results/adversary/README.md) distinguished losing the theoretical win from losing the ability to win with the bank. At 144 early exits, 319 of 323 proposed moves preserved a theoretical win, but just 158 preserved an achievable one. In the full 380-case diagnostic, 257 corrections worked from the changed decision and 89 worked from the original root. The two [fresh panels](results/adversary/sealed.txt) are now spent. The challenger with refutation replay gave 349 wins against 346 at entry and 354 with uniform sampling. Neither target was met on either panel.
+
+[Experiment dispositions and local storage measurements](results/maintenance/README.md) preserve the evidence for completed studies and document what was removed.
