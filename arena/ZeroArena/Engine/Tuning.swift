@@ -11,7 +11,7 @@ enum Tuning {
   static let pictureSeconds = 0.045
   /// How long a finished thought stays before the stone falls.
   static let settleSeconds = 0.55
-  static let budgets = [100, 300, 1_000, 3_000, 10_000]
+  static let budgets = [16, 100, 300, 1_000, 3_000, 10_000]
   static let usualBudget = 300
   static let speeds: [Double] = [0.25, 0.5, 1, 2, 8]
   static let seeds = [1, 2, 3]

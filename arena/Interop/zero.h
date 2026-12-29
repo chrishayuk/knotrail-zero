@@ -12,6 +12,7 @@ char *zero_board(const char *moves);
 ZeroModel *zero_model(const char *text);
 void zero_model_drop(ZeroModel *model);
 char *zero_terms(const ZeroModel *model);
+char *zero_direct(const ZeroModel *model, const char *moves);
 // Without the terms in the list, for example "3,17". "" removes none.
 char *zero_explain(const ZeroModel *model, const char *without, const char *moves);
 // The same position computed by a Knotrail session, and compared bit for bit.

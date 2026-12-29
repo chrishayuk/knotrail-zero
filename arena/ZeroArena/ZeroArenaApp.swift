@@ -89,7 +89,7 @@ struct StageView: View {
       case .evolution: EvolutionView(moves: stage.match.shownMoves) { stage.play($0, $1) }
       case .laboratory: LaboratoryView(laboratory: $stage.laboratory, moments: stage.moments, isCinema: stage.isCinema)
       case .retention: RetentionView { stage.open(position: $0) }
-      case .tournament: TournamentView()
+      case .tournament: TournamentView { stage.play(Contender(mind: .human), $0.player) }
       }
     }
     .padding(stage.isCinema ? 36 : 24)

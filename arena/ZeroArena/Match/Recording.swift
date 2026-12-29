@@ -16,7 +16,8 @@ struct Recording: Codable, Equatable {
   /// The value for the first player after each move, nil where nobody searched.
   var values: [Double?] {
     thoughts.enumerated().map { ply, thought in
-      thought.map { ply % 2 == 0 ? $0.value : -$0.value }
+      guard let thought, thought.simulations > 0 else { return nil }
+      return ply % 2 == 0 ? thought.value : -thought.value
     }
   }
   mutating func play(_ move: Int, after thought: Thinking?) {
