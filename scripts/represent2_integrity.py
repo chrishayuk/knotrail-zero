@@ -24,6 +24,7 @@ pairs = [
     ("filter-games", "coverage-starts", "filter-games", None),
     ("renewal-games", "renewal-starts", "renewal-games", "renewal-pairs"),
     ("bridge-games", "openings", "bridge", "bridge-pairs"),
+    ("orders-games", "openings", "orders-results", None),
     ("label-games", "openings", "label-results", None),
     ("prefix-games", "openings", "prefix", None),
     ("factorial-games", "openings", "factorial", None),
@@ -201,7 +202,21 @@ def check_contrasts(raw, tag):
 
 
 def check_crossed(arena):
-    for r in csv_rows("label-delta"):
+    for r in csv_rows("orders-mean"):
+        estimates = []
+        for i in range(512):
+            estimates.append(
+                mean(
+                    [
+                        arena[f"order-{r['candidate']}-{seed}"][i]
+                        - arena[f"order-{r['baseline']}-{seed}"][i]
+                        for seed in (307140, 307141)
+                    ]
+                )
+            )
+        for k, x in zip(("pct", "low", "high"), interval(estimates), strict=True):
+            near(r[k], x)
+    for r in csv_rows("label-delta") + csv_rows("orders-delta"):
         v = [
             a - b
             for a, b in zip(arena[r["candidate"]], arena[r["baseline"]], strict=True)
@@ -253,6 +268,7 @@ def proofs():
         "horizon-proofs",
         "filter-proofs",
         "renewal-proofs",
+        "orders-proofs",
         "label-proofs",
         "prefix-proofs",
         "factorial-proofs",
@@ -266,7 +282,7 @@ def proofs():
             groups[k][s] = flag
             count += 1
             if flag == "F":
-                if name in ("proofs", "prefix-proofs", "label-proofs"):
+                if name in ("proofs", "prefix-proofs", "label-proofs", "orders-proofs"):
                     assert path.startswith(s)
                     game = path
                 else:
@@ -349,7 +365,13 @@ def verify(local):
         vectors = gamecheck(f)
         if f[0].startswith("games-"):
             check_contrasts(vectors, f[0][6:])
-        if f[0] in ("games-arena", "factorial-games", "prefix-games", "label-games"):
+        if f[0] in (
+            "games-arena",
+            "factorial-games",
+            "prefix-games",
+            "label-games",
+            "orders-games",
+        ):
             assert not arena.keys() & vectors.keys()
             arena.update(vectors)
         n += len(vectors) * 1024
