@@ -13,8 +13,8 @@ ids = ["empty"] + [
 ]
 
 
-def visit():
-    raw = np.loadtxt(lab / "othello.obs", dtype=np.uint64)
+def visit(ids, source="othello.obs", dest="probe.csv"):
+    raw = np.loadtxt(lab / source, dtype=np.uint64)
     game, t, me, them, a, top, gain, reply, passed = raw.T
     starts = np.r_[0, np.flatnonzero((game[1:] != game[:-1]) | (t[1:] != t[:-1])) + 1]
     assert len(np.unique(game)) == 256
@@ -82,7 +82,7 @@ def visit():
                     ]
                 )
     save(
-        "probe.csv",
+        dest,
         "model phase property decisions flat unique relevant uniform top delta lo hi",
         rows,
     )
@@ -123,6 +123,13 @@ def duel():
     save("ties.csv", "opponent model score lo hi change lo_delta hi_delta", rows)
 
 
-if "audit" not in sys.argv:
-    visit()
-duel()
+if "replicate" in sys.argv:
+    visit(
+        ["empty"] + [f"1024.{i}" for i in range(421081, 421084)],
+        "confirm.obs",
+        "replicate.csv",
+    )
+else:
+    if "audit" not in sys.argv:
+        visit(ids)
+    duel()

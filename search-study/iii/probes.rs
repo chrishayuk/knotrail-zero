@@ -33,10 +33,23 @@ pub(super) fn tied(p: &CompiledPolicy, s: State) -> Vec<u8> {
     actions
 }
 pub fn sample() {
-    let all = models();
+    let repeat = std::env::args().nth(2).as_deref() == Some("replicate");
+    let all = if repeat {
+        let mut m = vec![Policy::default().compile(&ENV)];
+        for seed in 421081..=421083 {
+            let text = fs::read_to_string(format!(
+                "search-study/iii/records/transfer/s1024/{seed}.policy"
+            ))
+            .unwrap();
+            m.push(Policy::from_text(&text).unwrap().compile(&ENV));
+        }
+        m
+    } else {
+        models()
+    };
     for game in 0..256 {
         let mut s = ENV.start();
-        let mut rng = Rng::of(421055, 8, game);
+        let mut rng = Rng::of(if repeat { 421086 } else { 421055 }, 8, game);
         while ENV.outcome(&s).is_none() {
             let m = ENV.moves(&s);
             if m.n >= 2 {
@@ -135,5 +148,97 @@ pub fn games() {
             }
         }
         id += 1;
+    }
+}
+
+// Cross all six frozen fits over both panels and replay the observed cells.
+pub fn crossed() {
+    let mut all = vec![Policy::default().compile(&ENV)];
+    for seed in (421021..=421023).chain(421081..=421083) {
+        let text = fs::read_to_string(format!(
+            "search-study/iii/records/transfer/s1024/{seed}.policy"
+        ))
+        .unwrap();
+        all.push(Policy::from_text(&text).unwrap().compile(&ENV));
+    }
+    dispatch(all)
+}
+// Private audit copies. The assessor can supply only term indices.
+pub fn removal() {
+    let spec = fs::read_to_string("work/iii/remove.txt").unwrap();
+    let all = spec
+        .lines()
+        .map(|row| {
+            let mut words = row.split_whitespace();
+            let seed = words.next().unwrap().parse::<u64>().unwrap();
+            let text = fs::read_to_string(format!(
+                "search-study/iii/records/transfer/s1024/{seed}.policy"
+            ))
+            .unwrap();
+            let p = Policy::from_text(&text).unwrap();
+            let mut model = Policy::default();
+            for j in words {
+                model
+                    .terms
+                    .push(p.terms[j.parse::<usize>().unwrap()].clone());
+            }
+            model.compile(&ENV)
+        })
+        .collect();
+    dispatch(all)
+}
+fn dispatch(all: Vec<CompiledPolicy>) {
+    for row in std::io::stdin().lines() {
+        let line = row.unwrap();
+        let (id, prefix) = line.split_once(' ').unwrap();
+        let n = prefix.len() / 2;
+        let k = id.parse::<u64>().unwrap();
+        let seed = match n {
+            8 => 421054,
+            16 => 421085,
+            _ => panic!(),
+        };
+        let mut initial = ENV.start();
+        for i in 0..n {
+            let a = u8::from_str_radix(&prefix[2 * i..2 * i + 2], 16).unwrap();
+            assert!(ENV.moves(&initial).as_slice().contains(&a));
+            initial = ENV.play(&initial, a);
+        }
+        for seat in [0, 1] {
+            for (i, p) in all.iter().enumerate() {
+                let mut s = initial;
+                let mut log = prefix.to_owned();
+                let mut ply = 0;
+                loop {
+                    if let Some(z) = ENV.outcome(&s) {
+                        let score = 1 + if seat == ply % 2 {
+                            z as i32
+                        } else {
+                            -(z as i32)
+                        };
+                        println!("{n},{k},{seat},{i},{score},{log}");
+                        break;
+                    }
+                    let mut stream = Rng::of(seed, 2 * k + seat, ply);
+                    let act = if seat == ply % 2 {
+                        let opts = tied(p, s);
+                        opts[stream.below(opts.len())]
+                    } else {
+                        let mut uct = mcts::Search::new(
+                            ENV,
+                            s,
+                            mcts::Leaf::Rollout,
+                            mcts::Config::new(30),
+                            stream,
+                        );
+                        uct.run();
+                        uct.best().0
+                    };
+                    s = ENV.play(&s, act);
+                    log += &format!("{act:02x}");
+                    ply += 1;
+                }
+            }
+        }
     }
 }

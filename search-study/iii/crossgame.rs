@@ -174,6 +174,8 @@ fn play(p: &CompiledPolicy, mut s: State, seat: usize, opp: i32, mut rng: Rng) -
 }
 fn main() {
     match std::env::args().nth(1).as_deref() {
+        Some("remove") => return probes::removal(),
+        Some("cross") => return probes::crossed(),
         Some("confirm") => return replication::run(),
         Some("sample") => return probes::sample(),
         Some("ties") => return probes::games(),
