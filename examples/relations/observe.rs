@@ -17,6 +17,7 @@ pub enum Field {
     Around(i8, i8, u16),
     Other(u16),
     All(u16),
+    Joined(u16),
 }
 impl Field {
     pub fn mirror(self) -> Self {
@@ -46,6 +47,7 @@ impl Field {
             Coordinate(i, vertical) => u8::from(if vertical { c / 8 } else { c % 8 } == i as usize),
             Around(x, y, t) => b.hist[t as usize][at(x, y)].min(3),
             Other(t) => (b.others[t as usize] - b.hist[t as usize][c] as u16).min(3) as u8,
+            Joined(t) => b.joined[t as usize][c],
             All(t) => b.totals[t as usize].min(3) as u8,
         }
     }
@@ -60,6 +62,8 @@ pub struct Bin {
 }
 pub struct Layout {
     pub fields: Vec<Field>,
+    pub paths: Vec<(u16, u16, bool)>,
+    offsets: Vec<Vec<(usize, usize)>>,
     pub bins: Vec<Bin>,
     pub edges: Vec<(u64, usize)>,
     // For each orbit class, index a histogram by its observed counts.
@@ -71,6 +75,7 @@ pub struct View {
     totals: Vec<u16>,
     others: Vec<u16>,
     pub legal: u64,
+    joined: Vec<[u8; CT]>,
 }
 impl Layout {
     pub fn new(kind: &str, patterns: &[u64]) -> Self {
@@ -107,8 +112,8 @@ impl Layout {
         }
         let range = match kind {
             "abs" | "raw" | "whole" | "wide" => -1,
-            "pool" | "center" => 0,
-            "spread" | "noise" | "independent" | "contest" | "shuffled" | "mixed" => 1,
+            "pool" | "center" | "links" => 0,
+            "spread" | "noise" | "independent" | "contest" | "shuffled" | "mixed" | "joins" => 1,
             "extended" => 2,
             _ => panic!("unknown observations {kind}"),
         };
@@ -176,9 +181,34 @@ impl Layout {
                 }
             }
         }
+        let mut paths = vec![];
+        let mut offsets = vec![];
+        if matches!(kind, "mixed" | "links" | "joins") {
+            offsets.resize(bins.len(), Vec::new());
+            // Count ordered pairs of distinct incident edges meeting on a
+            // different vacant cell. Weighting is learned for all role counts.
+            for (first, left) in bins.iter().enumerate() {
+                if left.us + left.them + 2 > left.arity || left.open.is_some() {
+                    continue;
+                }
+                for (second, right) in bins.iter().enumerate() {
+                    if right.us + right.them >= right.arity || right.open.is_some() {
+                        continue;
+                    }
+                    let n = paths.len();
+                    offsets[first].push((second, n));
+                    for available in [false, true] {
+                        fields.push(Field::Joined(paths.len() as u16));
+                        paths.push((first as u16, second as u16, available));
+                    }
+                }
+            }
+        }
         assert!(fields.len() < u16::MAX as usize);
         Self {
             fields,
+            paths,
+            offsets,
             bins,
             edges,
             lookup,
@@ -191,6 +221,7 @@ impl Layout {
             totals: vec![0; self.bins.len()],
             others: vec![0; self.bins.len()],
             legal: 0,
+            joined: vec![[0; CT]; self.paths.len()],
         }
     }
     pub fn observe(&self, s: &State, b: &mut View) {
@@ -223,6 +254,29 @@ impl Layout {
                 }
             }
         }
+        if self.paths.is_empty() {
+            return;
+        }
+        b.joined.fill([0; CT]);
+        let vacant = MASK & !(s.mine | s.theirs);
+        for &(mask, f) in &self.edges {
+            let here = mask & b.legal;
+            if here == 0 {
+                continue;
+            }
+            let first = self.lookup[f][(s.mine & mask).count_ones() as usize]
+                [(s.theirs & mask).count_ones() as usize][7] as usize;
+            for c in cells(here) {
+                for j in cells((mask & vacant) ^ (1 << c)) {
+                    let available = b.raw[1][j] as usize;
+                    for &(second, start) in &self.offsets[first] {
+                        let count = b.hist[second][j] - u8::from(first == second);
+                        let dest = &mut b.joined[start + available][c];
+                        *dest = (*dest + count).min(3);
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -240,6 +294,8 @@ mod tests {
             "independent",
             "abs",
             "extended",
+            "links",
+            "mixed",
         ] {
             let layout = Layout::new(kind, &[0x102, 0x40102]);
             let mut a = layout.view();
