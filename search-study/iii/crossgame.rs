@@ -7,6 +7,8 @@ mod mcts;
 mod model;
 mod par;
 mod policy;
+mod probes;
+mod replication;
 mod rng;
 mod selfplay;
 mod teach;
@@ -60,7 +62,11 @@ fn fit(seed: u64) {
     );
     let mut train = Vec::new();
     let mut valid = Vec::new();
+    let mut exposures = String::new();
     for x in raw {
+        if ENV.ply(&x.s) == 16 {
+            exposures += &format!("{} {}\n", x.s.mine, x.s.theirs)
+        }
         let n = ENV.moves(&x.s).n as usize;
         if n < 2 {
             continue;
@@ -96,6 +102,9 @@ fn fit(seed: u64) {
     println!("{}", summary);
     save(&format!("{seed}.csv"), summary);
     save(&format!("{seed}.policy"), learner.to_text());
+    if seed >= 421081 {
+        save(&format!("{seed}.exposures"), exposures);
+    }
 }
 fn direct(p: &CompiledPolicy, s: &State) -> u8 {
     let moves = ENV.moves(s);
@@ -164,6 +173,12 @@ fn play(p: &CompiledPolicy, mut s: State, seat: usize, opp: i32, mut rng: Rng) -
     }
 }
 fn main() {
+    match std::env::args().nth(1).as_deref() {
+        Some("confirm") => return replication::run(),
+        Some("sample") => return probes::sample(),
+        Some("ties") => return probes::games(),
+        _ => {}
+    }
     fs::create_dir_all(directory()).unwrap();
     if std::env::args().nth(1).unwrap() == "fit" {
         for seed in 421021..=421023 {

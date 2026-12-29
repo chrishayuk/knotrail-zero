@@ -79,3 +79,17 @@ first position where all three strongest-teacher fits independently
 choose one unique common action with alternatives. Check each term
 removal privately. Do not modify players, rotate training data or
 average their predictions.
+
+## Confirmation if the machine permits
+
+The 1,024-simulation run crossed 50% on average against UCT 30 with
+substantial variation. Repeat the unchanged learner on 421081–421083,
+384 games each. Record all training and validation states at placement
+16. Fresh starts use 16 random placements, neither colour passing,
+with no overlap at the root with the recorded states, even after square
+symmetries. Use 256 paired starts shared by the three fits. Draw ties
+uniformly using the same keyed stream as an empty policy. The primary
+measure is mean search-free points against UCT 30 and the paired
+difference from the empty policy. Report seed scores, training progress,
+time and number of terms. This changes the opening distribution. Include
+a random opponent and UCT 100 for context. No selection on these games.

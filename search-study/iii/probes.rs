@@ -13,7 +13,7 @@ fn models() -> Vec<CompiledPolicy> {
     }
     m
 }
-fn tied(p: &CompiledPolicy, s: State) -> Vec<u8> {
+pub(super) fn tied(p: &CompiledPolicy, s: State) -> Vec<u8> {
     let moves = ENV.moves(&s);
     if moves.n == 1 {
         return vec![moves.m[0]];
