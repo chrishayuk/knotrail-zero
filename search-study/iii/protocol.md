@@ -74,3 +74,33 @@ Separately evaluate all 1,024 recorded Championship II Direct games from
 ply six. Use external WDL only in this post-match audit. Check inter-ply
 consistency and replay both policies on both seats' boards. Separate the
 first downgrade from the last crossing into a loss that was never returned.
+
+## Frozen decisions before later tests
+
+* Allocation regression uses 32 extremely randomised trees at depths four
+  and seven with 48 examples per leaf minimum. Choose between them by
+  signed terminal utility on validation only. Fit independent stream
+  replications at depth seven. Use the identical pipeline for predicting
+  move change, harm, and whether to revert to Direct. Report all controls.
+  Each first action gets one deterministic and five exploratory (10%
+  uniform) Direct continuations using paired streams. Evaluate on the same
+  continuation law from fresh and shifted roots. This measures achievable
+  performance under a specified policy, not perfect play.
+* The independent native opponent uses Accelerate CPU matrix products,
+  folded batch normalisation and the same ARENA checkpoint, exploration
+  constant and backup in C++. Check all logits, direct actions, and 16/100
+  search decisions before measuring it. Never import this opponent into a
+  Zero learner. Predeclare 25 ms and the same first 96 clock openings.
+* For recursive Direct discovery generate preferences separately by
+  bounded self-play from the rules. At six plies value a terminal as the
+  result, assign zero to all uncompleted games and propagate the best
+  available outcome under alternatives at each turn. This is a short
+  training game with unresolved alternatives tied, not an external solver.
+  Freeze earlier eligibility and scores. At inference use board relations
+  only. Test anchors, union of incident cells, exclusion of a candidate
+  from the relation, reducing over groups and conjunction/disjunction.
+  Search all occupancy descriptors without strategic names. Select on
+  training and check on validation. Evaluate unseen data after freezing.
+  Interventions can change score order on some positions without changing
+  complete guarantees. Report both. Include controls from primitive counts
+  alone, with and without negative evidence.
