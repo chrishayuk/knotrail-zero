@@ -1,0 +1,22 @@
+{
+  "name": "large-six",
+  "extension": ".initial",
+  "mode": "share",
+  "gate": "gate-spread-0",
+  "correct": 3159,
+  "size": 8395340,
+  "command": [
+    "target/release/examples/relations",
+    "fit",
+    "work/represent2/examples.txt",
+    "spread",
+    "f/1010101/1020408",
+    "306001",
+    "512",
+    "6",
+    "8",
+    "1e-05",
+    "learn",
+    "work/represent2/large-six.diag"
+  ]
+}

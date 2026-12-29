@@ -11,6 +11,8 @@ from structure_exam import FixedArena
 from represent_exam import Policy, player as prior
 from direct_exam import Direct
 from represent2_control import setup
+from represent_control import inputs
+from represent2_freeze import neural
 from represent_models import check
 from represent2_depth import lab, root
 from represent2_mine import exe
@@ -39,11 +41,29 @@ class Diagnostic(Policy):
         )
 
 
+class Mirrored(Policy):
+    def __init__(self):
+        super().__init__(neural)
+
+    @torch.inference_mode()
+    def choices(self, lines, ids):
+        moves = []
+        assert len(lines) == len(ids)
+        for i in range(0, len(lines), 128):
+            x = inputs(lines[i : i + 128])
+            score = (self.net(x) + self.net(x.flip(-1)).flip(-1)) * 0.5
+            score[x[:, 2].sum(1) == 0] = -torch.inf
+            moves.extend(score.argmax(1).tolist())
+        return moves
+
+
 def agent(cfg, name):
-    if name == "champion-direct":
+    if name == "frozen-direct":
         p = Direct(Path("results/championship/direct.model"))
     elif name in cfg["spec"]:
         p = Diagnostic(name, cfg["spec"][name])
+    elif name == "net-reflection":
+        p = Mirrored()
     elif name == "ARENA":
         p = FixedArena()
     else:

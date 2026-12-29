@@ -1,0 +1,13 @@
+gate,fit,initial,active,residual,optimal,n,pct
+gate-spread-0,six-256,True,True,-,3148,3581,87.9084
+gate-spread-0,six-256,False,True,-,3121,3581,87.1544
+gate-mixed-0,tree-mixed,True,True,-,3129,3581,87.3778
+gate-mixed-0,tree-mixed,False,True,-,3132,3581,87.4616
+gate-spread-0,large-six,True,True,-,3159,3581,88.2156
+gate-spread-0,large-six,False,True,-,3143,3581,87.7688
+gate-mixed-0,large-tree,True,True,-,3155,3581,88.1039
+gate-mixed-0,large-tree,False,True,-,3158,3581,88.1877
+gate-mixed-0,fast-tree,True,True,-,3103,3581,86.6518
+gate-mixed-0,fast-tree,False,True,-,3131,3581,87.4337
+gate-mixed-0,small-mixed,True,True,-,3067,3581,85.6465
+gate-mixed-0,small-mixed,False,True,-,3083,3581,86.0933
