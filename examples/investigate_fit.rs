@@ -166,8 +166,10 @@ fn main() {
                 let bytes = fs::read(format!("work/investigate/{arm}-{seed}-{stage}.bin")).unwrap();
                 assert_eq!(bytes.len(), count * 4);
                 let targets: Vec<_> = bytes
-                    .chunks_exact(8)
-                    .map(|b| u64::from_le_bytes(b.try_into().unwrap()))
+                    .as_chunks::<8>()
+                    .0
+                    .iter()
+                    .map(|b| u64::from_le_bytes(*b))
                     .collect();
                 let start = cpu();
                 fit(

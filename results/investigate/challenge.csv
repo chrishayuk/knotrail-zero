@@ -1,0 +1,5 @@
+population,arm,consequential,pilot_errors,detected,false_alarms,repaired,damaged,errors,new_terminal_losses,consequential_new_losses
+family,repeat,6092,944,36,52,66,59,937,23,0
+family,challenge,6092,944,310,561,222,180,902,117,0
+conflicts,repeat,274,123,6,6,13,10,120,2,0
+conflicts,challenge,274,123,50,31,32,19,110,3,0

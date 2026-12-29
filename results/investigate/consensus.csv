@@ -1,0 +1,7 @@
+population,trials,consequential,pilot_errors,agree,agree_errors,disagree,disagree_errors
+family,pilot,6092,944,5230,650,862,294
+family,four,6092,944,4653,457,1439,487
+family,challenged,6092,944,3593,194,2499,750
+conflicts,pilot,274,123,154,66,120,57
+conflicts,four,274,123,97,35,177,88
+conflicts,challenged,274,123,40,11,234,112

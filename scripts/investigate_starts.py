@@ -1,7 +1,8 @@
 """Reserve 512 fresh, paired openings. No external labels or actions."""
 
 from pathlib import Path
-import random, runpy
+import random
+import runpy
 
 old = runpy.run_path("scripts/objective_starts.py")
 used = old["used"].copy()

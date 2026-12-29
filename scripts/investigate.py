@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 from scipy.special import ndtr, xlogy
 import sys
+import time
 import csv
 
 lab = Path("work/investigate")
@@ -192,6 +193,7 @@ def run(seed):
             "history stage arm rows cumulative_simulations old_simulations old_resolved old_reopened old_reversed new_resolved new_reopened new_reversed supported unresolved".split()
         )
         for arm in arms:
+            start = time.process_time()
             prev = None
             first = 0
             for stage in range(1, 5):
@@ -207,7 +209,7 @@ def run(seed):
                 code.astype("<u8").tofile(lab / f"{arm}-{seed}-{stage}.bin")
                 prev = rel
                 first = n
-            print(seed, arm, prev.sum(), flush=True)
+            print(seed, arm, prev.sum(), time.process_time() - start, flush=True)
 
 
 if __name__ == "__main__":
