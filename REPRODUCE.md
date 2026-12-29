@@ -23,10 +23,12 @@ Each command stops with an error if a result differs from the record.
 
 | Number | Record | Commit |
 |---|---|---|
-| 3 of 1,296,603 patterns, 7 of 8 games, 522,351 placements | [results/discover](results/discover/README.md) | programs frozen at `551030b`, reported at `15858fa` |
-| 61 positions | [results/discover](results/discover/README.md) | `15858fa` |
-| Championship I, 57.91% at one second | [results/clock-cup](results/clock-cup/README.md) | frozen at `3defa4f`, reported at `e16ac22` |
-| Championship II, 58.45% at one second | [results/championship2](results/championship2/README.md) | frozen at `7ad7679`, reported at `eaaaf95` |
+| 3 of 1,296,603 patterns, 7 of 8 games, 522,351 placements | [results/discover](results/discover/README.md) | programs frozen at `39eaf51`, reported at `12f3da7` |
+| 61 positions | [results/discover](results/discover/README.md) | `12f3da7` |
+| Championship I, 57.91% at one second | [results/clock-cup](results/clock-cup/README.md) | frozen at `557064c`, reported at `c7f5edf` |
+| Championship II, 58.45% at one second | [results/championship2](results/championship2/README.md) | frozen at `5df09ae`, reported at `b8afdaa` |
+
+The reports name older identifiers for the same commits. [COMMITS.md](COMMITS.md) leads from one to the other.
 
 ## The solver and the learner
 
