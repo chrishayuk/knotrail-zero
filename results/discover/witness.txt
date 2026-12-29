@@ -1,0 +1,12 @@
+position 13402631126055463
+old 433022
+new 3
+endpoints 2/4
+defence 0 response 4
+defence 1 response 4
+defence 2 response 4
+defence 3 response 4
+defence 4 response 2
+defence 5 response 4
+defence 6 response 4
+contrast 21531466406041501506 candidate 2 endpoint 3 mask 0001000

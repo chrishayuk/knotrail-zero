@@ -1,0 +1,9 @@
+panel,name,roots,wins,retained,lost,acquired
+old,plain,855,713,713,0,0
+old,filter,855,726,713,0,13
+old,incidence,855,723,721,5,2
+old,full,855,726,726,0,0
+new,plain,908,196,196,0,0
+new,filter,908,202,196,0,6
+new,incidence,908,200,200,2,0
+new,full,908,203,202,0,1
