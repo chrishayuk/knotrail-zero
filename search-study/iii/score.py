@@ -101,11 +101,21 @@ if (out / "extra-II.txt").exists():
         )
     contrast("extra", extra["II"], extra["uct"])
     contrast("combined", primary["II"] + extra["II"], primary["uct"] + extra["uct"])
+    combo = []
+    for arm in primary:
+        x = primary[arm] + extra[arm]
+        combo.append([arm, len(x), *summary(x), *exact([v - 50 for v in x])])
+    table("combined.csv", "arm pairs pct lo hi above below tied p_sign", combo)
 for ms in [25, 1000]:
     p = native / f"games-{ms}.txt"
     if not p.exists():
         continue
     score = analyse("native", p.read_text(), ms)
+    other = native / f"games-uct-{ms}.txt"
+    if other.exists():
+        raw = analyse("native_uct", other.read_text(), ms)
+        assert len(raw) <= len(score)
+        contrast(f"native_II_vs_uct_{ms}", score[: len(raw)], raw)
     original = ref["score"](
         ref["clock"]((out / f"t{ms}-II.txt").read_text(), ms, starts)[0]
     )

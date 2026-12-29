@@ -74,7 +74,14 @@ def tests():
                     [name, len(p), len(code(p)), *[float(c.split()[1]) for c in calls]]
                 )
     table("qualification.csv", "set arm n optimal gains losses delta_pp lo hi", results)
-    table("cost.csv", "arm clauses bytes compiled1 raw1 raw2 compiled2", costs)
+    if (out / "cost.csv").exists():
+        # Keep recorded measurements intact. Clocks vary on a new run.
+        import csv
+
+        with (lab / "replay-cost.csv").open("w") as stream:
+            csv.writer(stream).writerows(costs)
+    else:
+        table("cost.csv", "arm clauses bytes compiled1 raw1 raw2 compiled2", costs)
 
 
 def proof():

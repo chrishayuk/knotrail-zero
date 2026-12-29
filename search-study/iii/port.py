@@ -8,6 +8,15 @@ root = Path("search-study/iii")
 dest = Path("work/iii/port")
 dest.mkdir(exist_ok=True)
 src = Path("src")
+# The repository underwent a metadata rewrite. The Championship II tree
+# is identical on both sides and remains reachable in a new tagged checkout.
+frozen = "0492845cd4696db6a2bcee639f37778e4af8ee1d"
+assert (
+    subprocess.check_output(
+        ["git", "rev-parse", "zero-championship-v2^{tree}"], text=True
+    ).strip()
+    == frozen
+)
 
 
 def write(name, s):
@@ -17,7 +26,7 @@ def write(name, s):
 for m in ["rng", "par", "dump", "model", "teach", "policy", "mcts", "selfplay"]:
     original = (src / f"{m}.rs").read_text()
     assert original.encode() == subprocess.check_output(
-        ["git", "show", f"61b2781:src/{m}.rs"]
+        ["git", "show", f"{frozen}:src/{m}.rs"]
     )
     text = "".join(
         line

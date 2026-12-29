@@ -25,10 +25,10 @@ are local. Nothing here updates the championship, app or website.
 ## Unchanged Othello learner
 
 On a Mac, the following commands serialize a low-priority reproduction.
-The code compares the eight original source modules against commit
-61b2781. See [port.py](port.py), [the adapter](adapter.rs) and
-[observation checks](othello.py). Use a full checkout containing that
-commit. All games below are independent of the ARENA files.
+The code compares the eight original source modules against the frozen
+Championship II file tree. See [port.py](port.py), [the adapter](adapter.rs) and
+[observation checks](othello.py). Use a full checkout containing the
+zero-championship-v2 tag. All games below are independent of the ARENA files.
 
 ```sh
 study=search-study/iii
@@ -100,6 +100,7 @@ models or overwrite an earlier report with a partial run.
 ```sh
 python3 "$study/guard.py" python3 "$study/opponent/check.py"
 python3 "$study/guard.py" python3 "$study/opponent/duel.py" 25 96
+python3 "$study/guard.py" python3 "$study/opponent/duel.py" 25 96 uct
 python3 "$study/guard.py" python3 "$study/opponent/duel.py" 1000 24
 python3 "$study/guard.py" python3 "$study/controls.py" run
 python3 "$study/guard.py" python3 "$study/controls.py" run extra

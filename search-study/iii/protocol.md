@@ -176,3 +176,29 @@ the extension separately and the combined contrast as exploratory.
 Never include a partial block of seats or unmatched opening. Use actual
 opening as the unit. Include a two-sided exact paired sign test for
 direction among unequal scores as a supplement to the mean and interval.
+
+## Repository identity check
+
+The Git reflog records a concurrent metadata rewrite named “remove
+attribution lines” between the fifth and sixth study commits. The
+following pairs had identical complete Git trees when checked locally.
+
+| Reference | Initial commit | Rewritten commit | Tree |
+|---|---|---|---|
+| Championship I tag | e16ac22 | c7f5edf | e3e2c784dd4cb87cb7bd8b9b10f7f14b28e7ec15 |
+| Championship II tag | 61b2781 | dec9d29 | 0492845cd4696db6a2bcee639f37778e4af8ee1d |
+| Research base | fa57fbe | 0b47e0b | b455eadbe0c71dac7569b6ef3b2f3ce74a2c8e28 |
+| In-flight study | a11d13d | a4fbc8d | 9a2b572f47005cffb03cd8fc2c363a47e1010c78 |
+
+The port now verifies the Championship II tag's tree and compares
+source bytes using the tree ID. The study did not change references
+outside its own local branch. Remote tag state was not checked.
+
+## Runtime follow-up after closing the main sample
+
+Because the one-second UCT result was close to the frozen player,
+add a clearly exploratory 25 ms UCT comparison against the native ARENA
+implementation. Replay the same 96 openings twice including both seats,
+using the same UCT seeds as the six-arm study. Start no new pair after
+22:20 UTC. Keep this separate from the one-second question. A native
+one-second UCT match of adequate size is outside the remaining budget.

@@ -13,15 +13,25 @@ The counts do not measure comparable amounts of work. On the same starts,
 at 16 simulations each, Guided scored **31.54%**. With search off on both
 sides Direct scored **35.55%**. Those last two comparisons favour ARENA.
 The championship answers which of these implementations scored more points
-under one clock. See the [component controls](protocol.md) for the separate
-question of what the learned models contributed.
+under one clock.
+
+In a [smaller paired comparison](controls.md) at one second, ordinary
+rollout search scored 55.30% and Championship II scored 58.33% against
+ARENA. Their difference was +3.03 percentage points with a 95% interval
+from −8.99 to +15.05. At a fixed 100 simulations, II beat the plain
+search score by 17.65 points. Learned guidance helped at that iteration
+count. The pilot leaves its role in the timed win unresolved.
 
 ## Was the opponent slowed down?
 
 Both players had a one-thread process CPU budget, with excess time charged
 to the next turn. Zero ran in Rust. The other player used an independently
 trained ARENA checkpoint with a local Python search and PyTorch CPU inference.
-This measures a specific pairing on a shared Mac. A different runtime, GPU,
+We also ran a [native CPU implementation](controls.md#native-arena-runtime)
+of the opponent. Its 100-simulation search ran about 4.9 times faster
+on the check set, with all 96 tested decisions preserved. In a small
+one-second comparison Zero scored 54.17% over 48 games with an interval
+of 44.53–63.80%. This measures a specific pairing on a shared Mac. A different runtime, GPU,
 batch size, search or machine could change it. This was never a match against
 DeepMind's AlphaZero.
 
@@ -78,7 +88,8 @@ about unrelated tasks.
 
 ## Can I rerun the learning?
 
-The local [reproduction kit](kit/README.md) covers the shape-mining and
+The local [reproduction kit](zero-discovery.zip) and its
+[instructions](kit/README.md) cover the shape-mining and
 follow-on predicate fits, with no dependency on model downloads. It starts
 with sampled games and a frozen earlier filter. It does not reproduce all
 training of the championship scorer. Confirm availability before promising
