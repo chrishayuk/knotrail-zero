@@ -9,7 +9,7 @@ import runpy
 import sys
 import numpy as np
 
-from privileged_data import key, save
+from privileged_data import key, save, digest
 from represent2_coverage import base, out
 from represent2_self import lab
 from represent2_scores import table
@@ -68,12 +68,33 @@ def starts():
     save(path, "\n".join(roots) + "\n")
 
 
+def entrants():
+    check(out / "horizon.sha256")
+    specs = json.loads((out / "coverage.json").read_text())
+    extra = json.loads((out / "horizon.json").read_text())
+    frozen = json.loads((out / "roster.json").read_text())["spec"]
+    seen = {}
+    aliases = {}
+    for name, args in [
+        *((k, frozen[k]) for k in anchors if k.startswith("self-")),
+        *extra.items(),
+    ]:
+        identity = (digest(Path(args[0])), args[1], digest(Path(args[2])))
+        who = seen.setdefault(identity, name)
+        if name in extra:
+            aliases[name] = who
+            if name == who:
+                specs[name] = args
+    save(out / "horizon-alias.json", json.dumps(aliases, indent=2) + "\n")
+    return specs, aliases
+
+
 def execute():
     from represent2_exam import config, agent, challenge, FixedArena
 
     cfg = config()
     check(out / "coverage.sha256")
-    specs = json.loads((out / "coverage.json").read_text())
+    specs, _ = entrants()
     cfg["spec"].update(specs)
     opening = path.read_text().splitlines()
     arena = FixedArena()
@@ -129,9 +150,8 @@ def verify():
         wdl[name] = [losses, d, w]
         scores[name] = np.array(ref["score"]([2 - int(c) for c in pts]))
         clean[name] = np.array(ok).reshape(-1, 2).all(1)
-    assert list(scores) == anchors + list(
-        json.loads((out / "coverage.json").read_text())
-    )
+    specs, aliases = entrants()
+    assert list(scores) == anchors + list(specs)
     by_arm = defaultdict(list)
     for k, v in scores.items():
         if k.rsplit("-", 1)[0].endswith(("raw", "spread")):
@@ -146,6 +166,23 @@ def verify():
     def ci(s):
         return ref["interval"](s.tolist())
 
+    diffs = []
+    extra = []
+    for k, who in aliases.items():
+        control = "self-" + k[1:].split("-")[0]
+        d = scores[who] - scores[control]
+        diffs.append(d)
+        extra.append([k, who, control, *ci(scores[who]), *ci(d)])
+    extra.append(
+        [
+            "mean",
+            "all",
+            "self",
+            *ci(np.mean([scores[u] for u in aliases.values()], axis=0)),
+            *ci(np.mean(diffs, axis=0)),
+        ]
+    )
+    table("eight-horizon", "fit alias control pct lower upper delta lo hi", extra)
     rows = []
     for name, x in scores.items():
         use = clean[name] & clean["guided-spread"]

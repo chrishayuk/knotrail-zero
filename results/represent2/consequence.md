@@ -1,0 +1,7 @@
+# REPRESENT-021 · Where are the match points lost?
+
+The frozen primary reached 88.84% on fresh consequential decisions and 90.66% on the public benchmark. ARENA Direct scored 87.94% and 89.87%. Yet the primary scored 41.70% in actual competition. Use the **complete 1,024 games of this preselected player**, with all post-opening decisions. This is a retrospective audit. It cannot influence any experiment's fit or nomination.
+
+Record exact W/D/L for all actions at each distinct encountered prefix. Check the chosen outcome at every nonterminal action against the exact value on the next turn and check the terminal payoff independently. A fall from win to draw or draw to loss gives away half a point. A fall from win to loss gives away one point. The two colours give the student exactly one theoretical point per opening. Adding gifts from the opponent and subtracting the student's concessions must reconstruct the observed score in every game, including draws. Split the net point change by turn, without calling the first error irreversible.
+
+Counterfactual decisions on the same prefixes test whether the accuracy advantage survives on match states. Compare on each player's actual turns and in aggregate. Give intervals clustered by opening pair. This probe cannot establish the match outcome of changing a decision since later positions then change. Compare the two learned predicates with turns where neither can apply. Keep any newly generated exact labels in ignored diagnostic storage.
