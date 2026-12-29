@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two ways to finish · Zero III</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#142e34;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1050px;padding:42px 28px;margin:auto}header,footer,.legend,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer,.label{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+header,footer{border-top:1px solid #adbbb7;padding-top:12px}header:before{content:"";width:12px;height:12px;background:#007768;border-radius:50%}header span{margin-right:auto}
+h1{font:500 clamp(36px,5vw,62px)/1.06 Georgia,serif;margin:35px 0 10px;letter-spacing:-.035em}p{margin:12px 0 18px}section{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;margin:28px 0}figure{margin:0}
+svg{display:block;width:100%;background:#103941;border-radius:18px}.legend{justify-content:start;font-size:14px;gap:20px;margin-top:14px}
+i{display:inline-block;margin-right:6px;width:14px;height:14px;border-radius:50%;background:#ffc45d;vertical-align:-2px;border:1px solid #1235}i.red{background:#f07462}
+h2{font:normal 30px/1.1 Georgia,serif;margin:16px 0}nav{justify-content:start;gap:6px}
+button{font:600 14px system-ui;cursor:pointer;color:inherit;background:transparent;border:1px solid #a8b5af;border-radius:8px;padding:10px}
+button.active,button:hover{background:#103941;color:white}button:focus-visible{outline:3px solid #009e88}
+#defences{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0}
+#defences button{padding:12px 0}button.done{border-color:#007768;color:#006857;background:#d5eee3}
+.label{color:#006857}#result{background:#e5e7dc;padding:16px;border-radius:10px;margin:12px 0}
+footer{font-size:11px;letter-spacing:.03em}a{color:inherit}#side{min-width:0}
+@media(max-width:790px){section{display:block}main{padding:22px 15px}#side{margin-top:22px}h1{margin-top:24px}header{font-size:10px}nav button{flex:1;font-size:13px}footer{font-size:10px}}
+</style>
+<main>
+<header><span>Knotrail Zero · Discover</span>03 / 08 &nbsp; · &nbsp; Direct</header>
+<h1>Two ways to finish</h1>
+<p>What matters when two alignments cross? Try blocking the new player's move.</p>
+<nav><button id="new">Learned rule</button><button id="old">Earlier player</button><button id="same">One shared cell</button></nav>
+<section><figure><svg viewBox="0 0 490 465" role="img" aria-label="Connect Four board with columns numbered one through seven" id="board"></svg>
+<div class="legend"><span><i></i>Zero</span><span><i class="red"></i>Defender</span><span>◌ &nbsp;Open finish</span></div></figure>
+<div id="side">
+<div class="label" id="tag"></div><h2 id="heading"></h2>
+<p id="explain"></p><div id="defences"></div>
+<div id="result" aria-live="polite"></div><button id="reset">Reset board</button></div></section>
+<footer><span>Recorded decisions · Columns numbered 1–7</span><a href="witness.txt">Raw evidence (0–6) ↗</a></footer>
+<p><small>Recorded case from 27,784 held-out positions. The learner counted distinct playable cells across the spatial relationships it discovered. Three training streams independently selected the same condition. This replay shows the recorded moves and the human interpretation after fitting. No player learns here.</small></p>
+</main>
+<script>
+const el=id=>document.getElementById(id), root="13402631126055463", trace="433022", other="21531466406041501506", replies="4444244";
+let mode,seen=new Set();
+function paint(s,base,hints=[],mark=[]){
+ let columns=Array.from({length:7},()=>[]),svg="";
+ for(let i=0;i<s.length;i++)columns[+s[i]].push(i);
+ for(let x=0;x<7;x++){
+  let px=41+68*x;
+  svg+='<text x="'+px+'" y="33" fill="#ddede6" font-size="17" text-anchor="middle">'+(x+1)+'</text>';
+  for(let y=0;y<6;y++){
+   let i=columns[x][y],hint=columns[x].length===y&&hints.includes(x);
+   let fill=i===undefined?'#23505a':i%2===base%2?'#ffc45d':'#f07462';
+   svg+='<circle cx="'+px+'" cy="'+(420-y*68)+'" r="27.5" fill="'+fill+'" stroke="'+(hint?'#ffc45d':i===s.length-1?'white':'none')+'" stroke-width="3.5" '+(hint?'stroke-dasharray="5 4"':'')+'/>';
+  }
+ }
+ for(let [x,y,u,v] of mark)svg+='<line x1="'+(41+x*68)+'" y1="'+(420-y*68)+'" x2="'+(41+u*68)+'" y2="'+(420-v*68)+'" stroke="#fff8dd" stroke-width="6" stroke-linecap="round"/>';
+ el('board').innerHTML=svg;
+}
+function show(which){
+ mode=which;
+ for(let id of ['new','old','same']){
+  el(id).classList.toggle('active',id===mode);el(id).setAttribute('aria-pressed',String(id===mode));
+ }
+ const controls=el('defences');controls.replaceChildren();
+ const info=t=>el('result').textContent=t;
+ function add(c,act){let b=document.createElement('button');b.textContent=c;b.onclick=act;controls.append(b);return b;}
+ if(mode==='new'){
+  paint(root+"3",root.length,[2,4]);el('tag').textContent="17 moves played · Zero chooses 4";el('heading').textContent="Choose a defence";
+  el('explain').textContent="Zero's move creates two diagonal finishes, in columns 3 and 5. Try each legal reply below. The board will show your reply and Zero’s recorded response.";
+  info("All seven columns are legal. Which one would you play?");
+  for(let x=0;x<7;x++){
+   let b=add(x+1,()=>{
+    let r=+replies[x];seen.add(x);b.classList.add('done');
+    paint(root+"3"+x+r,root.length,[],[r===2?[0,0,3,3]:[6,0,3,3]]);
+    info("You played "+(x+1)+". Zero played "+(r+1)+" and won. "+seen.size+" of 7 defences explored.");
+   });b.setAttribute("aria-label","Defend column "+(x+1));
+  }
+ }else if(mode==='old'){
+  paint(root,root.length);el('tag').textContent="Same 17 moves · Earlier player";el('heading').textContent="A defence that works";
+  el('explain').textContent="Replay one legal counterexample. The earlier player chooses column 5. Gold moves first in this continuation.";
+  info("Choose a step to follow the recorded line.");
+  for(let i=1;i<=6;i++)add(i,()=>{
+   paint(root+trace.slice(0,i),root.length);
+   info("Step "+i+" of 6. "+(i%2?"Zero":"Defender")+" played "+(+trace[i-1]+1)+"."+(i===6?" The defender wins.":""));
+  });
+ }else{
+  paint(other+"2",other.length,[3]);el('tag').textContent="Different position · Candidate move 3";
+  el('heading').textContent="Two lines, one defence";
+  el('explain').textContent="The two horizontal groups on the second row both need the same square in column 4. Counting the lines alone can overstate the opportunity.";
+  info("One reply blocks both. This candidate was inferior in the three-ply examination.");
+  add(4,()=>{paint(other+"23",other.length);info("Column 4 blocks both potential finishes.");});
+ }
+}
+for(let k of ['new','old','same'])el(k).onclick=()=>{seen.clear();show(k)};
+el('reset').onclick=()=>{seen.clear();show(mode)};show('new');
+</script>
+</html>
