@@ -311,6 +311,63 @@ def proofs():
     print("strategy records", count, "defences replayed", failed, flush=True)
 
 
+def export_clusters():
+    """Keep sufficient statistics for the fresh intervals without any labels."""
+    offset = len(Path("work/privileged/holdout.txt").read_text().splitlines()) + 6705
+    choices = dict(
+        line.split() for line in (root / "decisions.txt").read_text().splitlines()
+    )
+    starts = (root / "openings.txt").read_text().splitlines()
+    counts = [[opening, 0] + [0] * len(choices) for opening in starts]
+    boards = (lab / "fresh.txt").read_text().splitlines()
+    labels = (lab / "outcomes.txt").read_text().splitlines()
+    for index, (item, data) in enumerate(zip(boards, labels, strict=True), offset):
+        cluster, _, pos = item.split()
+        s, v = data.split()
+        row = counts[int(cluster)]
+        assert s == pos and s.startswith(row[0])
+        if len(set(v) - {"X"}) < 2:
+            continue
+        row[1] += 1
+        best = max(v, key="XLDW".index)
+        for k, moves in enumerate(choices.values(), 2):
+            row[k] += int(v[int(moves[index])] == best)
+    return (
+        ",".join(["opening", "eligible", *choices])
+        + "\n"
+        + "".join(",".join(map(str, row)) + "\n" for row in counts)
+    )
+
+
+def clusters(local):
+    if local:
+        assert (root / "fresh-counts.csv").read_text() == export_clusters()
+    rows = csv_rows("fresh-counts")
+    assert [r["opening"] for r in rows] == (
+        root / "openings.txt"
+    ).read_text().splitlines()
+    n = [int(r["eligible"]) for r in rows]
+    assert len(n) == 512 and sum(n) == 5473
+    estimates = csv_rows("fresh-intervals")
+    for est in estimates:
+        ref = est["reference"]
+        diff = [
+            int(r[est["model"]]) - (0 if ref == "accuracy" else int(r[ref]))
+            for r in rows
+        ]
+        rate = sum(diff) / sum(n)
+        residuals = [v - m * rate for v, m in zip(diff, n, strict=True)]
+        se = stdev(residuals) * sqrt(len(n)) / sum(n)
+        assert int(est["n"]) == sum(n)
+        for col, x in zip(
+            ("pct", "low", "high"),
+            (rate, rate - 1.96 * se, rate + 1.96 * se),
+            strict=True,
+        ):
+            near(est[col], 100 * x)
+    print("fresh estimates from opening counts", len(estimates), flush=True)
+
+
 def histories():
     # Only derive the same exclusion keys. No policy sees a reserved position.
     assert Path("results/crossover/reserve.sha256").exists()
@@ -376,6 +433,7 @@ def verify(local):
             arena.update(vectors)
         n += len(vectors) * 1024
     check_crossed(arena)
+    clusters(local)
     proofs()
     print("recorded games", n, "including duplicated controls", flush=True)
 
@@ -416,7 +474,10 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Assertions must be enabled")
     action = sys.argv[1]
-    if action == "seal":
+    if action == "counts":
+        with (root / "fresh-counts.csv").open("x") as f:
+            f.write(export_clusters())
+    elif action == "seal":
         with freeze.open("x") as f:
             f.write(manifest())
     elif action == "compare":
