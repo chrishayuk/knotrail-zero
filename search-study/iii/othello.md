@@ -1,0 +1,47 @@
+# Zero IV · initial transfer protocol
+
+First run the unmodified DISCOVER miner from examples/discover.rs, SHA-256
+e6cc26cdf762c57f05aa4087b048ebd0ec1940a289cff0806ae4615b8e44d0ff.
+The same compiled program also receives the original three Connect Four
+histories. The Othello process sends only width 8, height 8 and the two
+occupancy planes immediately before the final placement of each game.
+Run 32, 128, 512 and 2,048 nested uniform-random games per seed (308001,
+308002 and 308003). Neither the final action nor outcomes enter this miner.
+Pass when the current player has no legal square, stop when neither
+can play, and determine the result by final piece counts.
+
+Measure surviving shape families and independently repeat in each
+history. Inspect whether any selected family remains absent on 2,048
+fresh unfinished boards (seed 308005). A shape is falsified by one
+occurrence. Test whether completion after a placement indicates an actual
+terminal victory. Report coverage even when the miner returns nothing.
+No changes to the six-cell grammar, threshold or reflection group. Empty
+output means no discovery within this language. This component alone
+cannot produce a policy. The existing championship's scoring and filtering
+code depends on seven columns and gravity, so do not silently replace
+it and call that a transfer of the whole player.
+
+Only after that baseline consider a separate generic experiment with
+one identical learner on both games. Keep these claims separate.
+
+## Unchanged policy learner · specified before transfer
+
+The earlier core Zero learner accepts a rules adapter. Compile the existing
+self-play, search, move-template induction, fit and revision functions in an
+isolated crate. Remove only unused module declarations and supply the game
+interface with a 64-element move buffer instead of 15. No strategy inputs.
+Use the existing rollout teacher (64 simulations), one worker, 384 games
+per independent history, seeds 421021–421023. Use the last 64 for the
+existing validation gate. Forced turns have no policy choice. Skip them
+in the loss. Keep the original Cfg::new(1) template grammar and optimiser.
+This is Zero's earlier move learner, not a port of the released Guided tree.
+Its incremental value update assumes that a move adds just one stone, so
+do not use that update on an ownership-changing game.
+
+Evaluate Direct against uniform random, the empty policy, and UCT 10,
+30 and 100, both sides from 128 common distinct eight-placement starts.
+Primary comparison is UCT 30. Retain all three fits. Report the range
+and the average, grouping pairs by opening. Analyse location preferences
+only after the fit. Run frozen policies with no simulations. Claims
+about the entire game, a generic intelligence or external opponents do
+not follow from this small comparison.

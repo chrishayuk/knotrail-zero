@@ -1,9 +1,14 @@
 """One sequential match worker. Each subprocess waits while the opponent runs."""
 
 from pathlib import Path
-import sys, subprocess, time, random, os
+import sys
+import subprocess
+import time
+import random
+import os
 from statistics import mean, median
-import runpy, csv
+import runpy
+import csv
 
 base = Path("work/iii")
 dest = base / "pairs"

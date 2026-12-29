@@ -1,6 +1,9 @@
 """Administrative split generator. Neither solver scores nor reserved boards are exported."""
 
-import random, runpy, json, hashlib
+import random
+import runpy
+import json
+import hashlib
 from pathlib import Path
 from itertools import product
 
