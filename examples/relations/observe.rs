@@ -61,6 +61,7 @@ pub struct Bin {
     pub open: Option<usize>,
 }
 pub struct Layout {
+    pub duel: bool,
     pub fields: Vec<Field>,
     pub paths: Vec<(u16, u16, bool)>,
     offsets: Vec<Vec<(usize, usize)>>,
@@ -79,6 +80,8 @@ pub struct View {
 }
 impl Layout {
     pub fn new(kind: &str, patterns: &[u64]) -> Self {
+        let duel = kind.starts_with("duel-");
+        let kind = kind.strip_prefix("duel-").unwrap_or(kind);
         let mut fields = vec![];
         let mut bins = vec![];
         let mut edges = vec![];
@@ -206,6 +209,7 @@ impl Layout {
         }
         assert!(fields.len() < u16::MAX as usize);
         Self {
+            duel,
             fields,
             paths,
             offsets,

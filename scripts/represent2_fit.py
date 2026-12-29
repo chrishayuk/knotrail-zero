@@ -29,7 +29,7 @@ class Arm:
     def command(self, name):
         shapes = (
             sorted(select(self.geometry, self.n_games))
-            if self.kind not in ["raw", "whole", "abs", "wide"]
+            if self.kind.removeprefix("duel-") not in ["raw", "whole", "abs", "wide"]
             else []
         )
         mask = "/".join(f"{x:x}" for x in shapes) or "-"
@@ -150,7 +150,9 @@ arms.update(
         "six-256": Arm("spread", order=6),
     }
 )
+arms.update({k: Arm(k) for k in ("duel-raw", "duel-center", "duel-links")})
 runs = {
+    "duels": ["duel-raw", "duel-center", "duel-links"],
     "linked": ["links", "joins", "mixed"],
     "condition": [
         "tree-center",

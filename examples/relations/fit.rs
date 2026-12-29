@@ -55,6 +55,27 @@ impl Data {
                 }
             }
         }
+        if layout.duel {
+            // One ordered pair and its reverse. Both are encoded from the
+            // same board; a fit never sees a played successor.
+            let mut joint = vec![];
+            for reverse in [false, true] {
+                for field in &inputs {
+                    let mut values = Vec::with_capacity(2 * pairs.len());
+                    for &(a, b, _) in &pairs {
+                        let (i, j) = if reverse { (b, a) } else { (a, b) };
+                        values.extend([field[i], field[j]]);
+                    }
+                    joint.push(values);
+                }
+            }
+            inputs = joint;
+            n = 2 * pairs.len();
+            for (k, (i, j, _)) in pairs.iter_mut().enumerate() {
+                *i = 2 * k;
+                *j = 2 * k + 1;
+            }
+        }
         Self {
             inputs,
             n,

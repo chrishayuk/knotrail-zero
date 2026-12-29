@@ -1,0 +1,9 @@
+# Independent readout for REPRESENT-015 and 016
+
+Freeze all candidates before scoring. Generate a separate position sample without any experimental student decisions. For each of the same 512 new openings as the matches, play three independent trajectories with both sides using random, rollout MCTS 30, or the frozen Guided 100. The unit for paired intervals is the opening across both colours and all three families. These measures share openings and must not be treated as independent replications of one another. The championship does not use those transcripts or answers to play.
+
+Exclude the fitting and development paths, public cases and duplicate boards including reflections. Include the opening once per group of three as a separate root stratum. Sample without labels by a reproducible uniform draw of up to two boards per trajectory per phase at 7–11, 12–19, 20–25 and at most six at 26+ plies. Use exact outcomes after freeze. Compute net transfers by board identity.
+
+For complete strategies, among these fresh positions take those with at least 26 stones, winning under optimal play and without an immediate winning move. Exclude no position on the basis of student behaviour. A policy controls all its own decisions. Explore every legal reply until a terminal result or a concrete counterexample. Preserve refutations. Report any unresolved cases separately. A previously absent win refers only to the measured reference inventory. A gain lost by a subsequent revision counts as a loss even if totals improve.
+
+The matched primary comparison is the best new single privileged policy by development-set accuracy against the original single-orientation local refit on matched ARENA starts. Include new raw-cell controls with identical averaging. Quantify variation between independent samples, between initialisations where tested and across phase. All external endpoints are held back through freeze.
