@@ -270,9 +270,128 @@ fn load(arm: &str, limit: usize) -> Vec<Table> {
         })
         .collect()
 }
-fn choose(tables: &[Table], columns: bool, s: &State) -> u8 {
+/// Freeze the address of every leaf, including the symbols passed downstream.
+/// For one table the Lipschitz quadratic is bounded by twice the weighted
+/// degree since (da - db)^2 <= 2(da^2 + db^2). Inactive pairs count too.
+fn refit(arm: &str) {
+    assert!(arm == "whole" || arm == "recursive");
+    let mut data = Examples::new(1024);
+    let tables = load(arm, 1024);
+    let n = data.column.len();
+    let mut scores = vec![0f64; n];
+    let mut indices = Vec::new();
+    let mut weights = Vec::new();
+    let mut degree = vec![0f64; n];
+    let mut count = 0.;
+    for &(a, b, w) in &data.pairs {
+        count += w as f64;
+        degree[a] += 2. * w as f64;
+        degree[b] += 2. * w as f64;
+    }
+    let penalty = 1e-5 * count;
+    let mut diag = Vec::new();
+    for t in &tables {
+        let mut h = [penalty; 256];
+        let mut address = vec![0u8; n];
+        for (k, v) in address.iter_mut().enumerate() {
+            let j = code(t.refs.map(|r| data.x[r][k]));
+            *v = j as u8;
+            h[j] += degree[k];
+            scores[k] += t.value[j] as f64;
+        }
+        data.x.push(
+            address
+                .iter()
+                .map(|&a| symbol(t.value[a as usize]))
+                .collect(),
+        );
+        indices.push(address);
+        weights.push(t.value.map(f64::from));
+        diag.push(h);
+    }
+    drop(data.x);
+    let mut last = f64::INFINITY;
+    for sweep in 0..=16 {
+        let loss = data
+            .pairs
+            .iter()
+            .map(|&(a, b, w)| w as f64 * (1. - scores[a] + scores[b]).max(0.).powi(2))
+            .sum::<f64>();
+        let norm = weights.iter().flatten().map(|x| x * x).sum::<f64>();
+        let cost = (loss + penalty * norm) / (2. * count);
+        assert!(cost <= last);
+        last = cost;
+        println!("{arm},{sweep},{},{cost}", loss / (2. * count));
+        if sweep == 16 {
+            break;
+        }
+        for ((index, table), h) in indices.iter().zip(&mut weights).zip(&diag) {
+            let mut delta = table.map(|x| -penalty * x);
+            for &(a, b, w) in &data.pairs {
+                let g = w as f64 * (1. - scores[a] + scores[b]).max(0.);
+                delta[index[a] as usize] += g;
+                delta[index[b] as usize] -= g;
+            }
+            for j in 0..256 {
+                delta[j] /= h[j];
+                table[j] += delta[j];
+            }
+            for (s, &j) in scores.iter_mut().zip(index) {
+                *s += delta[j as usize];
+            }
+        }
+    }
+    let bytes: Vec<_> = weights
+        .iter()
+        .flatten()
+        .flat_map(|&w| (w as f32).to_le_bytes())
+        .collect();
+    let p = format!("{DIR}/{arm}.refit");
+    if let Ok(old) = fs::read(&p) {
+        assert!(old == bytes);
+    } else {
+        fs::write(p, bytes).unwrap();
+    }
+}
+
+#[derive(Default)]
+struct Intervention {
+    readout: Vec<[f32; 256]>,
+    neutral: Option<usize>,
+}
+impl Intervention {
+    fn new(arm: &str, mode: &str) -> Self {
+        match mode {
+            "original" => Self::default(),
+            "refit" => {
+                let bytes = fs::read(format!("{DIR}/{arm}.refit")).unwrap();
+                assert_eq!(bytes.len(), SIZE * 1024);
+                let readout = bytes
+                    .as_chunks::<1024>()
+                    .0
+                    .iter()
+                    .map(|row| {
+                        std::array::from_fn(|i| {
+                            f32::from_le_bytes(row[4 * i..4 * i + 4].try_into().unwrap())
+                        })
+                    })
+                    .collect();
+                Self {
+                    readout,
+                    neutral: None,
+                }
+            }
+            other => Self {
+                neutral: Some(other.parse().unwrap()),
+                ..Self::default()
+            },
+        }
+    }
+}
+
+fn scores(intervention: &Intervention, tables: &[Table], columns: bool, s: &State) -> [f32; 7] {
     let mut z = [0; OBS + SIZE];
-    let mut best = (f32::NEG_INFINITY, 7);
+    let mut scores = [f32::NEG_INFINITY; 7];
     for &c in C4.moves(s).as_slice() {
         observe(s, c, &mut z);
         let mut score = 0.;
@@ -280,15 +399,73 @@ fn choose(tables: &[Table], columns: bool, s: &State) -> u8 {
             if columns && i % 7 != c as usize {
                 continue;
             }
-            let value = t.value[code(t.refs.map(|r| z[r]))];
-            score += value;
-            z[OBS + i] = symbol(value);
+            let k = code(t.refs.map(|r| z[r]));
+            let value = t.value[k];
+            score += intervention.readout.get(i).map_or(value, |row| row[k]);
+            z[OBS + i] = if intervention
+                .neutral
+                .is_some_and(|cut| cut == i || cut == SIZE)
+            {
+                symbol(0.)
+            } else {
+                symbol(value)
+            };
         }
-        if score > best.0 {
-            best = (score, c);
+        scores[c as usize] = score;
+    }
+    scores
+}
+
+fn choose(z: [f32; 7]) -> u8 {
+    let mut best = 0;
+    for j in 1..7 {
+        if z[j] > z[best] {
+            best = j;
         }
     }
-    best.1
+    best as u8
+}
+
+fn capacity(tables: &[Table], arm: &str, change: &Intervention, limit: usize) {
+    let data = fs::read_to_string(format!("{DIR}/examples.txt")).unwrap();
+    let mut rows = 0;
+    let mut strict = 0;
+    let mut wins = 0;
+    let mut both = 0;
+    let mut prior = false;
+    let mut all = 0;
+    for line in data.lines() {
+        let mut f = line.split_whitespace();
+        let game = f.next().unwrap().parse::<usize>().unwrap();
+        if game >= limit {
+            continue;
+        }
+        let s = board(f.next().unwrap());
+        let labels = f.next().unwrap().as_bytes();
+        let z = scores(change, tables, arm == "columns", &s);
+        let high = |label| {
+            (0..7)
+                .filter(|&i| labels[i] == label)
+                .map(|i| z[i])
+                .reduce(f32::max)
+                .unwrap()
+        };
+        let low = (0..7)
+            .filter(|&i| labels[i] == b'1')
+            .map(|i| z[i])
+            .reduce(f32::min)
+            .unwrap();
+        let ok = labels[choose(z) as usize] == b'1';
+        wins += usize::from(ok);
+        strict += usize::from(high(b'1') > high(b'0'));
+        all += usize::from(low > high(b'0'));
+        if rows % 2 == 1 && ok && prior {
+            both += 1;
+        }
+        prior = ok;
+        rows += 1;
+    }
+    println!("{rows},{wins},{strict},{all},{both}");
 }
 fn main() {
     let args = std::env::args().collect::<Vec<_>>();
@@ -298,9 +475,19 @@ fn main() {
         train(arm, limit);
         return;
     }
+    if args[1] == "refit" {
+        assert_eq!(limit, 1024);
+        refit(arm);
+        return;
+    }
     let all = load(arm, limit);
     let tables = &all[..args[4].parse::<usize>().unwrap()];
-    let predict = |s: &State| choose(tables, arm == "columns", s);
+    let intervention = Intervention::new(arm, &args[5]);
+    if args[1] == "capacity" {
+        capacity(tables, arm, &intervention, limit);
+        return;
+    }
+    let predict = |s: &State| choose(scores(&intervention, tables, arm == "columns", s));
     if args[1] == "cost" {
         let states: Vec<_> = io::stdin()
             .lock()
@@ -320,5 +507,61 @@ fn main() {
         for s in io::stdin().lock().lines() {
             println!("{}", predict(&board(&s.unwrap())));
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn translated_observations() {
+        for s in ["", "0121", "123344520056"] {
+            let b = board(s);
+            for &action in C4.moves(&b).as_slice() {
+                let mut x = [0; OBS + SIZE];
+                observe(&b, action, &mut x);
+                let (u, v) = cell_of(&C4, C4.landing(&b, action));
+                let mut legal = 0;
+                for i in 0..CELLS {
+                    let (dx, dy) = xy(i);
+                    if x[CELLS + i] != 0 {
+                        let col = (u + dx) as u8;
+                        assert!(C4.moves(&b).as_slice().contains(&col));
+                        assert_eq!(cell_of(&C4, C4.landing(&b, col)), (u + dx, v + dy));
+                        legal += 1;
+                    }
+                }
+                assert_eq!(legal, C4.moves(&b).as_slice().len());
+            }
+        }
+    }
+    #[test]
+    fn legal_ties_and_addresses() {
+        assert_eq!(choose([f32::NEG_INFINITY, 0., 1., 1., 0., -1., 0.]), 2);
+        for i in 0..=255u8 {
+            assert_eq!(
+                code([i >> 6, (i >> 4) & 3, (i >> 2) & 3, i & 3]),
+                i as usize
+            );
+        }
+    }
+    #[test]
+    fn cutting_a_link_keeps_its_direct_score() {
+        let first = Table {
+            refs: [0; 4],
+            value: [0.25; 256],
+        };
+        let next = Table {
+            refs: [OBS; 4],
+            value: std::array::from_fn(|i| i as f32),
+        };
+        let tables = [first, next];
+        let b = C4.start();
+        assert_eq!(
+            scores(&Intervention::default(), &tables, false, &b),
+            [255.25; 7]
+        );
+        let cut = Intervention::new("recursive", "0");
+        assert_eq!(scores(&cut, &tables, false, &b), [170.25; 7]);
     }
 }
