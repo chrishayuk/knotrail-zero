@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1090" height="465" viewBox="0 0 1090 465" role="img" aria-labelledby="t d">
+<title id="t">How does the same table budget transfer?</title>
+<desc id="d">Each panel shows the percentage of optimal decisions on training and held-out consequential positions, for increasing numbers of games per history.</desc>
+<rect width="1090" height="465" rx="18" fill="#f4f7f6"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#163352">
+<text x="34" y="43" font-size="25" font-weight="bold">How does the same table budget transfer?</text>
+<text x="34" y="72" font-size="16">Optimal decisions where the outcome can change · 256 tables per player</text>
+<path stroke="#19675e" stroke-width="4" d="M754 42h29"/><text font-size="16" x="792" y="48">Training</text>
+<path stroke="#93436c" stroke-width="4" d="M879 42h29"/><text font-size="16" x="917" y="48">Held out</text>
+<text font-size="18" font-weight="bold" x="86" y="114">Board inputs only</text>
+<path d="M86 365.0h350" stroke="#ccd7dd"/><text font-size="14" x="74" y="370.0" text-anchor="end">50%</text>
+<path d="M86 320.6h350" stroke="#ccd7dd"/><text font-size="14" x="74" y="325.6" text-anchor="end">60%</text>
+<path d="M86 276.2h350" stroke="#ccd7dd"/><text font-size="14" x="74" y="281.2" text-anchor="end">70%</text>
+<path d="M86 231.8h350" stroke="#ccd7dd"/><text font-size="14" x="74" y="236.8" text-anchor="end">80%</text>
+<path d="M86 187.4h350" stroke="#ccd7dd"/><text font-size="14" x="74" y="192.4" text-anchor="end">90%</text>
+<path d="M86 143.0h350" stroke="#ccd7dd"/><text font-size="14" x="74" y="148.0" text-anchor="end">100%</text>
+<text font-size="15" x="86.0" y="395" text-anchor="middle">32</text>
+<text font-size="15" x="226.0" y="395" text-anchor="middle">128</text>
+<text font-size="15" x="366.0" y="395" text-anchor="middle">512</text>
+<text font-size="15" x="436.0" y="395" text-anchor="middle">1,024</text>
+<polyline points="86.0,156.875 226.0,189.11383999999998 366.0,210.99638 436.0,218.64827599999995" stroke-width="3" fill="none" stroke="#19675e"/>
+<circle cx="86.0" cy="156.875" r="4.7" fill="#19675e"/>
+<circle cx="226.0" cy="189.11383999999998" r="4.7" fill="#19675e"/>
+<circle cx="366.0" cy="210.99638" r="4.7" fill="#19675e"/>
+<circle cx="436.0" cy="218.64827599999995" r="4.7" fill="#19675e"/>
+<text font-size="16" font-weight="bold" x="450.0" y="214.64827599999995" fill="#19675e">82.96%</text>
+<polyline points="86.0,278.64244399999995 226.0,250.62116000000003 366.0,237.106688 436.0,227.80755200000004" stroke-width="3" fill="none" stroke="#93436c"/>
+<circle cx="86.0" cy="278.64244399999995" r="4.7" fill="#93436c"/>
+<circle cx="226.0" cy="250.62116000000003" r="4.7" fill="#93436c"/>
+<circle cx="366.0" cy="237.106688" r="4.7" fill="#93436c"/>
+<circle cx="436.0" cy="227.80755200000004" r="4.7" fill="#93436c"/>
+<text font-size="16" font-weight="bold" x="450.0" y="241.80755200000004" fill="#93436c">80.90%</text>
+<text font-size="18" font-weight="bold" x="625" y="114">Board and earlier table outputs</text>
+<path d="M625 365.0h350" stroke="#ccd7dd"/><text font-size="14" x="613" y="370.0" text-anchor="end">50%</text>
+<path d="M625 320.6h350" stroke="#ccd7dd"/><text font-size="14" x="613" y="325.6" text-anchor="end">60%</text>
+<path d="M625 276.2h350" stroke="#ccd7dd"/><text font-size="14" x="613" y="281.2" text-anchor="end">70%</text>
+<path d="M625 231.8h350" stroke="#ccd7dd"/><text font-size="14" x="613" y="236.8" text-anchor="end">80%</text>
+<path d="M625 187.4h350" stroke="#ccd7dd"/><text font-size="14" x="613" y="192.4" text-anchor="end">90%</text>
+<path d="M625 143.0h350" stroke="#ccd7dd"/><text font-size="14" x="613" y="148.0" text-anchor="end">100%</text>
+<text font-size="15" x="625.0" y="395" text-anchor="middle">32</text>
+<text font-size="15" x="765.0" y="395" text-anchor="middle">128</text>
+<text font-size="15" x="905.0" y="395" text-anchor="middle">512</text>
+<text font-size="15" x="975.0" y="395" text-anchor="middle">1,024</text>
+<polyline points="625.0,143.0 765.0,148.193024 905.0,204.11970799999997 975.0,215.625524" stroke-width="3" fill="none" stroke="#19675e"/>
+<circle cx="625.0" cy="143.0" r="4.7" fill="#19675e"/>
+<circle cx="765.0" cy="148.193024" r="4.7" fill="#19675e"/>
+<circle cx="905.0" cy="204.11970799999997" r="4.7" fill="#19675e"/>
+<circle cx="975.0" cy="215.625524" r="4.7" fill="#19675e"/>
+<text font-size="16" font-weight="bold" x="989.0" y="211.625524" fill="#19675e">83.64%</text>
+<polyline points="625.0,340.14044 765.0,310.011488 905.0,263.764004 975.0,250.74548" stroke-width="3" fill="none" stroke="#93436c"/>
+<circle cx="625.0" cy="340.14044" r="4.7" fill="#93436c"/>
+<circle cx="765.0" cy="310.011488" r="4.7" fill="#93436c"/>
+<circle cx="905.0" cy="263.764004" r="4.7" fill="#93436c"/>
+<circle cx="975.0" cy="250.74548" r="4.7" fill="#93436c"/>
+<text font-size="16" font-weight="bold" x="989.0" y="264.74548" fill="#93436c">75.73%</text>
+<text x="545" y="438" font-size="16" text-anchor="middle">Solver-labelled games per history · logarithmic scale · three histories pooled</text></g></svg>

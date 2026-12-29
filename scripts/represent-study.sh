@@ -36,4 +36,9 @@ python3 neural/represent_exam.py opponent
 python3 scripts/represent_report.py
 python3 scripts/represent_links.py exam
 python3 scripts/represent_inspect.py
+python3 scripts/represent_plot.py
+python3 scripts/represent_more_starts.py
+target/release/examples/represent refit local 1024 >work/represent/local-loss.csv
+shasum -a 256 -c results/represent/local.sha256
+python3 neural/represent_extra.py
 shasum -a 256 -c results/represent/freeze.sha256
