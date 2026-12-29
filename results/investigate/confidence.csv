@@ -1,0 +1,7 @@
+population,target,n,events,auc,margin_auc,disagreement_auc,mean_risk,fifth,high_events,low_events
+family,reversal,11390,143,0.85934,0.67395,0.71629,0.01518,2278,101,0
+family,outcome,6092,944,0.79583,0.7171,0.60055,0.01315,1218,406,0
+family,no_immediate_win,4679,944,0.73392,0.70793,0.58223,0.01635,935,339,0
+conflicts,reversal,618,13,0.68353,0.54584,0.60769,0.02452,123,9,2
+conflicts,outcome,274,123,0.56695,0.56194,0.5231,0.0249,54,30,17
+conflicts,no_immediate_win,274,123,0.56695,0.56194,0.5231,0.0249,54,30,17

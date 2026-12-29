@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="496" viewBox="0 0 1020 496" role="img" aria-labelledby="title desc">
+<title id="title">One supported preference, two open questions</title>
+<desc id="desc">Four searches per move agree that column 1 beats column 5 by more than the margin. Neither comparison with column 7 clears it. The solver later confirms win, loss and draw respectively.</desc>
+<rect width="1020" height="496" rx="20" fill="#112137"/>
+<g font-family="Helvetica,Arial,sans-serif">
+<text x="40" y="49" font-weight="700" font-size="31" fill="#eef4ff" text-anchor="start">One supported preference, two open questions</text>
+<text x="40" y="84" font-weight="400" font-size="18" fill="#bccfe5" text-anchor="start">Red to move   /   Four independent search seeds per action   /   Required separation above 0.10</text>
+<rect x="40" y="144" width="300" height="258" rx="4" fill="#26466b"/>
+<text x="64" y="134" font-weight="700" font-size="17" fill="#eef4ff" text-anchor="middle">1</text>
+<circle cx="64" cy="378" r="17" fill="#f47a65"/>
+<circle cx="64" cy="336" r="17" fill="#f47a65"/>
+<circle cx="64" cy="294" r="17" fill="#112137"/>
+<circle cx="64" cy="252" r="17" fill="#112137"/>
+<circle cx="64" cy="210" r="17" fill="#112137"/>
+<circle cx="64" cy="168" r="17" fill="#112137"/>
+<text x="106" y="134" font-weight="700" font-size="17" fill="#eef4ff" text-anchor="middle">2</text>
+<circle cx="106" cy="378" r="17" fill="#ffc446"/>
+<circle cx="106" cy="336" r="17" fill="#ffc446"/>
+<circle cx="106" cy="294" r="17" fill="#ffc446"/>
+<circle cx="106" cy="252" r="17" fill="#f47a65"/>
+<circle cx="106" cy="210" r="17" fill="#ffc446"/>
+<circle cx="106" cy="168" r="17" fill="#112137"/>
+<text x="148" y="134" font-weight="700" font-size="17" fill="#eef4ff" text-anchor="middle">3</text>
+<circle cx="148" cy="378" r="17" fill="#ffc446"/>
+<circle cx="148" cy="336" r="17" fill="#112137"/>
+<circle cx="148" cy="294" r="17" fill="#112137"/>
+<circle cx="148" cy="252" r="17" fill="#112137"/>
+<circle cx="148" cy="210" r="17" fill="#112137"/>
+<circle cx="148" cy="168" r="17" fill="#112137"/>
+<text x="190" y="134" font-weight="700" font-size="17" fill="#eef4ff" text-anchor="middle">4</text>
+<circle cx="190" cy="378" r="17" fill="#f47a65"/>
+<circle cx="190" cy="336" r="17" fill="#ffc446"/>
+<circle cx="190" cy="294" r="17" fill="#f47a65"/>
+<circle cx="190" cy="252" r="17" fill="#ffc446"/>
+<circle cx="190" cy="210" r="17" fill="#f47a65"/>
+<circle cx="190" cy="168" r="17" fill="#112137"/>
+<text x="232" y="134" font-weight="700" font-size="17" fill="#eef4ff" text-anchor="middle">5</text>
+<circle cx="232" cy="378" r="17" fill="#112137"/>
+<circle cx="232" cy="336" r="17" fill="#112137"/>
+<circle cx="232" cy="294" r="17" fill="#112137"/>
+<circle cx="232" cy="252" r="17" fill="#112137"/>
+<circle cx="232" cy="210" r="17" fill="#112137"/>
+<circle cx="232" cy="168" r="17" fill="#112137"/>
+<text x="274" y="134" font-weight="700" font-size="17" fill="#eef4ff" text-anchor="middle">6</text>
+<circle cx="274" cy="378" r="17" fill="#112137"/>
+<circle cx="274" cy="336" r="17" fill="#112137"/>
+<circle cx="274" cy="294" r="17" fill="#112137"/>
+<circle cx="274" cy="252" r="17" fill="#112137"/>
+<circle cx="274" cy="210" r="17" fill="#112137"/>
+<circle cx="274" cy="168" r="17" fill="#112137"/>
+<text x="316" y="134" font-weight="700" font-size="17" fill="#eef4ff" text-anchor="middle">7</text>
+<circle cx="316" cy="378" r="17" fill="#112137"/>
+<circle cx="316" cy="336" r="17" fill="#112137"/>
+<circle cx="316" cy="294" r="17" fill="#112137"/>
+<circle cx="316" cy="252" r="17" fill="#112137"/>
+<circle cx="316" cy="210" r="17" fill="#112137"/>
+<circle cx="316" cy="168" r="17" fill="#112137"/>
+<text x="380" y="136" font-weight="400" font-size="17" fill="#bccfe5" text-anchor="start">Action</text>
+<text x="672" y="136" font-weight="400" font-size="17" fill="#bccfe5" text-anchor="middle">Zero’s estimates</text>
+<text x="925" y="136" font-weight="400" font-size="17" fill="#bccfe5" text-anchor="middle">Solver</text>
+<rect x="518.0" y="161" width="1" height="208" rx="4" fill="#415671"/>
+<text x="518.0" y="395" font-weight="400" font-size="15" fill="#bccfe5" text-anchor="middle">-0.20</text>
+<rect x="588.0" y="161" width="1" height="208" rx="4" fill="#415671"/>
+<text x="588.0" y="395" font-weight="400" font-size="15" fill="#bccfe5" text-anchor="middle">-0.15</text>
+<rect x="658.0" y="161" width="1" height="208" rx="4" fill="#415671"/>
+<text x="658.0" y="395" font-weight="400" font-size="15" fill="#bccfe5" text-anchor="middle">-0.10</text>
+<rect x="728.0" y="161" width="1" height="208" rx="4" fill="#415671"/>
+<text x="728.0" y="395" font-weight="400" font-size="15" fill="#bccfe5" text-anchor="middle">-0.05</text>
+<rect x="798.0" y="161" width="1" height="208" rx="4" fill="#415671"/>
+<text x="798.0" y="395" font-weight="400" font-size="15" fill="#bccfe5" text-anchor="middle">0.00</text>
+<text x="380" y="197" font-weight="700" font-size="18" fill="#eef4ff" text-anchor="start">Column 1</text>
+<rect x="822.78" y="189" width="5.039999999999964" height="4" rx="4" fill="#7ae9d0"/>
+<circle cx="822.78" cy="180.5" r="4.5" fill="#7ae9d0"/>
+<circle cx="827.8199999999999" cy="187.5" r="4.5" fill="#7ae9d0"/>
+<circle cx="824.88" cy="194.5" r="4.5" fill="#7ae9d0"/>
+<circle cx="827.8199999999999" cy="201.5" r="4.5" fill="#7ae9d0"/>
+<text x="925" y="197" font-weight="700" font-size="20" fill="#7ae9d0" text-anchor="middle">Win</text>
+<text x="380" y="270" font-weight="700" font-size="18" fill="#eef4ff" text-anchor="start">Column 7</text>
+<rect x="672.56" y="262" width="65.66000000000008" height="4" rx="4" fill="#b9c4ff"/>
+<circle cx="725.9" cy="253.5" r="4.5" fill="#b9c4ff"/>
+<circle cx="672.56" cy="260.5" r="4.5" fill="#b9c4ff"/>
+<circle cx="738.22" cy="267.5" r="4.5" fill="#b9c4ff"/>
+<circle cx="685.72" cy="274.5" r="4.5" fill="#b9c4ff"/>
+<text x="925" y="270" font-weight="700" font-size="20" fill="#b9c4ff" text-anchor="middle">Draw</text>
+<text x="380" y="343" font-weight="700" font-size="18" fill="#eef4ff" text-anchor="start">Column 5</text>
+<rect x="518.28" y="335" width="67.48000000000002" height="4" rx="4" fill="#ffb496"/>
+<circle cx="518.28" cy="326.5" r="4.5" fill="#ffb496"/>
+<circle cx="518.28" cy="333.5" r="4.5" fill="#ffb496"/>
+<circle cx="585.76" cy="340.5" r="4.5" fill="#ffb496"/>
+<circle cx="556.5" cy="347.5" r="4.5" fill="#ffb496"/>
+<text x="925" y="343" font-weight="700" font-size="20" fill="#ffb496" text-anchor="middle">Loss</text>
+<text x="40" y="443" font-weight="700" font-size="22" fill="#7ae9d0" text-anchor="start">Column 1 outranks column 5. Zero leaves column 7 unresolved against both.</text>
+<text x="40" y="473" font-weight="400" font-size="17" fill="#bccfe5" text-anchor="start">Three of the legal moves are shown. The solver assessed them after training.</text>
+</g></svg>
