@@ -274,7 +274,7 @@ fn load(arm: &str, limit: usize) -> Vec<Table> {
 /// For one table the Lipschitz quadratic is bounded by twice the weighted
 /// degree since (da - db)^2 <= 2(da^2 + db^2). Inactive pairs count too.
 fn refit(arm: &str) {
-    assert!(arm == "whole" || arm == "recursive");
+    assert!(matches!(arm, "local" | "whole" | "recursive"));
     let mut data = Examples::new(1024);
     let tables = load(arm, 1024);
     let n = data.column.len();
