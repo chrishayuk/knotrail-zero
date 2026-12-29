@@ -1,0 +1,42 @@
+{
+  "h307051-1": [
+    "work/represent2/autonomous/307051-acquired.diag.initial",
+    "share",
+    "work/represent2/horizon/depth-307051-1-spread.rules"
+  ],
+  "h307051-2": [
+    "work/represent2/autonomous/307051-acquired.diag.initial",
+    "share",
+    "work/represent2/horizon/depth-307051-2-spread.rules"
+  ],
+  "h307051-3": [
+    "work/represent2/autonomous/307051-acquired.diag.initial",
+    "share",
+    "work/represent2/horizon/depth-307051-3-spread.rules"
+  ],
+  "h307051-4": [
+    "work/represent2/autonomous/307051-acquired.diag.initial",
+    "share",
+    "work/represent2/horizon/depth-307051-4-spread.rules"
+  ],
+  "h307052-1": [
+    "work/represent2/autonomous/307052-acquired.diag.initial",
+    "share",
+    "work/represent2/horizon/depth-307052-1-spread.rules"
+  ],
+  "h307052-2": [
+    "work/represent2/autonomous/307052-acquired.diag.initial",
+    "share",
+    "work/represent2/horizon/depth-307052-2-spread.rules"
+  ],
+  "h307052-3": [
+    "work/represent2/autonomous/307052-acquired.diag.initial",
+    "share",
+    "work/represent2/horizon/depth-307052-3-spread.rules"
+  ],
+  "h307052-4": [
+    "work/represent2/autonomous/307052-acquired.diag.initial",
+    "share",
+    "work/represent2/horizon/depth-307052-4-spread.rules"
+  ]
+}
