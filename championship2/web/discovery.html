@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From patterns to play · Zero III</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#142e34;font:16px/1.55 system-ui,sans-serif}
+main{width:min(100% - 36px,1040px);margin:auto;padding:35px 0}
+header,section,footer{border-top:1px solid #a5b3b0;padding:22px 0}
+header,footer{display:flex;justify-content:space-between;gap:12px}
+header,small,footer{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+h1,h2{font:500 clamp(38px,6vw,64px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:.55em 0}
+h2{font-size:clamp(32px,4vw,45px)}p{max-width:60ch}small,a{color:#006857}
+section{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:44px 0;align-items:center}
+button,select{background:transparent;font:inherit;color:inherit;cursor:pointer;border:1px solid #869b99;border-radius:9px;padding:8px 13px}
+button[aria-pressed=true],button:hover{background:#103941;color:white}button:focus-visible,select:focus-visible{outline:3px solid #008975}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+output{display:block;background:#e3e8db;padding:14px 16px;border-radius:10px;margin-top:16px;font-weight:550}
+.board{background:#103941;display:grid;gap:6px;padding:20px;border-radius:18px;max-height:480px;max-width:100%;margin:auto}
+.board i{border-radius:50%;background:#2a5256;aspect-ratio:1}.board .zero{background:#ffc45d}.board .other{background:#ec7961}
+.board .target{outline:3px dashed white;outline-offset:-4px}.board .last{box-shadow:inset 0 0 0 6px #fff8}
+label{display:grid;gap:5px;margin-bottom:10px}button.done{color:#005c4c;background:#cbecdf}
+#actions button{flex:1;padding:8px 6px}#status{font-size:14px}footer{flex-wrap:wrap}
+@media(max-width:740px){section{grid-template-columns:1fr;gap:22px;padding:26px 0}.board{max-width:360px;padding:14px}}
+</style></head>
+<body><main>
+<header><span>Knotrail Zero / III</span><span>Discovery · Review</span></header>
+<h1>From patterns to play</h1>
+<p>Zero saw unfinished boards. It learned which patterns were missing, then used those patterns to choose a move. Try the experiment in three steps.</p>
+<section><div>
+<small>01 / Learn the geometry</small>
+<h2>What never appeared?</h2>
+<p>The game stops when someone wins. The learner saw the board just before the last move. It looked for shapes of two to six cells whose smaller parts appeared often enough.</p>
+<label>Environment<select id="game"></select></label>
+<label>Games observed per history<select id="size"><option>32</option><option>128</option><option>512</option><option selected>2048</option></select></label>
+<nav id="shapes"></nav><output id="finding"></output>
+<p>Gold shows one selected shape in the first history. The game supplied the stopping rule. The experiment supplied translation and reflection as ways to share a shape.</p>
+</div><div id="geometry" class="board" role="img" aria-label="Selected shape"></div></section>
+<section><div><small>02 / Learn a distinction</small>
+<h2>How many ways to finish?</h2>
+<p>Gold has just moved. Dashed rings mark playable finishes. Compare two real positions from the experiment.</p>
+<nav><button id="shared">Shared cell</button><button id="apart">Separate cells</button></nav>
+<nav><button id="lines">Count alignments</button><button id="cells">Count cells</button></nav>
+<output id="count"></output>
+<p>All three runs selected the distinction between playable cells. The two positions illustrate why it matters.</p>
+</div><div id="contrast" class="board" role="img" aria-label="Potential finishes"></div></section>
+<section><div><small>03 / Play the same position</small>
+<h2>Can you stop Zero?</h2>
+<p>You play coral. The same 17 moves lead to both tests. Gold plays locally in WebAssembly with no search. Columns run from 1 to 7, left to right.</p>
+<nav><button id="before">Earlier player</button><button id="after">Learned rule</button><button id="reset">Reset</button></nav>
+<nav id="actions"></nav>
+<output id="result">Loading the frozen players…</output>
+<p id="status"></p>
+</div><div id="play" class="board" role="img" aria-label="Play against Zero"></div></section>
+<footer><a href="geometry.csv">Geometry observations</a><a href="inspect.html">Recorded replay</a><a href="witness.txt">Move evidence</a></footer>
+</main>
+<script type="module">
+import {createPlayer} from './zero-iii.mjs';
+const $=id=>document.getElementById(id);
+const pick=(a,b,first)=>{ $(a).setAttribute("aria-pressed",first); $(b).setAttribute("aria-pressed",!first) };
+function draw(id,w,h,stones){
+  const panel=$(id);panel.style.gridTemplateColumns='repeat('+w+',1fr)';
+  panel.style.width=Math.min(100,95*w/h)+'%';panel.replaceChildren();
+  for(let y=h-1;y>=0;y--)for(let x=0;x<w;x++){
+    const disc=document.createElement('i');disc.className=stones[x+8*y]||'';panel.append(disc)
+  }
+}
+function board(id,line,hints=[],highlight=-1){
+  let stones={}, heights=Array(7).fill(0);
+  [...line].forEach((c,i)=>{
+    let k=+c+8*heights[c]++;
+    stones[k]=(i%2===highlight%2?'zero':'other')+(i===highlight?' last':'')
+  });
+  for(let c of hints)stones[c+8*heights[c]]='target';
+  draw(id,7,6,stones);
+}
+const rows=(await (await fetch('geometry.csv')).text()).trim().split(/\r?\n/).slice(1).map(r=>r.split(','));
+for(const name of new Set(rows.map(r=>r[0]))){
+  $('game').add(new Option(name.replace('-k',' · connect ').replace('-',' · '),name))
+}
+function shapes(index=0){
+  const selected=rows.filter(r=>r[0]===$('game').value && r[2]===$('size').value);
+  const [w,h]=$('game').value.split('-')[0].split('x').map(Number);
+  const masks=selected[0][10].split('/').filter(Boolean);
+  $('shapes').replaceChildren();
+  masks.forEach((m,i)=>{
+    let b=document.createElement('button');b.textContent='Shape '+(i+1);b.onclick=()=>shapes(i);
+    b.setAttribute("aria-pressed",index===i);$('shapes').append(b)
+  });
+  let bits=BigInt('0x'+(masks[index]||'0')),stones={};
+  for(let i=0;i<64;i++)if(bits>>BigInt(i)&1n)stones[i]='zero';
+  draw("geometry",w,h,stones);
+  $('finding').textContent=selected.filter(r=>r[9]==='1').length+' of 3 histories recovered every winning placement with no extras. '+
+    ($('game').value.includes('k7')?'Seven cells are outside the supplied vocabulary.':masks.length+' shapes selected in history one.');
+}
+$('game').onchange=$('size').onchange=()=>shapes();shapes();
+const root="13402631126055463",other="21531466406041501506";
+let separate=false,distinct=false;
+function explain(){
+  pick("shared","apart",!separate);pick("lines","cells",!distinct);
+  const s=separate?root+'3':other+'2';
+  board("contrast",s,separate?[2,4]:[3],s.length-1);
+  $('count').textContent=(distinct?(separate?'2 playable cells':'1 playable cell'):'2 alignments')+
+    (separate?' · Blocking either diagonal leaves the other open.':' · Column 4 blocks both horizontal lines.');
+}
+for(const id of ["shared","apart","lines","cells"])$(id).onclick=()=>{
+  if(id==='shared'||id==='apart')separate=id==='apart';else distinct=id==='cells';explain()
+};explain();
+const choose=await createPlayer(await (await fetch("zero-iii.wasm")).arrayBuffer());
+// Referee only. The browser player receives just the moves.
+function outcome(s) {
+  const grid=Array.from({length:7},()=>[]);
+  for(let i=0;i<s.length;i++){
+    const x=+s[i],y=grid[x].length;
+    grid[x].push(i%2);
+    for(const [u,v] of [[1,0],[0,1],[1,1],[1,-1]]){
+      let run=1;
+      for(const k of [-1,1]){
+        for(let j=1;grid[x+k*j*u]?.[y+k*j*v]===i%2;j++)run++;
+      }
+      if(run>=4)return i%2?'Zero wins':'You won';
+    }
+  }
+  return s.length===42?'Draw':'';
+}
+let advanced=false,seen=new Set(),line;
+function finish(){
+  const result=outcome(line);
+  if(!result)return false;
+  board('play',line,[],line.length%2===1?line.length-2:line.length-1);
+  $('actions').replaceChildren();
+  $('result').textContent=result+'. Reset or switch on the learned rule to try again.';
+  $('status').textContent='';
+  return true
+}
+function play(){
+  pick('before','after',!advanced);
+  line=root+choose(advanced?'direct':'filter',root);
+  board("play",line,[],17);$('actions').replaceChildren();
+  $('result').textContent='Zero chose '+(+line.at(-1)+1)+'. Choose a defence.';
+  $('status').textContent=advanced?'Try all seven replies. Each starts from the same position.':'A winning line for coral starts in column 4.';
+  for(let c=0;c<7;c++){
+    const b=document.createElement('button');b.textContent=c+1;b.setAttribute('aria-label','Defend column '+(c+1));
+    b.onclick=()=>{
+      if(advanced){
+        let reply=choose("direct",line+c);
+        if(outcome(line+c+reply)!=="Zero wins")throw Error("Unexpected witness result");
+        seen.add(c);b.className='done';
+        board("play",line+c+reply,[],19);
+        $('result').textContent='Zero wins in column '+(reply+1)+'. '+seen.size+' of 7 defences explored.';
+      }else{
+        line+=c;
+        if(finish())return;
+        let move=choose("filter",line);line+=move;
+        if(finish())return;
+        board("play",line,[],line.length-1);
+        for(const el of $('actions').children)
+          el.disabled=[...line].filter(c=>+c===Number(el.textContent)-1).length===6;
+        $('result').textContent='Zero chose '+(move+1)+'. Your turn.';
+        const hint=line===root+"433"?1:line===root+"43302"?3:null;
+        $('status').textContent=hint?'Follow the recorded line in column '+hint+'.':'You are playing a different continuation.';
+      }
+    };
+    $('actions').append(b)
+  }
+}
+$('before').onclick=()=>{advanced=false;play()};$('after').onclick=()=>{advanced=true;seen.clear();play()};
+$('reset').onclick=()=>{seen.clear();play()};play();
+</script></body></html>
