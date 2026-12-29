@@ -1,0 +1,19 @@
+[workspace]
+[package]
+name = "zero-tactic-web"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+zero-tactic = { path = ".." }
+zero-iii = { path = "../../championship2" }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+opt-level = "s"

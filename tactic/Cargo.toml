@@ -1,0 +1,15 @@
+[package]
+name = "zero-tactic"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+knotrail = { git = "https://github.com/chrishayuk/knotrail", tag = "v0.8.0", default-features = false, features = ["compute", "ordered2", "sqlite"] }
+knotrail-zero = { path = ".." }
+zero-iii = { path = "../championship2" }

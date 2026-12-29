@@ -7,6 +7,7 @@ You need Rust 1.98 or later, Python 3.12 and Git. The first build fetches [Knotr
 | A learner that sees only unfinished games finds the winning lines of seven games | `python3 scripts/reproduce.py discovery` | 2 minutes |
 | It fails at Connect Seven | `python3 scripts/reproduce.py failure` | seconds |
 | In 61 positions where the earlier player lost or drew, the new one wins against every defence | `python3 scripts/reproduce.py guarantees` | 2 minutes, mostly the build |
+| The tactic, stored as a Knotrail graph, gives the scores of Zero III bit for bit in 99,248 positions, and falls when a pattern that it needs is taken out | `python3 scripts/reproduce.py tactic` | 3 minutes |
 | Both championships add up, game by game | `python3 scripts/reproduce.py records` | seconds |
 
 Each command stops with an error if a result differs from the record.
