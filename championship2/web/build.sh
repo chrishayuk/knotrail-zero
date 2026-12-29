@@ -22,3 +22,4 @@ cp -R ../src ../Cargo.toml "$stage/championship2/"
 cp -R src Cargo.toml Cargo.lock "$stage/championship2/web/"
 cargo build --manifest-path "$stage/championship2/web/Cargo.toml" --release --locked --offline --lib --target wasm32-wasip1 -j2
 cp target/wasm32-wasip1/release/zero_iii_web.wasm ../../results/championship2/zero-iii.wasm
+chmod 644 ../../results/championship2/zero-iii.wasm
