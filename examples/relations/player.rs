@@ -99,6 +99,11 @@ impl Player {
         let (layout, model) = decode(&fs::read(file).unwrap());
         let view = layout.view();
         let mut used: Vec<_> = model.iter().flat_map(Row::ids).collect();
+        if layout.duel {
+            for id in &mut used {
+                *id %= layout.fields.len();
+            }
+        }
         used.sort_unstable();
         used.dedup();
         let values = vec![0; layout.fields.len()];
@@ -120,6 +125,74 @@ impl Player {
             mirror: values.clone(),
             values,
         }
+    }
+    fn pair_scores(&mut self, s: &State, share: bool, mode: &str) -> [f32; 7] {
+        self.layout.observe(s, &mut self.view);
+        let n = self.layout.fields.len();
+        let mut one = vec![0u8; 7 * n];
+        let mut mirror = vec![0u8; 7 * n];
+        let actions = cells(self.view.legal).collect::<Vec<_>>();
+        for &c in &actions {
+            for &id in &self.used {
+                let field = self.layout.fields[id];
+                one[(c % 8) * n + id] = field.read(&self.view, c);
+                if share {
+                    mirror[(c % 8) * n + id] = field.mirror().read(&self.view, c);
+                }
+            }
+        }
+        let raw = |x: &[u8], i: usize, j: usize| {
+            self.model
+                .iter()
+                .map(|t| {
+                    t.leaf[t.index(|r| {
+                        if r < n {
+                            x[i * n + r]
+                        } else {
+                            x[j * n + r - n]
+                        }
+                    })]
+                })
+                .sum::<f32>()
+        };
+        let mut scores = [f32::NEG_INFINITY; 7];
+        for &a in &actions {
+            let i = a % 8;
+            let mut worst = f32::INFINITY;
+            let mut votes = 0.;
+            let mut total = 0.;
+            for &b in &actions {
+                let j = b % 8;
+                if i == j {
+                    continue;
+                }
+                let mut edge = raw(&one, i, j) - raw(&one, j, i);
+                if share {
+                    edge = 0.5 * (edge + (raw(&mirror, i, j) - raw(&mirror, j, i)));
+                }
+                worst = worst.min(edge);
+                if edge > 0. {
+                    votes += 1.;
+                }
+                total += edge;
+            }
+            scores[i] = if actions.len() == 1 {
+                0.
+            } else {
+                match mode {
+                    "worst" => worst,
+                    "votes" => votes + 0.25 * total.tanh(),
+                    _ => total,
+                }
+            };
+        }
+        scores
+    }
+    pub fn predict(&mut self, s: &State, mode: &str) -> [f32; 7] {
+        if self.layout.duel {
+            return self.pair_scores(s, mode != "single", mode);
+        }
+        self.scores(s, mode == "share")
     }
     pub fn scores(&mut self, s: &State, share: bool) -> [f32; 7] {
         // Randomised edges break the symmetry of the incidence graph itself.

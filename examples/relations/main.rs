@@ -7,6 +7,7 @@ mod fit;
 mod miner;
 mod observe;
 mod player;
+mod rules;
 fn board(s: &str) -> State {
     s.bytes()
         .fold(State::default(), |state, c| C4.play(&state, c - b'0'))
@@ -22,13 +23,22 @@ fn main() {
             .map(|line| board(&line.unwrap()))
             .collect();
         miner::mine(&states, args[2] == "shuffle");
-    } else if args[1] == "fit" {
+    } else if matches!(args[1].as_str(), "fit" | "gate") {
         let patterns: Vec<u64> = args[4]
             .split('/')
             .filter(|s| *s != "-")
             .map(|s| u64::from_str_radix(s, 16).unwrap())
             .collect();
         let layout = observe::Layout::new(&args[3], &patterns);
+        if args[1] == "gate" {
+            return rules::discover(
+                &args[2],
+                &layout,
+                args[5].parse().unwrap(),
+                args[6].parse().unwrap(),
+                &args[7],
+            );
+        }
         let seed = args[5].parse().unwrap();
         let limit = args[6].parse().unwrap();
         let order = args[7].parse().unwrap();
@@ -59,7 +69,12 @@ fn main() {
         player::record(&args[11], &args[3], &patterns, &model);
     } else {
         let mut p = player::Player::open(&args[2]);
-        let share = args[3] == "share";
-        player::serve(&args[1], |s| p.scores(s, share));
+        let gate = args.get(4).map(|file| rules::Rules::load(file));
+        player::serve(&args[1], |s| {
+            if let Some(z) = gate.as_ref().and_then(|g| g.run(&p.layout, s, &mut p.view)) {
+                return z;
+            }
+            p.predict(s, &args[3])
+        });
     }
 }
