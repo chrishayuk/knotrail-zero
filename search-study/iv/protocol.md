@@ -99,3 +99,15 @@ or changed search distribution means the native player needs its own
 runtime designation. Report total variation and whether the chosen
 action changed. Use only released starts. Do not carry results across
 runtimes. Keep the network outside the learner.
+
+### Post-discovery check, before opening 672005
+
+The first three fits each selected four coordinates and four single
+links. Reuse the learned first link rule exactly once from its own
+output. In parallel, allow the identical one- and two-predicate
+miner to learn a second layer on the same training histories. Replace
+the coordinate mask by the set of all sites already predicted on that
+board. Report only incremental predictions and their contradictions
+on a new 2,048-game stream, seed 672005, with the same inclusion rule.
+Store the first refutation of blind reuse. This is an external diagnostic
+of rule applicability, with no changes to playing policies.

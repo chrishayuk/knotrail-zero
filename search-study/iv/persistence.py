@@ -50,6 +50,7 @@ def stream(seed):
 
 def features(data, sites, links):
     board, changed = data
+    sites = np.broadcast_to(sites, board.shape)
     t, i = np.nonzero((board != 0) & ~sites)
     labels = []
     masks = []
@@ -64,8 +65,8 @@ def features(data, sites, links):
             ~off & (v == 0),
             ~off & (v == 1),
             ~off & (v == -1),
-            ~off & sites[j] & (v == 1),
-            ~off & sites[j] & (v == -1),
+            ~off & sites[t, j] & (v == 1),
+            ~off & sites[t, j] & (v == -1),
         ]
         for kind, hit in enumerate(conditions[: 6 if links else 4]):
             masks.append(hit)

@@ -1,0 +1,12 @@
+a3c972a2024fd96283f169173dac8b41b1b1b75a6f9458bdff40b54dccdf3b21  search-study/iv/results/channels/0.program
+5a53c02300127e90bc0ed0d3c11d07f322c119dcd25077bd3c080be700b39e7d  search-study/iv/results/channels/0.roots
+dc4c0d941156dd5d8a70166a4a23b527a6d8709e34ef44b88bbc8deb1a9a6ac2  search-study/iv/results/channels/0.weights
+ca813ca517672b0670890b97d79d76bb2dd8c3fd4903c7c8108fb732609a628c  search-study/iv/results/671104/4-1.policy
+e27763d611b4b82afa9b323c5b7de9ee12871c5fa20ef90eea5ca8ce430823ea  search-study/iv/results/channels/1.program
+69a0d0a564ff14201395b1e37f2b1d6d5a29322c90edf33b17657deca60141e2  search-study/iv/results/channels/1.roots
+41fdadc1a8785656f3df0063a4d3a69d2696113a83c7fff49017f1289169e2a9  search-study/iv/results/channels/1.weights
+79e9fe19699b371e7d6f414ab2b32aedba8c9cdc7be7c596a596413909ddfba3  search-study/iv/results/671105/4-1.policy
+8091ee337dad5a97785141c37b6701ce1604b3c79972cc07f1e511e26e5848f3  search-study/iv/results/channels/2.program
+77c5343ae627691c1546601a4e8033fb29f2b922eb3d690cf576b914a68022f9  search-study/iv/results/channels/2.roots
+081e076adaf818735cc0b0a991e24cae48f5a0477fc1e9f48e63dcfa88277134  search-study/iv/results/channels/2.weights
+27df5dc4df24ee4e83b60c1ad1a3792ffa9f783f495a7267f114616c9fc2af1b  search-study/iv/results/671106/4-1.policy

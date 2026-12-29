@@ -1,7 +1,7 @@
 //! A fixed rollout teacher, nested training sets and ordinary Zero revisions.
 use super::*;
 const DIR: &str = "search-study/iv/results";
-fn put(name: &str, data: String) {
+pub(super) fn put(name: &str, data: String) {
     let p = format!("{DIR}/{name}");
     if let Ok(old) = fs::read_to_string(&p) {
         assert_eq!(old, data)

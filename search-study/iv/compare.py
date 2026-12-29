@@ -36,7 +36,7 @@ def table(name, header, rows):
     write(folder / name, s.getvalue().encode())
 
 
-def roots():
+def roots(extra=False):
     known = set()
     for path in [
         *Path("search-study/iii/records/transfer/s1024").glob("*.exposures"),
@@ -46,11 +46,18 @@ def roots():
             a, b = map(int, r.split())
             assert not a & b and (a | b).bit_count() == 20
             known.add(sym(a, b))
+    extra_phase = []
+    if extra:
+        for k in range(3):
+            for line in (folder / "channels" / f"{k}.roots").read_text().splitlines():
+                known.add(sym(*map(int, line.split())))
+        extra_phase = [("channel", 128, 3000), ("repeat", 512, 4000)]
     starts = {}
     for phase, number, offset in [
         ("val", 24, 0),
         ("fit", 128, 1000),
         ("test", 128, 2000),
+        *extra_phase,
     ]:
         rng = random.Random(671202 + offset)
         batch = {}
