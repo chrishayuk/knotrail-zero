@@ -37,7 +37,7 @@ cmp "$old/$root/openings.txt" "$root/openings.txt"
 cargo build --locked --offline --release --example challenge --example represent \
   --example relations --example relations_self --example relations_panel \
   --example relations_distribution --example relations_horizon \
-  --example relations_filter --example relations_audit
+  --example relations_filter --example relations_audit --example relations_schedule
 if [[ $mode == prepare ]]; then exit; fi
 if [[ $mode == replicate ]]; then
   python3 scripts/represent2_repeat.py "$old"
@@ -98,5 +98,7 @@ python3 scripts/represent2_bounds.py
 python3 scripts/represent2_renewal.py plan stream models
 python3 scripts/represent2_renewal_exam.py emergence matches results panels
 python3 scripts/represent2_factorial.py
+python3 scripts/represent2_schedule.py
+python3 neural/represent2_prefix.py
 python3 scripts/represent2_inspect.py
 python3 scripts/represent2_integrity.py compare "$old"

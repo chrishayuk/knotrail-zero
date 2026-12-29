@@ -70,14 +70,20 @@ def main(origin):
     file = lab / "verify-primary.txt"
     save(file, "".join(f"primary {s} {flag} {n} {path}\n" for s, flag, n, path in rows))
     same(file)
+    p.close()
     for key, a in [("arena", FixedArena()), ("mcts", Player("mcts", 100))]:
         out = io.StringIO()
-        challenge(a, p, (root / "openings.txt").read_text().splitlines(), out)
+        # challenge closes its second player after each competition.
+        challenge(
+            a,
+            Diagnostic("primary", spec),
+            (root / "openings.txt").read_text().splitlines(),
+            out,
+        )
         a.close()
         file = lab / f"games-{key}-primary.txt"
         save(file, out.getvalue())
         same(file)
-    p.close()
     print("matched primary from source through both match files", flush=True)
 
 
