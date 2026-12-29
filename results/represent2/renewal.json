@@ -1,0 +1,50 @@
+{
+  "direct-plain": [
+    "direct",
+    "f/1010101/1020408",
+    "work/represent2/renewal/307120-1024-fit.rules",
+    "plain"
+  ],
+  "direct-filter": [
+    "direct",
+    "f/1010101/1020408",
+    "work/represent2/renewal/307120-1024-fit.rules",
+    "filter"
+  ],
+  "pooled-plain": [
+    "work/represent2/coverage/full-spread-307101.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/renewal/307120-1024-fit.rules",
+    "plain"
+  ],
+  "pooled-filter": [
+    "work/represent2/coverage/full-spread-307101.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/renewal/307120-1024-fit.rules",
+    "filter"
+  ],
+  "spread-plain": [
+    "work/represent2/renewal/compact-spread.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/renewal/307120-1024-fit.rules",
+    "plain"
+  ],
+  "spread-filter": [
+    "work/represent2/renewal/compact-spread.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/renewal/307120-1024-fit.rules",
+    "filter"
+  ],
+  "mixed-plain": [
+    "work/represent2/renewal/compact-mixed.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/renewal/307120-1024-fit.rules",
+    "plain"
+  ],
+  "mixed-filter": [
+    "work/represent2/renewal/compact-mixed.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/renewal/307120-1024-fit.rules",
+    "filter"
+  ]
+}
