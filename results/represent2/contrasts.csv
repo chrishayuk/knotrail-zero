@@ -24,8 +24,8 @@ arena,self-307051,own-raw-307051,7.76367,5.10262,10.42472
 arena,self-307052,own-raw-307052,1.12305,-1.52823,3.77433
 arena,self-307051,frozen-direct,8.1543,5.2478,11.06079
 arena,self-307052,frozen-direct,6.00586,3.20726,8.80445
-arena,replicas,raw,7.08008,5.02065,9.1395
-arena,visits,raw,9.39941,7.23629,11.56254
+arena,replicas,raw,11.80013,9.4079,14.19236
+arena,visits,raw,7.61719,5.60553,9.62885
 mcts,primary,refit-local,25.53711,21.82845,29.24577
 mcts,primary,matched-0,20.70312,17.2031,24.20315
 mcts,primary,ungated,3.41797,2.34082,4.49512
@@ -51,5 +51,5 @@ mcts,self-307051,own-raw-307051,12.01172,8.52361,15.49983
 mcts,self-307052,own-raw-307052,7.22656,3.84341,10.60972
 mcts,self-307051,frozen-direct,9.81445,6.43283,13.19608
 mcts,self-307052,frozen-direct,7.51953,4.10068,10.93839
-mcts,replicas,raw,13.23242,11.09224,15.37261
-mcts,visits,raw,24.51172,22.05475,26.96868
+mcts,replicas,raw,23.5026,20.90185,26.10336
+mcts,visits,raw,19.77539,17.1499,22.40088
