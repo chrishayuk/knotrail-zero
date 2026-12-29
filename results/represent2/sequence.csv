@@ -1,0 +1,6 @@
+student,total,retained,lost,recovered,first_seen
+step-8,289,0,0,0,289
+step-32,554,260,29,0,294
+step-128,578,487,67,16,75
+step-512,653,534,44,49,70
+spread,699,612,41,45,42
