@@ -291,3 +291,55 @@ fn main() {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn derivative_matches_finite_differences() {
+        let q = [0.85, 0.20, 0.91];
+        let visits = [0.3, 0.2, 0.5];
+        for arm in ARMS {
+            let loss = |z: &[f64]| -> f64 {
+                match arm {
+                    "visits" => logsum(z) - visits.iter().zip(z).map(|(a, b)| a * b).sum::<f64>(),
+                    "prefer" => {
+                        // Both high-valued actions should beat the second one.
+                        [0, 2]
+                            .into_iter()
+                            .map(|k| (q[k] - q[1]) * (z[1] - z[k]).exp().ln_1p() / 3.)
+                            .sum()
+                    }
+                    "value" => {
+                        let residual: Vec<_> = z.iter().zip(q).map(|(a, b)| a - 4. * b).collect();
+                        let mean = residual.iter().sum::<f64>() / 3.;
+                        residual.iter().map(|x| (x - mean).powi(2)).sum::<f64>() / 6.
+                    }
+                    _ => logsum(z) - logsum(&[z[0], z[2]]),
+                }
+            };
+            let z = [0.7, -0.2, -0.1];
+            let (_, g) = derivative(arm, &z, &q, &visits);
+            assert!(g.iter().sum::<f64>().abs() < 1e-10);
+            for i in 0..3 {
+                let mut plus = z;
+                let mut minus = z;
+                plus[i] += 1e-6;
+                minus[i] -= 1e-6;
+                assert!(
+                    ((loss(&plus) - loss(&minus)) / 2e-6 - g[i]).abs() < 1e-8,
+                    "{arm}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn indifferent_sets_do_not_force_a_tie() {
+        let (loss, g) = derivative("mass", &[1., -1., 20.], &[0.94, 0.99, 1.], &[]);
+        assert_eq!(loss, 0.);
+        assert_eq!(g, vec![0.; 3]);
+        assert_eq!(derivative("prefer", &[2.], &[0.], &[]).1, vec![0.]);
+    }
+}

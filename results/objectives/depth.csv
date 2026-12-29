@@ -1,0 +1,6 @@
+budget,teacher,contains_optimal,pure,exact,fitted_order,uniform_outcome_restricted,gap_bound
+16,152,220,83,19,142,323,1.95e-09
+64,151,228,90,25,149,320,2.14e-08
+256,165,247,99,32,156,296,1.12e-09
+1024,186,249,123,49,165,264,2.5e-08
+4096,216,255,160,80,179,219,9.35e-09
