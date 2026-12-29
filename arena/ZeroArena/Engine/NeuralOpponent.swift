@@ -26,7 +26,7 @@ actor NeuralOpponent {
     let p = Process()
     let request = Pipe(), response = Pipe()
     p.executableURL = URL(fileURLWithPath: python)
-    p.arguments = ["-I", "-B", base.appendingPathComponent("serve.py").path]
+    p.arguments = ["-I", "-B", base.appendingPathComponent("arena_server.py").path]
     p.standardInput = request
     p.standardOutput = response
     try p.run()

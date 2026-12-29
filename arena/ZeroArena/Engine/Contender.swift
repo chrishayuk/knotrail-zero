@@ -19,10 +19,11 @@ struct Contender: Codable, Equatable, Hashable {
     }
   }
   enum Neural: String, CaseIterable, Codable {
-    case xs = "XS", s = "S", m = "M"
-    var name: String { "Neural Zero " + rawValue }
+    case arena = "ARENA", xs = "XS", s = "S", m = "M"
+    var name: String { self == .arena ? "ARENA AlphaZero" : "Neural Zero " + rawValue }
     var shape: String {
       switch self {
+      case .arena: "ARENA Education · 612,622 parameters"
       case .xs: "32 channels · 2 blocks"
       case .s: "64 channels · 4 blocks"
       case .m: "128 channels · 8 blocks"

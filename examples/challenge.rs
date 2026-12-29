@@ -25,9 +25,9 @@ fn cpu() -> f64 {
     );
     t.tv_sec as f64 + t.tv_nsec as f64 * 1e-9
 }
-fn train(dir: &Path) {
+fn train(dir: &Path, seed: u64, generations: Option<u64>) {
     fs::create_dir(dir).unwrap();
-    let mut s = Setup::usual(C4, 246001, 1).with_policy();
+    let mut s = Setup::usual(C4, seed, 1).with_policy();
     s.games = 32;
     s.sims = 16;
     s.warm = 10;
@@ -58,7 +58,10 @@ fn train(dir: &Path) {
             c.mind.policy.terms.len()
         );
         // The extended learning curves need checkpoints through generation 30.
-        if g >= 30 && cpu() - start > 60. {
+        if generations.map_or_else(
+            || g >= 30 && cpu() - start > 60.,
+            |limit| u64::from(g) >= limit,
+        ) {
             break;
         }
     }
@@ -66,7 +69,14 @@ fn train(dir: &Path) {
 fn main() {
     let args = env::args().collect::<Vec<_>>();
     if args[1] == "train" {
-        return train(Path::new(&args[2]));
+        return train(Path::new(&args[2]), 246001, None);
+    }
+    if args[1] == "fixed" {
+        return train(
+            Path::new(&args[2]),
+            args[3].parse().unwrap(),
+            Some(args[4].parse().unwrap()),
+        );
     }
     let sims = args[2].parse::<u32>().unwrap();
     let micros = args[3].parse::<u32>().unwrap();
