@@ -151,7 +151,27 @@ arms.update(
     }
 )
 arms.update({k: Arm(k) for k in ("duel-raw", "duel-center", "duel-links")})
+arms.update(
+    {
+        "mixed-six": Arm("mixed", order=6),
+        "contest-six": Arm("contest", order=6),
+        "raw-six": Arm("raw", order=6),
+        "six-16": Arm("spread", size=16, order=6, passes=32),
+        "five-64": Arm("spread", size=64, order=5, passes=32),
+        "raw-six-b": Arm("raw", order=6, seed=307033),
+        "spread-six-b": Arm("spread", order=6, seed=307033),
+    }
+)
 runs = {
+    "larger": [
+        "raw-six",
+        "contest-six",
+        "mixed-six",
+        "six-16",
+        "five-64",
+        "raw-six-b",
+        "spread-six-b",
+    ],
     "duels": ["duel-raw", "duel-center", "duel-links"],
     "linked": ["links", "joins", "mixed"],
     "condition": [
