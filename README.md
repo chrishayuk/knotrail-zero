@@ -21,6 +21,8 @@ A research project begun on 27 December 2026. It plays games against itself, sea
 
 **[Neural challenge](results/challenge/README.md)** trains Knotrail Zero and three independent AlphaZero-style opponents from scratch. Compare their [interactive learning curves](results/challenge/curves.html) offline or play the [neural opponents](neural/README.md) in Arena.
 
+**[Zero III · Which learned relationships transfer?](results/represent/README.md)** compares conditional tables, recursive reuse and three neural controls on the same perfect evidence. In 12,288 games, the recursive player scored 11.13% against ARENA Direct and the whole-board control scored 18.60%. [Explore each learned connection](results/represent/inspect.html).
+
 **[Zero III · The privileged teacher diagnostic](results/privileged/README.md)** isolates perfect instruction from competitive training. On 1,024 fresh openings the primary solver-trained diagnostic scored 23.61% against ARENA Direct. Visit imitation scored 25.27%. [See how training and transfer change with more examples](results/privileged/transfer.svg).
 
 **[Zero III · Investigating partial preferences](results/investigate/README.md)** tests whether Zero can learn that one move beats another while leaving a third unresolved. The partial rule produced more correct comparisons and fewer reversals. Across 56,320 search-free games the study found no clear playing advantage. The partial learner lost more guaranteed strategies in all three 576-term histories. [See the three moves](results/investigate/partial.svg).

@@ -1,6 +1,6 @@
 # REPRESENT · How to reproduce the diagnostic
 
-The [primary comparison](protocol.md) and opening identities were fixed in `1976fbb`. The table structures, hashes and [additional checks](secondary.md) were fixed in `c45a1bb`. The per-source interventions beyond the hub and the global interruption are exploratory.
+The [primary comparison](protocol.md) and opening identities were fixed in `1976fbb`. The table structures, hashes and [additional checks](secondary.md) were fixed in `c45a1bb`. All contestants were locked at commit `94ac15f` before the external exam. The per-source interventions beyond the hub and the global interruption are exploratory.
 
 ## Isolation and evidence
 
@@ -45,6 +45,10 @@ The [neural control](../../neural/represent_control.py) consumes the same file. 
 [Examination](../../neural/represent_exam.py) verifies frozen files before reading external outcomes. Each entrant plays the same 512 openings with both colours against the published ARENA weights. Each draw earns half a point. The [independent grid referee](../../scripts/represent_report.py) checks the games and repeated ARENA decisions. Point intervals use 1.96 sample standard errors over opening pairs. For a difference subtract scores within each pair first. The clean subset excludes any opening with a later training board in any of its four games between a tested player and the whole-board baseline against ARENA. This subset depends on play. Intervals describe variation across openings for fixed players. Only the full primary comparison was declared confirmatory.
 
 The previous 7,739 held-out boards include 3,581 consequential ones. They have already been examined in earlier studies. The public benchmark consists of 6,705 consequential cases. For an additional fresh sample, replay each entrant on ARENA's turns from the recursive player's matches, excluding training boards up to reflection and transposition. Count each move prefix once. Positions can share a board or belong to the same game. These outcomes measure transfer to the resulting distribution. They cannot establish playing strength on their own.
+
+## Separate score-refit comparison
+
+The exploratory follow-up was specified at 53dc8d2 after examining the main results. The additional local readout was frozen at 80c1f9f. The [follow-up referee](../../neural/represent_extra.py) verifies 3,584 games and measures differences within its own 256 pairs. These starts are separate from both the main 512 and the original sealed reserve. The local refit's position scores reuse the existing panels. Neither study feeds any external label or opponent output to competitive training.
 
 ## Local run
 

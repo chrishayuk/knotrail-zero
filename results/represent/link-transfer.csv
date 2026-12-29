@@ -1,0 +1,7 @@
+panel,subset,n,positive_fit,positive_test,both_positive,pos_neg,rho_fit_test,rho_readers_test
+held,all,205,191,130,124,54,0.5836,0.4956
+held,exclude_first_16,189,175,114,108,54,0.4692,0.3642
+public,all,205,191,106,102,83,0.1532,0.1041
+public,exclude_first_16,189,175,96,92,77,0.1235,0.0849
+fresh,all,205,191,169,161,20,0.4885,0.4645
+fresh,exclude_first_16,189,175,155,147,18,0.4183,0.3859
