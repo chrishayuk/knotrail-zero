@@ -1,0 +1,8 @@
+model,slots,n512,n640,n768,n896,n1024
+refit,480,6,2,0,0,0
+ordinary,528,6,6,0,0,0
+ordinary,576,6,6,5,0,0
+structural,528,6,6,0,0,0
+structural,576,6,6,6,0,0
+recursive,528,6,6,0,0,0
+recursive,576,6,6,2,0,0

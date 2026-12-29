@@ -1,0 +1,8 @@
+model,actual_all,actual_consequential,maximum_all,maximum_consequential
+direct,486,142,615,271
+ordinary-301001,492,148,615,271
+ordinary-301002,490,146,615,271
+ordinary-301003,484,140,615,271
+structural-301001,493,149,617,273
+structural-301002,489,145,618,274
+structural-301003,487,143,618,274

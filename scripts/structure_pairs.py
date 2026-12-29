@@ -48,10 +48,12 @@ def single(row, target):
     return all(row[c] != row[target] for c in row if c < target)
 
 
-def possible(features, boards, targets):
+def possible(features, boards, targets, width=480):
     for chosen in product(*targets):
         if all(single(features[s], c) for s, c in zip(boards, chosen)):
-            ok = cap["feasible"]([(s, c, features[s]) for s, c in zip(boards, chosen)])
+            ok = cap["feasible"](
+                [(s, c, features[s]) for s, c in zip(boards, chosen)], width
+            )
             assert ok is not None
             if ok:
                 return True
