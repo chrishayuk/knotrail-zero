@@ -7,9 +7,12 @@ use knotrail_zero::{
 use std::fmt::Write;
 use std::io::{self, BufRead};
 fn main() {
-    let model = Mind::from_text(include_str!("../results/championship/direct.model")).unwrap();
+    let file = std::env::args()
+        .nth(1)
+        .unwrap_or_else(|| "results/championship/direct.model".into());
+    let model = Mind::from_text(&std::fs::read_to_string(file).unwrap()).unwrap();
     let fast = model.policy.compile(&C4);
-    assert_eq!(fast.terms(), 480);
+
     for row in io::stdin().lock().lines() {
         let line = row.unwrap();
         let s = line.bytes().fold(C4.start(), |s, c| C4.play(&s, c - b'0'));

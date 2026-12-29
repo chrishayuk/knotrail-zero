@@ -1,0 +1,5 @@
+name,guaranteed,acquired,lost,retained,roots
+direct,1556,0,0,1556,3122
+wide-half-301001,1578,103,81,1475,3122
+short-half-301002,1602,86,40,1516,3122
+short-half-301003,1604,99,51,1505,3122
