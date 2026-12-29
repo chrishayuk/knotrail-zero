@@ -222,8 +222,11 @@ fn traces(mode: u8, repeats: usize) {
         println!();
     }
 }
+#[path = "pool.rs"]
+mod pool;
 pub(super) fn run(args: &[String]) {
     match args[0].as_str() {
+        "pool" => pool::experiment(),
         "sample" => sample(args[1].parse().unwrap()),
         "traces" => traces(args[1].parse().unwrap(), args[2].parse().unwrap()),
         _ => panic!("unknown study"),

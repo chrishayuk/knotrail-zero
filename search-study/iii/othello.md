@@ -54,3 +54,17 @@ IDs and game counts, holding every learner setting fixed. This changes
 subsequent positions too. Preserve the common 128 starts and the UCT 30
 primary. Keep the two empty policies. Do not cherry-pick seeds. Evaluation
 uses a new selector only in later, clearly labelled interventions.
+
+## Stage two · inspection of the frozen fits
+
+After the stronger teachers, test whether ordering is doing the work.
+On 256 new eight-placement starts, pair each of the nine fits with an
+empty policy, using common random tie breaks for scored decisions.
+Keep both colours and the original primary opponent. Repeat against
+random. Also inspect all legal options on an independent 256 uniform
+games. Compare the mean among *all* highest scoring actions against
+the within-board mean among legal moves. Audit location, changed cell
+counts, replies and passes after freezing. No post-move quantities
+are available to the policy. Count forced moves separately and exclude
+them from preferences. Marginal associations do not identify causal
+rules. Do not tune the learner on these assessments.

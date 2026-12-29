@@ -119,3 +119,38 @@ ARENA Direct and UCT 100 over the first 128 final openings both ways.
 This is a pilot. Use a no-knowledge and frozen comparison. Do not
 claim success on the basis of reusing the public panel. No change
 to Championship II.
+
+## Organisation diagnostic
+
+An exploratory follow-up prompted by the common first rule. The first
+rule joins two elementary descriptors. Infer all permutations of descriptor
+indices consistent with that pair. After applying that rule, compare
+unary counts, all distinct pairs of counts, a uniformly chosen subset,
+reusing the first pair verbatim and prioritising pairs consistent with
+the learned permutation. Keep the operator and threshold of the earlier
+rule. Rank the transferred library by descriptor distance, with index
+tie breaks. Exclude the original pair from new searches. Score the
+*next* rule over nested samples with transfer to other histories. This is
+a retrospective test within an already explored language, so separately
+test on disjoint fresh positions. Charge predicate comparisons and report
+storage and execution timing separately. Matched random libraries sample
+without replacement and use the same number of trials. Any signal here
+requires confirmation on new problems.
+
+## Matched CPU allocation and opponent runtime
+
+After the simulated-work comparison, sample four roots per opening
+family from the first 512 clock families. Group eight families per block,
+allocate a common pool of 3 CPU milliseconds per position. Compare even
+continuation against random, instability and estimated signed benefit.
+All arms retain the first 100 simulations. Select four of each 32 for
+additional search except in the even arm. Rotate arm order, include
+ranking and prefix work in the clock, and report actual cost including
+final move extraction and tree destruction. Evaluate the resulting action
+by the original paired six continuations, wholly outside that clock.
+Report uncertainty by block. This tests pooled allocation, not a
+single-game clock. The clock panel is separate from learning.
+
+Test dispatch against the independently validated native ARENA backend
+at one CPU second on the first 24 paired starts, contingent on available
+time. Report all complete pairs, use schedule only for truncation.

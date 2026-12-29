@@ -52,7 +52,20 @@ rules = (
     (root / "othello.rs").read_text().split("const WEST:")[1].split("fn generate(")[0]
 )
 write("game", game + "const WEST:" + rules + (root / "adapter.rs").read_text())
-write("main", (root / "crossgame.rs").read_text())
+driver = (root / "crossgame.rs").read_text()
+if (root / "probes.rs").exists():
+    write("probes", (root / "probes.rs").read_text())
+    driver = driver.replace(
+        "fn main() {",
+        """mod probes;
+fn main() {
+    match std::env::args().nth(1).as_deref(){
+        Some("sample")=>return probes::sample(),
+        Some("ties")=>return probes::games(),
+        _=>{}
+    }""",
+    )
+write("main", driver)
 subprocess.run(
     ["rustc", "--edition=2021", "-C", "codegen-units=1", "-O", "main.rs", "-o", "play"],
     cwd=dest,

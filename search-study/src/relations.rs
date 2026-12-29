@@ -199,9 +199,190 @@ pub(super) fn run(args: &[String]) {
     match args[0].as_str() {
         "bins" => describe(),
         "evidence" => evidence(),
+        "proof" | "act" | "cost" | "uct" => play(args),
         _ => panic!("unknown relational experiment"),
     }
 }
+struct Revision {
+    d: Dictionary,
+    steps: Vec<[usize; 3]>,
+    used: Vec<usize>,
+    actor: Engine,
+}
+impl Revision {
+    fn load(code: &str) -> Self {
+        let d = Dictionary::new();
+        let mut used = vec![];
+        let mut steps = vec![];
+        if code != "-" {
+            for row in code.split(';') {
+                let step: [usize; 3] = row
+                    .split(',')
+                    .map(|v| v.parse().unwrap())
+                    .collect::<Vec<_>>()
+                    .try_into()
+                    .unwrap();
+                assert!(step[1] <= 2);
+                for k in [step[0], step[2]]
+                    .into_iter()
+                    .take(1 + usize::from(step[1] != 0))
+                {
+                    let ix = k / OPS % d.bins.len();
+                    if !used.contains(&ix) {
+                        used.push(ix)
+                    }
+                }
+                steps.push(step);
+            }
+        }
+        Self {
+            d,
+            steps,
+            used,
+            actor: Engine::new(Role::Direct),
+        }
+    }
+    fn act(&mut self, s: State, compiled: bool) -> u8 {
+        let z = self.actor.scores(&s, true);
+        let mut permit = z
+            .iter()
+            .enumerate()
+            .map(|(i, v)| (v.is_finite() as u8) << i)
+            .sum::<u8>();
+        if permit.count_ones() > 1 && !self.steps.is_empty() {
+            let count = OPS * self.d.bins.len();
+            let pool = compiled.then(|| self.d.observe(s, Some(&self.used)));
+            let read = |id: usize| {
+                let x = id / OPS % self.d.bins.len();
+                let q = if let Some(w) = &pool {
+                    w[x].read(id % OPS)
+                } else {
+                    self.d.observe(s, None)[x].read(id % OPS)
+                };
+                let t = (id / count % 6 + 1) as u8;
+                let reverse = id >= 6 * count;
+                q.iter()
+                    .enumerate()
+                    .map(|(i, &v)| u8::from((v >= t) ^ reverse) << i)
+                    .sum::<u8>()
+            };
+            for &[a, op, b] in &self.steps {
+                let mut m = read(a);
+                if op != 0 {
+                    let y = read(b);
+                    m = if op == 1 { m & y } else { m | y }
+                }
+                if permit & m != 0 {
+                    permit &= m
+                }
+            }
+        }
+        let mut a = permit.trailing_zeros() as usize;
+        for i in a + 1..7 {
+            if permit & (1 << i) != 0 && z[i] > z[a] {
+                a = i
+            }
+        }
+        a as u8
+    }
+    // A disproof carries a legal draw/loss. An incomplete search cannot count as a win.
+    fn verify(
+        &mut self,
+        s: State,
+        budget: &mut usize,
+        memo: &mut std::collections::HashSet<State>,
+        line: &mut String,
+    ) -> char {
+        if memo.contains(&s) {
+            return 'W';
+        }
+        if *budget == 0 {
+            return '?';
+        }
+        *budget -= 1;
+        let len = line.len();
+        let a = self.act(s, true);
+        line.push(char::from(b'0' + a));
+        let child = C4.play(&s, a);
+        if let Some(y) = C4.outcome(&child) {
+            if y < 0. {
+                line.truncate(len);
+                return 'W';
+            }
+            return 'D';
+        }
+        for &b in C4.moves(&child).as_slice() {
+            let next = C4.play(&child, b);
+            line.push(char::from(b'0' + b));
+            if let Some(y) = C4.outcome(&next) {
+                return if y < 0. { 'L' } else { 'D' };
+            }
+            let result = self.verify(next, budget, memo, line);
+            if result != 'W' {
+                return result;
+            }
+            line.truncate(len + 1);
+        }
+        memo.insert(s);
+        line.truncate(len);
+        'W'
+    }
+}
+fn play(args: &[String]) {
+    let mut r = Revision::load(&args[1]);
+    let input = io::stdin();
+    let lines = input.lock().lines().map(Result::unwrap);
+    if args[0] == "cost" {
+        let states: Vec<_> = lines.map(|line| parse(&line).unwrap()).collect();
+        let mut expected = vec![];
+        for mode in [true, false, false, true] {
+            let start = cpu();
+            let got = states.iter().map(|&s| r.act(s, mode)).collect::<Vec<_>>();
+            let time = (cpu() - start) / states.len() as f64;
+            if expected.is_empty() {
+                expected = got
+            } else {
+                assert_eq!(expected, got)
+            }
+            println!("{mode} {time}");
+        }
+        return;
+    }
+    for line in lines {
+        if args[0] == "uct" {
+            let (seed, row) = line.split_once(' ').unwrap();
+            let s = parse(row).unwrap();
+            let mut search = tree::Search::new(
+                C4,
+                s,
+                tree::Leaf::Rollout,
+                tree::Config::new(100),
+                rng::Rng::new(seed.parse().unwrap()),
+            );
+            search.run();
+            println!("{}", search.best().0);
+            continue;
+        }
+        let s = parse(&line).unwrap();
+        if args[0] == "proof" {
+            let mut budget = 4096;
+            let mut suffix = String::new();
+            let answer = r.verify(
+                s,
+                &mut budget,
+                &mut std::collections::HashSet::new(),
+                &mut suffix,
+            );
+            if answer == '?' {
+                suffix.clear()
+            }
+            println!("{line} {answer} {} {suffix}", 4096 - budget)
+        } else {
+            println!("{}", r.act(s, true));
+        }
+    }
+}
+
 #[test]
 fn rediscovered_layout() {
     let d = Dictionary::new();
