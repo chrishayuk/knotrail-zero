@@ -37,7 +37,7 @@ Against [ARENA Education's network](https://huggingface.co/arena-education/2.5-a
 | 100 ms | 50.05% |
 | 1 second | 58.45% |
 
-It is not DeepMind's AlphaZero. **How much of that is learning, and how much is fast search, is still open.** The test of plain search against the same network is running, and its result will be published whichever way it falls. More objections, and what we can answer: [Why you might not be impressed](https://knotrail.org/zero/doubts).
+It is not DeepMind's AlphaZero. **How much of that is learning, and how much is fast search, is still open.** In a small test at one second, ordinary search with nothing learned scored 55.30% against the same network, and Zero III 58.33%, over 66 games each. That is too few to separate them. At 100 simulations each, what Zero learned shows: 32.35% against 14.71%. [The full test](search-study/iii/controls.md). More objections, and what we can answer: [Why you might not be impressed](https://knotrail.org/zero/doubts).
 
 ## Read on
 
