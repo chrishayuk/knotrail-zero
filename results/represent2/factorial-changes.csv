@@ -1,0 +1,13 @@
+index,old,new,public_g,public_l,fresh_g,fresh_l,proof_g,proof_l
+0,matched-0,matched-0-rules,1153,0,520,0,123,0
+0,ungated,primary,595,0,261,0,62,0
+0,matched-0,ungated,1033,377,598,308,173,38
+0,matched-0-rules,primary,312,214,252,221,100,26
+1,matched-1,matched-1-rules,1202,0,549,0,156,0
+1,bare-1,repeat-1,631,0,281,0,74,0
+1,matched-1,bare-1,1051,401,623,293,179,28
+1,matched-1-rules,repeat-1,308,229,256,194,93,24
+2,matched-2,matched-2-rules,1149,0,552,0,125,0
+2,bare-2,repeat-2,577,0,231,0,65,0
+2,matched-2,bare-2,1060,428,643,293,186,36
+2,matched-2-rules,repeat-2,302,242,239,210,108,18
