@@ -1,0 +1,13 @@
+{
+  "players": {
+    "plain": "plain",
+    "filter": "filter",
+    "incidence": "0-4-1-2-1-1-6",
+    "full": "1-4-2-0-2-0-2"
+  },
+  "prior": [
+    "work/represent2/renewal/compact-mixed.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/renewal/307120-1024-fit.rules"
+  ]
+}
