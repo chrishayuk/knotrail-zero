@@ -1,0 +1,3 @@
+# REPRESENT-018 · Optimiser sensitivity for the small neural control
+
+In the eight disjoint replication blocks a 512-row batch gives just four or five optimiser steps per epoch. A neural deficit might reflect too few updates. Hold network, initialisation, board order, ranking objective, mirrored evidence and 24 epochs fixed. Reduce batch size to 64 and measure the resulting performance, including reflection averaging at test time. This changes gradient noise as well as number of updates. Treat it as a sensitivity analysis. Use all eight blocks and commit the protocol before independent evaluation. Do not use any neural weights or predictions to inform a non-neural fit. Freeze this extra set separately. No effect on player selection or qualification.

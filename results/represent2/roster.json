@@ -1,0 +1,324 @@
+{
+  "spec": {
+    "primary": [
+      "work/represent2/large-six.diag.initial",
+      "share",
+      "work/represent2/gate-spread-0.rules"
+    ],
+    "ungated": [
+      "work/represent2/large-six.diag.initial",
+      "share"
+    ],
+    "runner": [
+      "work/represent2/large-tree.diag",
+      "share",
+      "work/represent2/gate-mixed-0.rules"
+    ],
+    "runner-plain": [
+      "work/represent2/large-tree.diag",
+      "share"
+    ],
+    "little-tree": [
+      "work/represent2/fast-tree.diag",
+      "share"
+    ],
+    "equal-slots": [
+      "work/represent2/half-five.diag",
+      "share"
+    ],
+    "noisy": [
+      "work/represent2/noise.diag",
+      "share"
+    ],
+    "matched-0": [
+      "work/represent2/matched-0.diag.initial",
+      "share"
+    ],
+    "repeat-1": [
+      "work/represent2/repeat-1.diag.initial",
+      "share",
+      "work/represent2/gate-spread-0.rules"
+    ],
+    "matched-1": [
+      "work/represent2/matched-1.diag.initial",
+      "share"
+    ],
+    "repeat-2": [
+      "work/represent2/repeat-2.diag.initial",
+      "share",
+      "work/represent2/gate-spread-0.rules"
+    ],
+    "matched-2": [
+      "work/represent2/matched-2.diag.initial",
+      "share"
+    ],
+    "self-307051": [
+      "work/represent2/autonomous/307051-acquired.diag.initial",
+      "share",
+      "work/represent2/autonomous/307051-rule.rules"
+    ],
+    "own-match-307051": [
+      "work/represent2/autonomous/307051-matched.diag.initial",
+      "share"
+    ],
+    "own-raw-307051": [
+      "work/represent2/autonomous/307051-local.diag",
+      "share"
+    ],
+    "self-307052": [
+      "work/represent2/autonomous/307052-acquired.diag.initial",
+      "share",
+      "work/represent2/autonomous/307052-rule.rules"
+    ],
+    "own-match-307052": [
+      "work/represent2/autonomous/307052-matched.diag.initial",
+      "share"
+    ],
+    "own-raw-307052": [
+      "work/represent2/autonomous/307052-local.diag",
+      "share"
+    ],
+    "raw": [
+      "work/represent2/raw.diag",
+      "share"
+    ],
+    "spread": [
+      "work/represent2/spread.diag",
+      "share"
+    ],
+    "tree": [
+      "work/represent2/tree-mixed.diag",
+      "share"
+    ],
+    "wide6": [
+      "work/represent2/six-256.diag.initial",
+      "share"
+    ],
+    "rule": [
+      "work/represent2/mixed.diag.initial",
+      "share",
+      "work/represent2/gate-mixed-0.rules"
+    ],
+    "mixed": [
+      "work/represent2/mixed.diag.initial",
+      "share"
+    ],
+    "permuted": [
+      "work/represent2/permuted-1024.diag",
+      "share"
+    ],
+    "shuffle": [
+      "work/represent2/shuffled.diag",
+      "share"
+    ],
+    "paired": [
+      "work/represent2/duel-center.diag",
+      "share"
+    ],
+    "thin": [
+      "work/represent2/triple-256.diag",
+      "share"
+    ],
+    "small": [
+      "work/represent2/list-center.diag",
+      "share"
+    ],
+    "unshared": [
+      "work/represent2/spread.diag",
+      "single"
+    ],
+    "step-8": [
+      "work/represent2/spread-8.diag",
+      "share"
+    ],
+    "step-32": [
+      "work/represent2/spread-32.diag",
+      "share"
+    ],
+    "step-128": [
+      "work/represent2/spread-128.diag",
+      "share"
+    ],
+    "step-512": [
+      "work/represent2/spread-512.diag",
+      "share"
+    ],
+    "step-raw-8": [
+      "work/represent2/raw-8.diag",
+      "share"
+    ],
+    "step-raw-32": [
+      "work/represent2/raw-32.diag",
+      "share"
+    ],
+    "step-raw-128": [
+      "work/represent2/raw-128.diag",
+      "share"
+    ],
+    "step-raw-512": [
+      "work/represent2/raw-512.diag",
+      "share"
+    ],
+    "history-raw-301001": [
+      "work/represent2/raw-301001.diag",
+      "share"
+    ],
+    "history-raw-301002": [
+      "work/represent2/raw-301002.diag",
+      "share"
+    ],
+    "history-raw-301003": [
+      "work/represent2/raw-301003.diag",
+      "share"
+    ],
+    "history-301001": [
+      "work/represent2/spread-301001.diag",
+      "share"
+    ],
+    "history-301002": [
+      "work/represent2/spread-301002.diag",
+      "share"
+    ],
+    "history-301003": [
+      "work/represent2/spread-301003.diag",
+      "share"
+    ]
+  },
+  "alias": {
+    "primary": "primary",
+    "ungated": "ungated",
+    "runner": "runner",
+    "runner-plain": "runner-plain",
+    "little-tree": "little-tree",
+    "equal-slots": "equal-slots",
+    "noisy": "noisy",
+    "matched-0": "matched-0",
+    "repeat-1": "repeat-1",
+    "matched-1": "matched-1",
+    "repeat-2": "repeat-2",
+    "matched-2": "matched-2",
+    "self-307051": "self-307051",
+    "own-match-307051": "own-match-307051",
+    "own-raw-307051": "own-raw-307051",
+    "self-307052": "self-307052",
+    "own-match-307052": "own-match-307052",
+    "own-raw-307052": "own-raw-307052",
+    "raw": "raw",
+    "spread": "spread",
+    "tree": "tree",
+    "wide6": "wide6",
+    "rule": "rule",
+    "mixed": "mixed",
+    "permuted": "permuted",
+    "shuffle": "shuffle",
+    "paired": "paired",
+    "thin": "thin",
+    "small": "small",
+    "unshared": "unshared",
+    "step-8": "step-8",
+    "step-32": "step-32",
+    "step-128": "step-128",
+    "step-512": "step-512",
+    "step-raw-8": "step-raw-8",
+    "step-raw-32": "step-raw-32",
+    "step-raw-128": "step-raw-128",
+    "step-raw-512": "step-raw-512",
+    "history-raw-301001": "history-raw-301001",
+    "history-raw-301002": "history-raw-301002",
+    "history-raw-301003": "history-raw-301003",
+    "history-301001": "history-301001",
+    "history-301002": "history-301002",
+    "history-301003": "history-301003"
+  },
+  "matches": [
+    "frozen-direct",
+    "visits-576-pool",
+    "exact-576-pool",
+    "refit-local",
+    "refit-whole",
+    "net-307011",
+    "net-reflection",
+    "primary",
+    "ungated",
+    "runner",
+    "runner-plain",
+    "little-tree",
+    "equal-slots",
+    "noisy",
+    "matched-0",
+    "repeat-1",
+    "matched-1",
+    "repeat-2",
+    "matched-2",
+    "self-307051",
+    "own-match-307051",
+    "own-raw-307051",
+    "self-307052",
+    "own-match-307052",
+    "own-raw-307052",
+    "raw",
+    "spread",
+    "tree",
+    "wide6",
+    "rule",
+    "mixed",
+    "shuffle",
+    "paired",
+    "thin",
+    "small",
+    "unshared"
+  ],
+  "panels": [
+    "frozen-direct",
+    "visits-576-pool",
+    "exact-576-pool",
+    "refit-local",
+    "refit-whole",
+    "net-307011",
+    "net-reflection",
+    "primary",
+    "ungated",
+    "runner",
+    "runner-plain",
+    "little-tree",
+    "equal-slots",
+    "noisy",
+    "matched-0",
+    "repeat-1",
+    "matched-1",
+    "repeat-2",
+    "matched-2",
+    "self-307051",
+    "own-match-307051",
+    "own-raw-307051",
+    "self-307052",
+    "own-match-307052",
+    "own-raw-307052",
+    "raw",
+    "spread",
+    "tree",
+    "wide6",
+    "rule",
+    "mixed",
+    "permuted",
+    "shuffle",
+    "paired",
+    "thin",
+    "small",
+    "unshared",
+    "step-8",
+    "step-32",
+    "step-128",
+    "step-512",
+    "step-raw-8",
+    "step-raw-32",
+    "step-raw-128",
+    "step-raw-512",
+    "history-raw-301001",
+    "history-raw-301002",
+    "history-raw-301003",
+    "history-301001",
+    "history-301002",
+    "history-301003"
+  ]
+}
