@@ -154,3 +154,10 @@ single-game clock. The clock panel is separate from learning.
 Test dispatch against the independently validated native ARENA backend
 at one CPU second on the first 24 paired starts, contingent on available
 time. Report all complete pairs, use schedule only for truncation.
+
+The first attempt at building the timing panel failed its input check
+before measuring any arm. Three of 639 families supplied fewer than four
+nonterminal sampled roots. Use the first 512 **eligible** families in
+original order. An integer overflow warning in the standalone rule
+deletion report prompted recomputing its net column with 64-bit sums.
+The fitting objectives use array reductions with promoted accumulators.

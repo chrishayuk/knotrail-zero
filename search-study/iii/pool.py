@@ -13,7 +13,11 @@ if "input" in sys.argv:
         group, s = row.split()
         if group == "clock":
             roots[s[:6]].append(s)
-    for k in (lab / "clock.txt").read_text().splitlines()[:512]:
+    available = [
+        k for k in (lab / "clock.txt").read_text().splitlines() if len(roots[k]) >= 4
+    ]
+    assert len(available) >= 512
+    for k in available[:512]:
         assert len(roots[k]) >= 4
         for s in roots[k][:4]:
             print(s)

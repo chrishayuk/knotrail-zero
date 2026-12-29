@@ -79,7 +79,7 @@ def inspect():
                         "signed" if signed else "positive",
                         int(sum(v > 0)),
                         int(sum(v < 0)),
-                        int(sum(v)),
+                        int(v.sum(dtype=np.int64)),
                         *interval(seq, v / 2),
                     ]
                 )
@@ -95,7 +95,7 @@ def inspect():
                         int((choice != m).sum()),
                         int(sum(effect > 0)),
                         int(sum(effect < 0)),
-                        int(sum(effect)),
+                        int(effect.sum(dtype=np.int64)),
                         int(sum((early > 0) & (effect < 0))),
                         int(sum((early < 0) & (effect > 0))),
                         int(sum((early != 0) & (effect == 0))),

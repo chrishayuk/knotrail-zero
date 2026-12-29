@@ -8,7 +8,7 @@ fn bits(mut mask: u64) -> impl Iterator<Item = u64> {
         if mask == 0 {
             return None;
         }
-        let x = mask & mask.wrapping_neg();
+        let x = mask.isolate_lowest_one();
         mask ^= x;
         Some(x)
     })
@@ -27,8 +27,8 @@ fn geometry() -> Vec<u64> {
         .unwrap()
         .parse()
         .unwrap();
-    for chunk in bytes[end + 1..].chunks_exact(8).take(n) {
-        let m = u64::from_le_bytes(chunk.try_into().unwrap());
+    for chunk in bytes[end + 1..].as_chunks::<8>().0.iter().take(n) {
+        let m = u64::from_le_bytes(*chunk);
         let w = bits(m).map(col).max().unwrap();
         let h = m.ilog2() as usize / 8;
         let reflected = bits(m)
