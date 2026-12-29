@@ -1,0 +1,122 @@
+{
+  "direct_plain": [
+    "direct",
+    "f/1010101/1020408",
+    "work/represent2/horizon/depth-307051-1-spread.rules",
+    "plain"
+  ],
+  "direct_return2": [
+    "direct",
+    "f/1010101/1020408",
+    "work/represent2/horizon/depth-307051-2-spread.rules",
+    "return"
+  ],
+  "direct_filter1": [
+    "direct",
+    "f/1010101/1020408",
+    "work/represent2/horizon/depth-307051-1-spread.rules",
+    "filter"
+  ],
+  "direct_filter2": [
+    "direct",
+    "f/1010101/1020408",
+    "work/represent2/horizon/depth-307051-2-spread.rules",
+    "filter"
+  ],
+  "direct_filter3": [
+    "direct",
+    "f/1010101/1020408",
+    "work/represent2/horizon/depth-307051-3-spread.rules",
+    "filter"
+  ],
+  "pool_plain": [
+    "work/represent2/coverage/full-spread-307101.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/horizon/depth-307051-1-spread.rules",
+    "plain"
+  ],
+  "pool_return2": [
+    "work/represent2/coverage/full-spread-307101.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/horizon/depth-307051-2-spread.rules",
+    "return"
+  ],
+  "pool_filter1": [
+    "work/represent2/coverage/full-spread-307101.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/horizon/depth-307051-1-spread.rules",
+    "filter"
+  ],
+  "pool_filter2": [
+    "work/represent2/coverage/full-spread-307101.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/horizon/depth-307051-2-spread.rules",
+    "filter"
+  ],
+  "pool_filter3": [
+    "work/represent2/coverage/full-spread-307101.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/horizon/depth-307051-3-spread.rules",
+    "filter"
+  ],
+  "self-307051_plain": [
+    "work/represent2/autonomous/307051-acquired.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/horizon/depth-307051-1-spread.rules",
+    "plain"
+  ],
+  "self-307051_return2": [
+    "work/represent2/autonomous/307051-acquired.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/horizon/depth-307051-2-spread.rules",
+    "return"
+  ],
+  "self-307051_filter1": [
+    "work/represent2/autonomous/307051-acquired.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/horizon/depth-307051-1-spread.rules",
+    "filter"
+  ],
+  "self-307051_filter2": [
+    "work/represent2/autonomous/307051-acquired.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/horizon/depth-307051-2-spread.rules",
+    "filter"
+  ],
+  "self-307051_filter3": [
+    "work/represent2/autonomous/307051-acquired.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/horizon/depth-307051-3-spread.rules",
+    "filter"
+  ],
+  "self-307052_plain": [
+    "work/represent2/autonomous/307052-acquired.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/horizon/depth-307052-1-spread.rules",
+    "plain"
+  ],
+  "self-307052_return2": [
+    "work/represent2/autonomous/307052-acquired.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/horizon/depth-307052-2-spread.rules",
+    "return"
+  ],
+  "self-307052_filter1": [
+    "work/represent2/autonomous/307052-acquired.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/horizon/depth-307052-1-spread.rules",
+    "filter"
+  ],
+  "self-307052_filter2": [
+    "work/represent2/autonomous/307052-acquired.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/horizon/depth-307052-2-spread.rules",
+    "filter"
+  ],
+  "self-307052_filter3": [
+    "work/represent2/autonomous/307052-acquired.diag.initial",
+    "f/1010101/1020408",
+    "work/represent2/horizon/depth-307052-3-spread.rules",
+    "filter"
+  ]
+}

@@ -1,0 +1,9 @@
+# REPRESENT-022 · Keep the preference among admissible actions
+
+This is an exploratory response to the two-ply negative result in REPRESENT-020. That horizon produced a third predicate with mask 1 and field 240. Its first matching set can include several candidates. The early-return implementation picks the leftmost one. On the previously examined proof panel this program lost 246 and 247 wins, respectively. Both original lists are frozen. Do not change a predicate or a score.
+
+Compare early return with the following general execution semantics. The first applicable predicate restricts the set of legal actions. Choose the highest original score among those candidates. Without an applicable predicate preserve the entire original choice. This operation uses neither future board states nor knowledge of what a predicate means.
+
+Use both original self-play students. In the isolated diagnostic interpreter, also test whether the independently learned prefix can transfer to the earlier frozen championship Direct policy and the student fitted to all pooled visits. No changes to their source or model. Compare unchanged, two-ply return, two-ply restriction and three-ply restriction. Include all distinct learned programs, with one-ply restriction as a control. Deduplicate identical programs. No privileged labels, neural scores, or externally selected weights enter these players.
+
+Score all distinct interventions on the shifted eight-ply starts already drawn for REPRESENT-019, keeping these results separate. Cluster the contrast by opening. Use the existing fresh, public and all-defences panels as descriptive follow-up and report any collateral losses. Check set restriction and identity preservation on the full fresh sample. Investigate whether the new execution semantics admits a preservation proof. Never promote any of these experimental combinations into competitive Zero.
