@@ -91,8 +91,16 @@ fn cpu() -> f64 {
     );
     t.tv_sec as f64 * 1e6 + t.tv_nsec as f64 / 1e3
 }
+mod ablate;
+mod autonomy;
 fn main() {
     let args: Vec<_> = std::env::args().collect();
+    if args[1] == "ablate" {
+        return ablate::run(&args[2]);
+    }
+    if args[1] == "iii" {
+        return autonomy::run(&args[2..]);
+    }
     let m: u8 = args[1].parse().unwrap();
     MODE.set(m);
     if matches!(m, 5 | 6) {
