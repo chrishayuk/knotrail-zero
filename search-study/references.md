@@ -21,12 +21,14 @@ measured natively. The later SEARCH runs are excluded from both releases.
 
 ## Filming order
 
-1. [Championship I with scores hidden](https://knotrail.org/zero/championship/present)
+Routes follow the [presentation update](https://github.com/chrishayuk/knotrail-site/commit/a3fd2958e59460ca8559dbabb2f67e7a71f03b0b).
+
+1. [Championship I with scores hidden](https://knotrail.org/zero/championship/i/present)
    for shots 1.1–1.3 and 11.8.
-2. [Discovery](https://knotrail.org/zero/discovery) for shot 11.9. Use the
+2. [Discovery](https://knotrail.org/zero/discovery/present) for shot 11.9. Use the
    earlier player and defend in columns 4, 1, 3. Switch on the learned rule
    and try all seven defences.
-3. [Championship II with scores hidden](https://knotrail.org/zero/championship/ii/present)
+3. [Championship II with scores hidden](https://knotrail.org/zero/championship/present)
    for shot 11.10. Distinguish the original 23.83% from 23.24% obtained by
    rerunning original Direct on the new panel. The matched change to 35.55%
    is 12.30 percentage points using the unrounded scores.

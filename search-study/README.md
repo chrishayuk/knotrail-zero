@@ -175,3 +175,5 @@ frozen search source. Reference 100-simulation decisions agree on every board,
 and a separate test checks exact visits and rewards across five budgets.
 Clock transcripts follow the championship format. Opening pairs are resumable
 in work/search-aligned. Use a new directory for an independent clock run.
+
+[THINK follow-up](THINK.md) · Exact replay of the two switches and a retrospective study of when to continue searching.
