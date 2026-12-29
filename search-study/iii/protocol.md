@@ -161,3 +161,18 @@ nonterminal sampled roots. Use the first 512 **eligible** families in
 original order. An integer overflow warning in the standalone rule
 deletion report prompted recomputing its net column with 64-bit sums.
 The fitting objectives use array reductions with promoted accumulators.
+
+## Extra power for the plain-search question · 21:12 UTC
+
+Six-arm throughput is behind the planned sample size due to pauses
+for other workloads. Before reading the six-arm scores, predefine an
+optional extra comparison on clock indices 32 through 47 inclusive
+(zero-based). This independent block compares only UCT and II. Run it
+only after the native one-second dispatch and Othello intervention if
+time remains. Same protocols, one CPU second per turn, both colours,
+same two implementations and within-seat carry. Start no extra pair
+after 22:06 UTC. Report the prespecified primary six-arm subset first,
+the extension separately and the combined contrast as exploratory.
+Never include a partial block of seats or unmatched opening. Use actual
+opening as the unit. Include a two-sided exact paired sign test for
+direction among unequal scores as a supplement to the mean and interval.

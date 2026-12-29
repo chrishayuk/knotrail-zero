@@ -91,6 +91,20 @@ for name, values in zip([*seeds, "mean"], [*m, m.mean(axis=0)], strict=True):
     )
 save(
     "removal.csv",
-    "seed intact without only random_restored loss lo hi excess lo_extra hi_extra",
+    "seed intact without only random_removal loss lo hi excess lo_extra hi_extra",
     rows,
 )
+
+sensitivity = []
+for name, ids in [("first", [0, 1, 2]), ("replication", [3, 4, 5])] + [
+    (f"omit{seed}", [j for j in range(6) if j != i]) for i, seed in enumerate(seeds)
+]:
+    vals = m[ids].mean(axis=0)
+    sensitivity.append(
+        [
+            name,
+            *interval((vals[0] - vals[1]).tolist()),
+            *interval((vals[3:].mean(axis=0) - vals[1]).tolist()),
+        ]
+    )
+save("sensitivity.csv", "cohort loss lo hi excess lo_extra hi_extra", sensitivity)

@@ -242,3 +242,47 @@ and the earlier panel is already known. The important contrast is the
 loss in match points beyond equal-size random deletion. Weight, coverage
 and correlations can differ. No conclusion about the uniquely correct
 concept follows.
+
+### What those terms did in complete games
+
+Each of the six policies contained 12–16 terms restricted to corner
+locations, out of 24–56 accepted terms. The external audit generated
+four sets of private policies. We checked the 1,536 intact game replays
+against the earlier transcripts. All 29,184 intervention and replay
+games were independently scored. No ablated policy informed training.
+
+| Condition | Mean score against UCT 30 |
+|---|---:|
+| Intact | 41.57% |
+| Delete corner-confined terms | 29.98% |
+| Keep only those terms | 12.43% |
+| Delete the same number of random terms | 33.89% |
+
+Removing the restricted terms cost 11.59 points [8.71, 14.47], with
+a negative observed change in each fit. The extra cost beyond random
+deletion was 3.91 points [1.61, 6.21]. **One fit drives most of this
+last difference.** Omit 421023 and it falls to 0.75 [−1.62, 3.11].
+On the replication cohort alone it was 1.18 [−1.67, 4.02]. All these
+intervals condition on the policies and deletion samples. We can say
+that learned location terms affected play. A universally superior
+partition, a symbolic understanding of corners and an advantage over
+UCT 30 across histories remain unestablished.
+[Term lists](records/transfer/block.csv) ·
+[Effects](records/transfer/removal.csv) ·
+[Sensitivity](records/transfer/sensitivity.csv) ·
+[Games](records/transfer/removal.csv.gz)
+
+## Decision for Zero IV
+
+Keep this as the baseline. Discovery by absence failed. Learning from
+the original visit evidence yielded repeatable preferences and an
+advantage over random play with no inference simulations. The sample
+does not support reliable search superiority. The whole Championship II
+stack remains Connect Four specific. This is transfer of the same
+algorithms from scratch, with no weights carried between games.
+
+Next cross the six experience streams with independent optimiser seeds
+under the existing validation gate. Then isolate how often the observed
+location preference generalises to other orientations, using controlled
+sharing only after these unchanged baselines. Leave relational iteration,
+Connect Seven, Go and chess for subsequent phases.

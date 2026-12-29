@@ -27,7 +27,7 @@ def path(mode, k, arm):
     return dest / f"{mode}-{k}-{arm}"
 
 
-def collect():
+def collect(extra=False):
     sys.path.insert(0, "neural")
     import clocks
     from external import ArenaNet
@@ -40,6 +40,7 @@ def collect():
     assert all(x.device.type == "cpu" for x in net.w.values())
     dest.mkdir(exist_ok=True)
     panel = start_panel()
+    active = ["II", "uct"] if extra else arms
     processes = {
         a: subprocess.Popen(
             [str(base / "control"), "ablate", a],
@@ -47,7 +48,7 @@ def collect():
             stdout=subprocess.PIPE,
             text=True,
         )
-        for a in arms
+        for a in active
     }
 
     def ask(arm, sims, budget, seed, line):
@@ -93,11 +94,11 @@ def collect():
         return text[0] + text[1]
 
     try:
-        for a in arms:
+        for a in active:
             ask(a, 100, 0, 0, "103")
         clocks.timed(net, position("103"), 5000)
         rng = random.Random(291228)
-        for k in range(32):
+        for k in range(32, 48) if extra else range(32):
             batch = [
                 (mode, j, arm)
                 for j in range(4 * k, min(4 * k + 4, 96))
@@ -105,7 +106,7 @@ def collect():
                 for arm in arms
             ]
             rng.shuffle(batch)
-            high = [("t1000", k, a) for a in arms]
+            high = [("t1000", k, a) for a in active]
             rng.shuffle(high)
             for mode, j, arm in batch + high:
                 p = path(mode, j, arm)
@@ -250,6 +251,6 @@ def audit(saved):
 
 if __name__ == "__main__":
     if "run" in sys.argv:
-        collect()
+        collect("extra" in sys.argv)
     else:
         audit("audit" in sys.argv)

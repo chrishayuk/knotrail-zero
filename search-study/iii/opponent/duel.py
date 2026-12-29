@@ -5,6 +5,8 @@ import subprocess
 import runpy
 import sys
 import statistics
+import os
+import time
 
 sys.path.insert(0, "neural")
 from player import position, play, legal, result
@@ -40,6 +42,8 @@ with (
     for i in range(2 * n):
         f = lab / f"native-{ms}-{i}.txt"
         if not f.exists():
+            if i % 2 == 0 and time.time() >= float(os.environ.get("NATIVE_END", "inf")):
+                break
             s = starts[i // 2]
             x = position(s)
             used = [0.0, 0.0]
@@ -57,6 +61,7 @@ with (
         games.append(f.read_text())
     arena.stdin.close()
     zero.stdin.close()
+assert len(games) >= 4 and len(games) % 2 == 0
 text = "".join(games)
 pts, cnt, cost = parser["clock"](text, ms, starts)
 (root / f"games-{ms}.txt").write_text(text)
