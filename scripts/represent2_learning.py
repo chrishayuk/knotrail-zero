@@ -103,7 +103,7 @@ def run():
                 ]
             )
     table(
-        "replication",
+        "block-summary",
         "sample candidate reference mean_pct reference_pct delta min_delta max_delta blocks_ahead sd_delta",
         small,
     )
