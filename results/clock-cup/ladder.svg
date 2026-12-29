@@ -1,0 +1,61 @@
+<svg viewBox="0 0 960 486" width="960" height="486" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+<title id="title">Zero's paired match scores against ARENA Education</title>
+<desc id="desc">Horizontal intervals show approximate 95 percent confidence limits. One second was the primary comparison. Draws score half a point.</desc>
+<rect width="960" height="486" rx="18" fill="#102035"/>
+<g fill="#e3eefa" font-family="system-ui, sans-serif">
+<text x="34" y="43" font-size="24" font-weight="700">Knotrail Zero vs ARENA Education</text>
+<text x="34" y="72" fill="#c0d2e4" font-size="16">Both colours per opening   ·   5,632 games   ·   95% intervals over opening pairs</text>
+<g fill="#a6bdd1" font-size="13" font-weight="600">
+<text x="34" y="110">MATCH</text><text x="180" y="110" text-anchor="end">GAMES</text>
+<text x="705" y="110">ZERO SCORE</text><text x="812" y="110">INTERVAL</text></g>
+<path d="M212.0 128V411" stroke="#31465a" stroke-width="1"/><text x="212.0" y="110" font-size="13" text-anchor="middle" fill="#a6bdd1">10%</text>
+<path d="M288.6666666666667 128V411" stroke="#31465a" stroke-width="1"/><text x="288.6666666666667" y="110" font-size="13" text-anchor="middle" fill="#a6bdd1">20%</text>
+<path d="M365.33333333333337 128V411" stroke="#31465a" stroke-width="1"/><text x="365.33333333333337" y="110" font-size="13" text-anchor="middle" fill="#a6bdd1">30%</text>
+<path d="M442.0 128V411" stroke="#31465a" stroke-width="1"/><text x="442.0" y="110" font-size="13" text-anchor="middle" fill="#a6bdd1">40%</text>
+<path d="M518.6666666666667 128V411" stroke="#f3c47a" stroke-width="2"/><text x="518.6666666666667" y="110" font-size="13" text-anchor="middle" fill="#f3c47a">50%</text>
+<path d="M595.3333333333333 128V411" stroke="#31465a" stroke-width="1"/><text x="595.3333333333333" y="110" font-size="13" text-anchor="middle" fill="#a6bdd1">60%</text>
+<path d="M672.0 128V411" stroke="#31465a" stroke-width="1"/><text x="672.0" y="110" font-size="13" text-anchor="middle" fill="#a6bdd1">70%</text>
+<g font-size="16">
+<text x="34" y="152">Direct</text>
+<text x="180" y="152" text-anchor="end">1,024</text>
+<path d="M301.06175 147H334.9695M301.06175 140v14M334.9695 140v14" fill="none" stroke="#95bffa" stroke-width="2.5"/>
+<circle cx="318.01558666666665" cy="147" r="6" stroke="#102035" stroke-width="1.5" fill="#95bffa"/>
+<text x="705" y="152" font-weight="700" fill="#95bffa">23.83%</text>
+<text x="812" y="152" fill="#cadbea" font-size="15">21.62–26.04%</text></g>
+<g font-size="16">
+<text x="34" y="200">25 ms</text>
+<text x="180" y="200" text-anchor="end">512</text>
+<path d="M464.02733 195H517.9023766666667M464.02733 188v14M517.9023766666667 188v14" fill="none" stroke="#64dfc7" stroke-width="2.5"/>
+<circle cx="490.9648533333333" cy="195" r="6" stroke="#102035" stroke-width="1.5" fill="#64dfc7"/>
+<text x="705" y="200" font-weight="700" fill="#64dfc7">46.39%</text>
+<text x="812" y="200" fill="#cadbea" font-size="15">42.87–49.90%</text></g>
+<g font-size="16">
+<text x="34" y="248">100 ms</text>
+<text x="180" y="248" text-anchor="end">1,024</text>
+<path d="M504.64931666666666 243H543.9144566666666M504.64931666666666 236v14M543.9144566666666 236v14" fill="none" stroke="#64dfc7" stroke-width="2.5"/>
+<circle cx="524.2818866666667" cy="243" r="6" stroke="#102035" stroke-width="1.5" fill="#64dfc7"/>
+<text x="705" y="248" font-weight="700" fill="#64dfc7">50.73%</text>
+<text x="812" y="248" fill="#cadbea" font-size="15">48.17–53.29%</text></g>
+<g font-size="16">
+<text x="34" y="296">250 ms</text>
+<text x="180" y="296" text-anchor="end">1,024</text>
+<path d="M524.5988266666667 291H562.1486266666667M524.5988266666667 284v14M562.1486266666667 284v14" fill="none" stroke="#64dfc7" stroke-width="2.5"/>
+<circle cx="543.3737266666667" cy="291" r="6" stroke="#102035" stroke-width="1.5" fill="#64dfc7"/>
+<text x="705" y="296" font-weight="700" fill="#64dfc7">53.22%</text>
+<text x="812" y="296" fill="#cadbea" font-size="15">50.77–55.67%</text></g>
+<g font-size="16">
+<text x="34" y="344">500 ms</text>
+<text x="180" y="344" text-anchor="end">1,024</text>
+<path d="M543.4031666666667 339H579.28171M543.4031666666667 332v14M579.28171 332v14" fill="none" stroke="#64dfc7" stroke-width="2.5"/>
+<circle cx="561.3424766666667" cy="339" r="6" stroke="#102035" stroke-width="1.5" fill="#64dfc7"/>
+<text x="705" y="344" font-weight="700" fill="#64dfc7">55.57%</text>
+<text x="812" y="344" fill="#cadbea" font-size="15">53.23–57.91%</text></g>
+<g font-size="16">
+<text x="34" y="392">1 s  ★</text>
+<text x="180" y="392" text-anchor="end">1,024</text>
+<path d="M562.61591 387H596.0064666666667M562.61591 380v14M596.0064666666667 380v14" fill="none" stroke="#64dfc7" stroke-width="2.5"/>
+<circle cx="579.3112266666667" cy="387" r="6" stroke="#102035" stroke-width="1.5" fill="#64dfc7"/>
+<text x="705" y="392" font-weight="700" fill="#64dfc7">57.91%</text>
+<text x="812" y="392" fill="#cadbea" font-size="15">55.73–60.09%</text></g>
+<path d="M34 423H924" stroke="#3a5269"/>
+<text x="34" y="454" font-size="15" fill="#c0d2e4">Direct uses no search. Guided uses equal process CPU allowances per move.   ★ Primary test</text></g></svg>
