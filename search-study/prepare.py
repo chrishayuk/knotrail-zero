@@ -1,4 +1,5 @@
 """Sample six-ply starts by board, holding out both colours and mirrors."""
+
 import random
 import runpy
 from pathlib import Path
@@ -20,8 +21,13 @@ while len(unique) < 4224:
         unique.append(s)
 (base / "openings.txt").write_text("\n".join(unique[:128]) + "\n")
 with Path("work/search/features.txt").open("w") as f:
-    subprocess.run(["search-study/target/release/search-study", "0"],
-                   input="\n".join(unique[128:]), text=True, stdout=f, check=True)
+    subprocess.run(
+        ["search-study/target/release/search-study", "0"],
+        input="\n".join(unique[128:]),
+        text=True,
+        stdout=f,
+        check=True,
+    )
 data = np.loadtxt("work/search/features.txt")
 x, y = data[:, :-1], data[:, -1]
 w = np.linalg.solve(x.T @ x + 10 * np.eye(x.shape[1]), x.T @ y)
