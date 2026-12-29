@@ -39,6 +39,7 @@ fn export(d: &Dirs, threads: usize) {
 }
 pub(super) fn run(d: &Dirs, threads: usize, stage: &str, _args: &[String]) {
     match stage {
+        s if s.starts_with("champ-") => field::championship::run(d, threads, &s[6..]),
         "screen" | "ladder" => field::play(d, threads, stage == "screen"),
         "league" => field::league(d, threads),
         "confirm" | "remaining" => field::confirm(d, threads, stage),

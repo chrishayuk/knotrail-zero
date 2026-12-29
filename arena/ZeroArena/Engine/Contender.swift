@@ -2,8 +2,37 @@ import Foundation
 
 /// Who plays, and with how much thought.
 struct Contender: Codable, Equatable, Hashable {
+  enum Reference: String, CaseIterable, Codable {
+    case direct, guided, champion
+
+    var name: String { "Zero " + rawValue.capitalized }
+    var player: Contender {
+      Contender(mind: .reference(self), simulations: self == .direct ? 0 : 100)
+    }
+    init?(id: String) {
+      switch id {
+      case "pooled-3": self = .direct
+      case "joint-mirror": self = .guided
+      case "mirror-ema": self = .champion
+      default: return nil
+      }
+    }
+  }
+  enum Neural: String, CaseIterable, Codable {
+    case xs = "XS", s = "S", m = "M"
+    var name: String { "Neural Zero " + rawValue }
+    var shape: String {
+      switch self {
+      case .xs: "32 channels · 2 blocks"
+      case .s: "64 channels · 4 blocks"
+      case .m: "128 channels · 8 blocks"
+      }
+    }
+  }
   enum Mind: Codable, Equatable, Hashable {
     case human
+    case reference(Reference)
+    case neural(Neural)
     /// Monte Carlo search that judges by random games. It has learned nothing.
     case playouts
     case zero(seed: Int, generation: Int)
@@ -13,7 +42,7 @@ struct Contender: Codable, Equatable, Hashable {
     /// The training run of a player that learned.
     var seed: Int? {
       switch self {
-      case .human, .playouts: nil
+      case .human, .playouts, .reference, .neural: nil
       case .zero(let seed, _), .guided(let seed): seed
       }
     }
@@ -24,9 +53,15 @@ struct Contender: Codable, Equatable, Hashable {
   var without: Set<Int> = []
 
   var isHuman: Bool { mind == .human }
-  var isZero: Bool { mind.seed != nil }
+  var direct: Bool { mind == .reference(.direct) || (!isHuman && simulations == 0) }
+  var isZero: Bool {
+    if case .reference = mind { return true }
+    return mind.seed != nil
+  }
   var name: String {
     switch mind {
+    case .reference(let ref): ref.name
+    case .neural(let net): net.name
     case .human: "You"
     case .playouts: "Conventional search"
     case .zero, .guided: "Knotrail Zero"
@@ -34,6 +69,10 @@ struct Contender: Codable, Equatable, Hashable {
   }
   var architecture: String {
     switch mind {
+    case .reference(.direct): "Reflected replay repair · Seed 3"
+    case .reference(.guided): "Reflected repair + generation 100 value"
+    case .reference(.champion): "Reflected consolidation · Generation 100"
+    case .neural(let net): "External · " + net.shape
     case .human: "Human"
     case .playouts: "Tree search with random games, nothing learned"
     case .zero(let seed, let generation):
@@ -74,13 +113,21 @@ enum Catalogue {
   static func model(of mind: Contender.Mind) throws -> LearnedModel? {
     let name: String
     switch mind {
-    case .human, .playouts: return nil
+    case .human, .playouts, .neural: return nil
+    case .reference(let ref): name = ref.rawValue
     case .zero(let seed, let generation): name = "seed-\(seed)-gen-\(generation)"
     case .guided(let seed): name = "seed-\(seed)-guided"
     }
     return try cache.model(name) {
       guard let file = file(name + ".model") else {
         throw EngineError(description: "The app has no players")
+      }
+      if case .reference = mind, ProcessInfo.processInfo.environment[environment] != nil {
+        let root = file.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let exported = root.appendingPathComponent("results/championship/" + file.lastPathComponent)
+        if !FileManager.default.fileExists(atPath: file.path) {
+          return try LearnedModel(text: String(contentsOf: exported, encoding: .utf8))
+        }
       }
       return try LearnedModel(text: String(contentsOf: file, encoding: .utf8))
     }

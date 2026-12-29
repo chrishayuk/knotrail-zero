@@ -1,6 +1,6 @@
 # Zero Arena
 
-A native macOS app to watch Knotrail Zero play Connect Four, play against it, and look inside it. Everything runs on this Mac. Rust owns the rules, the players and the search; Swift only draws what Rust reports.
+A native macOS app to watch Knotrail Zero play Connect Four, play against it, and look inside it. Everything runs on this Mac. Rust runs the local players and validates the board. Optional neural opponents run in a separate local Python process.
 
 ```sh
 arena/build.sh                          # tests, then target/Zero Arena.app
@@ -13,13 +13,15 @@ It needs macOS 14, Rust and Xcode 15 or later.
 
 | Page | What it is for |
 |---|---|
-| **Match** | Any two of: you, a learned generation, the last generation with a learned move policy, conventional search. The search tree, the visits and the expected moves are shown while a player thinks. The strip below goes back to any move, and play can go on from there |
+| **Match** | Choose human, historical, championship, neural or conventional players. The search tree, the visits and the expected moves are shown while a player thinks. The strip below goes back to any move, and play can go on from there |
 | **Evolution** | The position of the match in front of all ten generations of a training run, and how strong each generation is (`Players/strength.txt`, measured by `zero ladder`) |
 | **Laboratory** | One position, two futures: the player with everything it learned, and the same player without the terms you switch off |
 | **Retention** | 1,091 solved positions against every player of a run of 30 generations: right from the start, learned, lost again, never right. A row opens as a board with the move that each player chose |
 | **Tournament** | [Frozen benchmark](../results/tournament/README.md) with 66 qualifiers, 15 finalists, a round robin and opponent ladders for Direct and Guided |
 
-Open **Tournament** with ⌘5. Choose an event, filter by track and select a player to see its match record, processor time, score interval and endgame accuracy. The round robin always counts all 14 opponents. The filter changes which players appear. For the largest comparison choose **All sequences • MCTS 100**. The table uses archived results in `Players/tournament.json`. The Match page retains its original roster.
+Open **Tournament** with ⌘5. Choose an event, filter by track and select a player to see its match record, processor time, score interval and endgame accuracy. The round robin always counts all 14 opponents. The filter changes which players appear. For the largest comparison choose **All sequences • MCTS 100**. The table uses archived results in `Players/tournament.json`. Select any of the three frozen reference rows and click **Play against** to start a game as first player.
+
+**Match → Player** includes [Zero Direct, Guided and Champion](../results/championship/README.md) alongside the historical generations. Direct displays the move distribution without any search or predicted win percentage. The two guided references default to 100 simulations. **Neural opponents** offers XS, S and M with 16 simulations by default and a Direct policy option. See [Python setup and external opponent protocol](../neural/README.md). Run `ZERO_TEST_NEURAL=1 arena/build.sh` to include all three optional subprocess tests.
 
 What is drawn is the search that chooses the move, not an illustration of it. A test compares its choice with the player that was measured in the [report](../REPORT.md).
 
@@ -61,4 +63,4 @@ A saved match (`.zeromatch`, JSON) holds the players, the seed, the moves and ev
 
 ## Not there yet
 
-Export to video, live tournaments, other games, and other programs as opponents.
+Export to video, live tournaments and other games.

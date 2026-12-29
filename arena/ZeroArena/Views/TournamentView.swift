@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct TournamentView: View {
+  var play: (Contender.Reference) -> Void
   private static let data = try? Tournament.load()
   @State private var event = "league"
   @State private var track = "All"
@@ -132,6 +133,9 @@ struct TournamentView: View {
         }
       }
       Spacer(minLength: 0)
+      if let ref = Contender.Reference(id: row.id) {
+        Button("Play against " + ref.name) { play(ref) }.buttonStyle(.borderedProminent)
+      }
       Text("Win = 1 point     Draw = ½     Loss = 0").font(.callout).foregroundStyle(Theme.quiet)
     }.monospacedDigit().frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
   }

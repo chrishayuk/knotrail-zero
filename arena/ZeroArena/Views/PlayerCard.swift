@@ -27,7 +27,9 @@ struct PlayerCard: View {
       }
       Text(player.architecture).font(.system(size: 13)).foregroundStyle(Theme.quiet)
         .fixedSize(horizontal: false, vertical: true)
-      if !player.isHuman {
+      if player.direct {
+        Text("Direct policy · 0 simulations").font(.callout).foregroundStyle(Theme.good)
+      } else if !player.isHuman {
         budget
       }
       if !player.without.isEmpty {
@@ -60,6 +62,16 @@ struct PlayerCard: View {
       Menu("Player") {
         Button("You") { set(.human) }
         Button("Conventional search") { set(.playouts) }
+        Divider()
+        ForEach(Contender.Reference.allCases, id: \.self) { ref in
+          Button(ref.name) { match.setPlayer(index, ref.player) }
+        }
+        Menu("Neural opponents") {
+          ForEach(Contender.Neural.allCases, id: \.self) { net in
+            Button(net.name) { match.setPlayer(index, Contender(mind: .neural(net), simulations: 16)) }
+          }
+        }
+        Divider()
         ForEach(Tuning.seeds, id: \.self) { seed in
           Menu("Knotrail Zero, training run \(seed)") {
             Button("With move policy") { set(.guided(seed: seed)) }
@@ -69,8 +81,11 @@ struct PlayerCard: View {
           }
         }
       }
-      if !player.isHuman {
+      if !player.isHuman && player.mind != .reference(.direct) {
         Menu("Budget") {
+          if case .neural = player.mind {
+            Button("Direct policy") { match.setPlayer(index, Contender(mind: player.mind, simulations: 0)) }
+          }
           ForEach(Tuning.budgets, id: \.self) { budget in
             Button("\(budget.formatted()) simulations") {
               var changed = player
@@ -85,6 +100,7 @@ struct PlayerCard: View {
   }
   private func set(_ mind: Contender.Mind) {
     var changed = player
+    if changed.simulations == 0 { changed.simulations = 100 }
     changed.mind = mind
     changed.without = []
     match.setPlayer(index, changed)

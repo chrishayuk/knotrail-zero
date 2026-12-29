@@ -96,6 +96,15 @@ final class MatchModel {
   }
   private func think() async throws {
     let (player, moves) = (mover, recording.moves)
+    if case .neural(let net) = player.mind {
+      let thought = try await NeuralOpponent.shared.think(net, moves, player.simulations)
+      try await show(thought)
+      return
+    }
+    if case .reference(.direct) = player.mind, let model = try Catalogue.model(of: player.mind) {
+      try await show(model.direct(moves))
+      return
+    }
     let search = try SearchRun(
       model: Catalogue.model(of: player.mind), without: player.without, moves: moves,
       seed: recording.seed &+ UInt64(moves.count))
@@ -110,6 +119,15 @@ final class MatchModel {
     try await Task.sleep(for: .seconds(Tuning.settleSeconds / speed))
     guard let last else { return }
     fall(last.best, last)
+  }
+  private func show(_ thought: Thinking) async throws {
+    try Task.checkCancellation()
+    guard board.legal.contains(thought.best) else {
+      throw EngineError(description: "The opponent returned an illegal move")
+    }
+    live = thought
+    try await Task.sleep(for: .seconds(Tuning.settleSeconds / speed))
+    fall(thought.best, thought)
   }
   private func fall(_ column: Int, _ thought: Thinking?) {
     withAnimation(.interpolatingSpring(stiffness: 210, damping: 19)) {

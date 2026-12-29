@@ -41,6 +41,8 @@ final class LearnedModel: @unchecked Sendable {
   }
   deinit { zero_model_drop(pointer) }
 
+  func direct(_ moves: String) throws -> Thinking { try Engine.read(zero_direct(pointer, moves)) }
+
   func explain(_ moves: String, without: Set<Int>) throws -> Explanation {
     try Engine.read(zero_explain(pointer, Self.list(without), moves))
   }

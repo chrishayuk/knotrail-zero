@@ -17,6 +17,10 @@ A research project begun on 27 December 2026. It plays games against itself, sea
 
 **[Zero Arena tournament](results/tournament/README.md)** tested 66 frozen players. Across all four-move sequences in both colours on three streams, the reflected replay repair scored 61.65% against MCTS 100 without search. Pairing it with a reflected consolidated value function gave 86.80% with 100 simulations. Reflected consolidation won the head-to-head league. The best score with 1 ms of processor time per side per move was 60.81%. Open **Tournament** in [Zero Arena](arena/README.md) to compare the players.
 
+**[Championship qualification](results/championship/README.md)** repeats the 10× comparison over 14,406 games, tests Guided up to 10,000 simulations and examines all five consequential endgame errors. Zero Direct, Guided and Champion are playable in Arena.
+
+**[Neural challenge](results/challenge/README.md)** trains Knotrail Zero and three independent AlphaZero-style opponents from scratch. Compare their [interactive learning curves](results/challenge/curves.html) offline or play the [neural opponents](neural/README.md) in Arena.
+
 ## Current research question
 
 **Can Zero keep earlier abilities as it learns new ones?** Cumulative learning is the priority. One search-free Connect Four policy cleared all three original retention targets and scored 54.79% against 100 simulations per move on fresh four-move match streams. On unseen positions it lost nine solved answers relative to the later player. The [retention study](results/retention/README.md) traces 202 lost answers, tests five interventions and follows six training runs for 100 generations each. The [offline explorer](results/retention/explorer.html) shows how individual weight changes affected play.

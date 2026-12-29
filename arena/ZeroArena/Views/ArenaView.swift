@@ -42,7 +42,7 @@ struct ArenaView: View {
   private var heat: [Int: Double] {
     guard let thought = match.thought else { return [:] }
     let all = Double(max(1, thought.simulations))
-    return Dictionary(uniqueKeysWithValues: thought.moves.map { ($0.move, Double($0.visits) / all) })
+    return Dictionary(uniqueKeysWithValues: thought.moves.map { ($0.move, thought.simulations == 0 ? $0.value : Double($0.visits) / all) })
   }
   private var result: String {
     let board = match.board

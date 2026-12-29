@@ -462,3 +462,4 @@ mod tests {
         assert_eq!(a.points, tally);
     }
 }
+pub(super) mod championship;

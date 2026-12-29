@@ -26,6 +26,18 @@ enum Snapshots {
       try picture(StageView(stage: stage), folder.appendingPathComponent("\(page.rawValue).png"))
     }
     stage.page = .match
+    var duel = Recording(players: [Contender.Reference.direct.player,
+                                   Contender(mind: .neural(.xs), simulations: 16)], seed: 1)
+    for c in "550136".compactMap(\.wholeNumberValue) { duel.play(c, after: nil) }
+    if let model = try Catalogue.model(of: duel.players[0].mind) {
+      let reply = try model.direct(duel.moves)
+      duel.play(reply.best, after: reply)
+      stage.match.open(duel)
+      stage.match.look(at: 6)
+      try picture(StageView(stage: stage), folder.appendingPathComponent("Challenge.png"))
+    }
+    stage.match.open(match(plies: 16))
+    stage.match.look(at: 12)
     stage.isCinema = true
     try picture(StageView(stage: stage), folder.appendingPathComponent("Recording layout.png"))
   }

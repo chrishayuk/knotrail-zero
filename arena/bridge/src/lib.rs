@@ -6,14 +6,14 @@ use knotrail_zero::knot::{hex, Evaluator, Run, OUTPUT};
 use knotrail_zero::mcts::{Config, Leaf, Search};
 use knotrail_zero::mind::Mind;
 use knotrail_zero::model::{Compiled, Model};
-use knotrail_zero::policy::{CompiledPolicy, Policy};
+use knotrail_zero::policy::{softmax, CompiledPolicy};
 use knotrail_zero::rng::Rng;
 use knotrail_zero::solve::Solver;
 use std::ffi::{c_char, CStr, CString};
 
 const GAME: Game = C4;
 /// A learned evaluation, and a learned move policy if the text has one.
-pub struct ZeroModel(Model, Option<Policy>);
+pub struct ZeroModel(Model, Option<CompiledPolicy>);
 /// What a search reads, made ready for the board.
 struct Knowledge {
     model: Compiled,
@@ -175,7 +175,7 @@ pub extern "C" fn zero_board(moves: *const c_char) -> *mut c_char {
 pub extern "C" fn zero_model(text: *const c_char) -> *mut ZeroModel {
     match Mind::from_text(take(text)) {
         Some(mind) => {
-            let policy = Some(mind.policy).filter(|p| !p.terms.is_empty());
+            let policy = (!mind.policy.terms.is_empty()).then(|| mind.policy.compile(&GAME));
             Box::into_raw(Box::new(ZeroModel(mind.model, policy)))
         }
         None => std::ptr::null_mut(),
@@ -307,6 +307,40 @@ pub extern "C" fn zero_truth(moves: *const c_char, limit: u64) -> *mut c_char {
         format!("{{\"move\":{m},\"value\":{v}}}")
     })))
 }
+/// Direct policy scores at legal landing cells. No child position is evaluated.
+#[no_mangle]
+pub extern "C" fn zero_direct(model: *const ZeroModel, moves: *const c_char) -> *mut c_char {
+    let Some(ZeroModel(_, Some(p))) = (unsafe { model.as_ref() }) else {
+        return error("No move policy");
+    };
+    let Some(s) = position(take(moves)).filter(|x| GAME.outcome(x).is_none()) else {
+        return error("No legal decision");
+    };
+    let start = std::time::Instant::now();
+    let legal = GAME.moves(&s);
+    let mut scores = Vec::new();
+    let mut best = (0, f64::NEG_INFINITY);
+    for &m in legal.as_slice() {
+        let score = p.raw(&s, GAME.landing(&s, m));
+        if score > best.1 {
+            best = (m, score)
+        }
+        scores.push(score)
+    }
+    softmax(&mut scores);
+    let elapsed = start.elapsed().as_micros();
+    let rows = list(
+        legal
+            .as_slice()
+            .iter()
+            .zip(scores)
+            .map(|(m, p)| format!(r#"{{"move":{m},"visits":0,"value":{p}}}"#)),
+    );
+    give(format!(
+        r#"{{"simulations":0,"positions":1,"best":{},"value":0,"line":"","moves":{rows},"tree":[],"microseconds":{elapsed}}}"#,
+        best.0
+    ))
+}
 #[no_mangle]
 pub extern "C" fn zero_search(
     model: *const ZeroModel,
@@ -323,7 +357,7 @@ pub extern "C" fn zero_search(
     let raw = match unsafe { model.as_ref() } {
         Some(ZeroModel(m, p)) => Box::into_raw(Box::new(Knowledge {
             model: without(m, take(gone)).compile(&GAME),
-            policy: p.as_ref().map(|p| p.compile(&GAME)),
+            policy: p.clone(),
         })),
         None => std::ptr::null_mut(),
     };
@@ -435,6 +469,39 @@ mod tests {
             assert!(shown.contains(&format!("\"best\":{measured},")), "{moves}");
         }
         zero_model_drop(model);
+    }
+    #[test]
+    fn championship_players_match_the_benchmark() {
+        for name in ["direct", "guided", "champion"] {
+            let source =
+                std::fs::read_to_string(format!("../../results/championship/{name}.model"))
+                    .unwrap();
+            let mind = Mind::from_text(&source).unwrap();
+            let model = zero_model(c(&source).as_ptr());
+            let direct = name == "direct";
+            let p = if direct {
+                Player::Direct(Arc::new(mind.policy.compile(&GAME)))
+            } else {
+                mind.player(&GAME, 100)
+            };
+            for line in ["", "3342", "33445", "0123456", "65002345"] {
+                let shown = if direct {
+                    read(zero_direct(model, c(line).as_ptr()))
+                } else {
+                    let t = zero_search(model, c("").as_ptr(), c(line).as_ptr(), 1);
+                    let shown = read(zero_search_step(t, 100, 0));
+                    zero_search_drop(t);
+                    shown
+                };
+                let measured = p.choose(&GAME, &position(line).unwrap(), &mut Rng::new(1));
+                assert!(
+                    shown.contains(&format!("\"best\":{measured},")),
+                    "{name} {line} {shown}"
+                );
+            }
+            assert!(read(zero_direct(model, c("0101010").as_ptr())).contains("error"));
+            zero_model_drop(model)
+        }
     }
     #[test]
     fn an_explanation_adds_up_and_knotrail_agrees() {
