@@ -218,6 +218,24 @@ impl Layout {
             lookup,
         }
     }
+    /// Interventions occur on the private diagnostic interpreter, after
+    /// fitting. Inputs and readouts keep their original addresses.
+    pub fn disconnect(&mut self, what: &str) {
+        match what {
+            "all" => self.edges.clear(),
+            "second" => self.offsets.iter_mut().for_each(Vec::clear),
+            identity => {
+                let pattern = u64::from_str_radix(identity, 16).unwrap();
+                let before = self.edges.len();
+                self.edges.retain(|&(m, _)| {
+                    !placements(pattern)
+                        .chain(placements(flip(pattern)))
+                        .any(|x| m == x)
+                });
+                assert!(before > self.edges.len());
+            }
+        }
+    }
     pub fn view(&self) -> View {
         View {
             raw: [[0; CT + 1]; 2],

@@ -1,0 +1,5 @@
+# Supplemental checks before qualification
+
+Development selected the 512 six-input lookup with two empirical rules. Its nearest conditional alternative was one decision behind, using far less space. Include both architectures with and without their rule lists in the examination. The primary comparison stays fixed. Also score a 128-tree fit, the half-five lookup and a spatial negative control. For each independent visit-labelled history, in addition to the planned 256-table raw control include raw inputs at the selected 512 × 6 budget. All readouts start from scratch.
+
+The champion's rules fire on two mutually ordered signals. Report transfer both on these decisions and where neither fires. Disconnect each mined family separately, all of them together, the entire rule list, and the second layer of the conditional alternative. Quantify losses and recoveries by decision and bounded complete strategy. Run group interventions with the readout frozen. Treat tests outside the predeclared contrast as descriptive.

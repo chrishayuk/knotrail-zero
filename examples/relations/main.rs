@@ -73,12 +73,32 @@ fn main() {
         player::record(&args[11], &args[3], &patterns, &model);
     } else {
         let mut p = player::Player::open(&args[2]);
-        let gate = args.get(4).map(|file| rules::Rules::load(file));
-        player::serve(&args[1], |s| {
+        let gate = args
+            .get(4)
+            .filter(|file| *file != "-")
+            .map(|file| rules::Rules::load(file));
+        if let Some(intervention) = args.get(5) {
+            p.layout.disconnect(intervention);
+        }
+        let predict = |s: &State| {
             if let Some(z) = gate.as_ref().and_then(|g| g.run(&p.layout, s, &mut p.view)) {
                 return z;
             }
             p.predict(s, &args[3])
-        });
+        };
+        if args[1] == "verify" {
+            // Assessments only. Recheck against the original, independent
+            // depth-first all-defences verifier. The policy sees just s.
+            let choose = std::cell::RefCell::new(predict);
+            for line in io::stdin().lock().lines() {
+                let line = line.unwrap();
+                let (status, n, path) = knotrail_zero::strategy::verify(board(&line), |_, s| {
+                    player::choose(choose.borrow_mut()(&s))
+                });
+                println!("{line} {status} {n} {path}");
+            }
+        } else {
+            player::serve(&args[1], predict);
+        }
     }
 }

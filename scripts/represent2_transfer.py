@@ -7,8 +7,8 @@ import time
 from represent2_self import anchors, lab, out, engine, record, seeds, ledger
 
 
-def fit(design, seed, raw):
-    variant = "local" if raw else "acquired"
+def fit(design, seed, variant):
+    raw = variant != "acquired"
     path = lab / f"{seed}-{variant}.diag"
     data = lab / f"{seed}.txt"
     # Use the same independent shuffle seed on both arms.
@@ -38,7 +38,11 @@ def fit(design, seed, raw):
         record(out / f"self-rules-{seed}.txt", r.stdout)
         if residual:
             data = prefix.with_suffix(".txt")
-    spec = ["256", "4", "16", "1e-05", "learn"] if raw else [cmd[6], order, *cmd[8:11]]
+    spec = (
+        ["256", "4", "16", "1e-05", "learn"]
+        if variant == "local"
+        else [cmd[6], order, *cmd[8:11]]
+    )
     args = [engine, "fit", str(data), kind, shape, str(seed + 100), *spec, str(path)]
     print(" ".join(args), flush=True)
     if not path.is_file():
@@ -54,8 +58,8 @@ def fit(design, seed, raw):
 if __name__ == "__main__":
     design = json.loads((out / "design.json").read_text())
     for seed in seeds:
-        for raw in [True, False]:
-            fit(design, seed, raw)
+        for variant in ["local", "matched", "acquired"]:
+            fit(design, seed, variant)
     ledger(
         "transfer",
         sorted(
