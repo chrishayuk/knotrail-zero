@@ -21,6 +21,8 @@ A research project begun on 27 December 2026. It plays games against itself, sea
 
 **[Neural challenge](results/challenge/README.md)** trains Knotrail Zero and three independent AlphaZero-style opponents from scratch. Compare their [interactive learning curves](results/challenge/curves.html) offline or play the [neural opponents](neural/README.md) in Arena.
 
+**[Zero III · Evidence, objectives and optimisation](results/objectives/README.md)** holds both vocabularies fixed. On 274 consequential cases, ranking actions reached 257 correct with exact evidence and 149 with Zero's own 64-simulation estimates. The independent search-free championship covers 44,032 games. [Compare the objectives](results/objectives/evidence.svg).
+
 **[Zero III · Structural learning](results/structure/README.md)** tests whether conflicting teacher decisions can guide the discovery of new terms. Two vocabularies could express optimal decisions on all 618 sampled positions under a single set of weights. The fitted players remained far below that ceiling. [See the two boards that require opposite rankings](results/structure/witness.svg).
 
 **[Zero III · Acquired Intelligence](results/zero-iii/README.md)** asks how much search a direct policy can internalise. [Two recorded boards](results/zero-iii/conflict.svg) show why a single reweighting cannot reproduce some decisions together. The first students gained strategies and lost others. ARENA Direct still won the independent matches.

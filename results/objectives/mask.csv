@@ -1,0 +1,9 @@
+vocabulary,evidence,active,ce,masked_ce,order,gap_bound
+direct,reply_set,589,496,496,493,1.08e-08
+direct,exact_set,274,565,592,601,7.76e-10
+structural-301001,reply_set,589,490,490,482,2.39e-08
+structural-301001,exact_set,274,578,603,614,6.04e-10
+structural-301002,reply_set,589,504,497,494,6.76e-09
+structural-301002,exact_set,274,577,601,616,1.01e-08
+structural-301003,reply_set,589,495,496,492,1e-08
+structural-301003,exact_set,274,577,601,616,2.81e-09

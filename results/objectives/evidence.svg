@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" role="img" aria-labelledby="title desc">
+<title id="title">Evidence changes which learning objective works</title>
+<desc id="desc">On 274 consequential decisions, ranking reaches 257 with exact evidence and only 149 with Zero's estimates.</desc>
+<rect width="960" height="530" rx="16" fill="#112038"/>
+<g font-family="Helvetica,Arial,sans-serif">
+<text x="40" y="48" font-size="31" fill="#f4f7ff" font-weight="700" text-anchor="start">Which objective works depends on the evidence</text>
+<text x="40" y="83" font-size="18" fill="#c4d4ea" font-weight="400" text-anchor="start">Original 480 terms   /   Correct decisions among 274 consequential cases   /   In sample</text>
+<rect x="40" y="108" width="18" height="18" fill="#ffc16a" rx="3"/>
+<text x="68" y="123" font-size="18" fill="#f4f7ff" font-weight="400" text-anchor="start">Zero estimates, 64 simulations per reply</text>
+<rect x="493" y="108" width="18" height="18" fill="#55dfcd" rx="3"/>
+<text x="521" y="123" font-size="18" fill="#f4f7ff" font-weight="400" text-anchor="start">Exact outcome sets, diagnostic only</text>
+<rect x="339" y="163" width="1" height="290" fill="#344861" rx="3"/>
+<text x="339" y="155" font-size="14" fill="#c4d4ea" font-weight="400" text-anchor="middle">0</text>
+<rect x="539" y="163" width="1" height="290" fill="#344861" rx="3"/>
+<text x="539" y="155" font-size="14" fill="#c4d4ea" font-weight="400" text-anchor="middle">100</text>
+<rect x="739" y="163" width="1" height="290" fill="#344861" rx="3"/>
+<text x="739" y="155" font-size="14" fill="#c4d4ea" font-weight="400" text-anchor="middle">200</text>
+<rect x="887" y="163" width="1" height="290" fill="#344861" rx="3"/>
+<text x="887" y="155" font-size="14" fill="#c4d4ea" font-weight="400" text-anchor="middle">274</text>
+<text x="313" y="202" font-size="18" fill="#f4f7ff" font-weight="400" text-anchor="end">Current learner</text>
+<rect x="340" y="179" width="286" height="16" fill="#ffc16a" rx="3"/>
+<text x="634" y="193" font-size="17" fill="#ffc16a" font-weight="700" text-anchor="start">143</text>
+<rect x="340" y="202" width="370" height="16" fill="#55dfcd" rx="3"/>
+<text x="718" y="216" font-size="17" fill="#55dfcd" font-weight="700" text-anchor="start">185</text>
+<text x="313" y="274" font-size="18" fill="#f4f7ff" font-weight="400" text-anchor="end">Optimised cross-entropy</text>
+<rect x="340" y="251" width="304" height="16" fill="#ffc16a" rx="3"/>
+<text x="652" y="265" font-size="17" fill="#ffc16a" font-weight="700" text-anchor="start">152</text>
+<rect x="340" y="274" width="442" height="16" fill="#55dfcd" rx="3"/>
+<text x="790" y="288" font-size="17" fill="#55dfcd" font-weight="700" text-anchor="start">221</text>
+<text x="313" y="346" font-size="18" fill="#f4f7ff" font-weight="400" text-anchor="end">Ignore fully accepted boards</text>
+<rect x="340" y="323" width="304" height="16" fill="#ffc16a" rx="3"/>
+<text x="652" y="337" font-size="17" fill="#ffc16a" font-weight="700" text-anchor="start">152</text>
+<rect x="340" y="346" width="496" height="16" fill="#55dfcd" rx="3"/>
+<text x="844" y="360" font-size="17" fill="#55dfcd" font-weight="700" text-anchor="start">248</text>
+<text x="313" y="418" font-size="18" fill="#f4f7ff" font-weight="400" text-anchor="end">Rank accepted above rejected</text>
+<rect x="340" y="395" width="298" height="16" fill="#ffc16a" rx="3"/>
+<text x="646" y="409" font-size="17" fill="#ffc16a" font-weight="700" text-anchor="start">149</text>
+<rect x="340" y="418" width="514" height="16" fill="#55dfcd" rx="3"/>
+<text x="862" y="432" font-size="17" fill="#55dfcd" font-weight="700" text-anchor="start">257</text>
+<text x="40" y="489" font-size="19" fill="#f4f7ff" font-weight="700" text-anchor="start">With 4,096 simulations per reply, Zero’s estimates support 179 correct rankings.</text>
+<text x="40" y="515" font-size="16" fill="#c4d4ea" font-weight="400" text-anchor="start">These fits measure capacity on selected cases. Tournament players never see exact labels.</text>
+</g></svg>
