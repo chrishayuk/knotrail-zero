@@ -97,5 +97,6 @@ python3 scripts/represent2_consequence.py
 python3 scripts/represent2_bounds.py
 python3 scripts/represent2_renewal.py plan stream models
 python3 scripts/represent2_renewal_exam.py emergence matches results panels
+python3 scripts/represent2_factorial.py
 python3 scripts/represent2_inspect.py
 python3 scripts/represent2_integrity.py compare "$old"
