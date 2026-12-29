@@ -10,8 +10,8 @@ import represent_control as prior
 torch.set_num_threads(1)
 
 
-def fit(index):
-    directory = Path("work/represent2") / f"block{index}"
+def fit(index, directory=None, batch=512):
+    directory = directory or Path("work/represent2") / f"block{index}"
     seed = 307080 + index
     torch.manual_seed(seed)
     examples = [
@@ -29,7 +29,7 @@ def fit(index):
     loss = []
     for epoch in range(24):
         total = 0.0
-        for ids in torch.randperm(len(x)).split(512):
+        for ids in torch.randperm(len(x)).split(batch):
             opt.zero_grad()
             val = prior.loss(
                 model(x[ids].contiguous(memory_format=torch.channels_last)), w[ids]
