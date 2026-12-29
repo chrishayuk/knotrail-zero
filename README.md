@@ -2,6 +2,8 @@
 
 Can the learning loop of AlphaGo Zero be built without a neural network?
 
+**[Check it yourself](REPRODUCE.md).** One command for each claim, what reproduces exactly, what failed, and the earlier work this stands on. Start with `python3 scripts/reproduce.py discovery`: random games in, three shapes out.
+
 It has two aims:
 
 - **Make strong players that learn as AlphaZero does, without a neural network.** Self-play, search and learned judgement, with everything that was learned open to inspection.
@@ -163,3 +165,7 @@ A template is a few cells with the contents each accepts. It is tried at every p
 | `#` | off the board | `f` | mine, theirs or off the board |
 
 Any other character is a hex digit for another set: 1 empty, 2 mine, 4 theirs, 8 off the board, added up. So `a` is mine or off the board.
+
+## Licence
+
+[Apache License 2.0](LICENSE). ARENA Education's network is not included and has its own terms.
