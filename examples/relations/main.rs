@@ -1,7 +1,10 @@
 //! Diagnostic only. No exports to the competitive player.
 use knotrail_zero::game::{State, C4};
 use std::io::{self, BufRead};
+mod fit;
 mod miner;
+mod observe;
+mod player;
 fn board(s: &str) -> State {
     s.bytes()
         .fold(State::default(), |state, c| C4.play(&state, c - b'0'))
@@ -15,7 +18,40 @@ fn main() {
             .map(|line| board(&line.unwrap()))
             .collect();
         miner::mine(&states, args[2] == "shuffle");
+    } else if args[1] == "fit" {
+        let patterns: Vec<u64> = args[4]
+            .split('/')
+            .filter(|s| *s != "-")
+            .map(|s| u64::from_str_radix(s, 16).unwrap())
+            .collect();
+        let layout = observe::Layout::new(&args[3], &patterns);
+        let seed = args[5].parse().unwrap();
+        let limit = args[6].parse().unwrap();
+        let order = args[7].parse().unwrap();
+        let passes = args[8].parse().unwrap();
+        let penalty = args[9].parse().unwrap();
+        let mut data = fit::Data::new(&args[2], &layout, seed);
+        eprintln!(
+            "boards={} actions={} inputs={} bins={} placements={}",
+            data.examples,
+            data.n,
+            layout.fields.len(),
+            layout.bins.len(),
+            layout.edges.len()
+        );
+        let (mut model, codes) = fit::learn(&data, seed, limit, order, args[10] == "random");
+        data.inputs.clear();
+        player::record(
+            &format!("{}.initial", args[11]),
+            &args[3],
+            &patterns,
+            &model,
+        );
+        fit::refit(&data, &mut model, &codes, passes, penalty);
+        player::record(&args[11], &args[3], &patterns, &model);
     } else {
-        panic!()
+        let mut p = player::Player::open(&args[2]);
+        let share = args[3] == "share";
+        player::serve(&args[1], |s| p.scores(s, share));
     }
 }
