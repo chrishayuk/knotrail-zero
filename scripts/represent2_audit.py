@@ -11,7 +11,7 @@ def select(name, n):
     # Occurrences summed over both reflections, not distinct source games.
     return {
         int(row["shape"], 16)
-        for row in csv.DictReader((root / f"mine-{name}.csv").open())
+        for row in csv.DictReader((root / f"mine-{name}.csv").read_text().splitlines())
         if int(row["minimum"]) >= max(32, n / 10)
     }
 
@@ -77,7 +77,7 @@ def verify(lines, shapes):
 if __name__ == "__main__":
     d = samples()
     full = list(d.values())
-    records = list(csv.DictReader((root / "mine-full.csv").open()))
+    records = list(csv.DictReader((root / "mine-full.csv").read_text().splitlines()))
     for k in range(2, 5):
         missing, total = independent(full, k)
         rows = [r for r in records if int(r["arity"]) == k]
@@ -103,7 +103,9 @@ if __name__ == "__main__":
     ):
         data = [
             row
-            for row in csv.DictReader((root / f"mine-{name}.csv").open())
+            for row in csv.DictReader(
+                (root / f"mine-{name}.csv").read_text().splitlines()
+            )
             if row["rank"] == "0"
         ]
         shapes = select(name, n)
