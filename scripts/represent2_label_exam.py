@@ -1,6 +1,8 @@
 """Apply the same readouts and same decision list to each label condition."""
 
 import io
+import sys
+from represent2_label_repeat import seeds, types
 
 import numpy as np
 
@@ -21,7 +23,10 @@ from represent2_exam import (
 )
 
 
-def main():
+def main(repeat):
+    stem = "orders" if repeat else "label"
+    if repeat:
+        check(root / "orders.sha256")
     cfg = config()
     check(root / "labels.sha256")
     fixed = cfg["spec"]["rule"]
@@ -43,11 +48,14 @@ def main():
     cases = proof_cases()
     arena = FixedArena()
     matches, checks, moves, report, delta = [], [], [], [], []
-    for apply in [False, True]:
+    groups = []
+    arms = [(seed, True) for seed in seeds] if repeat else [(None, False), (None, True)]
+    for seed, apply in arms:
         labels = []
-        for kind in (*names, "set"):
+        for kind in types:
+            assert types == (*names, "set")
             file = str(lab / f"label-{kind}.diag.initial")
-            if kind == "set":
+            if kind == "set" and not repeat:
                 name = "rule" if apply else "mixed"
                 line = original[name]
                 predictions = past[name][start : start + len(states)]
@@ -55,6 +63,9 @@ def main():
                 assert cfg["spec"][name] == (fixed if apply else fixed[:2])
             else:
                 name = kind + ("-rules" if apply else "-plain")
+                if repeat:
+                    name = f"order-{kind}-{seed}"
+                    file = str(lab / f"{name}.diag.initial")
                 learner = Diagnostic(
                     name, [file, *(fixed[1:] if apply else fixed[1:2])]
                 )
@@ -115,20 +126,42 @@ def main():
                     ]
                 )
             labels.append((name, results, ok, wins))
+        groups.append(labels)
     arena.close()
+    if repeat:
+        rows = []
+        for a, b in ((1, 0), (2, 1), (2, 0)):
+            x, y = [
+                np.mean([g[a][i] - g[b][i] for g in groups], axis=0) for i in [1, 2]
+            ]
+            rows.append(
+                [
+                    types[a],
+                    types[b],
+                    *ci(x),
+                    100 * y[:p].mean(),
+                    *grouped(y[p:], con, ids),
+                ]
+            )
+        table(
+            "orders-mean",
+            "candidate baseline pct low high public fresh fresh_lo fresh_hi",
+            rows,
+        )
+
     table(
-        "label-results",
+        stem + "-results",
         "name label prefix pct low high public fresh fresh_lo fresh_hi guaranteed",
         report,
     )
     table(
-        "label-delta",
+        stem + "-delta",
         "candidate baseline pct low high public fresh fresh_lo fresh_hi added lost",
         delta,
     )
     for k, records in (("moves", moves), ("games", matches), ("proofs", checks)):
-        save(root / ("label-" + k + ".txt"), "".join(records))
+        save(root / (stem + "-" + k + ".txt"), "".join(records))
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:] == ["repeat"])
