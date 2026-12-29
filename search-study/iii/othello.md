@@ -286,3 +286,115 @@ under the existing validation gate. Then isolate how often the observed
 location preference generalises to other orientations, using controlled
 sharing only after these unchanged baselines. Leave relational iteration,
 Connect Seven, Go and chess for subsequent phases.
+
+## Additional assessment of reply counts
+
+The first probes showed slightly fewer legal replies on average after
+a top move. Before examining conditional scores, specify an exploratory
+matched comparison on both existing decision panels. For each selected
+action, compare it to a uniform draw from legal actions on the same board
+that share its distance to the nearest horizontal and vertical edges
+(up to swapping axes), and its adjacency to an empty corner. Further
+match on number of pieces flipped. Use all equally best actions with
+their tie probabilities. A singleton class contributes zero contrast.
+Report the fraction with alternatives and the mean residual in reply
+count. A check for passes and a split by placement number are secondary.
+These annotations are available to the external assessor only.
+
+## Exploratory crossed refit
+
+Time permitting, isolate training experience and optimiser randomness
+on the two histories with the most extreme UCT 30 scores on the shared
+sixteen-placement panel. Choose 421023 and 421082 on the basis of those
+scores. Regenerate the lessons using the original 1,024-rollout histories,
+require exact reproduction of the original policy and training trace,
+and exchange the two learner seeds. This changes only the randomness in
+the existing revision function. Replay both refits on all 256 pairs at
+16 placements using the same tie and UCT streams as the originals.
+This comparison is deliberately conditioned on extremes. It can
+demonstrate sensitivity but cannot estimate typical variance.
+
+### Can location account for the reduction?
+
+All six policies selected moves that left 0.058–0.155 fewer replies
+than uniform choice, averaged over the original games. When alternatives
+shared the same spatial class, differences ranged from −0.018 to +0.047.
+Only two of six pointed towards fewer replies. With flip counts matched
+too, the differences ranged from −0.0040 to +0.0057. Changes in the
+probability of forcing a pass were then below 0.011 percentage points
+in magnitude in all six fits, with all six intervals spanning zero.
+
+Only 47–57% of selected probability mass had another move in the
+same location class. The additional flip criterion brought this to
+21–26%. These whole-panel averages shrink mechanically when matched
+alternatives disappear. Even dividing by the mass with alternatives,
+the full-match residuals range from about −0.019 to +0.027 replies.
+The data support positional preferences. They give little reason to
+claim an independent strategy of restricting replies. Spatial
+conditioning might also remove a genuine route by which a player
+restricts replies. [Conditional audit](records/transfer/matched.csv)
+· [Calculation](matched.py). Intervals cluster by game.
+
+### Testing whether a favourable learning seed travels
+
+After the two extremes, test the same two learner seeds on the other
+four recorded histories. Hypothesis from the swap is that 421023 beats
+421082. Use a new set of 128 paired sixteen-placement roots excluding
+all six histories' observed roots, the existing sixteen-placement panel
+and all of their symmetries. Use stream 421097 for the new roots.
+Report every history separately, keeping the two selected histories
+out of the primary average. The histories have already been inspected
+under their original learner seeds. A benefit from a particular seed
+cannot be assumed to apply to new samples.
+
+The original pair differed by 52.05 points against UCT 30. Swapping
+the learning seeds reduced the difference to −1.17 [−7.04, +4.69].
+For a given set of experience, 421023 improved the score over 421082 by
+13.57 points [7.82, 19.33] on the first history and 39.65 [34.69, 44.61]
+on the second. The original seed controls both experience and the
+randomised procedures within the learner, including the search for
+templates and the order for fitting weights. This intervention isolates
+those two sources of randomness from each other. It does not separate
+the learner's internal procedures.
+
+| Experience | Learning seed 421023 | Learning seed 421082 |
+|---|---:|---:|
+| 421023 | 64.84%, 56 terms | 51.27%, 56 terms |
+| 421082 | 52.44%, 40 terms | 12.79%, 24 terms |
+
+[Refits](records/transfer/refit.csv) · [Effects](records/transfer/refit_effects.csv)
+· [Games](records/transfer/refit.csv.gz)
+
+### Inspecting a changed move
+
+Open the [local interactive replay](term-view.html) in a browser. The
+first position where removal of term 2 replaces one unique choice with
+another occurs in probe game 3 after 45 placements. H1 scores 0.8864
+against A1's 0.5458. Without term 2, H1 scores only 0.2484. Both
+choices are corners. This example shows the influence of one term
+within a policy. The grouped intervention above tests game outcomes.
+[Recorded options and contributions](records/transfer/intervention.json)
+· [Independent interpreter](inspect_terms.py)
+
+### Results on fresh positions
+
+The pair of selected histories again favoured learning seed 421023,
+this time by 26.37 points [21.15, 31.59]. On the **other four histories**
+the same seed averaged 45.56% against 48.29% for 421082, a difference
+of **−2.73 points** [−6.46, +0.99]. The four differences were +23.05,
+−20.70, −7.81 and −5.47. The seed that looked consistently superior
+on the extremes outscored the alternative on just one other history.
+Intervals are conditional on these fits. Four histories do not estimate
+the general distribution of revision quality.
+
+We generated a provisional replay while the last training-root list
+was regenerating. The final run checked exclusions for all 2,304
+training and validation roots before scoring 3,072 games. The
+preliminary and final transcripts matched. [Scores](records/transfer/generalise.csv)
+· [Replays](records/transfer/generalise.csv.gz)
+
+This leaves a concrete next test. Hold experience fixed, draw multiple
+independent revisions, then compare selection by validation loss with
+selection by paired game outcomes on a separate validation panel. Keep
+the current vocabulary fixed and evaluate on new histories. Report the
+cost of producing rejected revisions as well as accepted ones.

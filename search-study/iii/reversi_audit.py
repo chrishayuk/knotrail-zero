@@ -119,3 +119,21 @@ if __name__ == "__main__":
         )
     save("strength.csv", "opponent seed score lo hi", out)
     save("preferences.csv", "seed offered took uniform_expected", profiles)
+
+
+def sym(a, b):
+    def apply(n, k, f):
+        bits = 0
+        for i in range(64):
+            if n >> i & 1:
+                x, y = i % 8, i // 8
+                if f:
+                    x = 7 - x
+                for _ in range(k):
+                    x, y = y, 7 - x
+                bits |= 1 << (y * 8 + x)
+        return bits
+
+    return min(
+        (apply(a, k, f), apply(b, k, f)) for k in range(4) for f in [True, False]
+    )

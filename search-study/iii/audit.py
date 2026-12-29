@@ -142,6 +142,10 @@ check("probe.py", "audit")
 check("confirm.py")
 check("cross.py")
 check("remove.py")
+check("refit.py")
+check("inspect_terms.py")
+if "pretransfer" not in sys.argv:
+    check("generalise.py")
 if "preclock" not in sys.argv:
     check("controls.py", "audit")
     check("score.py", "audit")

@@ -1,0 +1,8 @@
+contrast,diff,lo,hi
+original,52.0508,46.9145,57.1871
+swapped,-1.1719,-7.0375,4.6937
+learner_23_minus_82_data_23,13.5742,7.8223,19.3261
+learner_23_minus_82_data_82,39.6484,34.6913,44.6056
+experience_23_minus_82,25.4395,21.7174,29.1615
+learner_23_minus_82,26.6113,22.5445,30.6782
+interaction,-26.0742,-33.0855,-19.063

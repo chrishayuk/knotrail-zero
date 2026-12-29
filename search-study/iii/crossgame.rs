@@ -102,6 +102,31 @@ fn fit(seed: u64) {
     println!("{}", summary);
     save(&format!("{seed}.csv"), summary);
     save(&format!("{seed}.policy"), learner.to_text());
+    if std::env::args().nth(1).as_deref() == Some("refit") {
+        save(&format!("{seed}.exposures"), exposures);
+        for other in [421023, 421082] {
+            if seed == other {
+                continue;
+            }
+            let (revised, steps) =
+                teach::revise(&ENV, &Policy::default(), &train, &valid, &cfg, 1, other);
+            let mut trace =
+                String::from("experience,learner,training,validation,terms,heldout_kl\n");
+            for step in steps {
+                trace += &format!(
+                    "{seed},{other},{},{},{},{}\n",
+                    train.len(),
+                    valid.len(),
+                    step.terms,
+                    step.held_out
+                )
+            }
+            let name = refit_name(seed, other);
+            save(&format!("{name}.csv"), trace);
+            save(&format!("{name}.policy"), revised.to_text());
+        }
+        return;
+    }
     if seed >= 421081 {
         save(&format!("{seed}.exposures"), exposures);
     }
@@ -172,8 +197,50 @@ fn play(p: &CompiledPolicy, mut s: State, seat: usize, opp: i32, mut rng: Rng) -
         side ^= 1;
     }
 }
+fn refit_name(seed: u64, other: u64) -> String {
+    if seed == other {
+        seed.to_string()
+    } else if [421023, 421082].contains(&seed) {
+        format!("refit-{seed}")
+    } else {
+        format!("refit-{seed}-{other}")
+    }
+}
 fn main() {
     match std::env::args().nth(1).as_deref() {
+        Some("refit") => {
+            assert_eq!(budget(), 1024);
+            return fit(std::env::args().nth(3).unwrap().parse().unwrap());
+        }
+        Some("generalise") => {
+            assert_eq!(budget(), 1024);
+            let mut players = Vec::new();
+            for exp in (421021..=421023).chain(421081..=421083) {
+                for other in [421023, 421082] {
+                    let path = format!("{}/{}.policy", directory(), refit_name(exp, other));
+                    players.push(
+                        Policy::from_text(&fs::read_to_string(path).unwrap())
+                            .unwrap()
+                            .compile(&ENV),
+                    )
+                }
+            }
+            return probes::dispatch(players);
+        }
+        Some("exchange") => {
+            assert_eq!(budget(), 1024);
+            return probes::dispatch(
+                [421023, 421082]
+                    .into_iter()
+                    .map(|seed| {
+                        let data =
+                            fs::read_to_string(format!("{}/refit-{seed}.policy", directory()))
+                                .unwrap();
+                        Policy::from_text(&data).unwrap().compile(&ENV)
+                    })
+                    .collect(),
+            );
+        }
         Some("remove") => return probes::removal(),
         Some("cross") => return probes::crossed(),
         Some("confirm") => return replication::run(),

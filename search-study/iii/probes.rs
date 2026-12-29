@@ -187,7 +187,7 @@ pub fn removal() {
         .collect();
     dispatch(all)
 }
-fn dispatch(all: Vec<CompiledPolicy>) {
+pub(super) fn dispatch(all: Vec<CompiledPolicy>) {
     for row in std::io::stdin().lines() {
         let line = row.unwrap();
         let (id, prefix) = line.split_once(' ').unwrap();

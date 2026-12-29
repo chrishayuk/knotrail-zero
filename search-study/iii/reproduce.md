@@ -38,6 +38,14 @@ python3 "$study/guard.py" bash "$study/probe.sh"
 python3 "$study/guard.py" bash "$study/confirm.sh"
 python3 "$study/guard.py" python3 "$study/cross.py" run
 python3 "$study/guard.py" python3 "$study/remove.py" run
+python3 "$study/guard.py" python3 "$study/matched.py"
+python3 "$study/guard.py" python3 "$study/inspect_terms.py" build
+for history in 421021 421022 421023 421081 421082 421083
+do
+    python3 "$study/guard.py" work/iii/port/play refit 1024 "$history"
+done
+python3 "$study/guard.py" python3 "$study/refit.py" run
+python3 "$study/guard.py" python3 "$study/generalise.py" run
 ```
 
 The first command also regenerates and checks the offline kit. Rust
@@ -48,6 +56,15 @@ rows, masks and generic off-board values enter the move learner exactly
 as in its original code. Othello transcripts encode squares by two
 hex digits in row order, with 40 for a pass. Empty policy files are
 valid zero-term fits.
+
+The refits regenerate the original lessons, compare original fits and
+training traces byte for byte when present, and rerun the existing
+revision function with another seed. The original comparison uses
+the archived full games for the two diagonal cells. The additional
+comparison generates fresh openings using Python's Random(421097).
+Use `python3 search-study/iii/inspect_terms.py` without `build` to
+verify the offline [decision example](term-view.html) against the
+actual policy file without regenerating the probes.
 
 Confirmation is restartable. In a checkout with saved evidence the normal
 command rechecks the frozen games. To regenerate every training history,

@@ -5,6 +5,9 @@ It keeps both championship players and their evidence frozen. Nothing here
 enters the published players. The [release record](references.md) identifies both immutable commit IDs. The [protocol](protocol.md) records the planned
 comparison and the later correction to timing.
 
+The [follow-up study](iii/README.md) covers adaptive search, plain UCT
+controls, the native ARENA comparison and transfer to Othello.
+
 ## What search changed
 
 At 100 simulations Championship II Guided rescued 247 of Direct's 732 errors
