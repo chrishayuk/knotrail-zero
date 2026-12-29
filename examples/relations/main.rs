@@ -1,6 +1,8 @@
 //! Diagnostic only. No exports to the competitive player.
 use knotrail_zero::game::{State, C4};
 use std::io::{self, BufRead};
+mod branch;
+mod capacity;
 mod fit;
 mod miner;
 mod observe;
@@ -11,7 +13,9 @@ fn board(s: &str) -> State {
 }
 fn main() {
     let args = std::env::args().collect::<Vec<_>>();
-    if args[1] == "mine" {
+    if args[1] == "capacity" {
+        capacity::run(&args[2], &args[3], args[4].parse().unwrap());
+    } else if args[1] == "mine" {
         let states: Vec<_> = io::stdin()
             .lock()
             .lines()
@@ -39,7 +43,11 @@ fn main() {
             layout.bins.len(),
             layout.edges.len()
         );
-        let (mut model, codes) = fit::learn(&data, seed, limit, order, args[10] == "random");
+        let (mut model, codes) = match &args[10][..] {
+            "tree" | "list" => branch::learn(&data, seed, limit, order, args[10] == "list"),
+            "learn" | "random" => fit::learn(&data, seed, limit, order, args[10] == "random"),
+            _ => panic!(),
+        };
         data.inputs.clear();
         player::record(
             &format!("{}.initial", args[11]),

@@ -21,12 +21,14 @@ class Arm:
     passes: int = 16
     penalty: float = 1e-5
     random: bool = False
+    method: str = "learn"
+    n_games: int = 2938
     data: str = "examples"
     geometry: str = "full"
 
     def command(self, name):
         shapes = (
-            sorted(select(self.geometry, 2938))
+            sorted(select(self.geometry, self.n_games))
             if self.kind not in ["raw", "whole", "abs", "wide"]
             else []
         )
@@ -42,7 +44,7 @@ class Arm:
             str(self.order),
             str(self.passes),
             str(self.penalty),
-            "random" if self.random else "learn",
+            "random" if self.random else self.method,
             str(lab / (name + ".diag")),
         ]
 
@@ -133,7 +135,31 @@ arms.update(
         "five": Arm("spread", size=64, order=5, passes=64),
     }
 )
+arms.update({k: Arm(k) for k in ("links", "joins", "mixed")})
+arms.update(
+    {
+        "tree-raw": Arm("raw", method="tree", order=8),
+        "tree-center": Arm("center", method="tree", order=8),
+        "tree-contest": Arm("contest", method="tree", order=8),
+        "tree-mixed": Arm("mixed", method="tree", order=8),
+        "list-center": Arm("center", method="list", order=10),
+        "pair-256": Arm("spread", order=2),
+        "triple-256": Arm("spread", order=3),
+        "single": Arm("spread", order=1),
+        "five-256": Arm("spread", order=5),
+        "six-256": Arm("spread", order=6),
+    }
+)
 runs = {
+    "linked": ["links", "joins", "mixed"],
+    "condition": [
+        "tree-center",
+        "tree-raw",
+        "tree-contest",
+        "tree-mixed",
+        "list-center",
+    ],
+    "arity": ["single", "pair-256", "triple-256", "five-256", "six-256"],
     "first": [
         "center",
         "spread",

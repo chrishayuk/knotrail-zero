@@ -3,6 +3,7 @@ use super::{board, miner::cells, observe::Layout};
 use knotrail_zero::rng::Rng;
 use std::fs;
 pub struct Row {
+    pub tree: bool,
     pub refs: Vec<usize>,
     pub leaf: Vec<f32>,
 }
@@ -159,7 +160,11 @@ pub fn learn(
         for (s, &k) in scores.iter_mut().zip(&indices) {
             *s += leaf[k as usize];
         }
-        model.push(Row { refs, leaf });
+        model.push(Row {
+            refs,
+            leaf,
+            tree: false,
+        });
         codes.push(indices);
     }
     (model, codes)

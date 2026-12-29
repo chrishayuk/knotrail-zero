@@ -18,7 +18,13 @@ pub fn record(path: &str, kind: &str, patterns: &[u64], model: &[Row]) {
         bytes.extend(m.to_le_bytes());
     }
     for t in model {
-        bytes.push(t.refs.len() as u8);
+        if t.tree {
+            assert_eq!(t.refs.len(), 3 * (t.leaf.len() - 1));
+            bytes.push(0);
+            bytes.extend((t.leaf.len() as u16).to_le_bytes());
+        } else {
+            bytes.push(t.refs.len() as u8);
+        }
         for &r in &t.refs {
             bytes.extend((r as u16).to_le_bytes());
         }
@@ -58,13 +64,23 @@ pub fn decode(bytes: &[u8]) -> (Layout, Vec<Row>) {
     let mut rows = vec![];
     for _ in 0..info[3].parse::<usize>().unwrap() {
         let n = pop(1)[0];
-        let refs = (0..n)
+        let leaves = if n == 0 {
+            u16::from_le_bytes(pop(2).try_into().unwrap()) as usize
+        } else {
+            1 << (2 * n)
+        };
+        let width = if n == 0 { 3 * (leaves - 1) } else { n as usize };
+        let refs = (0..width)
             .map(|_| u16::from_le_bytes(pop(2).try_into().unwrap()) as usize)
             .collect();
-        let leaf = (0..1 << (2 * n))
+        let leaf = (0..leaves)
             .map(|_| f32::from_le_bytes(pop(4).try_into().unwrap()))
             .collect();
-        rows.push(Row { refs, leaf });
+        rows.push(Row {
+            refs,
+            leaf,
+            tree: n == 0,
+        });
     }
     assert!(rest.is_empty());
     (layout, rows)
@@ -82,7 +98,7 @@ impl Player {
     pub fn open(file: &str) -> Self {
         let (layout, model) = decode(&fs::read(file).unwrap());
         let view = layout.view();
-        let mut used: Vec<_> = model.iter().flat_map(|t| t.refs.iter().copied()).collect();
+        let mut used: Vec<_> = model.iter().flat_map(Row::ids).collect();
         used.sort_unstable();
         used.dedup();
         let values = vec![0; layout.fields.len()];
@@ -135,7 +151,7 @@ impl Player {
             let sum = |x: &[u8]| {
                 self.model
                     .iter()
-                    .map(|t| t.leaf[t.refs.iter().fold(0, |k, &r| 4 * k + x[r] as usize)])
+                    .map(|t| t.leaf[t.index(|r| x[r])])
                     .sum::<f32>()
             };
             let a = sum(&self.values);
