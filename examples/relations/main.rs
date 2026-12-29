@@ -6,6 +6,7 @@ mod capacity;
 mod fit;
 mod miner;
 mod observe;
+mod packed;
 mod player;
 mod rules;
 fn board(s: &str) -> State {
@@ -14,7 +15,10 @@ fn board(s: &str) -> State {
 }
 fn main() {
     let args = std::env::args().collect::<Vec<_>>();
-    if args[1] == "capacity" {
+    if args[2].ends_with(".packed") || args[2].ends_with(".q8") {
+        let mut packed = packed::Packed::open(&args[2]);
+        player::serve(&args[1], |s| packed.scores(s, args[3] == "share"));
+    } else if args[1] == "capacity" {
         capacity::run(&args[2], &args[3], args[4].parse().unwrap());
     } else if args[1] == "mine" {
         let states: Vec<_> = io::stdin()

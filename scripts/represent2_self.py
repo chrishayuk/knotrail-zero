@@ -103,7 +103,9 @@ def generate(seed):
             examples.extend(
                 [f"{game} {s} {mask}\n", f"{game} {s.translate(mirror)} {mask[::-1]}\n"]
             )
-    assert len(observations) == 768
+    # A short game can consist entirely of excluded transpositions.
+    assert len(next_line) == 768 and all(len(s) > 6 for s in next_line.values())
+    record(prefix.with_suffix(".n"), f"{len(observations)}\n")
     record(prefix.with_suffix(".txt"), "".join(examples))
     p = subprocess.run(
         [engine, "mine", "real"],
@@ -117,12 +119,13 @@ def generate(seed):
 
 
 def anchors(seed):
+    n = int((lab / f"{seed}.n").read_text())
     return "/".join(
         f"{i:x}"
         for i in sorted(
             int(r["shape"], 16)
             for r in csv.DictReader((out / f"mine-self-{seed}.csv").open())
-            if int(r["minimum"]) >= max(32, 768 / 10)
+            if int(r["minimum"]) >= max(32, n / 10)
         )
     )
 
@@ -139,7 +142,7 @@ if __name__ == "__main__":
                 p
                 for p in lab.iterdir()
                 if p.stem in set(map(str, seeds))
-                and p.suffix in (".starts", ".visits", ".txt")
+                and p.suffix in (".starts", ".visits", ".txt", ".n")
             )
             + [lab / "exclude.txt"],
         )
