@@ -5,7 +5,7 @@ from hashlib import sha256
 import subprocess
 
 root = Path("search-study/iii")
-dest = Path("work/iii/port")
+dest = Path(globals().get("port_destination", "work/iii/port"))
 dest.mkdir(exist_ok=True)
 src = Path("src")
 # The repository underwent a metadata rewrite. The Championship II tree
@@ -63,9 +63,19 @@ rules = (
 write("game", game + "const WEST:" + rules + (root / "adapter.rs").read_text())
 for m in ["probes", "replication"]:
     write(m, (root / (m + ".rs")).read_text())
-write("main", (root / "crossgame.rs").read_text())
-subprocess.run(
-    ["rustc", "--edition=2021", "-C", "codegen-units=1", "-O", "main.rs", "-o", "play"],
-    cwd=dest,
-    check=True,
-)
+if __name__ == "__main__":
+    write("main", (root / "crossgame.rs").read_text())
+    subprocess.run(
+        [
+            "rustc",
+            "--edition=2021",
+            "-C",
+            "codegen-units=1",
+            "-O",
+            "main.rs",
+            "-o",
+            "play",
+        ],
+        cwd=dest,
+        check=True,
+    )
