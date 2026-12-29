@@ -1,0 +1,17 @@
+base,before,after,retained,added,lost
+direct,plain,filter1,553,99,0
+direct,filter1,filter3,652,13,0
+direct,filter3,filter2,665,23,0
+direct,return2,filter2,412,276,34
+pool,plain,filter1,700,13,0
+pool,filter1,filter3,713,3,0
+pool,filter3,filter2,716,6,0
+pool,return2,filter2,430,292,16
+self-307051,plain,filter1,609,62,0
+self-307051,filter1,filter3,671,6,0
+self-307051,filter3,filter2,677,13,0
+self-307051,return2,filter2,416,274,30
+self-307052,plain,filter1,617,84,0
+self-307052,filter1,filter3,701,5,0
+self-307052,filter3,filter2,706,9,0
+self-307052,return2,filter2,429,286,17
