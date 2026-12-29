@@ -48,7 +48,20 @@ def run():
         }
         for k, t in comparisons:
             rows.append([test, k, t, *ci(scores[k] - scores[t])])
-        for label, subset in [("replicas", [1, 16, 17]), ("visits", [18, 19])]:
+        for label, subset in [
+            (
+                "replicas",
+                [
+                    ("primary", "matched-0"),
+                    ("repeat-1", "matched-1"),
+                    ("repeat-2", "matched-2"),
+                ],
+            ),
+            (
+                "visits",
+                [(f"self-{seed}", f"own-match-{seed}") for seed in (307051, 307052)],
+            ),
+        ]:
             rows.append(
                 [
                     test,
@@ -56,10 +69,7 @@ def run():
                     "raw",
                     *ci(
                         np.mean(
-                            [
-                                scores[k] - scores[t]
-                                for k, t in [comparisons[i] for i in subset]
-                            ],
+                            [scores[k] - scores[t] for k, t in subset],
                             axis=0,
                         )
                     ),
