@@ -1,4 +1,5 @@
 """Filter by board and mirror through previous reservations. No games played."""
+
 import random
 import runpy
 from pathlib import Path
