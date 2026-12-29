@@ -1,0 +1,7 @@
+id,right,tested,pct
+iii-direct,5973,6705,89.08277
+iii-guided,6129,6705,91.4094
+iii-champion,6048,6705,90.20134
+pooled-3,4924,6705,73.43773
+joint-mirror,6081,6705,90.69351
+mirror-ema,5999,6705,89.47054
