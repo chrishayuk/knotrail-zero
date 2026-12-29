@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" role="img" aria-labelledby="title desc">
+<title id="title">How well does perfect instruction transfer?</title>
+<desc id="desc">Training accuracy falls from 100% to 75.94%. Accuracy on 3,581 held-out consequential decisions rises from 61.14% to 77.03%. Means over three fixed 576-term vocabularies.</desc>
+<rect width="1000" height="480" fill="#f7f9fa" rx="15"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#192947">
+<text x="38" y="47" font-size="27" font-weight="bold">How well does perfect instruction transfer?</text>
+<text x="38" y="77" font-size="17">Optimal moves where the choice matters · mean of three histories · 576 frozen terms</text>
+<path d="M90 342.0H720" stroke="#d6dfe5"/><text x="74" y="347.0" font-size="15" text-anchor="end">60%</text>
+<path d="M90 284.5H720" stroke="#d6dfe5"/><text x="74" y="289.5" font-size="15" text-anchor="end">70%</text>
+<path d="M90 227.0H720" stroke="#d6dfe5"/><text x="74" y="232.0" font-size="15" text-anchor="end">80%</text>
+<path d="M90 169.5H720" stroke="#d6dfe5"/><text x="74" y="174.5" font-size="15" text-anchor="end">90%</text>
+<path d="M90 112.0H720" stroke="#d6dfe5"/><text x="74" y="117.0" font-size="15" text-anchor="end">100%</text>
+<text x="90.0" y="401" font-size="16" text-anchor="middle">8</text>
+<text x="270.0" y="401" font-size="16" text-anchor="middle">32</text>
+<text x="450.0" y="401" font-size="16" text-anchor="middle">128</text>
+<text x="630.0" y="401" font-size="16" text-anchor="middle">512</text>
+<text x="720.0" y="401" font-size="16" text-anchor="middle">1,024</text>
+<text x="405" y="445" font-size="17" text-anchor="middle">Training games per history · logarithmic scale</text>
+<circle cx="90.0" cy="112.0" r="5" fill="#8651a2"/>
+<circle cx="270.0" cy="142.9737166666667" r="5" fill="#8651a2"/>
+<circle cx="450.0" cy="227.51520000000002" r="5" fill="#8651a2"/>
+<circle cx="630.0" cy="248.2533416666667" r="5" fill="#8651a2"/>
+<circle cx="720.0" cy="250.35017500000004" r="5" fill="#8651a2"/>
+<polyline points="90.0,112.0 270.0,142.9737166666667 450.0,227.51520000000002 630.0,248.2533416666667 720.0,250.35017500000004" fill="none" stroke="#8651a2" stroke-width="3"/>
+<path d="M728 250.35017500000004l18 21h15" fill="none" stroke="#8651a2"/><text x="773" y="277.35017500000004" font-size="18" font-weight="bold" fill="#8651a2">Training · 75.94%</text>
+<circle cx="90.0" cy="335.459375" r="5" fill="#006e69"/>
+<circle cx="270.0" cy="318.17142499999994" r="5" fill="#006e69"/>
+<circle cx="450.0" cy="266.1469583333333" r="5" fill="#006e69"/>
+<circle cx="630.0" cy="249.07310000000004" r="5" fill="#006e69"/>
+<circle cx="720.0" cy="244.095325" r="5" fill="#006e69"/>
+<polyline points="90.0,335.459375 270.0,318.17142499999994 450.0,266.1469583333333 630.0,249.07310000000004 720.0,244.095325" fill="none" stroke="#006e69" stroke-width="3"/>
+<path d="M728 244.095325l18 -20h15" fill="none" stroke="#006e69"/><text x="773" y="230.095325" font-size="18" font-weight="bold" fill="#006e69">Held out · 77.03%</text>
+</g></svg>
