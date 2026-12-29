@@ -3,14 +3,27 @@ import Foundation
 /// Who plays, and with how much thought.
 struct Contender: Codable, Equatable, Hashable {
   enum Reference: String, CaseIterable, Codable {
-    case direct, guided, champion
+    case direct, guided, champion, directIII, guidedIII, championIII
 
-    var name: String { "Zero " + rawValue.capitalized }
+    var roleIII: UInt32? {
+      switch self {
+      case .directIII: 0
+      case .guidedIII: 1
+      case .championIII: 2
+      default: nil
+      }
+    }
+    var searchFree: Bool { self == .direct || self == .directIII }
+
+    var name: String { roleIII == nil ? "Zero " + rawValue.capitalized : "Zero III " + rawValue.dropLast(3).capitalized }
     var player: Contender {
-      Contender(mind: .reference(self), simulations: self == .direct ? 0 : 100)
+      Contender(mind: .reference(self), simulations: searchFree ? 0 : 100)
     }
     init?(id: String) {
       switch id {
+      case "iii-direct": self = .directIII
+      case "iii-guided": self = .guidedIII
+      case "iii-champion": self = .championIII
       case "pooled-3": self = .direct
       case "joint-mirror": self = .guided
       case "mirror-ema": self = .champion
@@ -54,7 +67,8 @@ struct Contender: Codable, Equatable, Hashable {
   var without: Set<Int> = []
 
   var isHuman: Bool { mind == .human }
-  var direct: Bool { mind == .reference(.direct) || (!isHuman && simulations == 0) }
+  var fixedDirect: Bool { mind == .reference(.direct) || mind == .reference(.directIII) }
+  var direct: Bool { fixedDirect || (!isHuman && simulations == 0) }
   var isZero: Bool {
     if case .reference = mind { return true }
     return mind.seed != nil
@@ -70,6 +84,9 @@ struct Contender: Codable, Equatable, Hashable {
   }
   var architecture: String {
     switch mind {
+    case .reference(.directIII): "Autonomous mixed scorer · Distinct playable cells"
+    case .reference(.guidedIII): "Distinct cells · 50% root blend · Guided search"
+    case .reference(.championIII): "Distinct cells · 25% root blend · Champion search"
     case .reference(.direct): "Reflected replay repair · Seed 3"
     case .reference(.guided): "Reflected repair + generation 100 value"
     case .reference(.champion): "Reflected consolidation · Generation 100"
@@ -115,7 +132,9 @@ enum Catalogue {
     let name: String
     switch mind {
     case .human, .playouts, .neural: return nil
-    case .reference(let ref): name = ref.rawValue
+    case .reference(let ref):
+      guard ref.roleIII == nil else { return nil }
+      name = ref.rawValue
     case .zero(let seed, let generation): name = "seed-\(seed)-gen-\(generation)"
     case .guided(let seed): name = "seed-\(seed)-guided"
     }

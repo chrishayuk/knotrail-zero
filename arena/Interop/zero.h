@@ -13,6 +13,8 @@ ZeroModel *zero_model(const char *text);
 void zero_model_drop(ZeroModel *model);
 char *zero_terms(const ZeroModel *model);
 char *zero_direct(const ZeroModel *model, const char *moves);
+// Frozen Zero III role 0 Direct, 1 Guided, 2 Champion. Reports root decisions.
+char *zero_iii_play(uint32_t role, const char *moves, uint32_t simulations);
 // Without the terms in the list, for example "3,17". "" removes none.
 char *zero_explain(const ZeroModel *model, const char *without, const char *moves);
 // The same position computed by a Knotrail session, and compared bit for bit.

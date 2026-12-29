@@ -11,9 +11,9 @@ struct ThinkingPanel: View {
     let colour = Theme.player(match.board.turn)
     VStack(alignment: .leading, spacing: 16) {
       HStack(alignment: .firstTextBaseline) {
-        Heading(text: direct ? "Move policy" : "Futures explored")
+        Heading(text: direct ? "Move policy" : thought?.rootOnly == true ? "Root visits" : "Futures explored")
         Spacer()
-        Text(direct ? "No search" : (thought?.positions ?? 0).formatted() + " positions").font(.system(size: 13).monospacedDigit())
+        Text(direct ? "No search" : thought?.rootOnly == true ? "Root only" : (thought?.positions ?? 0).formatted() + " positions").font(.system(size: 13).monospacedDigit())
           .foregroundStyle(Theme.quiet).contentTransition(.numericText())
       }
       if direct {
@@ -29,7 +29,7 @@ struct ThinkingPanel: View {
         }
         if !direct {
           HStack(spacing: 6) {
-            Heading(text: "Expects")
+            Heading(text: thought.rootOnly == true ? "Selected" : "Expects")
             ForEach(Array(thought.line.prefix(8).enumerated()), id: \.offset) { ply, column in
               let turn = ply % 2 == 0 ? match.board.turn : 3 - match.board.turn
               Text(String((column.wholeNumberValue ?? 0) + 1)).font(.system(size: 12, weight: .bold).monospacedDigit())

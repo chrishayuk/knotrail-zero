@@ -375,4 +375,13 @@ name = "zero-bridge"
 version = "0.1.0"
 dependencies = [
  "knotrail-zero",
+ "zero-iii",
+]
+
+[[package]]
+name = "zero-iii"
+version = "0.1.0"
+dependencies = [
+ "knotrail-zero",
+ "libc",
 ]

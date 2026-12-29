@@ -101,6 +101,11 @@ final class MatchModel {
       try await show(thought)
       return
     }
+    if case .reference(let ref) = player.mind, let role = ref.roleIII {
+      let result = try await Task.detached { try Engine.third(role, moves, player.simulations) }.value
+      try await show(result)
+      return
+    }
     if case .reference(.direct) = player.mind, let model = try Catalogue.model(of: player.mind) {
       try await show(model.direct(moves))
       return

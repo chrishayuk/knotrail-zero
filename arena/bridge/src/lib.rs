@@ -1,5 +1,8 @@
 //! The Arena's way into Knotrail Zero. Rust holds the rules, the positions, the
 //! search and the learned graph. Swift draws what these functions return.
+// The no_mangle entry points are exported for the C header only. Keep raw
+// pointer calls inside the bridge and its tests on the Rust side.
+mod third;
 use knotrail_zero::arena::Kind;
 use knotrail_zero::game::{Game, State, C4};
 use knotrail_zero::knot::{hex, Evaluator, Run, OUTPUT};
@@ -120,13 +123,13 @@ fn line_of(stones: u64) -> Vec<usize> {
 }
 
 #[no_mangle]
-pub extern "C" fn zero_free(text: *mut c_char) {
+pub(crate) extern "C" fn zero_free(text: *mut c_char) {
     if !text.is_null() {
         drop(unsafe { CString::from_raw(text) });
     }
 }
 #[no_mangle]
-pub extern "C" fn zero_board(moves: *const c_char) -> *mut c_char {
+pub(crate) extern "C" fn zero_board(moves: *const c_char) -> *mut c_char {
     let moves = take(moves);
     let Some(s) = position(moves) else {
         return error("a move that is not legal");
@@ -172,7 +175,7 @@ pub extern "C" fn zero_board(moves: *const c_char) -> *mut c_char {
     ))
 }
 #[no_mangle]
-pub extern "C" fn zero_model(text: *const c_char) -> *mut ZeroModel {
+pub(crate) extern "C" fn zero_model(text: *const c_char) -> *mut ZeroModel {
     match Mind::from_text(take(text)) {
         Some(mind) => {
             let policy = (!mind.policy.terms.is_empty()).then(|| mind.policy.compile(&GAME));
@@ -182,13 +185,13 @@ pub extern "C" fn zero_model(text: *const c_char) -> *mut ZeroModel {
     }
 }
 #[no_mangle]
-pub extern "C" fn zero_model_drop(model: *mut ZeroModel) {
+pub(crate) extern "C" fn zero_model_drop(model: *mut ZeroModel) {
     if !model.is_null() {
         drop(unsafe { Box::from_raw(model) });
     }
 }
 #[no_mangle]
-pub extern "C" fn zero_terms(model: *const ZeroModel) -> *mut c_char {
+pub(crate) extern "C" fn zero_terms(model: *const ZeroModel) -> *mut c_char {
     let Some(ZeroModel(m, _)) = (unsafe { model.as_ref() }) else {
         return error("no model");
     };
@@ -206,7 +209,7 @@ pub extern "C" fn zero_terms(model: *const ZeroModel) -> *mut c_char {
     })))
 }
 #[no_mangle]
-pub extern "C" fn zero_explain(
+pub(crate) extern "C" fn zero_explain(
     model: *const ZeroModel,
     gone: *const c_char,
     moves: *const c_char,
@@ -253,7 +256,7 @@ pub extern "C" fn zero_explain(
     ))
 }
 #[no_mangle]
-pub extern "C" fn zero_knotrail(
+pub(crate) extern "C" fn zero_knotrail(
     model: *const ZeroModel,
     gone: *const c_char,
     moves: *const c_char,
@@ -291,7 +294,7 @@ pub extern "C" fn zero_knotrail(
     }
 }
 #[no_mangle]
-pub extern "C" fn zero_truth(moves: *const c_char, limit: u64) -> *mut c_char {
+pub(crate) extern "C" fn zero_truth(moves: *const c_char, limit: u64) -> *mut c_char {
     let Some(s) = position(take(moves)) else {
         return error("a move that is not legal");
     };
@@ -309,7 +312,7 @@ pub extern "C" fn zero_truth(moves: *const c_char, limit: u64) -> *mut c_char {
 }
 /// Direct policy scores at legal landing cells. No child position is evaluated.
 #[no_mangle]
-pub extern "C" fn zero_direct(model: *const ZeroModel, moves: *const c_char) -> *mut c_char {
+pub(crate) extern "C" fn zero_direct(model: *const ZeroModel, moves: *const c_char) -> *mut c_char {
     let Some(ZeroModel(_, Some(p))) = (unsafe { model.as_ref() }) else {
         return error("No move policy");
     };
@@ -342,7 +345,7 @@ pub extern "C" fn zero_direct(model: *const ZeroModel, moves: *const c_char) -> 
     ))
 }
 #[no_mangle]
-pub extern "C" fn zero_search(
+pub(crate) extern "C" fn zero_search(
     model: *const ZeroModel,
     gone: *const c_char,
     moves: *const c_char,
@@ -372,13 +375,13 @@ pub extern "C" fn zero_search(
     }))
 }
 #[no_mangle]
-pub extern "C" fn zero_search_drop(search: *mut ZeroSearch) {
+pub(crate) extern "C" fn zero_search_drop(search: *mut ZeroSearch) {
     if !search.is_null() {
         drop(unsafe { Box::from_raw(search) });
     }
 }
 #[no_mangle]
-pub extern "C" fn zero_search_step(
+pub(crate) extern "C" fn zero_search_step(
     search: *mut ZeroSearch,
     simulations: u32,
     branches: u32,
