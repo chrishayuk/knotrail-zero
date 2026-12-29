@@ -68,7 +68,7 @@ struct PlayerCard: View {
         }
         Menu("Neural opponents") {
           ForEach(Contender.Neural.allCases, id: \.self) { net in
-            Button(net.name) { match.setPlayer(index, Contender(mind: .neural(net), simulations: 16)) }
+            Button(net.name) { match.setPlayer(index, Contender(mind: .neural(net), simulations: net == .arena ? 0 : 16)) }
           }
         }
         Divider()

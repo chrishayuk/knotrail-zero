@@ -21,6 +21,8 @@ A research project begun on 27 December 2026. It plays games against itself, sea
 
 **[Neural challenge](results/challenge/README.md)** trains Knotrail Zero and three independent AlphaZero-style opponents from scratch. Compare their [interactive learning curves](results/challenge/curves.html) offline or play the [neural opponents](neural/README.md) in Arena.
 
+**[Independent ARENA comparison](results/crossover/README.md)** measures the frozen players on 6,705 solver positions, matches them against ARENA Education’s published neural checkpoint and records actual search throughput on six CPU clocks. [Review a game](results/crossover/review.html) to see exactly which moves surrender a win.
+
 ## Current research question
 
 **Can Zero keep earlier abilities as it learns new ones?** Cumulative learning is the priority. One search-free Connect Four policy cleared all three original retention targets and scored 54.79% against 100 simulations per move on fresh four-move match streams. On unseen positions it lost nine solved answers relative to the later player. The [retention study](results/retention/README.md) traces 202 lost answers, tests five interventions and follows six training runs for 100 generations each. The [offline explorer](results/retention/explorer.html) shows how individual weight changes affected play.

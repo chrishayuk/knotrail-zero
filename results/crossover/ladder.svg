@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 486" role="img" aria-labelledby="title desc">
+<title id="title">Zero Guided score against ARENA under six processor clocks</title>
+<desc id="desc">The horizontal axis uses a logarithmic scale. Bars indicate approximate 95 percent intervals over opening pairs. All points use both colours.</desc>
+<rect width="960" height="486" rx="18" fill="#111c2c"/>
+<g font-family="system-ui, sans-serif" fill="#e3eaf4">
+<text x="38" y="37" font-size="22" font-weight="600">Zero Guided versus ARENA</text>
+<text x="38" y="61" font-size="14" fill="#acbbce">Score, both colours · Bars show approximate 95% intervals across opening pairs</text>
+<path d="M70 375.0 H920" stroke="#27394f" /><text x="58" y="380.0" text-anchor="end" fill="#b7c6d8" font-size="14">30%</text>
+<path d="M70 345.8 H920" stroke="#27394f" /><text x="58" y="350.8" text-anchor="end" fill="#b7c6d8" font-size="14">35%</text>
+<path d="M70 316.6 H920" stroke="#27394f" /><text x="58" y="321.6" text-anchor="end" fill="#b7c6d8" font-size="14">40%</text>
+<path d="M70 287.4 H920" stroke="#27394f" /><text x="58" y="292.4" text-anchor="end" fill="#b7c6d8" font-size="14">45%</text>
+<path d="M70 258.2 H920" stroke="#c7d8f0" stroke-dasharray="6 4"/><text x="58" y="263.2" text-anchor="end" fill="#b7c6d8" font-size="14">50%</text>
+<path d="M70 229.0 H920" stroke="#27394f" /><text x="58" y="234.0" text-anchor="end" fill="#b7c6d8" font-size="14">55%</text>
+<path d="M70 199.8 H920" stroke="#27394f" /><text x="58" y="204.8" text-anchor="end" fill="#b7c6d8" font-size="14">60%</text>
+<path d="M70 170.6 H920" stroke="#27394f" /><text x="58" y="175.6" text-anchor="end" fill="#b7c6d8" font-size="14">65%</text>
+<path d="M70 141.4 H920" stroke="#27394f" /><text x="58" y="146.4" text-anchor="end" fill="#b7c6d8" font-size="14">70%</text>
+<path d="M70 112.19999999999999 H920" stroke="#27394f" /><text x="58" y="117.19999999999999" text-anchor="end" fill="#b7c6d8" font-size="14">75%</text>
+<path d="M70 83.0 H920" stroke="#27394f" /><text x="58" y="88.0" text-anchor="end" fill="#b7c6d8" font-size="14">80%</text>
+<polyline points="84.0,301.54375 269.227051149045,290.1375 349.0,292.41875 454.45410229809,262.7625 614.0,258.2 879.0,212.575" fill="none" stroke="#58dddb" stroke-width="2.5"/>
+<path d="M84.0 258.44455V344.64295000000004M77.0 258.44455h14M77.0 344.64295000000004h14" stroke="#72caca" stroke-width="1.6"/>
+<circle cx="84.0" cy="301.54375" r="6" fill="#58dddb" stroke="#111c2c" stroke-width="2"/>
+<g text-anchor="middle"><text x="84.0" y="248.44455" fill="#86f3eb" font-weight="600" font-size="15">42.58%</text>
+<text x="84.0" y="401" font-size="16">1 ms</text><text x="84.0" y="422" fill="#b7c6d8" font-size="13">128 games</text></g>
+<path d="M269.227051149045 249.08229999999998V331.1927M262.227051149045 249.08229999999998h14M262.227051149045 331.1927h14" stroke="#72caca" stroke-width="1.6"/>
+<circle cx="269.227051149045" cy="290.1375" r="6" fill="#58dddb" stroke="#111c2c" stroke-width="2"/>
+<g text-anchor="middle"><text x="269.227051149045" y="239.08229999999998" fill="#86f3eb" font-weight="600" font-size="15">44.53%</text>
+<text x="269.227051149045" y="401" font-size="16">5 ms</text><text x="269.227051149045" y="422" fill="#b7c6d8" font-size="13">128 games</text></g>
+<path d="M349.0 263.74435V321.09315M342.0 263.74435h14M342.0 321.09315h14" stroke="#72caca" stroke-width="1.6"/>
+<circle cx="349.0" cy="292.41875" r="6" fill="#58dddb" stroke="#111c2c" stroke-width="2"/>
+<g text-anchor="middle"><text x="349.0" y="253.74435" fill="#86f3eb" font-weight="600" font-size="15">44.14%</text>
+<text x="349.0" y="401" font-size="16">10 ms</text><text x="349.0" y="422" fill="#b7c6d8" font-size="13">256 games</text></g>
+<path d="M454.45410229809 222.46650000000002V303.0585M447.45410229809 222.46650000000002h14M447.45410229809 303.0585h14" stroke="#72caca" stroke-width="1.6"/>
+<circle cx="454.45410229809" cy="262.7625" r="6" fill="#58dddb" stroke="#111c2c" stroke-width="2"/>
+<g text-anchor="middle"><text x="454.45410229809" y="212.46650000000002" fill="#86f3eb" font-weight="600" font-size="15">49.22%</text>
+<text x="454.45410229809" y="401" font-size="16">25 ms</text><text x="454.45410229809" y="422" fill="#b7c6d8" font-size="13">128 games</text></g>
+<path d="M614.0 211.8304V304.5696M607.0 211.8304h14M607.0 304.5696h14" stroke="#72caca" stroke-width="1.6"/>
+<circle cx="614.0" cy="258.2" r="6" fill="#58dddb" stroke="#111c2c" stroke-width="2"/>
+<g text-anchor="middle"><text x="614.0" y="201.8304" fill="#86f3eb" font-weight="600" font-size="15">50.00%</text>
+<text x="614.0" y="401" font-size="16">100 ms</text><text x="614.0" y="422" fill="#b7c6d8" font-size="13">128 games</text></g>
+<path d="M879.0 131.1654V293.9846M872.0 131.1654h14M872.0 293.9846h14" stroke="#72caca" stroke-width="1.6"/>
+<circle cx="879.0" cy="212.575" r="6" fill="#58dddb" stroke="#111c2c" stroke-width="2"/>
+<g text-anchor="middle"><text x="879.0" y="121.1654" fill="#86f3eb" font-weight="600" font-size="15">57.81%</text>
+<text x="879.0" y="401" font-size="16">1,000 ms</text><text x="879.0" y="422" fill="#b7c6d8" font-size="13">32 games</text></g>
+<text x="38" y="462" font-size="14" fill="#b7c6d8">CPU per move, log scale · At 1 ms the neural model averaged 1.20 ms despite time carry.</text></g></svg>

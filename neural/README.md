@@ -2,6 +2,12 @@
 
 An independent, local AlphaZero-style baseline for Connect Four. Training takes no Knotrail data, pretrained weights, solver output or tactical labels. The player and trainer use Python, NumPy and PyTorch on one CPU thread. Knotrail Zero remains a separate, non-neural Rust player. The only integration at inference is a match request with a model name, move string and budget.
 
+## Independent ARENA Education opponent
+
+Run `scripts/fetch-arena.sh` and then `arena/build.sh`. The first command downloads [ARENA Education’s published Connect Four model](https://huggingface.co/arena-education/2.5-alphazero-connect4-weights) at a pinned revision to ignored local storage. The second embeds it in your local app. The third-party weights are excluded from Git. For the [solver comparison](../results/crossover/README.md), include `--exam` in the download command. `python3 neural/external.py` checks the file digests and reproduces the direct reference score.
+
+**Match → Player → Neural opponents → ARENA AlphaZero** starts in direct mode. Change the budget for search with the local PUCT wrapper. The [adapter](external.py) loads only tensors with `weights_only=True` and uses top-first planes for empty, mover and opponent. The model is separate from the three local training runs. Use `neural/arena_server.py` for the extended four-model interface. The earlier `serve.py` stays available for reproducing the original three-player pilot.
+
 ## Play
 
 [Zero Arena](../arena/README.md) bundles the three generation 8 parameter sets and the Python player. In Match open **Player → Neural opponents**, then pick XS, S or M. Choose Direct policy or a simulation count. The neural player returns its final tree when ready. A large model with a high budget can take many seconds per move. Local Rust games need no Python.

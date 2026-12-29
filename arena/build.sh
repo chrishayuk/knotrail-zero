@@ -16,7 +16,10 @@ cp Info.plist "$app/Contents/"
 cp Players/* "$app/Contents/Resources/Players/"
 cp ../results/championship/{direct,guided,champion}.model "$app/Contents/Resources/Players/"
 mkdir -p "$app/Contents/Resources/Neural"
-cp ../neural/{serve.py,player.py,XS.npz,S.npz,M.npz} "$app/Contents/Resources/Neural/"
+cp ../neural/{serve.py,player.py,external.py,arena_server.py,XS.npz,S.npz,M.npz} "$app/Contents/Resources/Neural/"
+if [[ -f ../work/crossover/arena.pt ]]; then
+  cp ../work/crossover/arena.pt "$app/Contents/Resources/Neural/"
+fi
 cp "$out/arena-swift/release/ZeroArena" "$app/Contents/MacOS/"
 codesign --force --sign - "$app"
 codesign --verify --strict "$app"
