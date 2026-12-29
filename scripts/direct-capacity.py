@@ -12,9 +12,9 @@ lab = Path("work/zero-iii")
 root = Path("results/zero-iii")
 
 
-def features(lines):
+def features(lines, model=None):
     rows = subprocess.check_output(
-        ["target/release/examples/direct_features"],
+        ["target/release/examples/direct_features"] + ([str(model)] if model else []),
         text=True,
         input="\n".join(lines) + "\n",
     )
@@ -74,7 +74,7 @@ def conflicts(label, rows):
     return out
 
 
-def feasible(entries):
+def feasible(entries, width=480):
     # Homogeneous, finite problem. Any strictly positive minimum margin can be rescaled to 1.
     indices = []
     values = []
@@ -90,21 +90,21 @@ def feasible(entries):
                     bits -= mask
             ptr.append(len(indices))
             rhs.append(-int(strict))
-    A = csr_matrix((values, indices, ptr), shape=(len(rhs), 480))
+    A = csr_matrix((values, indices, ptr), shape=(len(rhs), width))
     # Minimise the deficit of the strict comparisons. With free scale
     # the optimum is zero (feasible) or one (no positive joint margin).
     A1 = hstack([A, np.asarray(rhs)[:, None]], format="csr")
     for method in ("highs-ipm", "highs-ds"):
         result = linprog(
-            np.r_[np.zeros(480), 1.0],
+            np.r_[np.zeros(width), 1.0],
             A_ub=A1,
             b_ub=rhs,
-            bounds=[(None, None)] * 480 + [(0, None)],
+            bounds=[(None, None)] * width + [(0, None)],
             method=method,
         )
         if not result.success:
             continue
-        if result.fun < 1e-7 and np.max(A @ result.x[:480] - rhs) < 1e-6:
+        if result.fun < 1e-7 and np.max(A @ result.x[:width] - rhs) < 1e-6:
             return True
         # Verify a nonnegative combination of inequalities with zero feature sum
         # and a strictly positive required margin to numerical tolerance.
