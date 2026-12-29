@@ -33,6 +33,8 @@ A research project begun on 27 December 2026. It plays games against itself, sea
 
 **[Zero III · Acquired Intelligence](results/zero-iii/README.md)** asks how much search a direct policy can internalise. [Two recorded boards](results/zero-iii/conflict.svg) show why a single reweighting cannot reproduce some decisions together. The first students gained strategies and lost others. ARENA Direct still won the independent matches.
 
+**[Championship II · review](results/championship2/README.md)** brings the autonomous DISCOVER player into Zero Arena. Zero III Guided scored 58.45% against ARENA at one process CPU second per move on 512 fresh openings in both colours. Without search, Zero III Direct scored 35.55% against ARENA Direct. The [integration guide](championship2/README.md) covers the frozen players, paired controls and WebAssembly handoff.
+
 **[Clock championship](results/clock-cup/README.md)** covers 5,632 games against the frozen ARENA Education checkpoint. Zero Guided scored 57.91% at one CPU second per move. Zero Direct scored 23.83% with both players search-free. [Terminal replays](results/clock-cup/replay/README.md) explain the simulation counts.
 
 **[Independent ARENA comparison](results/crossover/README.md)** measures the frozen players on 6,705 solver positions, matches them against ARENA Education’s published neural checkpoint and records actual search throughput on six CPU clocks. [Review a game](results/crossover/review.html) to see exactly which moves surrender a win.
