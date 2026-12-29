@@ -69,7 +69,7 @@ fn main(){
 }
 """
 )
-write("chain.rs", chain)
+write("chain.rs", chain.replace("use std::array::from_fn;\n", ""))
 s = read("examples/relations_horizon.rs")
 write(
     "experience.rs",

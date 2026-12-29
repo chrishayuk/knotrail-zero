@@ -45,3 +45,12 @@ and the average, grouping pairs by opening. Analyse location preferences
 only after the fit. Run frozen policies with no simulations. Claims
 about the entire game, a generic intelligence or external opponents do
 not follow from this small comparison.
+
+## Stronger evidence with the original learner
+
+The 64-simulation baseline accepted 8, 0 and 0 terms on the three streams.
+Raise the teacher to 256 and 1,024 simulations with the same three seed
+IDs and game counts, holding every learner setting fixed. This changes
+subsequent positions too. Preserve the common 128 starts and the UCT 30
+primary. Keep the two empty policies. Do not cherry-pick seeds. Evaluation
+uses a new selector only in later, clearly labelled interventions.

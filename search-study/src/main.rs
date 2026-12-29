@@ -93,10 +93,14 @@ fn cpu() -> f64 {
 }
 mod ablate;
 mod autonomy;
+mod relations;
 fn main() {
     let args: Vec<_> = std::env::args().collect();
     if args[1] == "ablate" {
         return ablate::run(&args[2]);
+    }
+    if args[1] == "relations" {
+        return relations::run(&args[2..]);
     }
     if args[1] == "iii" {
         return autonomy::run(&args[2..]);

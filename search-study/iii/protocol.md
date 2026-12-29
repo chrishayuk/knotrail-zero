@@ -104,3 +104,18 @@ first downgrade from the last crossing into a loss that was never returned.
   Interventions can change score order on some positions without changing
   complete guarantees. Report both. Include controls from primitive counts
   alone, with and without negative evidence.
+
+## Validation lock · 19:55 UTC
+
+Before fresh relational or full-game comparisons, lock the common signed
+first step (stream a) as primary. Its first two steps replicated in two
+of three histories. Keep steps 1–5 from a, the primitive, unsigned,
+conservative and individual operands as diagnostics. Compare H6 across
+fresh and shifted roots. Compare complete wins among the first 384
+verify roots at 24–28 stones with multiple eligible actions, before
+observing any scores. Allow 4,096 player decisions per proof, report
+unknowns and a concrete opposing line on disproof. Compare Direct to
+ARENA Direct and UCT 100 over the first 128 final openings both ways.
+This is a pilot. Use a no-knowledge and frozen comparison. Do not
+claim success on the basis of reusing the public panel. No change
+to Championship II.

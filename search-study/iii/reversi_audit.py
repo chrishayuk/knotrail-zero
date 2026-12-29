@@ -2,12 +2,17 @@
 
 from pathlib import Path
 from collections import defaultdict, Counter
+import sys
 import statistics
 import csv
 import io
 import math
 
 root = Path("search-study/iii/records/transfer")
+
+
+if len(sys.argv) > 1:
+    root = root / ("s" + sys.argv[1])
 
 
 def flipped(board, side, p):

@@ -16,9 +16,19 @@ use rng::Rng;
 use selfplay::{Past, Play, Side};
 use std::collections::HashSet;
 use std::fs;
-const OUT: &str = "search-study/iii/records/transfer";
+fn budget() -> u32 {
+    std::env::args().nth(2).map_or(64, |n| n.parse().unwrap())
+}
+fn directory() -> String {
+    let root = "search-study/iii/records/transfer";
+    if budget() == 64 {
+        root.to_string()
+    } else {
+        format!("{root}/s{}", budget())
+    }
+}
 fn save(name: &str, text: String) {
-    let path = format!("{OUT}/{name}");
+    let path = format!("{}/{name}", directory());
     if let Ok(old) = fs::read_to_string(&path) {
         assert_eq!(old, text)
     } else {
@@ -28,7 +38,7 @@ fn save(name: &str, text: String) {
 fn fit(seed: u64) {
     let cfg = Play {
         games: 384,
-        sims: 64,
+        sims: budget(),
         warm: 12,
         wander: 0.05,
         threads: 1,
@@ -154,7 +164,7 @@ fn play(p: &CompiledPolicy, mut s: State, seat: usize, opp: i32, mut rng: Rng) -
     }
 }
 fn main() {
-    fs::create_dir_all(OUT).unwrap();
+    fs::create_dir_all(directory()).unwrap();
     if std::env::args().nth(1).unwrap() == "fit" {
         for seed in 421021..=421023 {
             fit(seed)
@@ -162,7 +172,7 @@ fn main() {
         return;
     }
     for seed in 421021..=421023 {
-        let file = fs::read_to_string(format!("{OUT}/{seed}.policy")).unwrap();
+        let file = fs::read_to_string(format!("{}/{seed}.policy", directory())).unwrap();
         let p = Policy::from_text(&file).unwrap().compile(&ENV);
         let mut table = String::from("pair,seat,opponent,score_twice,line\n");
         for (k, (s, opening)) in starts().into_iter().enumerate() {
