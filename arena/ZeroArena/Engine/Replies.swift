@@ -23,6 +23,7 @@ struct Branch: Codable, Equatable, Identifiable {
   var id: String { path }
 }
 struct Thinking: Codable, Equatable {
+  var rootOnly: Bool?
   var simulations: Int
   var positions: Int
   var best: Int

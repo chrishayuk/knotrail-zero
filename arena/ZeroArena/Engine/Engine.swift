@@ -18,6 +18,10 @@ enum Engine {
     }
     return try JSONDecoder().decode(T.self, from: data)
   }
+  static func third(_ role: UInt32, _ moves: String, _ simulations: Int) throws -> Thinking {
+    guard let n = UInt32(exactly: simulations) else { throw EngineError(description: "Invalid budget") }
+    return try read(zero_iii_play(role, moves, n))
+  }
   static func board(_ moves: String) throws -> Board { try read(zero_board(moves)) }
   static func exact(_ moves: String, limit: UInt64 = Tuning.exactLimit) throws -> [ExactMove] {
     try read(zero_truth(moves, limit))

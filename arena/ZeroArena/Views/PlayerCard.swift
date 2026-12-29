@@ -81,7 +81,7 @@ struct PlayerCard: View {
           }
         }
       }
-      if !player.isHuman && player.mind != .reference(.direct) {
+      if !player.isHuman && !player.fixedDirect {
         Menu("Budget") {
           if case .neural = player.mind {
             Button("Direct policy") { match.setPlayer(index, Contender(mind: player.mind, simulations: 0)) }

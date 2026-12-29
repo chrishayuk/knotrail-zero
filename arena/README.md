@@ -64,3 +64,18 @@ A saved match (`.zeromatch`, JSON) holds the players, the seed, the moves and ev
 ## Not there yet
 
 Export to video, live tournaments and other games.
+
+## Championship II review
+
+Use the Standings edition picker to switch between the archived tournament and
+the new 18-player field. Choose an ARENA event to see both Direct and the five
+CPU clocks. Choose Against Championship I for head-to-head matches between
+corresponding editions on the same openings. Scores include half points for
+draws. The solver row counts optimal outcome classes on 6,705 decisions.
+
+The player menu includes Zero III Direct, Guided and Champion. These use the
+embedded autonomous DISCOVER scorer. The two search players use a fixed number
+of simulations per move in the app. Their display shows root visits and the
+selected column. A move can have the most visits and still be excluded by the
+learned filter. Clock results are archived measurements. Selecting a match in
+the leaderboard does not set a CPU deadline for interactive play.

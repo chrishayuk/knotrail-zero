@@ -34,3 +34,32 @@ final class TournamentTests: XCTestCase {
     XCTAssertEqual(rows[0].result.score, 62.5)
   }
 }
+
+extension TournamentTests {
+  func testSecondFieldAndClockCup() throws {
+    let second = try Tournament.load(second: true)
+    XCTAssertEqual(Set(second.rows.map(\.event)), Set(Tournament.secondEvents))
+    let league = second.standings("league", track: "All").map(\.result)
+    XCTAssertEqual(league.count, 18)
+    XCTAssertTrue(league.allSatisfy { $0.games == 17 * 128 })
+    XCTAssertEqual(league.reduce(0) { $0 + $1.wins - $1.losses }, 0)
+    let playable = league.compactMap { Contender.Reference(id: $0.id) }
+    XCTAssertEqual(Set(playable), Set(Contender.Reference.allCases))
+    for event in Tournament.ladder.prefix(7) {
+      let standings = second.standings(event, track: "All")
+      XCTAssertEqual(standings.count, 6)
+      XCTAssertTrue(standings.allSatisfy { $0.result.games == 384 && $0.result.tested == 6705 })
+    }
+    for event in Tournament.arena {
+      let rows = second.standings(event, track: "All")
+      XCTAssertEqual(rows.count, 1)
+      let row = try XCTUnwrap(rows.first?.result)
+      XCTAssertEqual(row.id, event == "arena-direct" ? "iii-direct" : "iii-guided")
+      XCTAssertEqual(row.games, event == "arena-25" ? 512 : 1024)
+      XCTAssertTrue(row.lower < row.score && row.upper > row.score)
+    }
+    let duels = second.standings("duel", track: "All")
+    XCTAssertEqual(duels.count, 3)
+    XCTAssertTrue(duels.allSatisfy { $0.result.games == 1024 })
+  }
+}

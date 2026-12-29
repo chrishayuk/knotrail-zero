@@ -16,9 +16,9 @@ final class ReferenceTests: XCTestCase {
       XCTAssertEqual(match.cursor, before + 1)
       let choice = try XCTUnwrap(match.recording.thoughts.last ?? nil)
       XCTAssertTrue(legal.contains(choice.best))
-      XCTAssertEqual(choice.simulations, ref == .direct ? 0 : 100)
-      if ref == .direct {
-        XCTAssertNil(match.recording.values[0])
+      XCTAssertEqual(choice.simulations, ref.searchFree ? 0 : 100)
+      if ref.searchFree {
+        XCTAssertNil(match.recording.values[before])
         XCTAssertTrue(choice.tree.isEmpty)
         XCTAssertEqual(choice.moves.map(\.value).reduce(0, +), 1, accuracy: 0.00001)
       }
