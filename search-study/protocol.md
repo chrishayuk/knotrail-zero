@@ -23,3 +23,13 @@ On the published 6705 decisive boards, compare Direct with Guided at prefixes
 Direct for the rest. The first simulation expands the root without visiting
 a child, so III falls back to Direct. The original takes the best initial
 evaluation. Require exact agreement with both frozen 100-simulation records.
+
+## Clock correction after the first run
+
+The first 1536 games (b7ac49b, now under data/initial) used the native II
+meter for 002, which counts tree destruction. The experimental meters returned
+their CPU readings before tree destruction. Retain those scores as exploratory.
+Repeat every pair on the same panel with one implementation and tree destruction
+charged to every Zero arm. Preserve opponent settings and the same endpoint.
+The repeat checks measurement sensitivity. It shares openings with the first
+run and cannot count as independent replication.

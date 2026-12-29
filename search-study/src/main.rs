@@ -108,7 +108,6 @@ fn main() {
     let (v, p) = (mind.model.compile(&C4), mind.policy.compile(&C4));
     let mut direct = Engine::new(Role::Direct);
     let mut rng = rng::Rng::new(31720);
-    let mut reference = Engine::new(Role::Guided);
     for line in io::stdin().lock().lines() {
         let line = line.unwrap();
         let (budget, seq) = line.split_once(' ').unwrap_or(("0", &line));
@@ -137,11 +136,6 @@ fn main() {
         }
         let us: f64 = budget.parse().unwrap();
         let start = cpu();
-        if line.contains(' ') && m == 2 {
-            let r = reference.decide(s, u32::MAX, || cpu() - start >= us);
-            println!("{} {} {}", r.action, r.sims, cpu() - start);
-            continue;
-        }
         let z = direct.decide(s, 0, || false);
         let mut t = tree::Search::new(
             C4,
@@ -172,7 +166,10 @@ fn main() {
                     break;
                 }
             }
-            println!("{} {} {}", pick(&t), t.sims, cpu() - start);
+            let action = pick(&t);
+            let simulations = t.sims;
+            drop(t);
+            println!("{} {} {}", action, simulations, cpu() - start);
         } else {
             print!("{}", z.action);
             for count in [1, 10, 30, 100, 1000] {

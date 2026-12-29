@@ -13,7 +13,7 @@ sys.path.insert(0, "neural")
 import cup
 
 data = Path("search-study/data")
-scratch = Path("work/search")
+scratch = Path("work/search-aligned")
 starts = (data / "openings.txt").read_text().splitlines()
 assert len(starts) == 128
 arms = (2, 3, 4)
@@ -65,16 +65,16 @@ def run():
             )
 
 
-def audit():
+def audit(folder):
     referee = runpy.run_path("scripts/cup-audit.py")
-    with (data / "scores.csv").open("w") as f:
+    with (folder / "scores.csv").open("w") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(
             "ms arm wins draws losses score low high delta low_delta high_delta zero_us arena_us zero_median arena_median".split()
         )
         for t in times:
             for a in arms:
-                text = (data / f"games-{a}-{t}.txt").read_text()
+                text = (folder / f"games-{a}-{t}.txt").read_text()
                 p, sims, cost = referee["clock"](text, t, starts)
                 assert len(p) == 2 * len(starts)
                 scores = referee["score"](p)
@@ -97,4 +97,5 @@ def audit():
 if __name__ == "__main__":
     if "audit" not in sys.argv:
         run()
-    audit()
+    audit(data / "initial")
+    audit(data)
