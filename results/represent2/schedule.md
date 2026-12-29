@@ -1,0 +1,5 @@
+# REPRESENT-026 · One observation per decision
+
+Test a different execution schedule on the frozen privileged diagnostic table models. Observe the board once. Evaluate the ordered list if present, then reuse the same observations if a readout is needed. Give each distinct field across original and reflected addresses one slot, mapping both original and reflected table lookups to it in advance. Keep the original f32 accumulation order separately for each orientation and use the same tie order.
+
+Check the bit pattern of all seven scores, including illegal move masks. Compare on the previous 2,048 timing positions, all 71,382 training presentations and 10,717 fresh boards. These are calls, not distinct cases. Time choosing an action on preconstructed states using ten alternating pairs on the original timing positions. Use single-thread CPU time, report the median and range of paired savings. Separate executable file bytes from the logical payload of plan arrays, which excludes layout, scratch view, allocation capacity and headers. This deliberately trades some runtime indices for fewer reads. It does not change the file.
