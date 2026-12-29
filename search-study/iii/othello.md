@@ -68,3 +68,14 @@ counts, replies and passes after freezing. No post-move quantities
 are available to the policy. Count forced moves separately and exclude
 them from preferences. Marginal associations do not identify causal
 rules. Do not tune the learner on these assessments.
+
+For a second baseline diagnostic, rescore those same options after all
+seven nonidentity symmetries of the square. The rules preserve the
+transformation of an in-progress position and its mover, whereas a
+template with directed offsets need not. Score equality of the entire
+maximising set, separately where the original set is a strict subset
+of legal actions. Empty policies are trivially invariant. Record the
+first position where all three strongest-teacher fits independently
+choose one unique common action with alternatives. Check each term
+removal privately. Do not modify players, rotate training data or
+average their predictions.
