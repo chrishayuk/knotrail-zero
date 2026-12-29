@@ -31,13 +31,13 @@ shasum -a 256 -c results/represent/freeze.sha256 >"$lab/prior.log"
 for list in examples players local; do
   shasum -a 256 -c "results/represent/$list.sha256" >>"$lab/prior.log"
 done
+python3 scripts/represent2_starts.py
+cp work/represent/examples.txt "$lab/"
+cmp "$old/$root/openings.txt" "$root/openings.txt"
 cargo build --locked --offline --release --example challenge --example represent \
   --example relations --example relations_self --example relations_panel \
   --example relations_distribution --example relations_horizon \
   --example relations_filter --example relations_audit
-python3 scripts/represent2_starts.py
-cp work/represent/examples.txt "$lab/"
-cmp "$old/$root/openings.txt" "$root/openings.txt"
 if [[ $mode == prepare ]]; then exit; fi
 if [[ $mode == replicate ]]; then
   python3 scripts/represent2_repeat.py "$old"
