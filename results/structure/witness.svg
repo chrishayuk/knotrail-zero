@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="620" viewBox="0 0 940 620" role="img" aria-labelledby="title desc">
+<title id="title">Two boards require opposite rankings</title>
+<desc id="desc">Column 3 alone saves a draw on the left. Column 5 alone wins on the right. Both columns activate the same respective features across boards.</desc>
+<rect width="940" height="620" rx="20" fill="#101c30"/>
+<g font-family="Helvetica, Arial, sans-serif" text-anchor="middle" fill="#f7f8fa">
+<text x="470" y="45" font-size="30" font-weight="700" fill="#f7f8fa">One policy, two incompatible decisions</text>
+<text x="470" y="78" font-size="18" font-weight="400" fill="#c4d5e8">Gold to move on both boards. Rings mark the two stones that change colour.</text>
+<text x="242" y="120" font-size="22" font-weight="700" fill="#f7f8fa">Only column 3 saves a draw</text>
+<rect x="66" y="160" width="352" height="304" fill="#25446d" rx="14"/>
+<text x="98" y="149" font-size="17" font-weight="700" fill="#c4d5e8">1</text>
+<circle cx="98" cy="432" r="19" fill="#ef7666" stroke="none" stroke-width="3"/>
+<circle cx="98" cy="384" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="98" cy="336" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="98" cy="288" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="98" cy="240" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="98" cy="192" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<text x="98" y="490" font-size="16" font-weight="400" fill="#c4d5e8">Loss</text>
+<text x="146" y="149" font-size="17" font-weight="700" fill="#c4d5e8">2</text>
+<circle cx="146" cy="432" r="19" fill="#ffc845" stroke="none" stroke-width="3"/>
+<circle cx="146" cy="384" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="146" cy="336" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="146" cy="288" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="146" cy="240" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="146" cy="192" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<text x="146" y="490" font-size="16" font-weight="400" fill="#c4d5e8">Loss</text>
+<text x="194" y="149" font-size="17" font-weight="700" fill="#74edc2">3</text>
+<circle cx="194" cy="432" r="19" fill="#ffc845" stroke="none" stroke-width="3"/>
+<circle cx="194" cy="384" r="19" fill="#ef7666" stroke="none" stroke-width="3"/>
+<circle cx="194" cy="336" r="19" fill="#ffc845" stroke="none" stroke-width="3"/>
+<circle cx="194" cy="288" r="19" fill="#ef7666" stroke="none" stroke-width="3"/>
+<circle cx="194" cy="240" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="194" cy="192" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<text x="194" y="490" font-size="16" font-weight="400" fill="#74edc2">Draw</text>
+<text x="242" y="149" font-size="17" font-weight="700" fill="#c4d5e8">4</text>
+<circle cx="242" cy="432" r="19" fill="#ef7666" stroke="none" stroke-width="3"/>
+<circle cx="242" cy="384" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="242" cy="336" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="242" cy="288" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="242" cy="240" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="242" cy="192" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<text x="242" y="490" font-size="16" font-weight="400" fill="#c4d5e8">Loss</text>
+<text x="290" y="149" font-size="17" font-weight="700" fill="#c4d5e8">5</text>
+<circle cx="290" cy="432" r="19" fill="#ef7666" stroke="white" stroke-width="3"/>
+<circle cx="290" cy="384" r="19" fill="#ffc845" stroke="none" stroke-width="3"/>
+<circle cx="290" cy="336" r="19" fill="#ef7666" stroke="none" stroke-width="3"/>
+<circle cx="290" cy="288" r="19" fill="#ffc845" stroke="none" stroke-width="3"/>
+<circle cx="290" cy="240" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="290" cy="192" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<text x="290" y="490" font-size="16" font-weight="400" fill="#c4d5e8">Loss</text>
+<text x="338" y="149" font-size="17" font-weight="700" fill="#c4d5e8">6</text>
+<circle cx="338" cy="432" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="338" cy="384" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="338" cy="336" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="338" cy="288" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="338" cy="240" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="338" cy="192" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<text x="338" y="490" font-size="16" font-weight="400" fill="#c4d5e8">Loss</text>
+<text x="386" y="149" font-size="17" font-weight="700" fill="#c4d5e8">7</text>
+<circle cx="386" cy="432" r="19" fill="#ffc845" stroke="white" stroke-width="3"/>
+<circle cx="386" cy="384" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="386" cy="336" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="386" cy="288" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="386" cy="240" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="386" cy="192" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<text x="386" y="490" font-size="16" font-weight="400" fill="#c4d5e8">Loss</text>
+<text x="242" y="528" font-size="22" font-weight="700" fill="#74edc2">Score 3 ≥ score 5</text>
+<text x="698" y="120" font-size="22" font-weight="700" fill="#f7f8fa">Only column 5 wins</text>
+<rect x="522" y="160" width="352" height="304" fill="#25446d" rx="14"/>
+<text x="554" y="149" font-size="17" font-weight="700" fill="#c4d5e8">1</text>
+<circle cx="554" cy="432" r="19" fill="#ef7666" stroke="none" stroke-width="3"/>
+<circle cx="554" cy="384" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="554" cy="336" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="554" cy="288" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="554" cy="240" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="554" cy="192" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<text x="554" y="490" font-size="16" font-weight="400" fill="#c4d5e8">Loss</text>
+<text x="602" y="149" font-size="17" font-weight="700" fill="#c4d5e8">2</text>
+<circle cx="602" cy="432" r="19" fill="#ffc845" stroke="none" stroke-width="3"/>
+<circle cx="602" cy="384" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="602" cy="336" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="602" cy="288" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="602" cy="240" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="602" cy="192" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<text x="602" y="490" font-size="16" font-weight="400" fill="#c4d5e8">Loss</text>
+<text x="650" y="149" font-size="17" font-weight="700" fill="#c4d5e8">3</text>
+<circle cx="650" cy="432" r="19" fill="#ffc845" stroke="none" stroke-width="3"/>
+<circle cx="650" cy="384" r="19" fill="#ef7666" stroke="none" stroke-width="3"/>
+<circle cx="650" cy="336" r="19" fill="#ffc845" stroke="none" stroke-width="3"/>
+<circle cx="650" cy="288" r="19" fill="#ef7666" stroke="none" stroke-width="3"/>
+<circle cx="650" cy="240" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="650" cy="192" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<text x="650" y="490" font-size="16" font-weight="400" fill="#c4d5e8">Draw</text>
+<text x="698" y="149" font-size="17" font-weight="700" fill="#c4d5e8">4</text>
+<circle cx="698" cy="432" r="19" fill="#ef7666" stroke="none" stroke-width="3"/>
+<circle cx="698" cy="384" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="698" cy="336" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="698" cy="288" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="698" cy="240" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="698" cy="192" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<text x="698" y="490" font-size="16" font-weight="400" fill="#c4d5e8">Draw</text>
+<text x="746" y="149" font-size="17" font-weight="700" fill="#74edc2">5</text>
+<circle cx="746" cy="432" r="19" fill="#ffc845" stroke="white" stroke-width="3"/>
+<circle cx="746" cy="384" r="19" fill="#ffc845" stroke="none" stroke-width="3"/>
+<circle cx="746" cy="336" r="19" fill="#ef7666" stroke="none" stroke-width="3"/>
+<circle cx="746" cy="288" r="19" fill="#ffc845" stroke="none" stroke-width="3"/>
+<circle cx="746" cy="240" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="746" cy="192" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<text x="746" y="490" font-size="16" font-weight="400" fill="#74edc2">Win</text>
+<text x="794" y="149" font-size="17" font-weight="700" fill="#c4d5e8">6</text>
+<circle cx="794" cy="432" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="794" cy="384" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="794" cy="336" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="794" cy="288" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="794" cy="240" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="794" cy="192" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<text x="794" y="490" font-size="16" font-weight="400" fill="#c4d5e8">Loss</text>
+<text x="842" y="149" font-size="17" font-weight="700" fill="#c4d5e8">7</text>
+<circle cx="842" cy="432" r="19" fill="#ef7666" stroke="white" stroke-width="3"/>
+<circle cx="842" cy="384" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="842" cy="336" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="842" cy="288" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="842" cy="240" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<circle cx="842" cy="192" r="19" fill="#101c30" stroke="none" stroke-width="3"/>
+<text x="842" y="490" font-size="16" font-weight="400" fill="#c4d5e8">Loss</text>
+<text x="698" y="528" font-size="22" font-weight="700" fill="#74edc2">Score 5 &gt; score 3</text>
+<text x="470" y="570" font-size="18" font-weight="400" fill="#f7f8fa">Each of columns 3 and 5 activates exactly the same terms on both boards.</text>
+<text x="470" y="596" font-size="18" font-weight="400" fill="#c4d5e8">Every reweighting preserves that ordering. A tie goes to the leftmost column.</text>
+</g></svg>
