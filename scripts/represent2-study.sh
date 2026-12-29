@@ -106,4 +106,5 @@ python3 scripts/represent2_label_exam.py
 python3 scripts/represent2_label_repeat.py fit
 python3 scripts/represent2_label_exam.py repeat
 python3 scripts/represent2_inspect.py
+python3 scripts/represent2_integrity.py counts
 python3 scripts/represent2_integrity.py compare "$old"
