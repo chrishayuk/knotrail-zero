@@ -126,7 +126,8 @@ def audit():
     table("balance", "game start perfect paid received actual", ledger)
     table(
         "turns",
-        "game ply phase predicate student consequential best chosen paid " + " ".join(names),
+        "game ply phase predicate student consequential best chosen paid "
+        + " ".join(names),
         logs,
     )
     data = np.asarray(turn, dtype=int)

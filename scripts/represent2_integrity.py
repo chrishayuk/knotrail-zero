@@ -23,6 +23,7 @@ pairs = [
     ("eight", "coverage-starts", "eight", "eight-pairs"),
     ("filter-games", "coverage-starts", "filter-games", None),
     ("renewal-games", "renewal-starts", "renewal-games", "renewal-pairs"),
+    ("bridge-games", "openings", "bridge", "bridge-pairs"),
     ("prefix-games", "openings", "prefix", None),
     ("factorial-games", "openings", "factorial", None),
 ]
