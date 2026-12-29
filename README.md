@@ -21,6 +21,8 @@ A research project begun on 27 December 2026. It plays games against itself, sea
 
 **[Neural challenge](results/challenge/README.md)** trains Knotrail Zero and three independent AlphaZero-style opponents from scratch. Compare their [interactive learning curves](results/challenge/curves.html) offline or play the [neural opponents](neural/README.md) in Arena.
 
+**[Clock championship](results/clock-cup/README.md)** covers 5,632 games against the frozen ARENA Education checkpoint. Zero Guided scored 57.91% at one CPU second per move. Zero Direct scored 23.83% with both players search-free. [Terminal replays](results/clock-cup/replay/README.md) explain the simulation counts.
+
 **[Independent ARENA comparison](results/crossover/README.md)** measures the frozen players on 6,705 solver positions, matches them against ARENA Education’s published neural checkpoint and records actual search throughput on six CPU clocks. [Review a game](results/crossover/review.html) to see exactly which moves surrender a win.
 
 ## Current research question
