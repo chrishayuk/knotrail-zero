@@ -101,5 +101,7 @@ python3 scripts/represent2_factorial.py
 python3 scripts/represent2_schedule.py
 python3 neural/represent2_prefix.py
 python3 scripts/represent2_bridge.py
+python3 scripts/represent2_labels.py fit
+python3 scripts/represent2_label_exam.py
 python3 scripts/represent2_inspect.py
 python3 scripts/represent2_integrity.py compare "$old"
