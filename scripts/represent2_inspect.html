@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside two learned rules · Zero III</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ec;color:#122e35;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,93%);margin:auto;padding:24px 0 64px}
+nav,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}nav{border-bottom:1px solid #bac5bb;padding-bottom:14px}
+.tag,small,th{font:600 11px/1.55 ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase}
+nav span{color:#00675a}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;letter-spacing:-.037em;font-weight:500;line-height:1.07}h1{font-size:clamp(38px,5.9vw,74px);max-width:920px;margin:30px 0 14px}h2{font-size:clamp(28px,3vw,40px);margin:8px 0 14px}
+h3{font-size:19px;font-weight:600;line-height:1.3;margin:7px 0 9px}p{max-width:830px;color:#3e5657}a{color:#00675a}nav a{text-decoration:none}
+.meters{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0}
+.meters div{border-top:2px solid #133038;padding-top:12px;line-height:1.3}.meters b{font:500 clamp(27px,4vw,50px)/1.1 Georgia,serif;display:block;color:#00675a}.meters span{font-size:14px}
+section{border-top:1px solid #9aaba5;padding:24px 0;margin-top:20px}
+.demo{display:grid;grid-template-columns:minmax(310px, .92fr) minmax(360px,1.08fr);gap:32px;align-items:start;margin-top:18px}
+.plate{background:#122e35;border-radius:18px;color:#f9f7ea;padding:22px}.plate p{color:#ccdad9}
+button,select{font:inherit;border-radius:7px;border:1px solid #91a8a1;background:#fffef8;color:#123036;padding:9px 14px;cursor:pointer;max-width:100%}button:disabled{opacity:.37;cursor:default}
+button[aria-pressed=true],button:hover:enabled{background:#00675a;color:white}button:focus-visible,select:focus-visible{outline:3px solid #d99021}
+.key{display:inline-flex;align-items:center;gap:7px;font-size:13px}
+.key:before{content:"";width:13px;height:13px;border-radius:50%;background:#f2c560}.key.other:before{background:#ff816e}
+svg{display:block;width:100%;overflow:visible}svg text{font:12px ui-monospace,monospace;fill:currentColor}
+#board{margin:10px 0}#traceSteps{display:flex;flex-wrap:wrap;font-size:13px;gap:5px}
+#traceSteps button{padding:6px 11px}.label{color:#afe3d5}
+.code{display:block;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,monospace}#path{color:#cddbd7}
+.rule{padding:13px 14px;margin:10px 0;border-left:3px solid #becdc5;background:#ecece3;color:#576768}
+.rule.active{border-color:#00675a;color:#053a33;background:#d5eee3}
+.rule span{display:block;font-size:13px}#message{min-height:4.6em;color:#122e35}
+#scores{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:11px 0}
+#scores div{border-top:3px solid #bcc8bf;font-size:12px;padding:5px 0}
+#scores .before{border-color:#aa4a31;background:#fce5dc}#scores .after{border-color:#00675a;background:#d5eee3}
+#scores b{display:block;font-size:15px}#scores i{display:block;font-size:12px;font-style:normal}
+.notes{font-size:14px;margin-top:10px}.accent{color:#00675a}.tablebox{overflow:auto;margin-top:16px}
+table{border-collapse:collapse;text-align:right;width:100%;font-size:15px}th,td{border-bottom:1px solid #c7d0c5;padding:9px 7px;white-space:nowrap}
+tr:hover{background:#e5ede5}td:first-child,th:first-child{text-align:left}th{color:#506669}
+.bar{display:grid;grid-template-columns:158px 1fr 64px;gap:12px;align-items:center;font-size:14px;margin:14px 0}.bar div{background:#dde3d9;height:14px;border-radius:3px;overflow:hidden}.bar i{display:block;background:#077361;height:100%}
+.bar strong{text-align:right}#plot{border:1px solid #c6cec3;border-radius:14px;padding:15px;background:#fffef9}
+@media(max-width:780px){.demo{grid-template-columns:1fr;gap:15px}.plate{padding:16px}.meters{gap:10px}.meters span{font-size:12px}.bar{grid-template-columns:94px 1fr 53px;gap:6px;font-size:12px}#scores div{font-size:11px}#scores{gap:2px}nav{gap:6px}body{font-size:15px}.rule{margin:7px 0}}
+</style>
+<main>
+<nav class="tag"><span>Knotrail Zero &nbsp; / &nbsp; III &nbsp; / &nbsp; REPRESENT</span><a href="README.md">Research report ↗</a></nav>
+<h1>Two rules changed how Zero finishes a game.</h1>
+<p>From board observations, Zero found three shapes that were missing even where their smaller parts were common. On its own, that observation suggests a relationship. In this diagnostic, exact outcomes taught the player when to act on it.</p>
+<div class="meters">
+<div><b>676 / 676</b><span>Existing guaranteed wins kept</span></div>
+<div><b>+62</b><span>Additional guarantees from the rules</span></div>
+<div><b>59 / 62</b><span>Gains with the same opening move</span></div>
+</div>
+<section>
+<div class="row"><span class="tag accent">01 &nbsp; Replay a decision</span><select id="choice" aria-label="Choose an observed example"></select></div>
+<div class="demo">
+<div class="plate">
+<div class="row"><span class="key">Zero</span><span class="key other">Opponent</span><small class="label" id="ply"></small></div>
+<svg id="board" role="img" viewBox="0 0 420 396" aria-label="Board and selected action"></svg>
+<div class="row"><small id="decision"></small><span id="traceSteps"></span></div>
+<p class="notes" id="context"></p>
+<details><summary class="notes">Move history · columns 1–7</summary><span id="path" class="code"></span></details>
+</div>
+<div>
+<div id="controls" class="row"><button id="off">Scores alone</button><button id="on">Scores + rules</button></div>
+<h2 id="result" aria-live="polite"></h2>
+<p id="message"></p>
+<div id="rs1" class="rule"><strong>1 &nbsp; Complete a set</strong><span>Field 498 · three of ours, one legal landing</span></div>
+<div id="rs2" class="rule"><strong>2 &nbsp; Prevent a completion</strong><span>Field 246 · three of theirs, one legal landing</span></div>
+<div id="rs0" class="rule"><strong>3 &nbsp; Use the fallback</strong><span>512 learned tables · six inputs per table · both orientations</span></div>
+<small>Fallback scores by column</small>
+<div id="scores"></div>
+<p class="notes">The same score tables run in both versions when neither rule applies. The unmodified scores are shown for comparison even when a rule returns early. W, D and L mark exact outcomes when provided.</p>
+</div>
+</div>
+<p class="notes">These examples were selected to illustrate a change. A guarantee requires a win against every legal reply from that root. An exact outcome describes a single action under perfect continuation. All examples use recorded data. <a href="proof.md">Read the preservation argument</a>.</p>
+</section>
+<section>
+<div class="tag accent">02 &nbsp; Disconnect a computation</div>
+<h2>Which decisions depend on the learned shapes?</h2>
+<p>Keep all weights fixed and remove placements from the observation graph. Each bar shows the percentage of 5,473 fresh consequential decisions that remain optimal. Interventions can change overlapping groups of decisions.</p>
+<div id="bars"></div>
+</section>
+<section>
+<div class="tag accent">03 &nbsp; Transfer by training budget</div>
+<div class="demo"><div><h2>What does more experience buy?</h2><p>Each point is a separately fitted player. The two curves share a budget of 256 four-input tables. Every training size uses the same three source histories and the same fresh examination.</p>
+<p class="notes" id="mini"></p></div><div id="plot"><svg viewBox="0 0 420 254" id="curve" role="img" aria-label="Fresh accuracy by games per history"></svg></div></div>
+</section>
+<section>
+<div class="tag accent">04 &nbsp; Paired comparisons</div>
+<h2>Playing strength and execution cost</h2>
+<p>The primary was chosen using development positions. Other comparisons are exploratory. All students play without search. The autonomous students use their own search visits for training. The other new models below received exact labels.</p>
+<div class="tablebox"><table><thead><tr><th>Player</th><th>Fresh</th><th>Public</th><th>Wins / 855¹</th><th>ARENA²</th><th>MCTS 100</th><th>KiB</th><th>µs</th></tr></thead><tbody id="models"></tbody></table></div>
+<p class="notes">¹ Guaranteed wins against all legal defences. ² Points from 512 openings in both colours. CPU times are medians on this Mac, with prepared tensors for the neural comparator. The diagnostic comparison does not qualify a competitive release.</p>
+</section>
+</main>
+<script>
+const data=@@DATA@@;
+const $=id=>document.getElementById(id);
+const pct=x=>Number(x).toFixed(2)+'%';
+let enabled=true,index=0;
+const seq=()=>data.traces[Number($("choice").value)];
+data.traces.forEach((v,i)=>$("choice").add(new Option((v.source==="proof"?"Guaranteed win":"Single decision")+" · "+v.kind,i)));
+function show(){
+ const v=seq(),z=v.steps[index],c=enabled?z.after:z.before,g=enabled?z.gate:0,override=z.after!==z.before;
+ $("on").setAttribute("aria-pressed",enabled);$("off").setAttribute("aria-pressed",!enabled);
+ $("result").textContent="Zero plays column "+(c+1);
+ $("ply").textContent=z.path.length+" stones";
+ $("decision").textContent="Decision "+(index+1)+" / "+v.steps.length;
+ $("traceSteps").innerHTML=v.steps.length===1?"":v.steps.map((r,i)=>'<button aria-label="Decision '+(i+1)+'" aria-pressed="'+(index===i)+'">'+(i+1)+'</button>').join('');
+ Array.from($("traceSteps").children).forEach((b,i)=>b.onclick=()=>{index=i;show()});
+ $("context").textContent=v.source==="proof"?(v.steps.length>1?"Follow the recorded defence one decision at a time. The two players first choose differently at decision "+v.steps.length+".":"Here the two players choose differently at the first decision."):"This position tests move quality under perfect continuation.";
+ const digits=s=>Array.from(s,x=>Number(x)+1).join(' ');
+ $("path").textContent=digits(z.path)+(v.counter?" · Refutation of scores alone from here — "+digits(v.counter.slice(z.path.length)):"");
+ $("message").textContent=override?(enabled?(g===1?"The first rule chooses a landing that wins immediately.":"No immediate finish is available. The second rule covers the only landing that prevents an immediate reply."):(v.counter?"This move allows the recorded defence to refute the win.":"This move gives up the best available outcome.")):"Both versions choose the same move here. The decisive change comes later in this line.";
+ for(let k=0;k<=2;k++)$("rs"+k).classList.toggle("active",g===k);
+ let s="";
+ for(let i=0;i<42;i++){
+   const x=30+60*(i%7), y=350-60*Math.floor(i/7),a=z.board[i];
+   const hit=enabled&&z.groups.some(t=>t.includes(i));
+   const target=(i%7)===c&&!a&&(i<7||z.board[i-7]);
+   s+='<circle cx="'+x+'" cy="'+y+'" r="23" fill="'+["#284a51","#f2c560","#ff816e"][a]+'" stroke="'+(hit?"#a1ffe1":"none")+'" stroke-width="4"/>';
+   if(target)s+='<path fill="#fffae4" d="M'+(x-12)+' '+(y-7)+'h24l-12 16Z"/>';
+ }
+ for(let j=0;j<7;j++)s+='<text text-anchor="middle" x="'+(30+60*j)+'" y="20">'+(j+1)+'</text>';
+ $("board").innerHTML=s;$("board").setAttribute("aria-label","Zero chooses column "+(c+1)+". Current board in columns 1 to 7. "+digits(z.path));
+ $("scores").innerHTML=z.scores.map((n,i)=>'<div class="'+(i===c?(enabled?'after':'before'):'')+'"><b>'+(i+1)+'</b>'+(n===null?'—':n.toFixed(3))+'<i>'+(v.outcomes?v.outcomes[i].replace("X",""):"")+'</i></div>').join("");
+}
+function focusChange(){index=seq().steps.length-1;show()}
+$("choice").onchange=focusChange;$("on").onclick=()=>{enabled=true;show()};$("off").onclick=()=>{enabled=false;show()};focusChange();
+const labels={whole:'Intact',ungated:'No rules',f:'No horizontal',1010101:'No vertical',1020408:'No diagonal',all:'No learned shapes'};
+for(const k of ["whole","ungated","f","1010101","1020408","all"]){
+ const r=data.impact.find(v=>v.model==="primary"&&v.intervention===k);
+ const acc=100*r.optimal/5473;
+ $("bars").innerHTML+='<div class="bar"><span>'+labels[k]+'</span><div><i style="width:'+acc+'%"></i></div><strong>'+pct(acc)+'</strong></div>';
+}
+const lookup=k=>data.learning.find(r=>r.model===k);
+let chart="";
+for(let i=0;i<=4;i++){
+ const y=210-i*42;
+ chart+='<path stroke="#dae1dc" d="M42 '+y+'H399"/><text x="3" y="'+(y+4)+'">'+(50+i*10)+'%</text>';
+}
+for(const [j,n] of [8,32,128,512,1024].entries())chart+='<text x="'+(55+j*83)+'" text-anchor="middle" y="233">'+n+'</text>';
+for(const [prefix,last,label,color] of [["step-raw-","raw","Raw cells","#a34531"],["step-","spread","Mined shapes","#007561"]]){
+ let path="",nodes="";
+ for(const [j,n] of [8,32,128,512,1024].entries()){
+  const value=+lookup(j===4?last:prefix+n).fresh,x=55+j*83,y=210-(value-50)*4.2;
+  path+=(j?"L":"M")+x+" "+y;nodes+='<circle r="5" cx="'+x+'" cy="'+y+'" fill="'+color+'"><title>'+label+' · '+pct(value)+'</title></circle>';
+ }
+ chart+='<path fill="none" stroke="'+color+'" stroke-width="3" d="'+path+'"/>'+nodes+'<g color="'+color+'"><text x="'+(last==="raw"?55:180)+'" y="18">'+label+'</text></g>';
+}
+$("curve").innerHTML=chart;
+const q=data["block-summary"].find(r=>r.sample==="fresh"&&r.candidate==="spread"&&r.reference==="raw");
+$("mini").textContent="In eight further training blocks of 32 games per history the means were "+pct(q.mean_pct)+" with mined shapes and "+pct(q.reference_pct)+" with raw cells.";
+for(const [k,label] of Object.entries({"refit-local":"Earlier local refit","matched-0":"Raw · same budget",primary:"Lookup · primary",runner:"Conditional tree",rule:"Four-input + rules",thin:"Three-input","net-reflection":"Neural · averaged","self-307051":"Autonomous A","self-307052":"Autonomous B"})){
+ const r=lookup(k);
+ $("models").innerHTML+="<tr>"+[label,pct(r.fresh),pct(r.public),r.guarantees,pct(r.arena),pct(r.mcts),(r.bytes/1024).toFixed(1),(+r.cpu_us).toFixed(1)].map(v=>"<td>"+v+"</td>").join("")+"</tr>";
+}
+</script>
+</html>
