@@ -24,6 +24,7 @@ pairs = [
     ("filter-games", "coverage-starts", "filter-games", None),
     ("renewal-games", "renewal-starts", "renewal-games", "renewal-pairs"),
     ("bridge-games", "openings", "bridge", "bridge-pairs"),
+    ("label-games", "openings", "label-results", None),
     ("prefix-games", "openings", "prefix", None),
     ("factorial-games", "openings", "factorial", None),
 ]
@@ -200,6 +201,13 @@ def check_contrasts(raw, tag):
 
 
 def check_crossed(arena):
+    for r in csv_rows("label-delta"):
+        v = [
+            a - b
+            for a, b in zip(arena[r["candidate"]], arena[r["baseline"]], strict=True)
+        ]
+        for col, x in zip(("pct", "low", "high"), interval(v), strict=True):
+            near(r[col], x)
     for r in csv_rows("prefix"):
         for name, controls in [
             (r["name"].removesuffix("-prefix"), ("vs_base", "base_lo", "base_hi")),
@@ -245,6 +253,7 @@ def proofs():
         "horizon-proofs",
         "filter-proofs",
         "renewal-proofs",
+        "label-proofs",
         "prefix-proofs",
         "factorial-proofs",
         "verification",
@@ -257,7 +266,7 @@ def proofs():
             groups[k][s] = flag
             count += 1
             if flag == "F":
-                if name in ("proofs", "prefix-proofs"):
+                if name in ("proofs", "prefix-proofs", "label-proofs"):
                     assert path.startswith(s)
                     game = path
                 else:
@@ -340,7 +349,7 @@ def verify(local):
         vectors = gamecheck(f)
         if f[0].startswith("games-"):
             check_contrasts(vectors, f[0][6:])
-        if f[0] in ("games-arena", "factorial-games", "prefix-games"):
+        if f[0] in ("games-arena", "factorial-games", "prefix-games", "label-games"):
             assert not arena.keys() & vectors.keys()
             arena.update(vectors)
         n += len(vectors) * 1024
