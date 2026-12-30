@@ -115,8 +115,10 @@ def scores(k, items, lines, base=None):
     return rows, mats, masks, usage
 
 
-def predict(k, items):
-    rows, mats, _, cost = scores(k, items, records(k, "sealed"))
+def predict(k, items, dest=out, data=None):
+    rows, mats, _, cost = scores(
+        k, items, records(k, "sealed") if data is None else data
+    )
     traj = []
     for row, z in zip(rows, mats, strict=True):
         y = np.array(row[5::2])
@@ -133,12 +135,12 @@ def predict(k, items):
                 np.array(row[4::2])[choice].tolist(),
             ]
         )
-    put(out / f"pred-{k}.gz", dict(names=list(items), rows=traj))
+    put(dest / f"pred-{k}.gz", dict(names=list(items), rows=traj))
     return cost
 
 
-def prove(k, items):
-    rows = read(out / "end.json.gz")
+def prove(k, items, dest=out):
+    rows = read(dest / "end.json.gz")
     raw, cost = batch(k, items, "prove", [(a, b) for _, a, b in rows])
     assert len(raw) == len(rows)
     data = []
@@ -150,24 +152,26 @@ def prove(k, items):
         assert len(result) == 2 * len(items)
         assert all(z <= truth[m] for m, z in zip(result[::2], result[1::2]))
         data.append([action, result])
-    put(out / f"proof-{k}.gz", dict(names=list(items), rows=data))
+    put(dest / f"proof-{k}.gz", dict(names=list(items), rows=data))
     return cost
 
 
-def play(k, items):
-    rows = read(out / "opening.json.gz")
-    keys = (
-        ["A.0", "B.0"]
-        + [f"{m}.10" for m in ARMS]
-        + ["A.2", "P.2", "S.2", "D-all", "D-later"]
-    )
+def play(k, items, dest=out, rows=None, keys=None, offset=61030001):
+    if rows is None:
+        rows = read(out / "opening.json.gz")
+    if keys is None:
+        keys = (
+            ["A.0", "B.0"]
+            + [f"{m}.10" for m in ARMS]
+            + ["A.2", "P.2", "S.2", "D-all", "D-later"]
+        )
     panel = {m: items[m] for m in keys}
     raw, cost = batch(
         k,
         panel,
         "match",
         [
-            (a, b, s, 61030001 + 2 * i + s)
+            (a, b, s, offset + 2 * i + s)
             for i, (_, a, b) in enumerate(rows)
             for s in (0, 1)
         ],
@@ -175,7 +179,7 @@ def play(k, items):
     assert len(raw) == len(rows) * 2 and all(
         len(row.split()) == len(panel) for row in raw
     )
-    put(out / f"games-{k}.gz", dict(names=keys, rows=[r.split() for r in raw]))
+    put(dest / f"games-{k}.gz", dict(names=keys, rows=[r.split() for r in raw]))
     return cost
 
 

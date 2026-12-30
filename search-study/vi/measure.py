@@ -17,15 +17,22 @@ def load(f):
 
 def interval(x, scale=1):
     n = len(x)
-    t = {6: 2.5705818366, 12: 2.20098516, 128: 1.97882, 1024: 1.96228}.get(n, 1.96)
+    t = {
+        6: 2.5705818366,
+        18: 2.10981558,
+        36: 2.03010793,
+        12: 2.20098516,
+        128: 1.97882,
+        1024: 1.96228,
+    }.get(n, 1.96)
     mean = statistics.mean(x) * scale
     width = statistics.stdev(x) * scale * t / math.sqrt(n)
     return [round(v, 6) for v in [mean, mean - width, mean + width]]
 
 
-def pred(k):
-    d = load(f"pred-{k}.gz")
-    sims = 1024 if k < 6 else 512
+def pred(k, fresh=False):
+    d = load(("confirm/" if fresh else "") + f"pred-{k}.gz")
+    sims = 1024 if k < (18 if fresh else 6) else 512
     assert all(r[0] in range(48, 64) for r in d["rows"])
     groups = [[r for r in d["rows"] if r[0] == g] for g in range(48, 64)]
     return {
@@ -37,8 +44,8 @@ def pred(k):
     }
 
 
-def check(k):
-    d = load(f"proof-{k}.gz")
+def check(k, fresh=False):
+    d = load(("confirm/" if fresh else "") + f"proof-{k}.gz")
     assert len(d["rows"]) == 1024
     truth = [dict(zip(a[::2], a[1::2])) for a, r in d["rows"]]
     return {

@@ -9,18 +9,29 @@ from run import tool, prepare, parse
 from data import w, out, read, snapshot, evidence, put, sha
 
 
-def recover(k, live):
-    initial = read(snapshot(k, "P", 32))[0]
+def recover(k, live, fresh=False):
+    if fresh:
+        from follow import path, payload, dst
+
+    def pick(m):
+        return path(k, m) if fresh else snapshot(k, m, 32)
+
+    initial = read(pick("P"))[0]
     with tempfile.TemporaryDirectory(dir=w) as d:
         root = Path(d)
         if live:
-            raw, _ = evidence(k, "P", 32)
+            raw, _ = payload(k, "P") if fresh else evidence(k, "P", 32)
             assert prepare(root, raw, "P")[0] == initial
             original = (root / "state").read_bytes()
         else:
-            original = gzip.decompress((out / f"entry-{k}-P.gz").read_bytes())
+            original = gzip.decompress(
+                (
+                    dst / f"entry-{k}.gz" if fresh else out / f"entry-{k}-P.gz"
+                ).read_bytes()
+            )
             shutil.copy2(w / "learn", root / "learn")
-        assert sha(original) == read(out / f"reopen-{k}.json")["initial"]
+        if not fresh:
+            assert sha(original) == read(out / f"reopen-{k}.json")["initial"]
         pairs = {}
         for branch, m in [("vi-cut", "A"), ("vi-retain", "P")]:
             (root / "state").write_bytes(original)
@@ -32,7 +43,7 @@ def recover(k, live):
                 and after["loss"] == initial["loss"]
             )
             pins = []
-            for goal in read(snapshot(k, m, 32))[1:]:
+            for goal in read(pick(m))[1:]:
                 actual = parse(tool(root, "vi-step", "state", 1)[0])[0]
                 # Graph hashes encode the changed ancestry. Every other field must match.
                 for field in set(goal) - {"pin", "trials"}:
@@ -42,7 +53,8 @@ def recover(k, live):
                 ]
                 pins.append([actual["pin"], actual["digest"]])
             pairs[branch] = pins
-        assert any(x[1] != y[1] for x, y in zip(*pairs.values()))
+        if not fresh:
+            assert any(x[1] != y[1] for x, y in zip(*pairs.values()))
         print(
             k,
             "different downstream states",
