@@ -23,7 +23,11 @@ def compile_probe():
     a, b = f.read_text().split("fn propose_six(")
     needle = "let (grad, _) = derivative(&logits, y, sizes);"
     assert b.count(needle) == 1
-    b = b.replace(needle, needle + "\ntrace_menu(x,&terms,sizes,&bank,&curv,&grad);")
+    b = b.replace(
+        needle,
+        needle
+        + "\ntrace_menu(x,&terms,sizes,&bank,&curv,&grad);if wave==0 && v.len()==1 { solo(x,&terms,sizes,&grad); }",
+    )
     f.write_text(
         a
         + "fn propose_six("
@@ -85,6 +89,15 @@ def trace(h):
             )
             hist = expected["history"][tick]
             assert parse(p.stdout) == [hist]
+            if tick == 1:
+                solo = [
+                    list(map(int, r.split()[1:]))
+                    for r in p.stderr.splitlines()
+                    if r.startswith("solo ")
+                ]
+                assert all(r[4] == expected["history"][0]["loss"] for r in solo)
+                assert len(solo) == 2 * sum(g >= 0 for g in expected["gates"])
+                put(dest / f"solo-{h}.json", solo)
             rows = [
                 r.split()[1:] for r in p.stderr.splitlines() if r.startswith("scan ")
             ]
@@ -143,6 +156,27 @@ def report():
             )
             rows.append(row)
     put(dest / "certified.json", rows)
+    effects = []
+    for h in range(12):
+        singles = read(dest / f"solo-{h}.json")
+        for a, b in zip(singles[::2], singles[1::2], strict=True):
+            assert a[:2] == b[:2] and a[2] >= 0 and b[2] == -1 and a[4] == b[4]
+            cert = next(
+                (r["node"] for r in rows if r["h"] == h and r["tag"] == a[:3]), None
+            )
+            effects.append([h, cert, a[4] - min(a[5:]), b[4] - min(b[5:])])
+    for typ in (True, False):
+        group = [t for t in effects if bool(t[1]) == typ]
+        print(
+            "certified, n, beneficial gated, flat, better than flat and entry",
+            typ,
+            len(group),
+            sum(t[2] > 0 for t in group),
+            sum(t[3] > 0 for t in group),
+            sum(t[2] > max(0, t[3]) for t in group),
+        )
+    print("isolated", [t for t in effects if t[1]])
+
     for r in rows:
         print(
             r["source"],
