@@ -1,0 +1,484 @@
+{
+  "vi": {
+    "control": {
+      "end": {
+        "detail": {
+          "loss": "2068494847765",
+          "share": "183894944577"
+        },
+        "eligible": true,
+        "measures": [
+          [
+            "private-hits",
+            209
+          ]
+        ],
+        "output": "51e872f6719d2d8449ea1974eb085e484345f9f921da16a4ef55775bd58059d0",
+        "panel": "VI-h0",
+        "pin": "c7dfdbe464afbe6768f81ff5241ffefca1499eeb77874389a07cd0a765df61ea"
+      },
+      "initial": {
+        "detail": {
+          "loss": "2072226568026",
+          "share": "174561193186"
+        },
+        "eligible": true,
+        "measures": [
+          [
+            "private-hits",
+            209
+          ]
+        ],
+        "output": "6a0ce0d5e2cf31151ca803c134a13dcd955a7f65f24240efc56576696ed1dd0d",
+        "panel": "VI-h0",
+        "pin": "9193a9691167f037180bc9159cc82e101758c589a149f2d8cc180d782535a2dc"
+      },
+      "ready": {
+        "detail": {
+          "loss": "2072226568026",
+          "share": "174561193186"
+        },
+        "eligible": true,
+        "measures": [
+          [
+            "private-hits",
+            209
+          ]
+        ],
+        "output": "6a0ce0d5e2cf31151ca803c134a13dcd955a7f65f24240efc56576696ed1dd0d",
+        "panel": "VI-h0",
+        "pin": "9193a9691167f037180bc9159cc82e101758c589a149f2d8cc180d782535a2dc"
+      },
+      "steps": [
+        {
+          "budget": {
+            "offers": 8,
+            "screen": 64,
+            "trials": 3
+          },
+          "evidence": {
+            "digest": "993a37a54b3974deb46cbeedd32f8db1f1684e92409b53e4183f5ebdb22805f1",
+            "rows": 1625
+          },
+          "id": "block-0",
+          "result": {
+            "digest": "554d4dc7e9013dc0147e9283667b315228f4eb3902e0449a30f6907506e4a899",
+            "offer": [
+              [
+                4,
+                6,
+                -1,
+                64196
+              ],
+              [
+                4,
+                6,
+                -1,
+                53471
+              ],
+              [
+                4,
+                6,
+                -1,
+                44231
+              ],
+              [
+                3,
+                16,
+                -1,
+                35579
+              ],
+              [
+                4,
+                6,
+                -1,
+                37135
+              ],
+              [
+                4,
+                6,
+                -1,
+                30406
+              ],
+              [
+                3,
+                16,
+                -1,
+                26877
+              ],
+              [
+                9,
+                42,
+                -1,
+                10324
+              ]
+            ],
+            "pin": "8a4796774d79d798b17865f4e90c2e59b519d7f96a9df593b5df4f11c516796c",
+            "selected": 2
+          },
+          "scope": {
+            "directory": "priority/3/16",
+            "ordinary": "VI/screen"
+          },
+          "seed": [
+            62002001
+          ]
+        },
+        {
+          "budget": {
+            "offers": 8,
+            "screen": 64,
+            "trials": 3
+          },
+          "evidence": {
+            "digest": "993a37a54b3974deb46cbeedd32f8db1f1684e92409b53e4183f5ebdb22805f1",
+            "rows": 1625
+          },
+          "id": "block-1",
+          "result": {
+            "digest": "51e872f6719d2d8449ea1974eb085e484345f9f921da16a4ef55775bd58059d0",
+            "offer": [
+              [
+                31,
+                39,
+                -1,
+                -13371
+              ],
+              [
+                2,
+                40,
+                -1,
+                23067
+              ],
+              [
+                2,
+                40,
+                -1,
+                19406
+              ],
+              [
+                6,
+                32,
+                -1,
+                -14419
+              ],
+              [
+                25,
+                43,
+                -1,
+                -9107
+              ],
+              [
+                3,
+                35,
+                -1,
+                -12382
+              ],
+              [
+                5,
+                12,
+                -1,
+                -10286
+              ],
+              [
+                2,
+                40,
+                -1,
+                15704
+              ]
+            ],
+            "pin": "c7dfdbe464afbe6768f81ff5241ffefca1499eeb77874389a07cd0a765df61ea",
+            "selected": 1
+          },
+          "scope": {
+            "directory": "priority/3/16",
+            "ordinary": "VI/screen"
+          },
+          "seed": [
+            62002001
+          ]
+        }
+      ]
+    },
+    "control_replay_exact": true,
+    "withheld": {
+      "end": {
+        "detail": {
+          "loss": "2069313140322",
+          "share": "182354279250"
+        },
+        "eligible": false,
+        "measures": [
+          [
+            "private-hits",
+            208
+          ]
+        ],
+        "output": "1a9f70c5b5811abafa5f859e58d5c9318f7772bbd1b180c688b78d473fd02ba7",
+        "panel": "VI-h0",
+        "pin": "db2fca985fb8fbed9fb4f2ffcf34c3ede106046800c489afe3de99c0c00e379a"
+      },
+      "initial": {
+        "detail": {
+          "loss": "2072226568026",
+          "share": "174561193186"
+        },
+        "eligible": true,
+        "measures": [
+          [
+            "private-hits",
+            209
+          ]
+        ],
+        "output": "6a0ce0d5e2cf31151ca803c134a13dcd955a7f65f24240efc56576696ed1dd0d",
+        "panel": "VI-h0",
+        "pin": "9193a9691167f037180bc9159cc82e101758c589a149f2d8cc180d782535a2dc"
+      },
+      "ready": {
+        "detail": {
+          "loss": "2072226568026",
+          "share": "174561193186"
+        },
+        "eligible": false,
+        "measures": [
+          [
+            "private-hits",
+            209
+          ]
+        ],
+        "output": "6a0ce0d5e2cf31151ca803c134a13dcd955a7f65f24240efc56576696ed1dd0d",
+        "panel": "VI-h0",
+        "pin": "9193a9691167f037180bc9159cc82e101758c589a149f2d8cc180d782535a2dc"
+      },
+      "steps": [
+        {
+          "budget": {
+            "offers": 8,
+            "screen": 64,
+            "trials": 3
+          },
+          "evidence": {
+            "digest": "993a37a54b3974deb46cbeedd32f8db1f1684e92409b53e4183f5ebdb22805f1",
+            "rows": 1625
+          },
+          "id": "block-0",
+          "result": {
+            "digest": "4c3d1b22a68af2e20bf21fdca28fdf0922e8aec33394297bc4b1fad954312ebe",
+            "offer": [
+              [
+                4,
+                6,
+                -1,
+                64196
+              ],
+              [
+                4,
+                6,
+                -1,
+                53471
+              ],
+              [
+                4,
+                6,
+                -1,
+                44231
+              ],
+              [
+                4,
+                6,
+                -1,
+                36377
+              ],
+              [
+                4,
+                6,
+                -1,
+                29775
+              ],
+              [
+                9,
+                42,
+                -1,
+                10356
+              ],
+              [
+                4,
+                6,
+                -1,
+                24979
+              ],
+              [
+                8,
+                34,
+                -1,
+                22599
+              ]
+            ],
+            "pin": "9c4388f5078dd52a6dcff71d5c8cb56405cd4fdc9bd152444829c888193adaa6",
+            "selected": 2
+          },
+          "scope": {
+            "ordinary": "VI/screen"
+          },
+          "seed": [
+            62002001
+          ]
+        },
+        {
+          "budget": {
+            "offers": 8,
+            "screen": 64,
+            "trials": 3
+          },
+          "evidence": {
+            "digest": "993a37a54b3974deb46cbeedd32f8db1f1684e92409b53e4183f5ebdb22805f1",
+            "rows": 1625
+          },
+          "id": "block-1",
+          "result": {
+            "digest": "1a9f70c5b5811abafa5f859e58d5c9318f7772bbd1b180c688b78d473fd02ba7",
+            "offer": [
+              [
+                31,
+                39,
+                -1,
+                -14238
+              ],
+              [
+                2,
+                40,
+                -1,
+                20279
+              ],
+              [
+                6,
+                32,
+                -1,
+                -14083
+              ],
+              [
+                22,
+                28,
+                -1,
+                17109
+              ],
+              [
+                13,
+                20,
+                -1,
+                11296
+              ],
+              [
+                3,
+                35,
+                -1,
+                -12373
+              ],
+              [
+                5,
+                12,
+                -1,
+                -10554
+              ],
+              [
+                6,
+                43,
+                -1,
+                10672
+              ]
+            ],
+            "pin": "db2fca985fb8fbed9fb4f2ffcf34c3ede106046800c489afe3de99c0c00e379a",
+            "selected": 1
+          },
+          "scope": {
+            "ordinary": "VI/screen"
+          },
+          "seed": [
+            62002001
+          ]
+        }
+      ]
+    },
+    "withheld_minus_control": {
+      "both_absent": 0,
+      "degraded": 1,
+      "equal": 0,
+      "gained_coverage": 0,
+      "gross_gain": 0,
+      "gross_loss": 1,
+      "improved": 0,
+      "lost_coverage": 0,
+      "net": -1,
+      "scored_pairs": 1
+    },
+    "withheld_replay_exact": true
+  },
+  "viii": [
+    {
+      "digest": "6f511da21f608959a16fdc50df6e4c624e7ce8dbfa8037570b11fc2e544f506d",
+      "event": "original",
+      "scores": 42,
+      "states": 22,
+      "tip": "7586fb67ada9dc34020f357dc05126dfc2d64f6615531caef5e6a5243452e7ff"
+    },
+    {
+      "digest": "f0bfc47b6ce8c1608a4eb42e2da24519961f61110f5ccdd3acdad98c4cd9af71",
+      "event": "refit",
+      "scores": 42,
+      "states": 22,
+      "tip": "cd251dde38c3a7a86a0692ba1d3905034cd126fd6caac5e579138b21f16e3b83"
+    },
+    {
+      "digest": "6f511da21f608959a16fdc50df6e4c624e7ce8dbfa8037570b11fc2e544f506d",
+      "event": "restore",
+      "scores": 42,
+      "states": 22,
+      "tip": "7586fb67ada9dc34020f357dc05126dfc2d64f6615531caef5e6a5243452e7ff"
+    },
+    {
+      "digest": "6f511da21f608959a16fdc50df6e4c624e7ce8dbfa8037570b11fc2e544f506d",
+      "event": "replay",
+      "scores": 42,
+      "states": 22,
+      "tip": "7586fb67ada9dc34020f357dc05126dfc2d64f6615531caef5e6a5243452e7ff"
+    }
+  ],
+  "xiii": {
+    "challenge": {
+      "both_absent": 0,
+      "degraded": 11,
+      "equal": 1997,
+      "gained_coverage": 0,
+      "gross_gain": 62,
+      "gross_loss": 14,
+      "improved": 40,
+      "lost_coverage": 0,
+      "net": 48,
+      "scored_pairs": 2048
+    },
+    "games": {
+      "both_absent": 0,
+      "degraded": 669,
+      "equal": 6626,
+      "gained_coverage": 0,
+      "gross_gain": 1370,
+      "gross_loss": 1017,
+      "improved": 897,
+      "lost_coverage": 0,
+      "net": 353,
+      "scored_pairs": 8192
+    },
+    "roots": {
+      "both_absent": 0,
+      "degraded": 12,
+      "equal": 16336,
+      "gained_coverage": 0,
+      "gross_gain": 36,
+      "gross_loss": 12,
+      "improved": 36,
+      "lost_coverage": 0,
+      "net": 24,
+      "scored_pairs": 16384
+    }
+  }
+}

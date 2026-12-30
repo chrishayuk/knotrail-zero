@@ -27,7 +27,7 @@ pub fn compaction(path: &str) {
     let main = copy.head(MAIN).expect("a head").expect("main");
     let alone = compact(&store, &[main], LIMIT).expect("a pack of main");
     println!("main alone, packed: {} bytes", alone.bytes().len());
-    let pack = copy.compact(&store, LIMIT).expect("a compaction");
+    let pack = copy.compact(&store, &[], LIMIT).expect("a compaction");
     println!("all branches, packed: {} bytes", size(&pack.path));
     println!(
         "the database after it: {} bytes",
