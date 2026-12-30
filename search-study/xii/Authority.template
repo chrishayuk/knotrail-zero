@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can one weight save both games? · Zero XII</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#1d3431;font:16px/1.45 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:clamp(14px,3vw,40px)}
+header,.eyebrow{font:bold 13px/1.5 monospace;text-transform:uppercase;letter-spacing:.08em;color:#106453}h1{font:normal clamp(32px,4.5vw,57px)/1.12 Georgia;margin:12px 0}h2{font-size:19px;margin:0 0 8px}p{margin:8px 0 16px;max-width:80ch}
+section,article{background:white;padding:clamp(12px,2vw,22px);border:1px solid #d8dcd4;border-radius:12px}section{margin:15px 0}
+#boards{display:grid;grid-template-columns:1fr 1fr;gap:16px}.board{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;background:#124e48;border:4px solid #124e48;border-radius:6px;width:min(100%,305px);margin:14px auto;aspect-ratio:1}
+.board div{display:grid;place-items:center;background:#267467;position:relative}.board div:after{display:block;position:absolute;content:'';width:82%;height:82%;border-radius:50%}.B:after{background:radial-gradient(ellipse at 33% 23%,#324343,#111918 75%)}.W:after{background:radial-gradient(ellipse at 33% 23%,#fff,#e2e3de 85%)}
+.board .active{background:#ffcd89;font:bold 14px monospace}.board .empty{font:12px monospace;color:white}
+input{accent-color:#116957;width:100%;margin:10px 0}label{font-weight:600}output{float:right;font:bold 20px monospace}
+.win{color:#096352}.loss{color:#a63b25}.lead{font:bold 19px system-ui}
+button{font:inherit;border:1px solid #8aa69e;background:white;padding:7px 11px;border-radius:7px;color:inherit;cursor:pointer}
+button:hover{background:#f0f5f2}.buttons{display:flex;flex-wrap:wrap;gap:6px}
+table{font-variant-numeric:tabular-nums;font-size:14px;border-collapse:collapse;width:100%}td,th{text-align:right;border-bottom:1px solid #dae1dd;padding:6px 2px}td:first-child,th:first-child{text-align:left}
+.strip{background:#f5dad1;position:relative;height:14px;border-radius:4px;margin:16px 0}.good,.tick{position:absolute;height:100%;background:#18866c;border-radius:4px}.tick{width:3px;height:22px;top:-4px;background:#172d29}
+small{color:#475f59}details{padding:14px 0}summary{font-weight:bold;cursor:pointer}
+@media(max-width:690px){#boards{grid-template-columns:1fr}.board{width:min(100%,230px)}table{font-size:13px}article{padding:12px}}
+</style>
+<main>
+<header>Zero XII &nbsp; / &nbsp; Othello &nbsp; / &nbsp; Computational authority</header>
+<h1>Can one weight save both games?</h1>
+<p>Two positions. Black to move. The same learned term penalises a move when a diagonal neighbour is empty and the next step leaves the board. Adjust how much influence it gets.</p>
+<section>
+<label for="power">Share of the learned weight</label><output id="pct"></output>
+<input type="range" id="power" value="10000" min="0" max="10000" step="1">
+<div class="buttons"><button data-set="0">Off</button><button data-set="784">7.84%</button><button data-set="5000">Half</button><button data-set="9645">96.45%</button><button data-set="10000">Full</button><button id="split">Allow separate choices</button></div>
+</section>
+<div id="boards" aria-live="polite"></div>
+<section><h2 id="verdict"></h2><p id="why"></p>
+<small>Green marks the range where Black can force a win after the selected move with perfect continuation. Scores are recomputed locally from archived logits, in millionths. The outcomes were independently solved. These examples were excluded from authority training.</small></section>
+<details><summary>Why a single weight fails</summary>
+<p>On root 257 the disputed term must erase a lead of 18,301 units to select E6. On root 6805 it must preserve D2’s lead of 1,488 units. Its full penalty is 18,976 units in both cases. Ties go to the earlier legal move. The intervals cannot overlap.</p>
+<p>On root 6805, F7 is also a winning move. Its score is too low to lead at any setting. A separate third root, 5087, has five winning first moves under perfect play. The original loss there arises during continuation.</p>
+</details>
+<details><summary>What happened on new positions?</summary>
+<p>These are the larger independent retests. Each score uses both colours on 2,048 starts against the same policy with the disputed term off. Gains and losses are fixed-policy guarantees on 8,192 different endgames, not first-move results.</p>
+<div id="tests"></div></details>
+<small>Local experimental record · H11 lesson 8 slot 1 · R restores full authority.</small>
+</main>
+<script>
+const cases=@@CASES@@,tests=@@TABLE@@,$=id=>document.getElementById(id),coord=m=>'ABCDEFGH'[m%8]+(1+Math.floor(m/8));
+let split=false;
+function draw(){
+ const level=Number($('power').value),a=level/10000;
+ $('pct').textContent=split?'Separate':(level/100).toFixed(2)+'%';
+ $('split').textContent=split?'Use one weight':'Allow separate choices';
+ let count=0;
+ $('boards').innerHTML=cases.map((r,i)=>{
+ const t=split?1-i:a,lo=i?0:18301/18976,hi=i?1488/18976:1;
+ const vals=r.values.map(([m,x,y])=>[m,Math.round(x*1e6),Math.round(y*1e6)-Math.round(x*1e6)]).map(([m,x,d])=>[m,x,d,x+t*d]);
+ const top=vals.reduce((p,v)=>p[3]>=v[3]?p:v)[0],win=r.truth[top]===1;
+ count+=Number(win);
+ const grid=[...r.board].map((s,j)=>s==='.'?'<div class="'+(top===j?'active':'empty')+'">'+(vals.some(v=>v[0]===j)?coord(j):'')+'</div>':'<div class="'+s+'"></div>').join('');
+ return '<article><div class="eyebrow">Root '+r.index+' · '+(t*100).toFixed(2)+'%</div><div class="lead '+(win?'win':'loss')+'">'+coord(top)+(win?' wins':' loses')+'</div><div class="board" role="img" aria-label="Root '+r.index+', Black plays '+coord(top)+'">'+grid+'</div><table><tr><th>Move</th><th>Off</th><th>Current</th><th>Result</th></tr>'+vals.map(([m,x,d,z])=>'<tr style="background:'+(m===top?'#fae7c5':'white')+'"><td>'+coord(m)+'</td><td>'+x+'</td><td>'+z.toFixed(1)+'</td><td>'+['Loss','Draw','Win'][r.truth[m]+1]+'</td></tr>').join('')+'</table><div class="strip"><div class="good" style="left:'+100*lo+'%;width:'+100*(hi-lo)+'%"></div><div class="tick" style="left:'+100*t+'%"></div></div><small>Winning range · '+(i?'0 to 7.84148…%':'96.44287…% to 100%')+'</small></article>'
+ }).join('');
+ $('verdict').textContent=count+' of 2 winning moves selected';
+ $('why').textContent=split?'This is a hindsight choice. All four learned rules failed to preserve both wins.':'No shared weight can choose a winning move on both boards. Try separate choices to see the available improvement.';
+}
+function set(n){split=false;$('power').value=n;draw()}
+$('power').oninput=()=>set($('power').value);
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>set(b.dataset.set));
+$('split').onclick=()=>{split=!split;draw()};
+document.onkeydown=e=>{if(e.key==='r')set(10000)};
+$('tests').innerHTML=Object.entries(tests).map(([game,rows])=>'<h2>'+game+'</h2><table><tr><th>Rule</th><th>Gains</th><th>Losses</th><th>Score</th></tr>'+rows.map(([n,g,l,s])=>'<tr><td>'+n+'</td><td>'+g+'</td><td>'+l+'</td><td>'+s.toFixed(2)+'%</td></tr>').join('')+'</table>').join('<br>');
+draw()
+</script></html>

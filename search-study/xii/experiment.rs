@@ -402,6 +402,27 @@ impl Trial<'_> {
             .iter()
             .all(|&m| self.guarantee(ENV.play(&next, m), i))
     }
+    // Hindsight assessment only. At every policy node either endpoint is allowed.
+    fn possible(&mut self, s: State) -> bool {
+        if let Some(z) = ENV.outcome(&s) {
+            return z > 0.;
+        }
+        let a = self.pick(s, 0);
+        let b = self.pick(s, 1);
+        [a, b]
+            .into_iter()
+            .take(if a == b { 1 } else { 2 })
+            .any(|m| {
+                let next = ENV.play(&s, m);
+                if let Some(z) = ENV.outcome(&next) {
+                    return z < 0.;
+                }
+                ENV.moves(&next)
+                    .as_slice()
+                    .iter()
+                    .all(|&r| self.possible(ENV.play(&next, r)))
+            })
+    }
     fn game(&mut self, mut s: State, i: usize, mut us: bool) -> i32 {
         loop {
             if let Some(z) = ENV.outcome(&s) {
@@ -452,9 +473,24 @@ fn evaluate(p: &Panel, args: &[String]) {
                     .collect();
                 println!("{v:?}")
             }
+            "oracle" => println!("{}", u8::from(t.possible(s))),
+            "inspect" => {
+                let d = decide(p, s);
+                let mm = choices(p, s, &models);
+                let alpha: Vec<_> = if d.a == d.b {
+                    vec![]
+                } else {
+                    models.iter().map(|z| z.alpha(&d.features)).collect()
+                };
+                print!("[{:?},{mm:?},{alpha:?}", d.features);
+                for r in d.rows {
+                    print!(",[{}, {}, {}, {}]", r.m, r.off, r.on, r.group)
+                }
+                println!("]");
+            }
             "history" => {
                 #[allow(unused_mut)]
-                let mut wins: Vec<_> = (0..2).map(|i| t.guarantee(s, i)).collect();
+                let mut wins: Vec<_> = (0..models.len()).map(|i| t.guarantee(s, i)).collect();
                 #[cfg(c)]
                 {
                     fn check(p: &Panel, s: State) -> bool {
