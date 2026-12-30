@@ -10,7 +10,7 @@ from curriculum import (
     read,
     put,
     sha,
-    identity,
+    identity as identity,
     samples,
     source,
     invoke,
@@ -19,8 +19,8 @@ from curriculum import (
     cpu,
 )
 from qualify import key, previous
-from data import pack, table_raw
-from panel import apply, options
+from data import pack as pack, table_raw as table_raw
+from panel import apply as apply, options
 from replay import board
 
 out = Path("search-study/x/results")

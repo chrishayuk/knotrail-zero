@@ -2,7 +2,7 @@
 
 import random
 from statistics import mean
-from branches import arena, decide, muted, finish
+from branches import arena, decide, finish
 from inputs import (
     out,
     lab,

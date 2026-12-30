@@ -17,7 +17,6 @@ from inputs import (
     cpu,
     source,
     arms,
-    stages,
     pack,
     table_raw,
     apply,

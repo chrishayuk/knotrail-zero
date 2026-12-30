@@ -1,7 +1,6 @@
 """History is the paired unit. Gains and losses follow individual roots."""
 
 from statistics import mean
-from collections import Counter
 from reconstruct import restore, rank, fork_names
 from branches import finish
 from inputs import out, arms, stages, read, put, board, options
