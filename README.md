@@ -1,3 +1,5 @@
+> **Experimental research branch** · [Studies, reproducibility and publication notes](RESEARCH.md) · [Stable release](https://github.com/chrishayuk/knotrail-zero/tree/main)
+
 # Knotrail Zero
 
 Can the learning loop of AlphaGo Zero be built without a neural network?
