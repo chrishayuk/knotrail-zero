@@ -1,0 +1,115 @@
+{
+  "harm": {
+    "history": 1,
+    "row": 6102,
+    "slot": 4,
+    "move": "H8",
+    "observed": "H1",
+    "training_mode": "H7",
+    "alternative_row": 13,
+    "choice": "F8",
+    "frozen_destination_choice": "H8",
+    "wdl": {
+      "F8": -1,
+      "G8": -1,
+      "H8": 1
+    },
+    "original_scores": [
+      -0.00841064517072989,
+      -0.31823583506554765,
+      -0.09271525102069512
+    ],
+    "one_changed": [
+      -0.00841064517072989,
+      -0.31823583506554765,
+      0.08300537413281985
+    ],
+    "path": "2c1d152b1e35322513140b1a2e262a0319120c293c0e33161139280d06271f173a3b0422382102310a37181036342d200930082f",
+    "board": [
+      "..XXX.X.",
+      "XXXXXXX.",
+      "XXXOOOXO",
+      "XXOXXOXO",
+      "XXOOXXOO",
+      "XOOOOOOO",
+      "XOOOXOOO",
+      "XXXXX..."
+    ],
+    "probe_at_actual": false,
+    "probe_at_mode": true,
+    "perfect_margin": {
+      "F8": -10,
+      "G8": -14,
+      "H8": 2
+    },
+    "policy_margin": {
+      "F8": -12,
+      "G8": -14,
+      "H8": -16
+    }
+  },
+  "help": {
+    "history": 1,
+    "row": 3496,
+    "slot": 3,
+    "move": "A1",
+    "observed": "G7",
+    "training_mode": "B2",
+    "alternative_row": 12,
+    "choice": "A1",
+    "frozen_destination_choice": "H3",
+    "wdl": {
+      "A1": 1,
+      "H3": -1,
+      "H5": -1,
+      "H7": -1,
+      "F8": -1,
+      "G8": -1
+    },
+    "original_scores": [
+      0.29785524235203004,
+      0.1448481105142556,
+      0.1398978578740273,
+      0.010690534148826522,
+      0.10422054106041674,
+      -0.3114808057851313
+    ],
+    "one_changed": [
+      0.14298500013913507,
+      0.1448481105142556,
+      0.1398978578740273,
+      0.010690534148826522,
+      0.10422054106041674,
+      -0.3114808057851313
+    ],
+    "path": "13222d1415252a2b1a21180e1d202c261f10280b0d0c03313a110f1e19162e34090408120a07062f353c3b39323836290533300102",
+    "board": [
+      ".XOOOOOX",
+      "OOOOOOOO",
+      "OXOXOXO.",
+      "OXOOXOOO",
+      "OXOXOOO.",
+      "OXXXOOOX",
+      "OXOOOOO.",
+      "XXXXX..."
+    ],
+    "probe_at_actual": true,
+    "probe_at_mode": false,
+    "perfect_margin": {
+      "A1": 18,
+      "H3": -6,
+      "H5": -2,
+      "H7": -20,
+      "F8": -6,
+      "G8": -6
+    },
+    "policy_margin": {
+      "A1": 8,
+      "H3": -8,
+      "H5": -18,
+      "H7": -20,
+      "F8": -18,
+      "G8": -20
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "harm": {
+    "history": 1,
+    "row": 2130,
+    "slot": 4,
+    "move": "H8",
+    "observed": "H2",
+    "training_mode": "H7",
+    "alternative_row": 163,
+    "choice": "G7",
+    "frozen_destination_choice": "H8",
+    "wdl": {
+      "G7": -1,
+      "G8": -1,
+      "H8": 1
+    },
+    "original_scores": [
+      -0.021297637968784575,
+      -0.341097644250355,
+      -0.1114573613532399
+    ],
+    "one_changed": [
+      -0.021297637968784575,
+      -0.341097644250355,
+      0.06426326380027507
+    ]
+  },
+  "help": {
+    "history": 1,
+    "row": 1724,
+    "slot": 4,
+    "move": "H8",
+    "observed": "H1",
+    "training_mode": "H7",
+    "alternative_row": 163,
+    "choice": "G8",
+    "frozen_destination_choice": "H8",
+    "wdl": {
+      "G8": 1,
+      "H8": -1
+    },
+    "original_scores": [
+      -0.1673860412135843,
+      -0.2482039760342175
+    ],
+    "one_changed": [
+      -0.1673860412135843,
+      -0.07248335088070254
+    ]
+  }
+}
