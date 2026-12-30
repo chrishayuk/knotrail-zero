@@ -3,7 +3,8 @@
 import random
 import numpy as np
 from collections import Counter
-from fit import dest, lab, cpu, put, out, read
+from fit import dest, lab, cpu, put, read
+from data import out
 from economy import home
 from examine import batch
 
