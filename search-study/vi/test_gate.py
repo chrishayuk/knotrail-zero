@@ -79,7 +79,7 @@ def trajectory():
                     uct=mean(payoff(margins[str(k)]["I.0" if i == 0 else name]))
                     if i in (0, 10)
                     else "",
-                    cpu=cpu(costs[f"{k}-{m}"], i),
+                    native_cpu=cpu(dict(costs[f"{k}-{m}"], assembly=0), i),
                 )
                 records.append(now)
                 last = win
@@ -105,7 +105,7 @@ def trajectory():
             "retention",
             "net",
             "uct",
-            "cpu",
+            "native_cpu",
         ]:
             diff[key] = {
                 "mean": mean(r[key] for r in last),

@@ -74,7 +74,10 @@ def trajectory(k, arm, c, mass, exact, pairs):
 
 
 def compare(u, v):
-    delta = [100 * (a - b) for a, b in zip(u, v)]
+    delta = [
+        [100 * (x - y) for x, y in zip(a, b, strict=True)]
+        for a, b in zip(u, v, strict=True)
+    ]
     means = list(map(mean, delta))
     width = 1.96 * math.sqrt(sum(stdev(c) ** 2 / len(c) for c in delta)) / len(delta)
     return dict(
