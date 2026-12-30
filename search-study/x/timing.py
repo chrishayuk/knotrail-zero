@@ -19,6 +19,10 @@ def schedules(n):
 
 def build(h):
     r = read(out / f"study-{h}.gz")["rounds"]
+    return enumerate_paths(h, r, read(out / f"lesson-{h}.gz"), restore(h)["defer10"], 0)
+
+
+def enumerate_paths(h, r, lessons, expected, shift):
     actual = [
         v["decisions"]["defer"]["take"]
         for v in r
@@ -26,7 +30,6 @@ def build(h):
     ]
     cases = schedules(len(actual))
     assert actual in cases
-    lessons = read(out / f"lesson-{h}.gz")
     initial = source(h)["hist"][-1]["terms"]
     records = {}
     design_cache = {}
@@ -41,7 +44,7 @@ def build(h):
                     records[key] = dict(saved=True, trial=old["trial"])
                 else:
                     if j not in design_cache:
-                        design_cache[j] = design(h, j, lessons[j])
+                        design_cache[j] = design(h, shift + j, lessons[j])
                     trial, _ = proposal(h, design_cache[j], current)
                     records[key] = dict(
                         saved=False,
@@ -50,11 +53,13 @@ def build(h):
                     )
             current = records[key]["trial"]["terms"]
         if case == actual:
-            assert current == restore(h)["defer10"]
+            assert current == expected
     return dict(actual=actual, cases=cases, records=records)
 
 
-def models(h, rec):
+def models(h, rec, expected=None):
+    if expected is None:
+        expected = restore(h)["defer10"]
     initial = source(h)["hist"][-1]["terms"]
     items = {}
     assert rec["cases"] == schedules(len(rec["actual"]))
@@ -63,9 +68,7 @@ def models(h, rec):
         for j in case:
             terms = rec["records"][f"{j}-{identity(terms)}"]["trial"]["terms"]
         items["time" + str(k)] = terms
-    assert (
-        items["time" + str(rec["cases"].index(rec["actual"]))] == restore(h)["defer10"]
-    )
+    assert items["time" + str(rec["cases"].index(rec["actual"]))] == expected
     return items
 
 

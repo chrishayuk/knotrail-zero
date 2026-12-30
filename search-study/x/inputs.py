@@ -72,13 +72,13 @@ def reserve(f, seen):
             seen.add(k)
 
 
-def generate(h, seen):
+def generate(h, seen, shift=0):
     rows = []
     with tempfile.TemporaryDirectory(dir=lab) as d:
         f = Path(d) / "panel"
         write_panel(h + 1, panel_models(h, source(h)["hist"][-1]["terms"]), f)
         for j in range(10):
-            offset = 100 * h + j
+            offset = shift + 100 * h + j
             examples = samples(False, 192, 101000000 + offset, seen)
             private = samples(False, 32, 102000000 + offset, seen)
             labels = teach(h, f, 104000000 + offset, examples)
