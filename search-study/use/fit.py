@@ -110,7 +110,7 @@ def train(data, style):
         )
 
     gates = [np.ones(len(g), bool)]
-    if style == "routed":
+    if style in ("routed", "plain_routed"):
         gates.extend([occ <= 32, occ > 32, occ <= 48, occ > 48])
     trainX = X[:split]
     # Second moments approximate the diagonal curvature. Gate on observed fill only.
@@ -137,7 +137,7 @@ def train(data, style):
                 for gate in gates
             ]
         )
-        if style == "plain" or (style == "late" and step < 24):
+        if style in ("plain", "plain_routed") or (style == "late" and step < 24):
             grad[:, marked] = 0
         if style == "late" and step >= 24:
             grad[:, ~marked] = 0

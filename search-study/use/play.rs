@@ -56,7 +56,12 @@ fn adjust(s: State, a: u8, mask: u64, terms: &[Term], prior: f64) -> f64 {
 }
 pub fn play(k: usize) {
     let p = entry(k);
-    let data = fs::read_to_string(format!("search-study/use/results/policy-{k}.txt")).unwrap();
+    let prefix = if std::env::args().nth(3).is_some() {
+        "control"
+    } else {
+        "policy"
+    };
+    let data = fs::read_to_string(format!("search-study/use/results/{prefix}-{k}.txt")).unwrap();
     let mut arms: [Vec<Term>; 2] = Default::default();
     for line in data.lines() {
         let v: Vec<_> = line.split_whitespace().collect();
@@ -69,6 +74,21 @@ pub fn play(k: usize) {
             d: v[6].parse().unwrap(),
         })
     }
+    let confirm = std::env::args().nth(3).is_some();
+    let sims = std::env::args().nth(3).map_or(30, |x| x.parse().unwrap());
+    let prog = Program::read(k);
+    let old =
+        fs::read_to_string(format!("search-study/persist/results/impact-{k}.weights")).unwrap();
+    let original: Weights = old
+        .lines()
+        .nth(5)
+        .unwrap()
+        .split_whitespace()
+        .skip(3)
+        .map(|v| v.parse().unwrap())
+        .collect::<Vec<_>>()
+        .try_into()
+        .unwrap();
     for row in std::io::stdin().lines() {
         let row = row.unwrap();
         let (id, prefix) = row.split_once(' ').unwrap();
@@ -79,13 +99,13 @@ pub fn play(k: usize) {
             assert!(ENV.moves(&start).as_slice().contains(&a));
             start = ENV.play(&start, a);
         }
-        for arm in 0usize..5 {
+        for arm in 0usize..(if confirm { 6 } else { 5 }) {
             for seat in 0..2 {
                 let mut path = prefix.to_owned();
                 let mut t = 0;
                 let mut s = start;
                 while ENV.outcome(&s).is_none() {
-                    let r = Rng::of(676401, key * 2 + seat, t);
+                    let r = Rng::of(if confirm { 676601 } else { 676401 }, key * 2 + seat, t);
                     let ops = ENV.moves(&s);
                     let ms = ops.as_slice();
                     let a = if t % 2 != seat {
@@ -93,7 +113,7 @@ pub fn play(k: usize) {
                             ENV,
                             s,
                             mcts::Leaf::Rollout,
-                            mcts::Config::new(30),
+                            mcts::Config::new(sims),
                             r,
                         );
                         u.run();
@@ -103,6 +123,9 @@ pub fn play(k: usize) {
                     } else {
                         let mask = match arm {
                             1 => witness(s, 0, 64),
+                            2 if confirm => prog.mask(s, 5) & (s.mine | s.theirs),
+                            4 if confirm => witness(s, prog.mask(s, 5) & (s.mine | s.theirs), 1),
+                            5 => witness(s, prog.mask(s, 5), 64),
                             3 => witness(s, 0, 1),
                             _ => 0,
                         };
@@ -110,7 +133,9 @@ pub fn play(k: usize) {
                             .iter()
                             .map(|&m| {
                                 let z = p.raw(&s, ENV.landing(&s, m));
-                                if arm == 4 {
+                                if arm == 5 {
+                                    Candidate::new(&p, s, m, mask, 0.).score(&original)
+                                } else if arm == 4 && !confirm {
                                     z
                                 } else {
                                     adjust(s, m, mask, &arms[arm.min(1)], z)

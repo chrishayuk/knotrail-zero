@@ -35,3 +35,11 @@ history-specific fit files and plain, selected, erased, one-pass, entry arms.
 Secondary transfer uses fresh legal 4-empty positions, 256 random paths per
 width, plus paired direct play from random quarter-full 10 and 12 starts.
 Use symmetric tie treatment for action accuracy and common turn seeds for play.
+
+Follow-up after the UCT 30 primary panel, without changing selected models.
+Use 192 fresh paired openings vs UCT 30 and first 96 of those vs UCT 100.
+Compare with ordinary growth allowed to select gated or ungated fitting by
+validation, frozen old impact player, edge propagation alone, edge plus
+one witness step and unseeded one step. Compare the same new readout on
+the archived additional-mark decisions. These checks address confounding
+from phase gates and two different starting masks.
