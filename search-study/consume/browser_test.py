@@ -41,6 +41,33 @@ with sync_playwright() as api:
                 assert not page.locator("#line button").count()
             page.click("#undo")
             assert first == page.locator("#board").inner_html()
+        page.goto(Path("search-study/consume/decision.html").resolve().as_uri())
+        page.screenshot(path=f"work/consume/consumer-{w}.png", full_page=True)
+        for index, pair in enumerate([["A7", "C3"], ["H2", "D1"]]):
+            page.locator("#cases button").nth(index).click()
+            for mode in (0, 1, 2):
+                page.locator("#versions button").nth(mode).click()
+                assert page.evaluate(
+                    "document.documentElement.scrollWidth<=window.innerWidth"
+                )
+                assert page.locator("#result").inner_text().startswith(pair[mode == 1])
+                assert page.locator("#board div").count() == 64
+                for _ in range(16):
+                    if page.locator("#next").inner_text() in (
+                        "Zero wins",
+                        "You win",
+                        "Draw",
+                    ):
+                        break
+                    page.locator("#playback button").first.click()
+                assert page.locator("#next").inner_text() in (
+                    "Zero wins",
+                    "You win",
+                    "Draw",
+                )
+                if (mode == 1) == bool(index):
+                    assert page.locator("#next").inner_text() == "Zero wins"
+                page.get_by_role("button", name="Reset").click()
         assert not errors, errors
         print(w, "passed", flush=True)
         page.close()

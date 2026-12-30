@@ -6,7 +6,7 @@ import subprocess
 import shutil
 
 target = work / "native"
-target.mkdir(exist_ok=True)
+target.mkdir(exist_ok=True, parents=True)
 old = study.parent / "acquire/graph"
 for src in [old / "choice.rs", old / "facts.rs", *study.glob("*.rs")]:
     shutil.copyfile(src, target / src.name)
