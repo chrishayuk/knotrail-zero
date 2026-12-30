@@ -41,3 +41,19 @@ nice -n 17 python3 "$p/lineage.py"
 ```
 
 Writers refuse to replace different deterministic evidence. Keep the archived references to check replays. For clean timing records, move the copy of this study’s results aside before the first fit and regenerate from scratch. The fitted models, stored priority orders, moves and margins matter for scientific comparison. Floating-point screening ties and compressed file bytes may depend on platform. Native database files are temporary. Each block launches a fresh process with a persisted graph and no teacher. To reproduce an intervention, rerun the study from its retained input and compare pins, score digests and child terms. No need to retrain the Othello base models.
+
+## Secondary checks
+
+After the studies, run the following commands in order. The first recomputes the previously unused second target probe for diagnostic analysis. The next two refit all four selected combinations and obtain native score vectors for the illustrative positions. The last two report recorded resource use and regenerate and execute the notebook. The notebook itself runs without a native build. The Python rules embedded in it come from the existing Othello board checker.
+
+```sh
+nice -n 17 python3 "$p/probe_check.py"
+nice -n 17 python3 "$p/refit.py"
+nice -n 17 python3 "$p/continuation.py"
+python3 "$p/cost.py"
+python3 "$p/notebook.py"
+```
+
+The second target probe uses a different child feature on the same discovery examples. Its merit difference is the squared residual gradient divided by a regularised activity estimate for the conditioned feature, less the same statistic for its ordinary counterpart. It is a proxy for opportunity. It has no units of wins. The temporary strategy shares the random ordering and rotates halves in actual fitting.
+
+In r, links-h stores action and worst outcome across all 512 roots for each specific single-parent edit. Lineage records the assigned slots, offers, accepted child terms and changed root IDs. In cuts, off and attached use the corresponding refit with a particular parent assignment suppressed. Released and intact use the original fit. Attaching changes only the same assigned coordinate and block if fitted. Each named subfolder shares its openings with r. Replayed controls must agree exactly. The notebooks and case IDs describe recorded, retrospective examples. Fresh confirmation would require new teaching histories.

@@ -29,3 +29,7 @@ Use 512 new six-empty roots per study, seeds 68002001 and 68102001. Separate pro
 ### Secondary audit specified while training
 
 All fourteen previously certified source terms happen to be represented by exact node identity in the anonymous pools. After the fit lock, trace direct use of those parents through ranking, assignment, selection and retention. For each parent with an accepted direct child, independently compare unconditioning its children and muting their coefficients on the same 512 assessment roots. Keep all other terms. Log each gained and lost forced win by root. These descriptive comparisons overlap heavily. Use individual cases for explanation only. A selected child shares a proposal and private qualification with other terms. Its selection alone gives no assurance of benefit.
+
+### Retrospective individual refits
+
+After observing the four accepted certified parent and strategy combinations, refit all four with only that parent's assigned pairs made unconditional. Cross each fit with condition attached or released during play. Preserve the same candidate indices, downstream evidence, unaffected routing and 64 original pairs of openings. Check the intact and released scores against the archived single-parent proofs, then compare the refits. This is diagnosis of selected cases on a reused evaluation panel. It cannot confirm the promotion strategy independently. No outcome data may enter a refit.
