@@ -1,0 +1,12 @@
+representation,test,columns,inequalities,minimum_slack,repaired,retained
+scores,repair,11,371,85.230221,23,0
+scores,protect,11,842,212.0,0,903
+scores,prescribe,11,3261,212.0,0,903
+atoms,repair,263,371,0.0,106,0
+atoms,protect,263,842,0.0,106,903
+atoms,prescribe,263,3261,202.879963,3,868
+both,repair,274,371,0.0,106,0
+both,protect,274,842,0.0,106,903
+both,prescribe,274,3261,199.211885,5,872
+products,protect,4370,842,0,106,903
+products,prescribe,4370,3261,0.0,106,903
