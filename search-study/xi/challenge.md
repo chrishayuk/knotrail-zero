@@ -1,0 +1,7 @@
+# Exploratory stress test after first confirmation
+
+The primary result is frozen. The replication panel is twice the size of the discovery panel. Split it in half in draw order to compare each with the original 512 roots. Run the identical exhaustive win audit on both halves, holding the original fitted and refitted vectors fixed. Use these only to diagnose whether the opportunity disappears on a new sample or whether different masks succeed. Report both the size of the hindsight frontier on each half and the intersection of all three frontiers. Distinguish preserving everything with any net new capability over the pooled 1,536 roots from requiring strict progress separately on every panel.
+
+For historical frozen maximum masks, compare fresh outcomes against the exact uniform average over masks within the same offer with identical bit count. This controls update count only. Distinguish addresses absent from the prior term list from repeated coefficients. A new address here is a new use of supplied vocabulary.
+
+Stress-test every frozen single update with strict lossless gain on the historical 512 and pooled fresh 1,024 AND over 50% versus the incumbent on both corresponding game samples. Freeze all eligible cases before checking a third panel of 2,048 independent roots and 512 paired starts per eligible history (135000000 and 136000000+h). Exclude all previous samples including autonomous tests. This is an exploratory challenge of survivors. No reselection or deployment. If none survive the filter stop there.
