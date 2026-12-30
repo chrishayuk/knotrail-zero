@@ -27,6 +27,7 @@ def build():
     for p in (work / "port").glob("*.rs"):
         if p.name != "main.rs":
             shutil.copyfile(p, dest / p.name)
+    shutil.copyfile(study / "relations.rs", dest / "relations.rs")
     shutil.copyfile(study / "observer.rs", dest / "observer.rs")
     old = (study.parent / "acquire/graph/facts.rs").read_text()
     methods = (

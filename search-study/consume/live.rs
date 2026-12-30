@@ -7,6 +7,7 @@ mod model;
 mod observer;
 mod pairs;
 mod policy;
+mod relations;
 mod rng;
 use game::{State, ENV};
 use policy::{CompiledPolicy, Policy};
@@ -24,9 +25,30 @@ struct Run {
     learned: Vec<Vec<(usize, usize)>>,
     historical: observer::Historical,
     variants: Vec<Player>,
+    extra: Vec<Option<relations::Rules>>,
 }
 impl Run {
     fn marks(&self, s: State, kind: usize) -> u64 {
+        if kind >= 60 {
+            let idx = (kind - 60).min(3);
+            let start = match kind {
+                60 | 67 => 0,
+                61 => pairs::apply(s.mine, s.theirs, 0, &self.learned[0]),
+                62 => self.marks(s, 2),
+                66 => self.marks(s, 7),
+                _ => self.marks(s, 3),
+            };
+            if let Some(r) = &self.extra[idx] {
+                return r.complete(
+                    s.mine,
+                    s.theirs,
+                    start,
+                    if kind == 64 { 1 } else { 64 },
+                    kind != 65,
+                );
+            }
+            return start;
+        }
         if kind == 0 || kind == 1 || kind == 8 || kind == 11 {
             return 0;
         }
@@ -55,7 +77,7 @@ impl Run {
             let mut z = (SCALE * self.parent.raw(&s, 1 << p)).round() as i32;
             if !variant.terms.is_empty() {
                 let row = observer::probe(p as usize, s.mine, s.theirs, mask, variant.kind == 1);
-                let mut f = [0i32; 128];
+                let mut f = [0i32; 256];
                 for &[id, a, b, g, _, w] in &variant.terms {
                     let fired = match g {
                         -1 => true,
@@ -128,7 +150,24 @@ impl Run {
         }
         let parent = entry(k % 3);
         let historical = observer::Historical::read(&fs::read("work/consume/legacy.bin").unwrap());
+        let mut extra = vec![];
+        if variants.iter().any(|p| p.kind >= 60) {
+            let source = fs::read_to_string(format!("work/consume/catalog-{k}.txt")).unwrap();
+            let mut numbers = source.split_whitespace().map(|t| t.parse::<i32>().unwrap());
+            for _ in 0..4 {
+                let n = numbers.next().unwrap();
+                extra.push((n > 0).then(|| {
+                    relations::Rules::new(
+                        (0..n)
+                            .map(|_| std::array::from_fn(|_| numbers.next().unwrap()))
+                            .collect(),
+                    )
+                }));
+            }
+            assert_eq!(numbers.next(), None);
+        }
         Self {
+            extra,
             parent,
             learned,
             historical,

@@ -12,7 +12,7 @@ for src in [old / "choice.rs", old / "facts.rs", *study.glob("*.rs")]:
     shutil.copyfile(src, target / src.name)
 source = (old / "main.rs").read_text()
 for a, b in [
-    ("mod choice;", "mod choice;\nmod consume;\nmod observer;"),
+    ("mod choice;", "mod choice;\nmod consume;\nmod relations;\nmod observer;"),
     ('pin(b"zero-v-othello/1")', 'pin(b"zero-v-consume/1")'),
     ('_ => return Err("bad operation".into()),', "_ => consume::run(rec, &x)?,"),
     (

@@ -177,6 +177,9 @@ fn grade(x: &[&V]) -> V {
 pub fn run(rec: &Record<'_>, x: &[&V]) -> Result<V, String> {
     Ok(match rec.label {
         "quiet" => vec![],
+        "directions" => mine(x),
+        "closure" => close(x),
+        "withheld" => validate(x),
         "constant" => vec![u(rec, "value") as i32],
         "unpack" => x[0]
             .as_chunks::<4>()
@@ -456,7 +459,11 @@ fn infer(store: &Store<'_>, tip: Pin, path: &Path, output: &Path, ablation: &str
     if ablation == "clear" {
         obs.push((MASK, vec![0; v[0].len()]));
     }
-    let mut wanted = vec![CURRENT, 307, 407, HISTORY];
+    let mut wanted = if ablation == "induced" {
+        vec![CURRENT, MASK]
+    } else {
+        vec![CURRENT, 307, 407, HISTORY]
+    };
     if ablation == "trace" {
         let g = Graph::open(store, tip).unwrap();
         wanted.extend(g.row(ASK).unwrap().uses().iter().skip(7).map(|e| e.target));
@@ -470,6 +477,8 @@ fn infer(store: &Store<'_>, tip: Pin, path: &Path, output: &Path, ablation: &str
     fs::write(output, raw).unwrap();
 }
 include!("research.rs");
+include!("induction.rs");
+include!("slice.rs");
 pub fn driver(args: &[String]) {
     if args[1] == "use-transfer" {
         create(Path::new(&args[2]), &fs::read(&args[3]).unwrap());
@@ -478,12 +487,22 @@ pub fn driver(args: &[String]) {
     let mut repo = Repository::open(Path::new(&args[2]), Durability::System).unwrap();
     let mut store = repo.load(Verify::Now).unwrap();
     match args[1].as_str() {
+        "use-survey" => survey(&mut repo, &mut store, &fs::read(&args[3]).unwrap()),
+        "use-fold" => fold(&mut repo, &mut store),
         "use-init" => install(&mut repo, &mut store, &fs::read(&args[3]).unwrap()),
         "use-step" => train(&mut repo, &mut store, &args[3], args[4].parse().unwrap()),
         op => {
             let mut tip = repo.head(&args[3]).unwrap().unwrap();
             match op {
+                "use-slice" => extract(&store, tip, Path::new(&args[4])),
+                "use-refresh" => refresh(
+                    &mut repo,
+                    &mut store,
+                    &args[3],
+                    &fs::read(&args[4]).unwrap(),
+                ),
                 "use-show" => describe(&store, tip),
+                "use-cross" => replay_survey(&store, tip, Path::new(&args[4]), Path::new(&args[5])),
                 "use-predict" => foreign(&store, tip, Path::new(&args[4]), Path::new(&args[5])),
                 "use-test" => {
                     let mut edits = vec![];

@@ -68,3 +68,29 @@ fn foreign(store: &Store<'_>, tip: Pin, input: &Path, output: &Path) {
     )
     .unwrap();
 }
+
+// Use only in the archived experiment after proving the proportionality.
+// The score no longer reads the redundant term. The library still owns that
+// predicate so discovery can refer to its identity after the optimisation.
+fn fold(repo: &mut Repository, store: &mut Store<'_>) {
+    let tip = repo.head("promote").unwrap().unwrap();
+    let g = Graph::open(store, tip).unwrap();
+    let w = |id| integer(&g.get(id).unwrap().record, "weight");
+    assert_eq!((w(1025), w(1045)), (33656, 27763));
+    assert_eq!(g.row(1045).unwrap().uses()[1].target, 1044);
+    let parent = g.row(1045).unwrap().uses()[0].target;
+    let edits = [
+        node(
+            1025,
+            "add_term",
+            &[("weight", Value::Int((w(1025) + 2 * w(1045)).into()))],
+        ),
+        node(1045, "result", &[("weight", Value::Int(0))]),
+        row(1045, &[parent]),
+    ];
+    let c = commit(store, &[tip], &edits).unwrap();
+    repo.branch("folded", "promote").unwrap();
+    let new = repo.publish("folded", &c, &[]).unwrap();
+    c.admit(store).unwrap();
+    println!("{} {}", code(tip), code(new));
+}
