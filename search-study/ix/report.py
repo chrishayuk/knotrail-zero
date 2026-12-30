@@ -7,10 +7,10 @@ from score import move
 from measure import interval
 
 
-def games(h):
-    starts = [board(r) for r in read(out / f"o-{h}.gz")]
-    data = read(out / f"games-{h}.gz")
-    assert len(starts) == 16 and len(data["rows"]) == 32
+def games(h, folder=out, n=16):
+    starts = [board(r) for r in read(folder / f"o-{h}.gz")]
+    data = read(folder / f"games-{h}.gz")
+    assert len(starts) == n and len(data["rows"]) == 2 * n
     margins = {name: [] for name in data["names"]}
     for j, row in enumerate(data["rows"]):
         start, c = starts[j // 2]

@@ -69,6 +69,7 @@ def panels():
     put(out / "ordinary.gz", samples(False, 256, 92000002, seen))
     for h in range(12):
         put(out / f"o-{h}.gz", samples(False, 16, 92001000 + h, seen))
+    return seen
 
 
 def models(h):
