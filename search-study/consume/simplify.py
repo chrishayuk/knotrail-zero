@@ -56,8 +56,9 @@ def sat(expr):
     return answer == z.sat
 
 
-def analyze(k):
-    terms = json.loads((res / f"learning-{k}.json").read_text())["promote"]
+def analyze(k, terms=None):
+    if terms is None:
+        terms = json.loads((res / f"learning-{k}.json").read_text())["promote"]
     rows = []
     chains = {0: []}
     models = {}

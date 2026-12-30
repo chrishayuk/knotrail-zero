@@ -90,6 +90,24 @@ with sync_playwright() as api:
             assert page.locator("#board .wrong").count() == 0
             page.uncheck("#truth")
         assert not errors, errors
+        page.goto(Path("search-study/consume/interaction.html").resolve().as_uri())
+        assert page.locator("#case option").count() == 5
+        assert page.locator("#term").inner_text() == "28,488"
+        page.screenshot(path=f"work/consume/three-{w}.png", full_page=True)
+        page.locator("#moves button").nth(1).click()
+        assert page.locator("#term").inner_text() == "0"
+        for i in range(5):
+            page.select_option("#case", str(i))
+            assert page.locator("#scores .sum td").last.inner_text() != "0"
+            assert page.locator("#board div").count() == 64
+            assert page.evaluate(
+                "document.documentElement.scrollWidth<=window.innerWidth"
+            )
+            for q in range(8):
+                page.locator("#scores button").nth(q).click()
+                assert page.locator("#scores tr").nth(q).get_attribute("class") == "on"
+                assert page.locator("#moves button.selected").count() == 3
+        assert not errors, errors
         print(w, "passed", flush=True)
         page.close()
     browser.close()

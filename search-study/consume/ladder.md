@@ -1,0 +1,3 @@
+# Independent sensitivity check
+
+Before further comparisons, fix 512 new openings, equally split by random and UCT-shaped histories. Pair both colours on those openings at UCT 300 and UCT 1,000 with the same 14 fixed policies. These are search-free Othello players. The original primary comparison remains at UCT 100. This exploratory test asks whether any gain against that opponent survives more search, especially on VALUE. Neither select models nor promote a public champion from it. One opening contributes a paired score averaged across seats and histories. Report all arms and the same references for each.

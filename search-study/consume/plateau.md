@@ -1,0 +1,7 @@
+# Can a previous discovery restart a stalled learner?
+
+At 14:53 UTC all three stored-evidence branches had stopped. They each accepted five further revisions after restart. In the ungated mode the next proposal is deterministic given the same scores and visits. A rejected group recreates itself indefinitely.
+
+Before qualification, compare three continuations from these same stalled repositories. Give each six more proposal rounds. The first leaves the menu unchanged. The second adds 256 candidates gated by single observations. The third adds 256 candidates gated by already acquired consumers. For both additions keep the original 1,056 options, the same steps, the same private data and the same offer budget. Check that changing the proposal menu alone preserves every original term and every baseline score. Keep the teacher disconnected. No data collection in this phase.
+
+Distinguish overcoming the training plateau from improving strategy. Primary exploratory estimate is the learned-gate continuation versus the unchanged policy on 1,024 additional paired starts against UCT 100. Compare learned and single gates under equal offers. Replay all new predictions on the curriculum endgame panel, which remains external to learning but has already been examined for the earlier fits. Report net change, gains and losses including destructive interference. Also mute just the newly gated scoring contributions without removing edges, and count how often an actual consumer became a dependency. This is a triggered follow-up on a known training failure.
