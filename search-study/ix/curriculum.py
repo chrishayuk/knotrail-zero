@@ -50,6 +50,9 @@ def invoke(panel, cmd, rows):
 def candidates(panel, h, j):
     seed = 91000000 + h * 100 + j
     roots = samples(False, 12, seed, set())
+    for hh, jj, g, idx in read(out / "resample.json"):
+        if (hh, jj) == (h, j):
+            roots[g] = samples(False, 14 + 2 * idx, seed, set())[12 + g % 2 + 2 * idx]
     lines = invoke(
         panel, "paths", [(x, y, seed * 100 + g) for g, (_, x, y) in enumerate(roots)]
     )
