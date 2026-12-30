@@ -169,10 +169,10 @@ def certify(case):
         assert a in legal and b in legal
         worlds.append(x)
     groups = cuts(worlds)
-    l, r = [evaluate(worlds, p, ts) for p in (a, b)]
-    margin = [q[1] - p[1] for p, q in zip(l, r, strict=True)]
-    later = [q[2] - p[2] for p, q in zip(l, r, strict=True)]
-    ys = [q[0][node] - p[0][node] for p, q in zip(l, r, strict=True)]
+    first, second = [evaluate(worlds, p, ts) for p in (a, b)]
+    margin = [q[1] - p[1] for p, q in zip(first, second, strict=True)]
+    later = [q[2] - p[2] for p, q in zip(first, second, strict=True)]
+    ys = [q[0][node] - p[0][node] for p, q in zip(first, second, strict=True)]
     assert diff(margin) == case["margin"] != 0
     assert diff(later) == case["later"] != 0 and diff(ys)
     index = {t[0]: t for t in ts}
@@ -180,7 +180,7 @@ def certify(case):
     chain = [node]
     while index[chain[-1]][4]:
         chain.append(index[chain[-1]][4])
-    p = b if diff([q[0][node] for q in r]) else a
+    p = b if diff([q[0][node] for q in second]) else a
     abstract = small(worlds, groups, p, ts, node)
     return dict(
         **case,
