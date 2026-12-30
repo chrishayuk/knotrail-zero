@@ -27,5 +27,6 @@ print(len(rows), "consequential disagreements")
 (root / "Unseen.html").write_text(
     (root / "Unseen.template")
     .read_text()
+    .replace("@@QUOTAS@@", (out / "allocation.json").read_text())
     .replace("@@ROWS@@", json.dumps(rows, separators=(",", ":")))
 )

@@ -118,6 +118,35 @@ add(
 add(
     """The equal-count ranking test and the deployed threshold answer different questions. These six terms were deliberately screened for changing moves. This is evidence about the fixed players and the selected proposals. No conclusion about training diversity alone follows."""
 )
+add(
+    """## Separate two kinds of judgement
+Fix the number of changes at 256 across six unfamiliar proposals. Give one judge the job of dividing them among terms, and the other the job of choosing which individual positions get the changes. This uses a batch of positions and cannot be deployed unchanged on an individual turn. Try another quota as an exploratory analysis."""
+)
+add(
+    """def exchange(panel,budget=256):
+    source=read(f'allocation-{panel}.gz')
+    rows=[]
+    for key in sorted(source):
+        group=source[key]
+        rows.extend((key,t[2][8],t[2][7],(r[2][1]-r[1][1])/2)
+                    for t,r in zip(group['trace'],group['proof'],strict=True))
+    rng=random.Random(188000000+panel)
+    rng.shuffle(rows)
+    orders=[sorted(rows,key=lambda r:-r[j]) for j in [1,2]]
+    points=[]
+    for owner in orders:
+        counts={key:sum(row[0]==key for row in owner[:budget]) for key in source}
+        for chooser in orders:
+            picked=[row for key,k in counts.items() for row in [r for r in chooser if r[0]==key][:k]]
+            assert len(picked)==budget
+            points.append(sum(r[3] for r in picked))
+    return points
+for i in [0,1]:
+    points=exchange(i)
+    print('Panel',i,'XIII both, XIII allocation, XIV allocation, XIV both',points)
+    assert points==read('allocation.json')[i]['points']""",
+    True,
+)
 (root / "Unseen.ipynb").write_text(
     json.dumps(
         dict(

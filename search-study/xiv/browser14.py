@@ -26,6 +26,15 @@ with sync_playwright() as p:
         assert page.inner_text("#number").startswith("2 /")
         page.keyboard.press("r")
         assert page.inner_text("#number").startswith("1 /") and not errors
+        page.click("summary")
+        assert page.inner_text("#total").startswith("-26 ")
+        page.select_option("#divide", label="XIII")
+        assert page.inner_text("#total").startswith("+63 ")
+        page.select_option("#study", label="B")
+        assert page.inner_text("#total").startswith("+41 ")
+        page.select_option("#pick", label="XIII")
+        assert page.inner_text("#total").startswith("+73.5 ") and not errors
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         print(width, "passed")
         page.close()
     browser.close()
