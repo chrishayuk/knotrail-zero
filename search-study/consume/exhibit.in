@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zero V · Change one learned rule</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1070px;padding:3vh 4vw;background:#f6f4ed;color:#152923;font:16px/1.5 system-ui,sans-serif}
+header,.spread,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+header{border-bottom:1px solid #c8cbc1;padding-bottom:1rem}small,.id,header{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.08;letter-spacing:-.04em}h1{font-size:clamp(35px,5vw,54px);margin:20px 0 8px}h2{font-size:31px;margin:7px 0}
+p{margin:.45rem 0 1rem}main{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:4%;margin:24px 0}
+button,select{font:inherit;font-weight:550;color:inherit;background:transparent;border:1px solid #9daea6;padding:.48rem .85rem;border-radius:7px;cursor:pointer;max-width:100%;min-height:40px}
+button:disabled{opacity:.48;cursor:default}button:not(:disabled):hover,button[aria-pressed=true],#replace{background:#174438;color:white}
+#board{background:#266450;display:grid;grid-template-columns:repeat(8,1fr);border:5px solid #13382e;box-shadow:0 6px 16px #17323816;border-radius:5px}
+#board div{aspect-ratio:1;display:grid;place-items:center;position:relative;border:.5px solid #174438}
+i{width:76%;height:76%;background:#10221f;box-shadow:inset 0 2px 1px #ffffff33,0 2px 3px #0005;border-radius:50%;display:grid;place-items:center;font:normal bold 16px system-ui;color:#95edc4}
+.o i{background:#fffdf3;color:#176443}.target{background:#d98d40;outline:2px solid #ffdb85;outline-offset:-2px}
+#board .moved:after{position:absolute;content:"";display:block;width:18%;height:18%;border-radius:50%;background:#df6342}
+.info{font-size:14px;color:#4e645c}#boardwrap{display:grid;grid-template-columns:20px 1fr;grid-template-rows:23px 1fr;text-align:center;margin:10px 0}
+#cols,#rows{display:grid;font:12px ui-monospace,monospace;grid-template-columns:repeat(8,1fr);align-items:center}#rows{grid-template-columns:auto}
+#case{width:100%;font-size:14px;background:#fffdf7}
+article{background:white;padding:18px;border:1px solid #dddcd2;border-radius:12px;margin:12px 0}
+#steps{display:flex;gap:3px;margin-bottom:12px}#steps button{flex:1;font:13px ui-monospace,monospace;padding:.5rem 0}#steps .focus{box-shadow:inset 0 -4px #df8c40}
+#pin{letter-spacing:0}#answer{font-size:18px;font-weight:bold}#ledger{border-left:3px solid #d98d40;padding-left:12px}
+summary{cursor:pointer;font-weight:bold}details{border-top:1px solid #c8cbc1;padding:.9rem 0}code{overflow-wrap:anywhere}
+@media(max-width:760px){main{display:flex;flex-direction:column;margin:10px 0}section{width:100%}#boardwrap{max-width:440px;margin:8px auto}body{font-size:15px}article{padding:13px}header{font-size:10px}}
+</style>
+<header><span>Knotrail &nbsp; / &nbsp; Zero V</span><span>Othello · recorded graph replay</span></header>
+<h1>Change one learned rule.</h1>
+<p>Zero predicted a disc would keep its colour. Replace the rule behind that claim, then follow the game to test it.</p>
+<main>
+<section>
+<select id="case" aria-label="Affected disc"></select>
+<div id="boardwrap"><div></div><div id="cols"></div><div id="rows"></div><div id="board" role="img"></div></div>
+<div class="info" id="key"></div>
+<article><b id="outcome"></b><p id="test"></p><nav id="line"></nav></article>
+</section>
+<section>
+<small>History 0 &nbsp; / &nbsp; persistence · eight revisions</small>
+<h2 id="title">Original programme</h2>
+<div class="info">Select a node to inspect its predictions. Only 305 changes its rule.</div>
+<div id="steps"></div>
+<div id="answer" aria-live="polite"></div>
+<article>
+<div class="spread"><b>Node 305</b><small id="branch"></small></div>
+<p id="rule"></p>
+<div class="row"><button id="replace">Use rejected rule</button><button id="undo">Undo</button></div>
+<p id="pin" class="id"></p>
+<div id="ledger" aria-live="polite"></div>
+</article>
+<p class="info">Across 1,024 boards the substitution withdraws 10 false claims and 6 true ones. The last two computations keep their definitions. Their inputs can change.</p>
+</section></main>
+<details><summary>Which programme made the mistakes?</summary>
+<p>The first single-snapshot fit, after node 307. This challenge uses 512 random games and 512 edge-biased games with four empty squares each. Cases have zero-based IDs. The continuation checker examined every legal reply to identify discs that could still change hands.</p>
+<p>A separate review used additional learning observations. Fourteen counterexamples disqualified the original choice at 305. The revised programme made no false claims on a later 17,408-board stress test. That is a different examination.</p>
+<p>Both rule tests share rotations and reflections. In one orientation candidate 0 checks north and east. Candidate 1 checks northwest and east. Both require two same-colour discs already marked by node 304.</p>
+<p id="moves"></p><div id="pins"></div>
+<p>This offline replay uses recorded outputs from the graph and its restored revision. The buttons do not retrain Zero or change any repository.</p></details>
+<script>
+const data=__EVIDENCE__;
+const el=id=>document.getElementById(id), cases=el('case')
+let mode='original',step=8,ply=0
+function choose(box,label,on,fn){const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',on);b.onclick=fn;box.append(b);return b}
+for(const [id,text] of [['cols','ABCDEFGH'],['rows','12345678']]) for(const c of text){const s=document.createElement('span');s.textContent=c;el(id).append(s)}
+data.rows.forEach((r,i)=>cases.add(new Option((i+1)+' · '+r.square+' · '+(r.good?'True claim lost':'False claim removed')+' · '+(r.family?'Edge':'Random')+' '+r.id,i)))
+for(const k of ['original','trial','amended','restored']){const p=document.createElement('p');p.innerHTML=k+'<br><code>'+data.pins[k]+'</code>';el('pins').append(p)}
+function draw(){
+ const r=data.rows[cases.selectedIndex], swap=mode==='amended',marked=(swap?r.right:r.left)[step],idx=r.cell,sq=r.square,board=el('board')
+ const state=r.states[ply][0],markedCell=marked.includes(idx),owner=state[idx]==='x'?'black':'white'
+ board.replaceChildren()
+ for(let j=0;j<64;j++){
+   const p=document.createElement('div'),coord='ABCDEFGH'[j%8]+(1+Math.floor(j/8))
+   p.className=state[j]+(idx===j?' target':'')+(r.line[ply-1]===coord?' moved':'')
+   if(state[j]!=='.')p.innerHTML='<i>'+(!ply&&marked.includes(j)?'✓':'')+'</i>'
+   p.title=coord+' · '+({x:'black',o:'white','.':'empty'}[state[j]]);board.append(p)
+ }
+ board.ariaLabel=sq+' is '+owner+'. '+(ply?'Legal continuation after '+ply+' moves.':marked.length+' predictions.')
+ el('key').textContent='Gold square · '+sq+' is '+owner+'   /   '+(ply?'Red dot · last placement':'✓ predicted permanent')
+ el('title').textContent={original:'Original programme',amended:'Private substitution',restored:'Behaviour restored'}[mode]
+ el('steps').replaceChildren()
+ for(let i=1;i<=8;i++){const b=choose(el('steps'),299+i,i===step,()=>{step=i;ply=0;draw()});if(i===6)b.className='focus'}
+ el('answer').textContent='At the start, '+sq+(markedCell?' is marked permanent':' is unmarked')+' · '+marked.length+' marked'
+ el('branch').textContent=swap?'Alternative 1':'Original 0'
+ el('rule').textContent='Look for two previously marked neighbours of the same colour, '+(swap?'one diagonal and one straight, 135° apart.':'both straight, 90° apart.')
+ el('pin').textContent=mode+' · '+data.pins[mode].slice(0,16)
+ el('ledger').textContent=swap?'10 errors removed · 6 true claims lost':'restored'===mode?'1,024 of 1,024 original outputs restored. The history records the undo.':'10 false claims in this challenge. All 16 affected discs are available above.'
+ el('outcome').textContent=r.good?sq+' survives every legal continuation':(ply===r.line.length?sq+' has changed colour':sq+' can change colour')
+ el('test').textContent=r.good?'No legal continuation flips this disc. Dropping the claim reduces coverage.':'Follow one legal continuation. The graph predictions apply to the starting board.'
+ el('line').replaceChildren()
+ if(!r.good)['Start',...r.line].forEach((s,i)=>choose(el('line'),s,i===ply,()=>{ply=i;draw()}))
+ el('moves').textContent='Moves leading to this position · '+r.opening.join(' ')
+ el('undo').disabled=!swap;el('replace').disabled=swap
+}
+cases.onchange=()=>{step=8;ply=0;draw()}
+function revision(key){mode=key;step=8;ply=0;draw()}
+el('replace').onclick=()=>revision('amended')
+el('undo').onclick=()=>revision('restored')
+draw()
+</script></html>
