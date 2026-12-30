@@ -21,3 +21,4 @@ run(
 run(here / "exam_build.py")
 run(here / "build.py")
 run(here / "build.py", "--gate")
+run(here / "build.py", "--reuse")

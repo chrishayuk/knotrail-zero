@@ -11,6 +11,9 @@ def integrity():
         ("confirm/", 685),
         ("continuation/", 36),
         ("payback/", 386),
+        ("prefix/", 6),
+        ("bridge/", 60),
+        ("screen/", 36),
     ]:
         lock = load(folder + "freeze.json")
         assert len(lock) == n
@@ -22,6 +25,8 @@ def integrity():
                 / "confirm"
                 / ("h0-" + ("prior" if name == "donor" else "placebo") + ".gz")
             )
+            if folder == "bridge/" and name.startswith("payback/"):
+                f = out / name
             assert hashlib.sha256(f.read_bytes()).hexdigest() == digest
         print("locked", folder or "initial", n)
     for folder, histories in [("", 12), ("confirm/", 36)]:
@@ -97,6 +102,10 @@ def matches():
         ("confirm/", 36, 19),
         ("continuation/", 12, 4),
         ("payback/", 48, 9),
+        ("prefix/", 6, 13),
+        ("single/", 36, 2),
+        ("bridge/", 12, 5),
+        ("screen/", 36, 1),
     ]:
         margins = load(folder + "margins.json.gz")
         for k in range(panels):
@@ -126,3 +135,38 @@ if __name__ == "__main__":
     for scope, n in [("", 12), ("confirm/", 36), ("continuation/", 12)]:
         trajectory(scope, n)
     matches()
+    for h in range(6):
+        runs = load(f"prefix/lineage-{h}.gz")
+        seen = set()
+        proof = load(f"prefix/proof-{h}.gz")
+        with (out / "prefix/trajectory.csv").open() as f:
+            seq = [v for v in csv.DictReader(f) if int(v["lineage"]) == h]
+        assert len(seq) == 11
+        for i, row in enumerate(seq):
+            idx = proof["names"].index(f"fork{i}")
+            won = {j for j, (_, v) in enumerate(proof["rows"]) if v[2 * idx + 1] == 1}
+            if i == 0:
+                first = prev = won
+            assert [
+                len(won),
+                len(first & won),
+                len(prev - won),
+                len(won - seen) if i else 0,
+                len((won - prev) & seen),
+            ] == [
+                int(row[k]) for k in ("current", "held", "lost", "first", "recovered")
+            ]
+            seen |= won
+            prev = won
+        assert (
+            len({runs[f"fork{i}"]["states"][-1]["digest"] for i in range(6, 11)}) == 1
+        )
+    checked = 0
+    for h in range(12):
+        rows = [load(f"bridge/{h}-{arm}.gz") for arm in ("reuse", "sham", "flat")]
+        assert all(row["pairs"] == rows[0]["pairs"] for row in rows)
+        assert len({row["history"][0]["digest"] for row in rows}) == 1
+        for row in rows:
+            assert all(t[5] == 0 for t in row["history"][0]["terms"])
+            checked += row["scores"]
+    print("verified six plateaus and transferred initial graphs", checked)

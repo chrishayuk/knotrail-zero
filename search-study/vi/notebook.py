@@ -273,7 +273,7 @@ def cube():
 History 6, player D, block 10. A deterministic examiner found a prefix of a legal Othello game with three successive binary choices. All eight resulting boards allow both D2 and A5 as the next move. Can any linear combination of the 1,056 starting features and the 112 earlier acquired terms reproduce the new change in the A5 minus D2 margin? This example was selected retrospectively. It tests exact scores, not the best move or strength.
 
 Run from the repository root or the notebook directory. No fitting, model download, solver or native build is needed."""),
-            start,
+            code(start[1].replace("import hashlib", "").replace("import gzip", "")),
             code("""
 from inspect_case import evaluate, observe
 from score import replay
@@ -314,11 +314,11 @@ def columns(board,side,terms):
     u,v=[observe(board,side,1)[i][1] for i in (a,b)]
     def activations(mask):
         values={0:1}
-        for n,l,r,_,parent,_ in terms:
-            values[n]=(mask[l]&mask[r]).bit_count() if values[parent] else 0
+        for n,left,right,_,parent,_ in terms:
+            values[n]=(mask[left]&mask[right]).bit_count() if values[parent] else 0
         return values
     x,y=activations(u),activations(v)
-    return [(v[l]&v[r]).bit_count()-(u[l]&u[r]).bit_count() for l,r in basis]+[y[t[0]]-x[t[0]] for t in terms]
+    return [(v[left]&v[right]).bit_count()-(u[left]&u[right]).bit_count() for left,right in basis]+[y[t[0]]-x[t[0]] for t in terms]
 contrast = [diff(c) for c in zip(*(columns(board,side,after) for board,side in worlds),strict=True)]
 assert len(basis)==1056 and not any(contrast[:1056+112])
 nonzero = [(row[0],v,row[-1]) for row,v in zip(after,contrast[1056:],strict=True) if v]
