@@ -3,6 +3,7 @@
 python3 scripts/reproduce.py discovery    random games in, three shapes out
 python3 scripts/reproduce.py failure      Connect Seven, which it cannot find
 python3 scripts/reproduce.py guarantees   61 positions the earlier player failed to win and the new one always wins
+python3 scripts/reproduce.py tactic       the tactic as a Knotrail graph, taken apart, and compared with Zero III
 python3 scripts/reproduce.py records      recount both championships and audit the discovery study
 python3 scripts/reproduce.py all
 """
@@ -164,6 +165,29 @@ def guarantees():
     assert (len(roots), drawn) == (61, 16)
 
 
+def tactic():
+    manifest = ["--release", "--locked", "--manifest-path", "tactic/Cargo.toml"]
+    sh("cargo", "build", *manifest)
+    exe, study = "tactic/target/release/zero-tactic", Path("results/championship2")
+    print("\n".join(sh(exe, "13402631126055463")))
+    played = (study / "games-direct.txt").read_text().split()[8:]
+    for clock in (25, 100, 250, 500, 1000):
+        rows = (study / f"games-{clock}.txt").read_text().splitlines()
+        played += [r.split()[2] for r in rows]
+    assert len(played) == 5632
+    # The last move of a finished game leaves no open position.
+    lines = [s[:-1] for s in played]
+    lines += [
+        r.split()[1] for r in (root / "new-proofs.txt").read_text().splitlines()
+    ]
+    said = sh(
+        exe, "check", lines=sorted({s[:n] for s in lines for n in range(len(s) + 1)})
+    )
+    print("\n".join(said))
+    if not said[0].startswith("99248 positions"):
+        sys.exit("This differs from the recorded number of positions")
+
+
 def records():
     sys.stdout.flush()
     for script in [
@@ -184,7 +208,7 @@ def records():
 
 
 if __name__ == "__main__":
-    claims = {f.__name__: f for f in (discovery, failure, guarantees, records)}
+    claims = {f.__name__: f for f in (discovery, failure, guarantees, tactic, records)}
     wanted = sys.argv[1:] or ["discovery"]
     if wanted == ["all"]:
         wanted = list(claims)
