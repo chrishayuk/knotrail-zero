@@ -360,6 +360,37 @@ pub fn experiment(a: &[String]) {
         }
         #[cfg(gate)]
         "vi-enrol" => continuation::enrol(&mut r, &mut st, a),
+        "vi-mute" => {
+            // Disable only direct score contributions. Activations remain
+            // available to any subsequent terms.
+            let pair = [a[3].parse::<Id>().unwrap(), a[4].parse::<Id>().unwrap()];
+            let g = Graph::open(&st, tip).unwrap();
+            let mut zero = vec![];
+            let mut undo = vec![];
+            for &id in &links(&g, ASK)[8..] {
+                let x = g.get(id).unwrap();
+                if [u(&x.record, "left"), u(&x.record, "right")] == pair {
+                    let w = integer(&g.get(id + 1).unwrap().record, "weight");
+                    for (v, actions) in [(0, &mut zero), (w, &mut undo)] {
+                        actions.push(node(
+                            id + 1,
+                            "add_term",
+                            &[("weight", Value::Int(v.into()))],
+                        ));
+                    }
+                }
+            }
+            assert!(!zero.is_empty());
+            let before = evaluate(&st, tip, &[CURRENT, TEST], vec![]);
+            let mut h = tip;
+            for edits in [zero, undo] {
+                let c = commit(&st, &[h], &edits).unwrap();
+                h = r.publish("main", &c, &[]).unwrap();
+                c.admit(&mut st).unwrap();
+                report(&st, h);
+            }
+            assert_eq!(before, evaluate(&st, h, &[CURRENT, TEST], vec![]));
+        }
         "vi-show" => report(&st, tip),
         "vi-retain" | "vi-cut" => {
             let before = evaluate(&st, tip, &[CURRENT, TEST, ASK], vec![]);
