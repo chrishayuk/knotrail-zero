@@ -10,7 +10,7 @@ from compare import sym, interval, check, options, flipped
 from learn import Model, Context, names
 
 
-def generate():
+def generate(repeat=False):
     # Exclude starting boards from the earlier panels and every training game.
     known = set()
 
@@ -47,8 +47,10 @@ def generate():
                 if (a | b).bit_count() == 20:
                     known.add(sym(a, b))
     starts = {}
-    rng = random.Random(677301)
-    while len(starts) < 128:
+    if repeat:
+        known.update(key(replay(8, bytes.fromhex(v))[0]) for v in generate().values())
+    rng = random.Random(678301 if repeat else 677301)
+    while len(starts) < (96 if repeat else 128):
         b = initial(8)
         moves = []
         for i in range(16):
@@ -62,7 +64,10 @@ def generate():
         if len(moves) == 16 and options(b, 1) and key(b) not in known:
             known.add(key(b))
             starts[len(starts)] = bytes(moves).hex()
-    store("starts.txt", "".join(f"{j} {p}\n" for j, p in starts.items()))
+    store(
+        "fresh.txt" if repeat else "starts.txt",
+        "".join(f"{j} {p}\n" for j, p in starts.items()),
+    )
     return starts
 
 
@@ -76,11 +81,18 @@ def decode(line):
     return data[:, 0].astype(int), data[:, 1:]
 
 
-def games(k, starts):
+def games(k, starts, repeat=False):
+    import json
+    from forecast import Plan
+
+    arms = [0, 1, 4, 6] if repeat else list(range(len(names)))
+    if repeat:
+        u = np.array(json.loads((out / f"plan-{k}.json").read_text())["readout"])
+        plans = {(j, s): Plan(k) for j in starts for s in [0, 1]}
     model = Model(f"fit-{k}")
     states = {
         (j, arm, s): [replay(8, bytes.fromhex(prefix))[0], prefix, Context(), Counter()]
-        for arm in range(len(names))
+        for arm in arms
         for j, prefix in starts.items()
         for s in (0, 1)
     }
@@ -93,13 +105,16 @@ def games(k, starts):
             legal = options(b, side)
             if not legal and not options(b, -side):
                 pts = 1 + int(np.sign(sum(b.values()) * (-1) ** seat))
+                extension = f" {c['persistent']} {c['abandoned']}" if repeat else ""
                 lines.append(
-                    f"{j} {arm} {seat} {pts} {path} {c['decisions']} {c['trusted']} {c['changed']} {c['long']}\n"
+                    f"{j} {arm} {seat} {pts} {path} {c['decisions']} {c['trusted']} {c['changed']} {c['long']}{extension}\n"
                 )
             else:
                 request = position(b, side)
                 if t % 2 != seat:
-                    request += f" {2 * j + seat} {t}"
+                    request += (
+                        f" {2 * j + seat + 10000 * repeat} {t} {100 if repeat else 30}"
+                    )
                 live[key] = request, legal
         if not live:
             break
@@ -123,6 +138,8 @@ def games(k, starts):
                 a = 64
                 if t % 2 == seat:
                     m = Context()
+                    if arm == 6:
+                        plans[j, seat] = Plan(k)
             elif t % 2 != seat:
                 a = int(answers[req])
             else:
@@ -132,18 +149,33 @@ def games(k, starts):
 
                 def pick(v):
                     return int(
-                        random.Random(f"677404/{j}/{seat}/{t}").choice(
+                        random.Random(f"677404/{j + 10000 * repeat}/{seat}/{t}").choice(
                             ms[v == v.max()].tolist()
                         )
                     )
 
-                a = pick(pred[arm])
+                if arm == 6:
+                    plan = plans[j, seat]
+                    bonus = plan.inputs(ms, z, len(b) / 64, pred[1]) @ u
+                    a = pick(pred[1] + bonus)
+                    trust = plan.bank[a] > 0 and bonus[ms == a].item() > 0
+                    if len(ms) > 1:
+                        c["persistent"] += int(plan.age[a] > 1)
+                        c["abandoned"] += int(
+                            plan.bank[ms].max() > 0
+                            and plan.bank[a] < plan.bank[ms].max()
+                        )
+                    plan.save(ms, z, len(b) / 64, a)
+                else:
+                    a = pick(pred[arm])
                 if len(ms) > 1:
                     c.update(
                         decisions=1,
                         trusted=int(trust),
                         changed=int(a != pick(pred[1])),
-                        long=int(pick(pred[2]) != pick(pred[3])),
+                        long=int(pick(pred[2]) != pick(pred[3]))
+                        if arm != 6
+                        else int(plan.age.max() > 1),
                     )
                 if arm == 5 and not trust:
                     m = Context()
@@ -153,7 +185,7 @@ def games(k, starts):
                 b.update(dict.fromkeys([a, *flipped(b, side, a)], side))
             active[key] = b, path + f"{a:02x}", m, c
         states = active
-    assert len(lines) == len(starts) * 2 * len(names)
+    assert len(lines) == len(starts) * 2 * len(arms)
     return "".join(lines).encode()
 
 

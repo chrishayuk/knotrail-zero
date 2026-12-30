@@ -30,7 +30,13 @@ pub fn engine(k: usize) {
         };
         if let Some(seed) = t.next() {
             let r = Rng::of(677403, seed, t.next().unwrap());
-            let mut u = mcts::Search::new(ENV, s, mcts::Leaf::Rollout, mcts::Config::new(30), r);
+            let mut u = mcts::Search::new(
+                ENV,
+                s,
+                mcts::Leaf::Rollout,
+                mcts::Config::new(t.next().unwrap_or(30) as u32),
+                r,
+            );
             u.run();
             println!("{}", u.best().0);
             continue;

@@ -31,3 +31,12 @@ New openings 677301, opponent and tie streams 677403 and 677404.
 For complete conversion compare the arms on the first 64 random legal
 four-empty paths from 677501, averaging histories
 by root, no context before the root. Test every legal opposing response.
+
+After UCT 30, repeat parent, board and gated against UCT 100 on 96 new
+paired starts (678301, seeds shifted by 10000 match ids). Additionally
+test prospective forecasts, a secondary comparison. Predict the future
+visit share of unplayed alternatives from current observations only.
+Use games 0–79 to fit forecasts and 80–95 to fit their influence,
+including signed interactions with current evidence. Predefine an
+intervention that removes the forecast. No extra tactical inputs.
+Evaluate fresh, compare with board-only and audit conversion separately.
