@@ -1,0 +1,6 @@
+suffix,variants,opposite,identical,opposite_identical,min_dist
+4,1,0,1,0,-
+6,15,3,1,0,30
+8,106,9,1,0,30
+10,3078,194,7,0,30
+12,42662,2398,51,0,30

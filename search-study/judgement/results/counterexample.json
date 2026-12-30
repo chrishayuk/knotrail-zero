@@ -1,0 +1,36 @@
+[
+  {
+    "path": "252b1a15332e0e130c2a210b0a03220d1d2028070f111e050927262f183b3229142c2d343a023710063f161f08360417351219313e01003c303d40",
+    "board": [
+      "OOOOOOOX",
+      "OOXOOOOX",
+      "OXOXXXOX",
+      "OXOXXXOX",
+      "OXXXOXOX",
+      "OOXXOXXX",
+      "OOOOXXXX",
+      "..OXXXXX"
+    ],
+    "margins": [
+      2,
+      0
+    ]
+  },
+  {
+    "path": "252b1a15332e0e130c2a210b0a03220d1d2028070f111e050927262f183b3229142c2d343a023710063f161f0836041735313e121901003c303d40",
+    "board": [
+      "OOOOOOOX",
+      "OOXOOOOX",
+      "OXOXXXXX",
+      "OXOOOXOX",
+      "OXXXOXOX",
+      "OOXXOXXX",
+      "OOOOXXXX",
+      "..OXXXXX"
+    ],
+    "margins": [
+      0,
+      2
+    ]
+  }
+]
