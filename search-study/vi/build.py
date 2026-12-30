@@ -1,0 +1,92 @@
+"""Link the frozen Zero V callbacks into a separate VI learner. No dependency edits."""
+
+from pathlib import Path
+import subprocess
+import shutil
+
+here = Path("search-study/vi")
+old = here.parent / "consume"
+lab = Path("work/vi")
+out = lab / "native"
+out.mkdir(exist_ok=True, parents=True)
+
+
+def edit(t, a, b):
+    assert t.count(a) == 1, a
+    return t.replace(a, b)
+
+
+def between(t, a, b, new):
+    i = t.index(a)
+    return t[:i] + new + t[t.index(b, i) :]
+
+
+def build():
+    for d in [here.parent / "acquire/graph", old, here]:
+        for p in d.glob("*.rs"):
+            shutil.copyfile(p, out / p.name)
+    main = (out / "main.rs").read_text()
+    main = edit(
+        main, "mod choice;", "mod choice; mod consume; mod observer; mod relations;"
+    )
+    main = edit(main, "zero-v-othello/1", "zero-vi-syllabus/1")
+    main = edit(
+        main, '_ => return Err("bad operation".into()),', "_ => consume::run(rec, &x)?,"
+    )
+    main = edit(
+        main,
+        "let args: Vec<_> = env::args().collect();",
+        """let args: Vec<_> = env::args().collect();
+ if args[1].starts_with("use-") {consume::driver(&args);return;}
+ if args[1].starts_with("vi-") {consume::experiment(&args);return;}""",
+    )
+    (out / "main.rs").write_text(main)
+    v = (old / "consume.rs").read_text()
+    # Reuse the original derivative, optimizer, term evaluator and table interpreter.
+    fn = v[v.index("fn emit(") : v.index("fn grade(")]
+    fn = between(
+        fn,
+        "    let base = terms.len();",
+        "    let observed =",
+        "    terms = menu(terms,m,wave,x[7],x.len()-8);\n",
+    )
+    fn = fn.replace("fn emit(", "fn propose_six(").replace(
+        "g as usize + 7", "g as usize + 8"
+    )
+    v = edit(
+        v,
+        '"quiet" => vec![],',
+        """"quiet" => vec![],
+ "vi_invent" => propose_six(x),
+ "vi_test" => consequence(x),
+ "vi_index" => directory(x),""",
+    )
+    (out / "consume.rs").write_text(v + "\n" + fn + '\ninclude!("six.rs");\n')
+    (dep,) = Path("target/release/deps").glob("libknotrail-*.rlib")
+    args = [
+        "--edition=2021",
+        out / "main.rs",
+        "-L",
+        dep.parent,
+        "--extern",
+        f"knotrail={dep}",
+    ]
+    subprocess.run(
+        [
+            "clippy-driver",
+            *args,
+            "-Dwarnings",
+            "--emit",
+            "metadata",
+            "-o",
+            lab / "check.rmeta",
+        ],
+        check=True,
+    )
+    subprocess.run(
+        ["rustc", *args, "-O", "-Ccodegen-units=1", "-o", lab / "learn"], check=True
+    )
+
+
+if __name__ == "__main__":
+    build()
