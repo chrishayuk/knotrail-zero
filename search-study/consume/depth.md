@@ -1,0 +1,7 @@
+# Equal opportunity after more teaching · 14:44 UTC
+
+The longer curriculum improves a player that reads the newly induced predictions. Does that advantage depend on the new discovery? Before reading results from the nine-way lesson panel, give ordinary growth and simple repetition the same extra six private attempts on old evidence and six on the fresh 1,024-simulation curriculum. Freeze before assessment. Compare on the same first halves of each block of curriculum openings, with the same seats and opponent streams. Evaluate every defence again on the curriculum positions. Match opportunities to learn and scalar slots offered. Execution and accepted weights may differ.
+
+Use this comparison to separate the value of the evidence, the value of having any persistence information and the value of the exact graph-native discovery. The first six-wave contrast remains the primary experiment. No comparison will be used to revise or release the players.
+
+At 14:49 UTC add a secondary fixed-weight check before estimating any of these contrasts. Keep the later graph learner's terms fixed and give it no marks, repeated second-rule marks or the older eight-node predictions. Check the identical acquired player against the archived longer games and six-empty trees move for move at the root and outcome for outcome for the continuation. The controls retrained on ordinary and repeated features remain separate.

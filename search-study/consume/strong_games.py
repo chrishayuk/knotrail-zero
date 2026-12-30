@@ -75,13 +75,13 @@ def panel():
     return roots
 
 
-def games(paths, k, block):
+def games(paths, k, block, roster=champ, evaluator=decide, columns=names, seed=806100):
     active = {
         (i, a, seat): (replay(8, path)[0], path)
         for i, path in enumerate(paths)
         if i // 32 == block
         for seat in (0, 1)
-        for a in champ
+        for a in roster
     }
     rows = []
     for t in range(128):
@@ -100,12 +100,15 @@ def games(paths, k, block):
             elif t % 2 == seat:
                 own[key] = state(b, s)
             else:
-                cpu[key] = (*state(b, s), 806100 + i * 2 + seat, t, 100, 0, 64, 0)
+                cpu[key] = (*state(b, s), seed + i * 2 + seat, t, 100, 0, 64, 0)
         if own:
             ix = {x: j for j, x in enumerate(dict.fromkeys(own.values()))}
-            moves = decide(k, list(ix))
+            moves = evaluator(k, list(ix))
             actions.update(
-                {key: int(moves[ix[x], names.index(key[1])]) for key, x in own.items()}
+                {
+                    key: int(moves[ix[x], columns.index(key[1])])
+                    for key, x in own.items()
+                }
             )
         inputs = list(dict.fromkeys(cpu.values()))
         outs = dict(zip(inputs, engine(inputs), strict=True))

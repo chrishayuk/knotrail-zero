@@ -494,6 +494,22 @@ pub fn driver(args: &[String]) {
         op => {
             let mut tip = repo.head(&args[3]).unwrap().unwrap();
             match op {
+                "use-menu" => {
+                    let mode: Id = match args[4].as_str() {
+                        "library" => 4,
+                        "atomic" => 5,
+                        _ => panic!("unknown proposal library"),
+                    };
+                    let g = Graph::open(&store, tip).unwrap();
+                    assert_eq!(u(&g.get(MODE).unwrap().record, "value"), 2);
+                    assert!(g.row(ASK).unwrap().uses().len() > 7);
+                    let before = evaluate(&store, tip, &[CURRENT, TEST], vec![]);
+                    let c = commit(&store, &[tip], &[constant(MODE, mode)]).unwrap();
+                    let q = repo.publish(&args[3], &c, &[]).unwrap();
+                    c.admit(&mut store).unwrap();
+                    assert_eq!(before, evaluate(&store, q, &[CURRENT, TEST], vec![]));
+                    println!("menu {} {} {}", mode, code(tip), code(q));
+                }
                 "use-slice" => extract(&store, tip, Path::new(&args[4])),
                 "use-refresh" => refresh(
                     &mut repo,

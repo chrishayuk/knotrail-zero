@@ -24,9 +24,13 @@ import copy
 import numpy as np
 
 
-def positions(ladder=False, course=False):
+def positions(ladder=False, course=False, wide=False, plateau=False):
     f = res / (
-        "course-starts.txt"
+        "plateau-starts.txt"
+        if plateau
+        else "wide-starts.txt"
+        if wide
+        else "course-starts.txt"
         if course
         else "new-starts.txt"
         if ladder
@@ -35,6 +39,14 @@ def positions(ladder=False, course=False):
     if f.exists():
         return [bytes.fromhex(p) for p in f.read_text().splitlines()]
     seen = exclude()
+    if plateau:
+        assert wide and ladder
+        for seq in positions(ladder=True, wide=True):
+            seen.add(sym(*state(replay(8, seq)[0], 1)))
+    if wide:
+        assert ladder and not course
+        for seq in positions(course=True) + positions(True):
+            seen.add(sym(*state(replay(8, seq)[0], 1)))
     if course:
         for seq in positions(True):
             seen.add(sym(*state(replay(8, seq)[0], 1)))
@@ -53,8 +65,21 @@ def positions(ladder=False, course=False):
             if (a | b).bit_count() in (20, 28):
                 seen.add(sym(a, b))
     p = []
-    for block in range(2 if ladder else 8):
-        r = random.Random((880000 if course else 862000 if ladder else 835000) + block)
+    for block in range(4 if plateau else 2 if ladder else 8):
+        r = random.Random(
+            (
+                918000
+                if plateau
+                else 901000
+                if wide
+                else 880000
+                if course
+                else 862000
+                if ladder
+                else 835000
+            )
+            + block
+        )
         active = [(initial(8), []) for _ in range(340)]
         for t in range(16 + 8 * (block % 2)):
             s = (-1) ** t
@@ -62,7 +87,17 @@ def positions(ladder=False, course=False):
             queries = [
                 (
                     *state(b, s),
-                    (880100 if course else 862100 if ladder else 835100)
+                    (
+                        918100
+                        if plateau
+                        else 901100
+                        if wide
+                        else 880100
+                        if course
+                        else 862100
+                        if ladder
+                        else 835100
+                    )
                     + 350 * block
                     + i,
                     t,

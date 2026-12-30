@@ -69,6 +69,27 @@ with sync_playwright() as api:
                     assert page.locator("#next").inner_text() == "Zero wins"
                 page.get_by_role("button", name="Reset").click()
         assert not errors, errors
+        page.goto(Path("search-study/consume/inference.html").resolve().as_uri())
+        assert page.locator("#case option").count() == 12
+        assert page.locator("#count").inner_text() == "40 / 40"
+        assert page.locator("#board div").count() == 1024
+        page.screenshot(path=f"work/consume/scale-{w}.png", full_page=True)
+        for i in range(12):
+            page.select_option("#case", str(i))
+            assert page.evaluate(
+                "document.documentElement.scrollWidth<=window.innerWidth"
+            )
+            end = page.locator("#total").inner_text()
+            page.click("#first")
+            assert page.locator("#total").inner_text() == "0"
+            page.click("#next")
+            assert page.locator("#board .here").count() == 1
+            page.check("#truth")
+            page.click("#last")
+            assert page.locator("#total").inner_text() == end
+            assert page.locator("#board .wrong").count() == 0
+            page.uncheck("#truth")
+        assert not errors, errors
         print(w, "passed", flush=True)
         page.close()
     browser.close()
