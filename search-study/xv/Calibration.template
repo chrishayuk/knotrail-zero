@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Zero XV · Should it have a say?</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f3eb;margin:0;color:#193635;font:16px/1.45 system-ui,sans-serif}main{width:min(1060px,93%);margin:4vh auto}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{font:600 14px monospace;letter-spacing:.08em}button,select{font:inherit;padding:9px 12px;background:#fffef9;color:inherit;border:1px solid #bccbc4;border-radius:12px;cursor:pointer}button.on,button:hover{background:#163c3a;color:white}h1{font:normal clamp(34px,5vw,63px)/1.05 Georgia;letter-spacing:-.04em;margin:20px 0}p{margin:8px 0 18px}aside,section{padding:20px;border-radius:18px;background:#fffefb;border:1px solid #d2d8ce;min-width:0}label{display:grid;gap:5px;font-size:15px}select{max-width:100%}.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:16px 0}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.controls label{flex:1 1 180px;min-width:0}#counts{margin:15px 0 12px}.line{display:grid;grid-template-columns:115px 1fr 40px;gap:8px;align-items:center;border-top:1px solid #d9dfd6;padding:10px 0;text-align:right;font:15px monospace}.bar{height:15px;border-radius:4px;background:#eaece6}.bar i{background:#17866d;display:block;height:100%;border-radius:4px}.name{text-align:left;font-size:13px}.tiny{font-size:13px;color:#536865}#result{font:normal 60px Georgia;margin:6px 0}#dose{width:100%;accent-color:#197961;cursor:pointer;min-height:25px}summary{cursor:pointer}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;padding:6px;border-top:1px solid #d9dfd6}td:first-child,th:first-child{text-align:left}details{overflow:auto}footer{font-size:14px;color:#47615d;margin-top:18px}h2{font-size:18px;margin:0 0 10px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}aside,section{padding:14px}header{font-size:12px}.line{grid-template-columns:106px 1fr 32px}#result{font-size:48px}}
+</style><main>
+<header>ZERO XV　/　DECISION LAB<button id="reset">Reset</button></header>
+<h1>Should this computation have a say?</h1>
+<p>Zero has a move in mind. A learned rule proposes a different one. Give Zero some experience of both moves and watch where it spends the same number of switches.</p>
+<div class="controls">
+<label>Experiment<select id="family"><option value="add">Connect Four · additions</option><option value="restore">Connect Four · restorations</option><option value="othello">Othello · increments</option></select></label>
+<label>Independent stream<select id="stream"><option value="0">A</option><option value="1">B</option></select></label>
+<label>Evidence used<select id="rule"><option value="offset">Paired calibration</option><option value="gain">Mean gain over original</option><option value="success">Challenger score only</option><option value="safe">Uncertainty discount</option><option value="equal">Equal allocation</option><option value="xiii">Zero XIII control</option></select></label>
+</div>
+<div class="grid">
+<section>
+<div class="row"><h2 id="heading"></h2><div id="buttons"><button id="before">Frozen XIV</button> <button id="after">Apply rule</button></div></div>
+<div id="counts"></div>
+<div class="row"><label for="dose">Teaching positions per term</label><b id="n"></b></div>
+<input id="dose" type="range" min="0" max="5" value="4">
+<div class="row tiny"><span>1 position</span><span>64 positions</span></div>
+</section>
+<aside aria-live="polite"><b>Net game points</b><div id="result"></div>
+<p id="diff"></p><div id="detail"></div>
+<p class="tiny" id="upper"></p><span class="tiny">A win earns one point and a draw half a point. Changes are measured against keeping every original move under perfect continuation.</span></aside>
+</div>
+<details><summary>Compare each challenger with the original move</summary><p>Observed points per 100 paired continuations, with policy and random play given equal weight. A high score can still mean the challenger makes things worse.</p>
+<table><thead><tr><th>Term</th><th>Original</th><th>Challenger</th><th>Gain</th></tr></thead><tbody id="terms"></tbody></table></details>
+<footer>This is recorded evidence from fixed batches of six-empty disagreements. The live player has no quota. The solver checks consequences after selection. The older XIII control has its own ranking. Use the arrow keys on the slider, Space outside a control to switch views and R to reset.</footer>
+</main>
+<script>
+const data=@@DATA@@,$=id=>document.getElementById(id),sizes=[1,4,8,16,32,64],fmt=x=>(x>0?'+':'')+Number(x.toFixed(2));
+let applied=false;
+function draw(){
+ const p=data[$('family').value+'-'+$('stream').value],n=sizes[+$('dose').value],rule=$('rule').value,uses=!['xiii','equal'].includes(rule);
+ const r=p.methods[applied?rule+(uses?n:''):'xiv'],budget=p.keys.length*32;
+ $('heading').textContent=budget+' switches';$('n').textContent=uses?n:'Fixed';$('dose').disabled=!uses;
+ $('before').className=applied?'':'on';$('after').className=applied?'on':'';
+ $('counts').innerHTML=p.keys.map((k,j)=>'<div class="line"><span class="name">'+k.split('-').slice(0,3).join(' · ')+'</span><div class="bar"><i style="width:'+100*r.counts[j]/budget+'%"></i></div><b>'+r.counts[j]+'</b></div>').join('');
+ $('result').textContent=fmt(r.points);$('result').style.color=r.points<0?'#a03824':'#177661';
+ $('diff').textContent=fmt(r.points-p.methods.xiv.points)+' compared with frozen XIV';
+ $('detail').innerHTML='<p>Benefits kept <b>'+r.kept+' / '+p.gain+'</b><br>Harms prevented <b>'+r.prevented+' / '+p.harm+'</b></p>';
+ $('upper').textContent='Uniform random expectation '+fmt(p.uniform)+'. Best possible allocation with the XIV order fixed '+fmt(p.best)+'.';
+ $('terms').innerHTML=p.keys.map((k,j)=>{let d=p.observations[j][n],b=100*(d.success+.5);return '<tr><td>'+k.split('-').slice(0,3).join(' · ')+'</td><td>'+(b-100*d.gain).toFixed(2)+'</td><td>'+b.toFixed(2)+'</td><td>'+fmt(100*d.gain)+'</td></tr>'}).join('')
+}
+$('before').onclick=()=>{applied=false;draw()};$('after').onclick=()=>{applied=true;draw()};
+$('dose').oninput=$('rule').onchange=()=>{applied=true;draw()};
+$('family').onchange=$('stream').onchange=draw;
+$('reset').onclick=()=>{for(const k of ['family','stream','rule'])$(k).selectedIndex=0;$('dose').value=4;applied=false;draw()};
+document.onkeydown=e=>{if(e.key===' '&&e.target===document.body){e.preventDefault();applied=!applied;draw()}if(e.key.toLowerCase()==='r')$('reset').click()};draw()
+</script></html>
