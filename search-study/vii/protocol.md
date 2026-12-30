@@ -13,3 +13,7 @@ Re-test P minus C with new opponent seeds on new 16 and 24 random-placement star
 ## Selection audit
 
 Use only the already completed VI bridge studies to locate attrition for every certified source term. Check menu presence, action variation, selection, private qualification and execution. Determine how frequently the gated term provides a distinction beyond its flat pair and whether another gate could actually have selected the certified term as its parent. Assess formal identity separately from behavioural or semantic equivalence. Certificates were selected retrospectively on the source. No labels, moves or tactical features from the examiner enter training.
+
+## Single-coordinate diagnostic after replay
+
+After inspecting proposal ranks, evaluate each available gated activation on its own at the start of the first block. Compute its standard gradient step on teaching rows, then measure all three step sizes on private rows. Compare with its corresponding unconditional pair fitted afresh. Run for every gated menu entry. Join to certificate IDs only after all results have been computed. These are hypothetical isolated steps. No coefficient, calibration or outcome is returned to the player. Count how many would have improved the private imitation loss. Do not infer that they improve match scores. The private population is used to choose a step size, so this is an opportunity check with no independent assessment.
