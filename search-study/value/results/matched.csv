@@ -1,0 +1,7 @@
+fit,budget,control,n,optimal,control_optimal,delta,low,high
+six,full,shuffled,6144,5496,5511,-0.0024,-0.0055,0.0006
+six,quarter,margin,6144,5427,5433,-0.001,-0.0044,0.0025
+six,quarter,random,6144,5427,5416,0.0018,-0.0017,0.0053
+mixed,full,shuffled,6144,5397,5394,0.0005,-0.0026,0.0035
+mixed,quarter,margin,6144,5389,5391,-0.0003,-0.003,0.0024
+mixed,quarter,random,6144,5389,5396,-0.0011,-0.004,0.0017
