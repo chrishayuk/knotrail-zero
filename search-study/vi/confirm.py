@@ -48,11 +48,16 @@ def validate(dst=dst, count=36):
     for row in read(dst / "end.json.gz"):
         b, c = board(row)
         truth.append({m: move(b, c, m) for m in options(b, c)})
-    d = {}
     for k in range(count):
         for t, (a, z) in zip(truth, read(dst / f"proof-{k}.gz")["rows"], strict=True):
             assert dict(zip(a[::2], a[1::2])) == t
             assert all(-1 <= v <= t[m] <= 1 for m, v in zip(z[::2], z[1::2]))
+    matches(dst, count)
+
+
+def matches(dst, count):
+    d = {}
+    for k in range(count):
         bases = [board(r) for r in read(dst / f"o-{k}.gz")]
 
         @lru_cache(None)

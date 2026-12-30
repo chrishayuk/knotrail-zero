@@ -56,7 +56,7 @@ def build():
         fn,
         "    let base = terms.len();",
         "    let observed =",
-        "    terms = menu(terms,m,wave,x[7],x.len()-8);\n",
+        '    terms = if FAMILIES[m as usize]=="G" {screen(terms,wave,x[0],sizes,&logits,y)} else {menu(terms,m,wave,x[7],x.len()-8)};\n',
     )
     fn = fn.replace("fn emit(", "fn propose_six(").replace(
         "g as usize + 7", "g as usize + 8"

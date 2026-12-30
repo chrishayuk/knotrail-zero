@@ -7,8 +7,8 @@ const INDEX: Id = 520;
 const HISTORY_LOG: Id = 521;
 const PRIORITY: Id = 522;
 const SALT: Id = 523;
-const FAMILIES: [&str; 12] = [
-    "source", "A", "B", "P", "C", "D", "S", "random", "single", "optim", "ungated", "safe",
+const FAMILIES: [&str; 13] = [
+    "source", "A", "B", "P", "C", "D", "S", "random", "single", "optim", "ungated", "safe", "G",
 ];
 fn directory(x: &[&V]) -> V {
     let mut v = vec![x[0][0]];
@@ -36,6 +36,45 @@ fn shuffled(n: usize, r: &mut u64) -> Vec<usize> {
         p.swap(j, mix(r) as usize % (j + 1));
     }
     p
+}
+// Scratch accelerator. Examine all supplied coordinates on a deterministic
+// 1/16 slice of discovery games' rows. Re-rank afresh for the second block.
+fn screen(
+    base: Vec<Term>,
+    wave: usize,
+    sites: &[i32],
+    sizes: &[i32],
+    logits: &[f64],
+    targets: &[i32],
+) -> Vec<Term> {
+    let (gradient, _) = derivative(logits, targets, sizes);
+    let mut points = vec![];
+    let mut p = 0;
+    for (i, &n) in sizes.iter().enumerate() {
+        if i % 16 == 7 * wave {
+            for j in p..p + n as usize {
+                points.push((j, 1. / n as f32));
+            }
+        }
+        p += n as usize;
+    }
+    let mut order = base
+        .into_iter()
+        .enumerate()
+        .map(|(j, t)| {
+            let mut slope = 0f32;
+            let mut curv = 0f32;
+            for &(i, w) in &points {
+                let x = count(&sites[i * 12..i * 12 + 12], t.left, t.right) as f32;
+                slope += gradient[i] * x;
+                curv += w * x * x;
+            }
+            let merit = slope * slope / (curv + 192.);
+            (merit, j, t)
+        })
+        .collect::<Vec<_>>();
+    order.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
+    order.into_iter().take(64).map(|t| t.2).collect()
 }
 fn menu(base: Vec<Term>, m: i32, wave: usize, book: &[i32], available: usize) -> Vec<Term> {
     let mode = FAMILIES[m as usize];
