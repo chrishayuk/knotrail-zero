@@ -16,6 +16,7 @@ ARMS = "A P B C D S random single optim ungated safe".split()
 
 def parse(lines):
     snapshots = []
+    current = {}
     for line in lines.splitlines():
         tag, *vs = line.split()
         if tag == "offer":
@@ -28,7 +29,7 @@ def parse(lines):
         elif tag == "advance":
             current["selected"] = int(vs[1])
         elif tag == "snapshot":
-            if int(vs[0]) == 0:
+            if "tick" in current or int(vs[0]) == 0:
                 current = {}
             current.update(
                 tick=int(vs[0]),

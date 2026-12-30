@@ -393,15 +393,18 @@ pub fn experiment(a: &[String]) {
         }
         "vi-show" => report(&st, tip),
         "vi-retain" | "vi-cut" => {
-            let before = evaluate(&st, tip, &[CURRENT, TEST, ASK], vec![]);
+            let before = evaluate(&st, tip, &[CURRENT, TEST, ASK, INDEX], vec![]);
             let mut head = tip;
             for (i, deps) in [vec![SALT], vec![SALT, PRIORITY]].iter().enumerate() {
                 let c = commit(&st, &[head], &[row(INDEX, deps)]).unwrap();
                 head = r.publish("main", &c, &[]).unwrap();
                 c.admit(&mut st).unwrap();
-                let after = evaluate(&st, head, &[CURRENT, TEST, ASK], vec![]);
+                let after = evaluate(&st, head, &[CURRENT, TEST, ASK, INDEX], vec![]);
                 assert_eq!(before[0..2], after[0..2]);
-                assert_eq!(before[2] == after[2], i == 1);
+                assert_eq!(before[3] == after[3], i == 1);
+                if i == 1 {
+                    assert_eq!(before[2], after[2]);
+                }
                 println!(
                     "rewire {i} {} {}",
                     code(head),

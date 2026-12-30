@@ -55,10 +55,12 @@ def validate(dst=dst, count=36):
     matches(dst, count)
 
 
-def matches(dst, count):
+def matches(dst, count, roots=None):
+    if roots is None:
+        roots = dst
     d = {}
     for k in range(count):
-        bases = [board(r) for r in read(dst / f"o-{k}.gz")]
+        bases = [board(r) for r in read(roots / f"o-{k}.gz")]
 
         @lru_cache(None)
         def finish(i, s):
