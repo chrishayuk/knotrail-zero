@@ -195,13 +195,16 @@ def lesson(h, j, terms, stream, private):
         for index, snap in enumerate((entry, after)):
             data = scores[index::2]
             assert sha(struct.pack(f"<{len(data)}i", *data)) == snap["digest"]
-        return dict(
-            observations=sha(base),
-            initial_loss=entry["loss"],
-            start=entry["pin"],
-            after=after,
-            actions=len(data),
-        ), r.cost
+        return (
+            dict(
+                observations=sha(base),
+                initial_loss=entry["loss"],
+                start=entry["pin"],
+                after=after,
+                actions=len(data),
+            ),
+            r.cost,
+        )
 
 
 def prepare(h, j, mode, terms, tip, counts, params):
