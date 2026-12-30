@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twenty-four steps to F14 · Knotrail Zero</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ec;color:#142f30;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{width:min(1100px,93%);margin:auto;padding-bottom:48px}header,.row,.legend{display:flex;justify-content:space-between;align-items:center;gap:10px}header,.label,.legend,button{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.055em}header{padding:22px 0 14px;border-bottom:1px solid}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.06;letter-spacing:-.035em}h1{font-size:clamp(32px,5.2vw,62px);margin:24px 0 8px}h2{font-size:36px;margin:8px 0}p{margin:6px 0 14px}.lead{max-width:815px;margin-bottom:24px}.layout{display:grid;grid-template-columns:minmax(0,1.54fr) minmax(310px,1fr);gap:5%;align-items:start}
+#board{display:grid;grid-template-columns:repeat(21,1fr);aspect-ratio:1;gap:1px;background:#f7f5ec;font:10px monospace}#board>span{display:grid;place-items:center}button{cursor:pointer;border:1px solid #adb6ac;border-radius:5px;background:transparent;padding:8px 13px;color:inherit}button:hover{border-color:#142f30}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #c34917;outline-offset:2px}
+#board button{display:grid;place-items:center;padding:0;min-width:0;min-height:0;background:#e2e5dc;border:0;border-radius:1px;position:relative}#board i{width:70%;height:70%;border-radius:50%;border:1px solid #293c3c;display:block;background:#fffef7}#board i.dark{background:#182e30}#board button.hit{background:#86c7b9}#board button.audit{background:#dcb9b2}#board button.path{background:#efb14b}#board button.active{background:#ec6b38}#board button:hover,#board button.chosen{outline:2px solid #bd3a14;outline-offset:-2px;z-index:1}#board button.empty{background:#c9cdc5}
+.legend{margin:12px 0 0 4%;flex-wrap:wrap;justify-content:flex-start;gap:16px;font-size:11px;letter-spacing:0}.legend b{display:inline-block;width:11px;height:11px;background:var(--c);margin-right:5px;vertical-align:-1px}
+aside{padding-top:4%}section{padding:19px 0;border-top:1px solid #b2bfb5}section:first-child{border:0;padding-top:0}input[type=range]{width:100%;margin:14px 0 10px;accent-color:#006d63}.controls{display:flex;gap:6px}.controls button{flex:1;padding:9px 3px}#play{flex:1.5;background:#154642;color:white}.stat{color:#006e61;font:500 34px Georgia,serif}.hint,footer{font-size:14px;color:#485c58}.tab{display:flex;align-items:center;gap:6px;margin-top:8px}input[type=checkbox]{accent-color:#006e61;width:16px;height:16px}footer{border-top:1px solid #b2bfb5;padding-top:16px;margin-top:24px}a{color:#006d63}#desc{min-height:3em}
+@media(max-width:760px){.layout{display:flex;flex-direction:column;gap:12px}.layout>*{width:100%}header{font-size:10px}.lead{font-size:15px;margin-bottom:10px}.legend{font-size:10px;gap:9px}#board{font-size:8px}h2{font-size:29px}section{padding:13px 0}aside{padding-top:2%}main{width:94%}h1{margin-top:14px}}
+</style>
+<main>
+<header><span>KNOTRAIL ZERO &nbsp; / &nbsp; IV</span><span>OTHELLO &nbsp; · &nbsp; RESEARCH REPLAY</span></header>
+<h1>Twenty-four steps to F14</h1>
+<p class="lead">Zero learned on 8×8 boards. Here it works out which discs will keep their colour on a 20×20 board. The board stays still. Each round uses conclusions from the previous round.</p>
+<div class="layout"><div>
+<div id="board" aria-label="Othello board, select a square to inspect"></div>
+<div class="legend"><span><b style="--c:#86c7b9"></b>Marked</span><span><b style="--c:#efb14b"></b>Path to F14</span><span><b style="--c:#ec6b38"></b>Latest step</span><span><b style="--c:#dcb9b2"></b>Can flip · audit</span></div>
+</div><aside>
+<section><div class="row"><div><div class="label">INFERENCE ROUND</div><h2 id="round"></h2></div><div style="text-align:right"><div class="label">DISCS MARKED</div><div class="stat" id="hits"></div></div></div>
+<input aria-label="Inference round" type="range" min="0" max="24" value="24" id="slider">
+<div class="controls"><button id="back" aria-label="Previous round">−1</button><button id="play">Replay</button><button id="next" aria-label="Next round">+1</button><button id="end">End</button></div>
+<p class="hint" id="desc"></p></section>
+<section><div class="label">INSPECT A SQUARE</div><h2 id="square"></h2><p id="explain"></p>
+<label class="tab"><input type="checkbox" id="audit"> Reveal the independent check</label><p class="hint" id="proof"></p></section>
+<section><div class="label">WHY F14?</div><p>Follow the gold path from A1 down to A19, then diagonally to F14. Removing each preceding mark on its own blocked the next conclusion in that round.</p><p class="hint">On the original training snapshots, the deepest replay took 11 rounds. This example was selected for depth from 128 fresh positions.</p></section>
+</aside></div>
+<footer>Frozen computation from three 8×8 training histories · 20×20 stream 674520 · game index 9 · four empty squares.
+The replay uses the learned direction table with no initial marks. The independent checker explored all 12 legal terminal paths. Its findings never enter the learner. <a href="results/deepest.json">Game record</a> · <a href="results/dependencies.json">Interventions</a></footer>
+</main>
+<script>
+const record={"index":9,"moves":[188,170,211,228,151,169,148,191,168,150,171,192,193,212,149,213,172,127,247,187,233,214,206,266,232,253,285,132,252,186,254,225,106,271,152,147,234,208,272,248,249,85,167,146,207,129,109,230,235,292,166,304,173,185,244,89,184,194,128,108,112,205,231,183,174,236,88,268,182,145,290,113,287,195,107,215,251,274,165,291,293,312,224,181,226,246,229,86,196,133,154,164,130,243,153,134,90,216,144,131,203,126,250,306,288,263,282,123,295,93,66,69,87,70,74,176,294,71,64,92,125,301,91,43,180,55,331,204,143,311,330,267,73,53,163,316,102,111,157,269,197,314,94,332,262,162,52,329,110,51,245,307,48,95,313,255,310,273,142,227,33,124,256,54,296,177,350,12,135,351,50,67,349,261,281,369,22,103,334,115,72,49,388,300,35,297,337,121,265,371,122,277,14,101,320,335,240,34,155,222,348,47,257,36,202,328,317,65,333,284,83,260,370,283,96,237,309,354,323,218,280,318,199,278,44,116,37,358,30,217,140,264,241,31,374,137,156,221,298,105,279,82,352,1,305,242,258,13,327,303,136,353,223,9,27,325,270,299,326,45,391,6,46,276,61,32,357,100,178,367,336,38,29,117,347,158,7,25,104,395,286,219,4,356,17,346,80,239,63,355,175,60,75,392,365,338,81,5,98,40,11,368,372,159,120,373,59,345,315,77,359,39,58,26,15,384,118,321,24,238,375,342,161,23,179,141,344,377,398,343,259,79,84,289,341,322,385,28,68,397,389,361,308,56,366,363,8,3,2,10,302,200,382,390,119,201,198,378,138,383,20,78,41,324,76,376,275,364,139,114,399,160,381,360,57,379,393,99,220,42,396,340,339,97,19,62,21,394,319,0,387,362],"board":[-1,-1,1,1,1,1,1,1,1,-1,-1,1,1,1,1,1,0,1,0,1,-1,-1,1,1,-1,-1,-1,1,1,-1,-1,-1,1,-1,1,1,1,1,1,1,-1,1,-1,-1,1,1,1,-1,-1,1,-1,1,-1,1,-1,1,1,1,-1,1,-1,1,-1,-1,1,1,-1,-1,1,1,-1,1,-1,1,1,1,1,1,-1,1,-1,1,-1,-1,-1,-1,-1,1,1,1,-1,-1,1,-1,-1,-1,-1,-1,-1,1,-1,1,1,-1,-1,-1,-1,1,1,-1,1,-1,1,-1,-1,-1,-1,-1,-1,1,-1,1,-1,-1,-1,1,-1,1,1,-1,-1,1,-1,-1,-1,-1,-1,1,1,1,-1,-1,-1,-1,1,-1,-1,-1,-1,-1,1,-1,-1,1,-1,-1,-1,1,1,1,-1,-1,-1,1,1,-1,-1,-1,-1,-1,-1,-1,1,1,-1,1,1,-1,-1,1,-1,-1,1,-1,-1,1,-1,-1,1,-1,-1,1,-1,-1,1,-1,1,1,-1,1,-1,1,-1,-1,-1,-1,1,1,-1,-1,-1,-1,-1,1,-1,-1,-1,1,-1,1,-1,1,1,1,1,1,-1,-1,1,-1,-1,-1,1,-1,-1,-1,-1,-1,-1,1,-1,1,1,1,1,1,-1,-1,1,-1,-1,1,1,-1,1,1,1,1,-1,1,-1,-1,1,1,-1,-1,1,1,-1,-1,1,-1,-1,1,1,1,1,1,1,1,-1,1,-1,-1,-1,-1,-1,-1,1,1,-1,-1,-1,-1,1,1,1,1,1,1,-1,1,-1,-1,-1,-1,-1,1,1,1,-1,1,1,-1,1,1,-1,1,1,1,-1,-1,-1,-1,-1,-1,-1,-1,1,1,-1,-1,1,-1,-1,1,1,-1,1,1,-1,-1,-1,-1,-1,-1,1,1,-1,1,-1,1,-1,1,-1,1,-1,1,1,1,-1,-1,-1,-1,-1,-1,-1,1,1,-1,-1,-1,1,-1,-1,-1,1,1,-1,-1,0,1,1,-1,-1,1,0,1,1,1,1,1,1,1,-1,-1,1,1,1,1],"layer":[1,2,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1,2,1,1,1,1,1,-1,1,1,1,1,1,1,1,1,-1,-1,-1,-1,1,3,1,1,1,1,1,-1,1,1,1,1,1,1,1,-1,1,-1,-1,-1,1,4,1,1,1,1,1,-1,1,1,1,1,1,1,-1,1,-1,-1,1,-1,1,5,1,1,1,1,1,-1,1,1,1,1,1,-1,1,-1,-1,-1,1,-1,1,6,1,1,1,1,1,-1,1,1,1,1,-1,1,-1,-1,1,-1,1,-1,1,7,1,1,1,1,1,-1,1,1,1,-1,1,-1,-1,1,1,-1,1,-1,1,8,1,1,1,1,1,-1,1,1,-1,1,-1,-1,1,1,1,-1,1,-1,1,9,1,1,1,1,1,-1,1,-1,1,-1,-1,1,1,1,1,-1,-1,-1,1,10,1,1,1,1,1,-1,-1,1,-1,-1,1,1,1,1,1,-1,1,-1,1,11,1,1,1,1,1,-1,1,-1,-1,1,1,1,1,1,-1,-1,1,-1,1,12,1,1,1,1,-1,-1,-1,-1,1,1,1,1,1,-1,1,-1,1,-1,1,13,1,1,1,-1,1,-1,-1,1,1,1,1,1,-1,1,1,-1,1,-1,1,14,1,1,-1,1,24,-1,1,1,1,1,1,-1,1,1,1,-1,1,-1,1,15,-1,-1,1,23,-1,-1,1,1,1,1,-1,1,1,1,1,-1,1,-1,1,16,-1,-1,22,-1,1,-1,1,1,1,-1,1,1,1,1,1,-1,1,-1,1,17,1,21,-1,1,1,-1,1,1,-1,1,1,1,1,1,1,-1,1,-1,1,18,20,-1,1,-1,1,-1,1,-1,1,1,1,1,1,1,1,-1,1,-1,1,19,-1,1,1,1,-1,-1,-1,1,1,1,1,1,1,1,1,5,1,-1,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,4,3,2,1],"refutations":{"361":[380],"342":[380],"323":[380],"304":[380],"285":[380],"15":[380,16],"14":[380,16],"13":[380,16],"12":[380,16],"11":[380,16],"35":[380,16],"36":[380,16],"56":[380,16],"76":[380,16],"37":[380,16],"367":[380,16,18,386],"385":[380,16,18,386],"387":[380,16,18,386],"388":[380,16,18,386],"389":[380,16,18,386],"390":[380,16,18,386],"391":[380,16,18,386],"392":[380,16,18,386],"393":[380,16,18,386],"365":[380,16,386],"344":[380,16,386],"366":[380,16,386],"17":[380,16,386,18],"38":[380,16,386,18],"75":[380,18],"58":[380,18,16],"302":[386],"381":[386,16,18,380],"382":[386,16,18,380]},"nodes":35,"terminals":12,"last":["F14"],"edges":{"1":[0],"20":[0],"398":[399],"40":[20],"397":[398],"60":[40],"396":[397],"80":[60],"376":[396],"100":[80],"120":[100],"140":[120],"160":[140],"180":[160],"200":[180],"220":[200],"240":[220],"260":[240],"280":[260],"300":[280],"320":[300],"340":[320],"360":[340],"341":[360],"322":[341],"303":[322],"284":[303],"265":[284]},"chain":[265,284,303,322,341,360,340,320,300,280,260,240,220,200,180,160,140,120,100,80,60,40,20,0]};
+const el=id=>document.getElementById(id),cells=[],path=record.chain.slice().reverse(),coord=i=>String.fromCharCode(65+i%20)+(1+Math.floor(i/20));
+let timer,chosen=path.at(-1);
+const board=el('board'),slider=el('slider');
+for(let y=-1;y<20;y++) for(let x=-1;x<20;x++){
+ const a=y*20+x;
+ if(y<0||x<0){const l=document.createElement('span');l.textContent=x<0?(y<0?'':y+1):String.fromCharCode(65+x);board.append(l);continue}
+ const c=document.createElement('button'),v=record.board[a];c.setAttribute('aria-label',coord(a));c.title=coord(a);
+ if(v)c.innerHTML=v>0?'<i class="dark"></i>':'<i></i>';
+ c.onclick=()=>{stop();chosen=a;draw()};cells.push(c);board.append(c)
+}
+function draw(){
+ const t=+slider.value,show=el('audit').checked;
+ let count=0;
+ cells.forEach((button,i)=>{
+  const d=record.layer[i],on=d>0&&d<=t;
+  if(on)count++;
+  button.className=(!record.board[i]?'empty':on?(path.includes(i)?(d===t?'active':'path'):'hit'):show&&i in record.refutations?'audit':'')+(i===chosen?' chosen':'')
+ });
+ el('hits').textContent=count;el('round').textContent=t+' / 24';
+ el('back').disabled=!t;el('next').disabled=el('end').disabled=t===24;
+ el('desc').textContent=t?'Round '+t+' adds '+record.layer.filter(d=>d===t).length+' disc'+(record.layer.filter(d=>d===t).length===1?'':'s')+'. The highlighted path reaches '+coord(path[t-1])+'.':'No disc has been marked yet. Zero starts from occupancy alone.';
+ const k=record.layer[chosen],v=record.board[chosen],parents=record.edges[chosen]||[];
+ el('square').textContent=coord(chosen)+' · '+(!v?'Empty':v===1?'Black':'White');
+ el('explain').textContent=!v?'This square was empty at the start.':k<0?'The programme reaches no conclusion here.':(k<=t?'Marked in round ':'Will be marked in round ')+k+'. '+(parents.length?'Removing '+parents.map(coord).join(' or ')+' delays this conclusion.':k===1?'The current board alone is sufficient.':'No single prior mark tested blocked this step.');
+ el('proof').textContent=!show?'Select a square and reveal the check to compare the prediction with every legal continuation.':!v?'Only occupied squares were tested.':chosen in record.refutations?'A legal continuation flips this disc. Play '+record.refutations[chosen].map(i=>i<0?'pass':coord(i)).join(', ')+'.':'This disc keeps its colour on every legal continuation.'+(k<0?' Zero missed it.':'');
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent=+slider.value===24?'Replay':'Play'}
+function jump(n){slider.value=n;stop();draw()}
+el('back').onclick=()=>jump(+slider.value-1);el('next').onclick=()=>jump(+slider.value+1);el('end').onclick=()=>jump(24);
+slider.oninput=()=>jump(+slider.value);el('audit').onchange=draw;
+el('play').onclick=()=>{if(timer){stop();return}if(+slider.value===24)jump(0);el('play').textContent='Pause';timer=setInterval(()=>{slider.value=+slider.value+1;draw();if(+slider.value===24)stop()},500)};
+draw()
+</script></html>
