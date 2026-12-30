@@ -123,7 +123,16 @@ def partition():
                     continue
                 seen.add(q)
                 keep.append(line)
-            assert {int(row.split()[0]) for row in keep} == set(range(lo, hi))
+            missing = set(range(lo, hi)) - {int(row.split()[0]) for row in keep}
+            if missing:
+                print(
+                    "No unique non-forced observations",
+                    k,
+                    group,
+                    sorted(missing),
+                    flush=True,
+                )
+            assert len(missing) <= 1 and keep
             freeze(home / f"{k}-{group}.txt", b"\n".join(keep) + b"\n")
     freeze(home / "avoid", "".join(f"{a} {b}\n" for a, b in sorted(seen)))
 

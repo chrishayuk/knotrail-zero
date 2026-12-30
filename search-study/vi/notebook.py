@@ -157,5 +157,113 @@ def intervention():
     )
 
 
+def reuse():
+    write(
+        "Earlier-learning",
+        [
+            md("""# Does remembering what to try help the next learner?
+
+ Compare the same base player with and without access to an old discovery list. P has the list, A has the same candidate space and budget without the list. This notebook reconstructs the paired experiment from saved feature addresses, scores and games. It needs only Python 3.10+ and this checkout. Use an ordinary Python kernel with assertions enabled.
+ """),
+            start,
+            md("""### What crosses the task boundary?
+
+ The first scorer was fitted in a different stream. Keep accepted pairs in order, dropping repeats and all weights. The new model starts at exactly the same action scores either way. Inspect any of the 36 runs by changing **k**."""),
+            code("""
+ k=0
+ # Verify the compact record against the freeze manifest.
+ frozen=load('confirm/freeze.json')
+ f=here/'results/confirm'/f'h{k}-P.gz'
+ assert hashlib.sha256(f.read_bytes()).hexdigest()==frozen[f.name]
+ assert gzip.decompress(f.read_bytes()).startswith(b'[')
+ def fit(k,m):
+     return load(f'confirm/h{k}-{m}.gz')
+ def priority(k,m):
+     t=fit(k,m)[-1]['terms']
+     return list(dict.fromkeys((r[1],r[2]) for r in t))[:32]
+ print('Accepted pairs',priority(k,'prior'))
+ for m in ['A','P']:
+     run=fit(k,m)
+     print(m,'initial',run[0]['digest'][:12],'cycle 2',run[2]['digest'][:12])
+     print('First proposals', [r[:2]for r in run[1]['offer']])
+     assert not run[0]['terms'] and run[1]['n']+run[2]['n']==128
+ """),
+            md("""### Test the reversible cut
+
+ Restoring the link **before** learning should restore P. Check the score vector hashes after every cycle against the experiment where the original P graph was physically edited. These comparisons establish identity on the scored development inputs. A different graph pin is expected when the ancestry differs."""),
+            code("""
+ edges=load('confirm/edge.json.gz')
+ for h in range(36):
+     assert fit(h,'A')[0]['digest']==fit(h,'P')[0]['digest']
+     for m,tag in [('A','vi-cut'),('P','vi-retain')]:
+         assert [s['digest']for s in fit(h,m)[1:]]==[x[1]for x in edges[str(h)][tag]]
+ print('Verified 36 histories × two interventions × ten cycles')
+ """),
+            md("""### Replay one paired start
+
+ Use the separate array-board rules. The game records use hexadecimal move bytes. 64 is a pass. Each start is played twice with the same Zero policy. Here **seat=0** means Zero is Black."""),
+            code("""
+ sys.path.insert(0,str((here.parents[1]/'search-study/othello-replay').resolve()))
+ from panel import apply,options,start
+ i=0
+ series=load(f'confirm/games-{k}.gz')
+ scores=load('confirm/margins.json.gz')
+ prefix=load(f'confirm/o-{k}.gz')[i][0]
+ def replay(m,seat):
+    route=bytes.fromhex(prefix+series['rows'][2*i+seat][series['names'].index(m)])
+    b=start()
+    for turn,pos in enumerate(route):
+        apply(b,'BW'[turn%2],pos)
+    assert not any(options(b,t)for t in 'BW')
+    margin=(b.count('B')-b.count('W'))*(-1)**seat
+    assert margin==scores[str(k)][m][2*i+seat]
+    return margin
+ for m in ('P.2','A.2','S.2'):
+    print(m, 'signed disc margins',replay(m,0),replay(m,1))
+ """),
+            md("""### What was the effect across teaching histories?
+
+ First average the two seat outcomes, then the 128 openings in each history. Give each independent learner and its own opening panel one vote. Compare P and A after two cycles, as registered for these new panels. The three base policies are reused. Inference is conditional on that common starting material."""),
+            code("""
+ from statistics import mean
+ from measure import interval
+ def points(x):return (1+(x>0)-(x<0))/2
+ def score(h,m):
+    v=scores[str(h)][m]
+    assert len(v)==256
+    return 100*mean((points(x)+points(y))/2 for x,y in zip(v[::2],v[1::2]))
+ def compare(a,b):
+    diff=[score(h,a)-score(h,b)for h in range(36)]
+    return [interval(x)for x in (diff[:18],diff[18:],diff)],sum(x>0 for x in diff)
+ for m in ['A.2','P.2','S.2','Q.2','A.10','P.10']:
+    print(m,round(mean(score(h,m)for h in range(36)),3))
+ for a,b in [('P.2','A.2'),('P.10','A.10'),('P.2','S.2'),('P.2','Q.2')]:
+    effects,wins=compare(a,b)
+    print(a,b,'[gain, low, high] in points',effects,'positive',wins)
+    stored=load('confirm/comparisons.json.gz')[a+'-'+b]
+    assert effects==[s['learner_panel']for s in stored]
+ """),
+            md("""### Challenge the explanation
+
+ S scans all 1,056 candidates every round. Q takes addresses learned with shuffled old targets. Both can reduce the apparent benefit. Q also has a different list length. A separate lifetime study compares equal lengths for a fixed library. Try moving **cycle** from 2 to 10 and check the consequences on individual six-empty boards."""),
+            code("""
+ from measure import check
+ cycle=10
+ d=check(k,True)
+ def victories(m,t):return {i for i,z in enumerate(d[f'{m}.{t}'][1])if z}
+ for m in ['P','A']:
+    old=victories(m,0)
+    new=victories(m,cycle)
+    print(m, 'held',len(old&new),'missing',len(old-new),'added',len(new-old))
+    print('Examples of losses',sorted(old-new)[:8])
+ """),
+            md(
+                """The original visit-share endpoint failed. This separate test was registered after the first competitive observations. Being stronger early against this opponent does not show that the eventual policy will be stronger, that the old teaching was free or that old capabilities were preserved. The [protocol](confirmation.md) and [reproduction guide](reproduce.md) include scope, cost and commands for re-running graph edits."""
+            ),
+        ],
+    )
+
+
 if __name__ == "__main__":
     intervention()
+    reuse()

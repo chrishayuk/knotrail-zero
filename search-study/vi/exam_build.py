@@ -7,7 +7,7 @@ lab = Path("work/vi")
 d = lab / "qualification"
 d.mkdir(exist_ok=True)
 for m in "dump game mcts model policy rng".split():
-    f = Path("work/consume/player") / (m + ".rs")
+    f = Path("work/consume/port") / (m + ".rs")
     shutil.copyfile(f, d / f.name)
 game = d / "game.rs"
 game.write_text(
