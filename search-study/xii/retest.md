@@ -1,0 +1,5 @@
+# Follow-up after the first panel
+
+The frozen Othello pooled learned rules each lost exactly the same three wins as the full weight. Connect Four's primary consequence rule reduced 151 losses to 7 while forfeiting 55 of 63 gains. Its small positive net (+2) and approximate parity warrant replication. Report all original contrasts and repeat the same primary tests once, without changing coefficients, training rows, models or success criteria. Use 8,192 new ordinary roots and 2,048 paired starts per game. Exclude previous sampled roots, challenges, training and rollout states. Replication seeds use base 160000000 in place of 150000000. The independent units are fresh roots and opening pairs, conditional on the learned players. No additional model selection. Stop after this panel.
+
+Separately run all fixed rules on the archived examples. These are explanatory checks. Test whether a state-level intensity even has room to recover losses on the first-panel disagreements through hindsight action selection. Do not use exact information as teaching evidence. Show repeated histories separately.

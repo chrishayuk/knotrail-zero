@@ -6,7 +6,6 @@ import sys, json, subprocess
 sys.path.insert(0, "search-study/xi")
 from lattice import offer, read, put, out as xi, write_panel, cpu, sha
 from xi_learn import restrict
-from xi_fresh import prior
 
 out = Path("search-study/xii/results")
 work = Path("work/xii")
