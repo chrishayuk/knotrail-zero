@@ -10,7 +10,7 @@ sys.path.insert(0, str(prev.parents[1]))
 from paired import excluded  # noqa: E402
 
 
-def panels():
+def prior_keys():
     seen = excluded()
     files = list((prev.parents[1] / "results").glob("o-*.gz"))
     for stem in ("r", "w"):
@@ -23,6 +23,11 @@ def panels():
             for _, a, b in lesson["traces"]:
                 for r in a + b:
                     seen.add(key(r[1], r[2]))
+    return seen
+
+
+def panels():
+    seen = prior_keys()
     print("excluded", len(seen), flush=True)
     put(dest / "end.json.gz", samples(True, 256, 82010000, seen))
     put(dest / "actions.gz", samples(False, 256, 82020000, seen))
