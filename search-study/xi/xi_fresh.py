@@ -19,7 +19,6 @@ from lattice import (
     execute,
     frozen,
     modes,
-    sha,
 )
 from xi_frontier import measures, byhistory
 

@@ -6,7 +6,7 @@ from functools import lru_cache
 import numpy as np
 
 sys.path.insert(0, "search-study/x")
-from replicate import exclude, rep, reserve
+from replicate import exclude as exclude, rep as rep, reserve as reserve
 from reconstruct import restore
 from inputs import (
     out as old,
@@ -14,13 +14,13 @@ from inputs import (
     put,
     identity,
     sha,
-    source,
+    source as source,
     write_panel,
-    samples,
+    samples as samples,
     cpu,
-    key,
+    key as key,
 )
-from measure import interval
+from measure import interval as interval
 
 out = Path("search-study/xi/results")
 work = Path("work/xi")
