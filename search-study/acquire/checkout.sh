@@ -12,6 +12,10 @@ bash "$s"/graph/build.sh
 python3 "$s"/audit.py
 python3 "$s"/whole.py
 python3 "$s"/verify_game.py
+python3 "$s"/verify_scope.py
 python3 "$s"/check_facts.py
+python3 "$s"/compare_facts.py
+python3 "$s"/recover.py
 python3 "$s"/holdout.py
 python3 "$s"/explain.py
+python3 "$s"/report.py

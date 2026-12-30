@@ -76,3 +76,14 @@ work/acquire/graph facts-step "$d/claims.sqlite" 1
 ```
 
 The final command explores a ninth step on the copy. It is outside the eight-step qualification. No saved published player is modified.
+
+## Restore a previously rejected computation
+
+Run `python3 search-study/acquire/recover.py` after compare_facts.py. It finds all cases in which the revised qualification changed one step. In a disposable copy, facts-revise reads the alternate predicate body from a branch of the **original** graph, requires the same dependencies and commits only that node on the fully learned head. No later predicate or edge is regenerated. It records the undo as another commit. A new process reopens the file and independently executes the three heads on 1,024 boards. See [original, alternative, edited and restored pins](../results/restore.csv).
+
+| History | Edited node | Correct claims lost | Correct claims added | False claims removed | New false claims | Boards differing after undo |
+|---|---|---|---|---|---|---|
+| 0 | 305 | 6 | 0 | 10 | 0 | 0 |
+| 2 | 307 | 1,137 | 740 | 25 | 0 | 0 |
+
+History 1 required no change. Individual edits reproduced the entire reviewed program's predictions, including all consequences of later processing. Undo restored the original outputs exactly on the tested boards. It created a new historical revision. This is an important separation between structural locality and behavioural locality. A single replacement can change hundreds of correct conclusions.

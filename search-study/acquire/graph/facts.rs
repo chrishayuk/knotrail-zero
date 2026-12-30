@@ -205,6 +205,62 @@ pub fn driver(args: &[String], path: &Path) {
     let mut repo = Repository::open(path, Durability::System).unwrap();
     let mut store = repo.load(Verify::Now).unwrap();
     let mut tip = repo.head("main").unwrap().unwrap();
+    if args[1] == "facts-revise" {
+        // Reuse a losing private proposal on top of the complete stored chain.
+        // Write just the body. Its inputs and all subsequent nodes stay intact.
+        let id: Id = args[3].parse().unwrap();
+        let trial = repo
+            .head(&format!("facts/{id}/{}", args[4]))
+            .unwrap()
+            .unwrap();
+        let prev = Graph::open(&store, tip).unwrap();
+        let other = Graph::open(&store, trial).unwrap();
+        let targets = |g: &Graph<'_>| {
+            g.row(id)
+                .unwrap()
+                .uses()
+                .iter()
+                .map(|e| e.target)
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(targets(&prev), targets(&other));
+        let old = prev.get(id).unwrap().record;
+        let new = other.get(id).unwrap().record;
+        assert_eq!((old.label, new.label), ("derive", "derive"));
+        let edit = Edit::PutNode(id, Body::from(new));
+        let undo = Edit::PutNode(id, Body::from(old));
+        let short = |p: Pin| p.iter().map(|x| format!("{x:02x}")).collect::<String>();
+        let c = commit(&store, &[tip], &[edit]).unwrap();
+        repo.branch("amended", "main").unwrap();
+        let amended = repo.publish("amended", &c, &[]).unwrap();
+        c.admit(&mut store).unwrap();
+        let c = commit(&store, &[amended], &[undo]).unwrap();
+        repo.branch("restored", "amended").unwrap();
+        let restored = repo.publish("restored", &c, &[]).unwrap();
+        assert_eq!(repo.head("main").unwrap(), Some(tip));
+        println!(
+            "{} {} {} {}",
+            short(tip),
+            short(trial),
+            short(amended),
+            short(restored)
+        );
+        return;
+    }
+    if args[1] == "facts-read" {
+        let input = fs::read(&args[3]).unwrap();
+        let mut result = vec![];
+        for branch in ["main", "amended", "restored"] {
+            let pin = repo.head(branch).unwrap().unwrap();
+            result.extend(
+                read(&store, pin, SCORE, Some(&input))
+                    .iter()
+                    .map(|&n| n as u8),
+            );
+        }
+        fs::write(&args[4], result).unwrap();
+        return;
+    }
     if args[1] == "facts-drop" {
         let data = fs::read(&args[3]).unwrap();
         let graph = Graph::open(&store, tip).unwrap();

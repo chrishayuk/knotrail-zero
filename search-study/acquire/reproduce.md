@@ -48,3 +48,5 @@ run_guarded python3 "$s"/recheck.py
 run_guarded python3 "$s"/compare_facts.py
 run_guarded python3 "$s"/stress.py
 ```
+
+For a direct rebuild from the committed evidence, run `run_guarded python3 "$s"/verify_replay.py`. This creates disposable repositories for history zero, removes the temporary teaching files, re-executes all six graph move variants and both chained persistence experiments and compares every offer and retained pin. It also regenerates all thirteen promoted six-empty checkpoints for history zero including the shared first pass. Run `run_guarded python3 "$s"/recover.py` to check the reversible historical substitutions. No historical branch or original archive is updated by either command.
