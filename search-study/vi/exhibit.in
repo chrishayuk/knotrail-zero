@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What survives the cut? · Knotrail Zero VI</title>
+<style>
+:root{--ink:#162e2b;--paper:#f8f6ef;--line:#d7dcd3;--warm:#bc4316;--main:#126750;--gold:#ffce60;--grey:#506560}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:clamp(15px,1.2vw,21px)/1.45 system-ui,sans-serif;margin:0}
+main{width:min(92vw,88em);margin:auto}
+header,.tools,nav,.row,footer{display:flex;gap:.55em;align-items:center;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:.9em 0;border-bottom:1px solid var(--line)}
+footer{margin-top:1em;border-top:1px solid var(--line);border-bottom:0}
+strong,.label,.key,small{font:600 .73em/1.4 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
+small{color:var(--grey);font-weight:500}
+button,select{color:inherit;background:none;border:1px solid #b2c0b5;font:inherit;font-size:.88em;border-radius:.4em;padding:.55em .85em;cursor:pointer;transition:background .16s}
+button:hover,select:hover{background:#e8ebe3}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ca5919;outline-offset:3px}
+button[aria-pressed=true],.solid{color:white;background:var(--ink);border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+h1,h2,p{margin:0}h1{font:500 clamp(2rem,4vw,5rem)/1.1 Georgia,serif;letter-spacing:-.04em}h2{font:500 1.7em/1.1 Georgia,serif;letter-spacing:-.02em}
+.intro{margin:1em 0 1.1em}.intro p{margin-top:.4em;color:var(--grey)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:5%;align-items:start}
+.play{width:min(100%,58vh);margin:0 auto}
+.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;position:relative;border:5px solid #11483c;background:#11483c;border-radius:.6em;gap:1px;margin:1.35em 0 .6em;color:white}
+.cell{position:relative;background:#1c725c;display:grid;place-items:center}
+.cell>i{border-radius:50%;width:82%;aspect-ratio:1;background:radial-gradient(circle at 34% 18%,#4b504e,#111b19 72%);box-shadow:0 .14em .15em #102f28af,inset 0 -2px 1px #0007}
+.cell>i.W{background:radial-gradient(circle at 34% 18%,white,#ebebe2 65%,#b5bab0)}
+.cell.choice{box-shadow:inset 0 0 0 .17em var(--gold)}
+.cell.legal:before{content:'';width:24%;aspect-ratio:1;border-radius:50%;background:#ffffff79}
+.cell.last i:after{content:'';background:var(--gold);position:absolute;inset:41%;border-radius:50%;border:1px solid #0003}
+.cell[data-col]:after,.cell[data-row] span{position:absolute;color:var(--grey);font:500 .73em ui-monospace,monospace}
+.cell[data-col]:after{content:attr(data-col);top:-1.55em}
+.cell[data-row] span{left:-1.45em}
+#moves{min-height:3.4em;margin-top:.5em}
+#moves button{padding:.4em .7em}
+#moves .highlight{background:var(--gold);border-color:#9c7e35;color:#152e27}
+#caption{font-size:.84em;min-height:1.5em}
+.focus{padding:.9em 0;display:grid;gap:.85em}
+.switch{display:flex;gap:.4em}.switch button{flex:1}
+.stages{display:flex;justify-content:space-between;align-items:center;gap:.36em}
+.stages button{border-radius:50%;aspect-ratio:1;padding:0;flex:1;max-width:2.35em;font-family:ui-monospace,monospace;font-size:.85em}
+.flow{display:flex;gap:.6em;align-items:center;font-size:.78em;padding:.5em 0}
+.flow span{background:#e4eae0;padding:.48em;border-radius:.4em;flex:1;text-align:center}
+.flow b{color:var(--main)}
+.flow.cut span:first-child{text-decoration:line-through;opacity:.7}
+.panel{padding:.95em 1.05em;background:#efece2;border-radius:.65em;display:grid;gap:.5em}
+.panel p{font-size:.94em}
+#answer.win{color:var(--main)}#answer.loss{color:var(--warm)}
+table{border-collapse:collapse;width:100%;font-size:.88em;text-align:left;font-variant-numeric:tabular-nums}
+th,td{padding:.3em;border-bottom:1px solid var(--line)}
+td:last-child,th:last-child{text-align:right}
+th{font-weight:500;color:var(--grey)}
+tr.selected{background:#f7e7b9;font-weight:600}
+details{border-top:1px solid var(--line);padding:.5em 0;font-size:.9em}
+summary{cursor:pointer;font-weight:600}details p{margin:.7em 0}
+code{word-break:break-all;font-size:.9em}
+#terms{max-height:16em;overflow:auto}
+.quiet .tools,.quiet footer,.quiet details{visibility:hidden}
+@media(max-width:830px){.split{grid-template-columns:1fr;gap:1em}.play{width:min(89%,53vh)}.intro{margin:.65em 0}.tools{gap:.35em}button,select{padding:.5em}.board{margin-top:1em}main{width:92vw}footer small{display:none}}
+</style>
+<main>
+<header><strong>Knotrail &nbsp; / &nbsp; Zero VI &nbsp; / &nbsp; Othello</strong><div class="tools">
+<select id="game" aria-label="Choose a recorded position"><option>01 &nbsp; A short-lived win</option><option>02 &nbsp; A counterexample</option><option>03 &nbsp; A head start</option></select>
+<button id="reset">Reset</button><button id="full">Full screen</button>
+</div></header>
+<div class="intro"><h1>What survives the cut?</h1><p>Two copies of one saved player. Only one can look up what worked during its earlier lessons.</p></div>
+<div class="split">
+<section class="play">
+<div id="grid" role="img" class="board"></div>
+<div id="caption"></div>
+<div id="moves" class="row"></div>
+<div class="row"><button id="back">Back one move</button><button id="root">Return to position</button></div>
+</section>
+<section class="focus">
+<div class="switch"><button id="keep">Keep the discovery list</button><button id="cut">Cut the link</button></div>
+<div class="flow" id="flow"><span id="src"></span><b id="edge"></b><span>Try 64 features</span>→<span>Check 3 revisions</span></div>
+<div class="row"><strong id="stage"></strong><small>Teacher disconnected</small></div>
+<nav class="stages" id="steps" aria-label="Offline learning cycle"></nav>
+<div class="panel" aria-live="polite"><h2 id="answer"></h2><p id="reason"></p></div>
+<div><div class="label">Black’s ranking at the start of this position</div><table><thead><tr><th>Move</th><th>Base score</th><th>New terms</th><th>Total</th></tr></thead><tbody id="rank"></tbody></table></div>
+<div class="row"><button id="prev">← Previous</button><button class="solid" id="next">Learn one cycle →</button><button id="swap">Switch branch</button></div>
+<details><summary>Inspect the computations and evidence</summary><div id="source"></div><div id="terms"></div></details>
+</section></div>
+<footer><small>Recorded replay · history 0 · 6 empty squares · selected examples</small><small>← → Cycle &nbsp; Space Switch &nbsp; 1–3 Position &nbsp; R Reset &nbsp; H Hide controls</small></footer>
+<details><summary>How to read this experiment</summary>
+<p>At cycle 0 each branch has the same move scores. A previous fit on 48 self-play games supplied a list of feature addresses. Cutting one graph edge removes access during learning. No old weights are copied. Both copies use the same frozen starting model, retained 32 discovery games and 16 separate internal checks by game. The 64 proposals here are sampled feature columns, with eight coefficient updates and three step sizes per cycle. Retaining the list gives some features priority. Either branch can rediscover them.</p>
+<p>These are recorded graph runs. Selecting a cycle replays a saved revision. Black plays the frozen policy without search. White can choose any legal response. The independent examiner explored every defence to the end, including passes. The gold outline shows Black’s selected move and a gold dot marks the last placement. Scores are raw ranking units, not probabilities. A guaranteed win here concerns only this board and this policy.</p>
+<p>These three boards were chosen after evaluation to illustrate a gain, a failure and later catch-up. They cannot estimate how often any of these happens. In the initial twelve histories the primary test of agreement with a separate search teacher was inconclusive. Earlier wins could be lost even as total wins increased.</p>
+</details>
+</main>
+<script>
+const data=__DATA__;
+</script>
+<script>
+const $=id=>document.getElementById(id),nameOf=x=>+x===64?'Pass':'ABCDEFGH'[x%8]+(1+(x>>3)),fmt=x=>(x/1e6).toFixed(6);
+let branch='P',cycle=0,path=[];
+function change(t,b=branch){cycle=Math.max(0,Math.min(10,t));branch=b;path=[];render()}
+function home(){$('game').selectedIndex=0;document.body.classList.remove('quiet');change(0,'P')}
+function place(a,m,own){
+ if(m===64)return;
+ let x=m%8,y=m>>3; a[m]=own;
+ for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
+  if(!i&&!j)continue;
+  let u=x+i,v=y+j,line=[];
+  while(u>=0&&u<8&&v>=0&&v<8){
+   let s=u+8*v;
+   if(a[s]==='.')break;
+   if(a[s]===own){line.forEach(q=>a[q]=own);break}
+   line.push(s);u+=i;v+=j;
+  }
+ }
+}
+for(let i=0;i<11;i++){let b=document.createElement('button');b.textContent=i;b.onclick=()=>change(i);$('steps').append(b)}
+function render(){
+ const n=$('game').selectedIndex,e=data.boards[n],obj=e.arms[branch][cycle],other=e.arms[branch==='P'?'A':'P'][cycle],keep=branch==='P',learn=data.work[branch][cycle],tree=obj.tree;
+ let cursor=tree,board=e.board.split('');
+ path.forEach((m,t)=>{place(board,m,t%2?'W':'B');cursor=cursor.children[m]});
+ const moves=Object.keys(cursor.children||{}).map(Number),black=path.length%2===0;
+ $('grid').innerHTML=board.map((v,i)=>'<div class="cell '+(moves.includes(i)?black?'choice':'legal':'')+(path.at(-1)===i?' last':'')+'" '+(i<8?'data-col="'+'ABCDEFGH'[i]+'"':'')+(i%8===0?' data-row':'')+'>'+(i%8===0?'<span>'+(1+(i>>3))+'</span>':'')+(v==='.'?'':'<i class="'+v+'"></i>')+'</div>').join('');
+ const a=board.filter(v=>v==='B').length,b=board.filter(v=>v==='W').length;
+ $('caption').textContent='Black '+a+'   ·   White '+b+'   /   '+(!moves.length?'Game over':black?'Follow Zero’s recorded choice':'Choose a defence for White');
+ $('grid').ariaLabel=board.join('').match(/.{8}/g).join(' / ')+'. '+$('caption').textContent;
+ $('moves').replaceChildren();
+ if(!moves.length)$('moves').textContent=a>b?'Black wins':a<b?'White wins':'Draw';
+ moves.forEach(m=>{let el=document.createElement('button');el.textContent=(black?'Play ':'')+nameOf(m); if(black)el.className='highlight';el.onclick=()=>{path.push(m);render()};$('moves').append(el)});
+ $('back').disabled=$('root').disabled=!path.length;
+ $('prev').disabled=!cycle;$('next').disabled=cycle===10;
+ $('keep').setAttribute('aria-pressed',keep);$('cut').setAttribute('aria-pressed',!keep);
+ $('flow').classList.toggle('cut',!keep);$('src').textContent=data.old.length+' addresses';$('edge').textContent=keep?'→':'×';
+ $('stage').textContent='Cycle '+cycle+' / 10';[...$('steps').children].forEach((v,i)=>v.setAttribute('aria-pressed',i===cycle));
+ const outcome=v=>v>0?'a forced win':v<0?'a possible loss':'a guaranteed draw or better';
+ $('answer').textContent=cycle?nameOf(obj.choice)+' · '+outcome(tree.v):'Same choice. Same scores.';
+ $('answer').className=cycle?(tree.v===1?'win':tree.v===-1?'loss':''):'';
+ $('reason').textContent=cycle?'Black’s worst margin is '+(tree.swing>0?'+':'')+tree.swing+' across '+tree.ends+' terminal '+(tree.ends===1?'line':'lines')+'. '+(keep?'Cutting':'Restoring')+' the link before learning gives '+nameOf(other.choice)+' and '+outcome(other.tree.v)+'.':'The list can guide the next lesson. It contributes nothing to the present move. Switch branches, then advance to cycle 2.';
+ $('rank').innerHTML=Object.keys(obj.scores).sort((a,b)=>obj.scores[b][0]-obj.scores[a][0]).map(m=>{let [sum,base]=obj.scores[m];return '<tr class="'+(+m===obj.choice?'selected':'')+'"><td>'+nameOf(m)+'</td><td>'+fmt(base)+'</td><td>'+fmt(sum-base)+'</td><td>'+fmt(sum)+'</td></tr>'}).join('');
+ let record=keep?'vi-retain':'vi-cut',pin=cycle?data.fork[record][cycle-1][0]:data.reopen.intervention[+keep].split(' ')[1];
+ $('source').innerHTML='<p>Endgame '+e.index+' (zero-based). Branch <code>'+record+'</code>. Pin <code>'+pin+'</code>.</p><p>Prior addresses in order of discovery. Each pair identifies two tests evaluated in the same orientation. Repeated IDs denote a single test.</p><code>'+data.old.join(' / ')+'</code><p>'+learn.terms.length+' active adjustments. The last column shows each contribution to '+nameOf(obj.choice)+'.</p>';
+ $('terms').innerHTML=!learn.terms.length?'No new terms yet.':'<table><tr><th>Node</th><th>Tests</th><th>Weight</th><th>Effect</th></tr>'+learn.terms.map(([id,l,r,g,h,w],i)=>'<tr><td>'+id+'</td><td>'+l+' · '+r+'</td><td>'+fmt(w)+'</td><td>'+fmt(obj.scores[obj.choice][2][i])+'</td></tr>').join('')+'</table>';
+}
+$('prev').onclick=()=>change(cycle-1);$('next').onclick=()=>change(cycle+1);
+$('keep').onclick=()=>change(cycle,'P');$('cut').onclick=()=>change(cycle,'A');
+$('swap').onclick=()=>change(cycle,branch==='A'?'P':'A');
+$('game').onchange=()=>change(0,'P');$('back').onclick=()=>{path.pop();render()};$('root').onclick=()=>change(cycle);
+$('reset').onclick=home;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.metaKey||e.altKey||e.ctrlKey)return;
+ const map={ArrowLeft:'prev',ArrowRight:'next',r:'reset',f:'full'};
+ if(map[e.key])$(map[e.key]).click();
+ else if(e.key===' '){$('swap').click()}
+ else if(/^[123]$/.test(e.key)){$('game').selectedIndex=Number(e.key)-1;$('game').onchange()}
+ else if(e.key==='h')document.body.classList.toggle('quiet');
+ else return;
+ e.preventDefault();
+});
+home();
+</script>
+</html>
