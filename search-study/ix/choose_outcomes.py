@@ -22,8 +22,8 @@ def roster(h):
     }
 
 
-def pick(h):
-    scores = games(h, dev)
+def pick(h, folder=dev, seed=93030000):
+    scores = games(h, folder)
     losses = {
         m: sum(
             r["fit"]["initial_loss"] - r["fit"]["after"]["loss"]
@@ -31,7 +31,7 @@ def pick(h):
         )
         for m in methods
     }
-    order = random.Random(93030000 + h).sample(methods, len(methods))
+    order = random.Random(seed + h).sample(methods, len(methods))
     winner = max(order, key=scores.get)
     return dict(
         scores=scores,
