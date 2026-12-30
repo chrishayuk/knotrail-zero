@@ -1,0 +1,128 @@
+{
+  "connect": {
+    "assets": {
+      "champion.model": {
+        "bytes": 57644,
+        "sha256": "14a881a195d5bb435f85b6882562704b5e92e60aa305d2feb1686b60f80be3d9"
+      },
+      "compact.bin": {
+        "bytes": 264509,
+        "sha256": "bc62dff516e3bddc3fbae4d2bb593c6e71e8e9be4f1d98b773816a9d058e6fa8"
+      },
+      "filter.rules": {
+        "bytes": 20,
+        "sha256": "eef71d4cace0cac3b4f21a3e6a299739c11d99b7156645fc0b34ef41eca1d7ac"
+      },
+      "guided.model": {
+        "bytes": 48034,
+        "sha256": "8e5517b1138e1fdc5372a7cb96c46117b9a0fd245fb0e3e439b00dffbc020c2b"
+      },
+      "zero-iii.wasm": {
+        "bytes": 536868,
+        "sha256": "2827804a348bb84b867bfad1b95b31757d1c6f0bf2b3bc5bbd6718f0c9f4f9b5"
+      }
+    },
+    "champion": {
+      "actions": "dd1f7f1656bd97ffe3e67670912e109f353f6bffdb442b0ea51ca9cd392f84d6",
+      "sims": 100
+    },
+    "direct": {
+      "actions": "b10d5c3298a851eac2b66147f2091e663a816cfe05881ab6ababbb160f35b094",
+      "sims": 0
+    },
+    "guided": {
+      "actions": "f7072976b87ccaff4fc815bd803c823826f00400148c757a185f0095e8e84c32",
+      "sims": 100
+    },
+    "openings": "ccfa0050d7213712dd362231d9c1c0dbf1aafd83408baadca78a9358aa7126e1"
+  },
+  "othello": {
+    "assets": {
+      "direct0.json": {
+        "bytes": 8646,
+        "sha256": "ad249547f695f507accb9fb202f9d3e0275afd83732edd4c1c982316ab383ebf"
+      },
+      "direct1.json": {
+        "bytes": 7501,
+        "sha256": "f2909903a71e000f0e5750a5b218f6ad9a00039e178db0d6e2dab5210c8f8ddf"
+      },
+      "direct2.json": {
+        "bytes": 7063,
+        "sha256": "9b462055d0b2faa22878706bf41399f9efe2fa692918536696f65420e174382a"
+      },
+      "early.json": {
+        "bytes": 2222,
+        "sha256": "0a811ba9a504683c2f5a21ad09b148e2afb46948427659b1532517790d771eda"
+      },
+      "graph.json": {
+        "bytes": 3059,
+        "sha256": "ec03ab797add6fce6b5edc9c603d725525115a90652e63924530458c208b18d9"
+      },
+      "leaf.json": {
+        "bytes": 983,
+        "sha256": "5391b72e812fb55302f4fff055de3c1d88ce4a4d2d4894f25d98ab3d73b62ad8"
+      },
+      "othello.wasm": {
+        "bytes": 200285,
+        "sha256": "45f08296c5beb11a4ad7c9d4d57cb1ccfaa1bcd25bc20b736d3f2150eae2e749"
+      },
+      "persistence.json": {
+        "bytes": 732,
+        "sha256": "3e670b0437761d19bdd8247cd57c9aefa02cce44066e44e5a33dae7c1b57ddeb"
+      }
+    },
+    "champion": {
+      "ci95": [
+        0.7907764504054174,
+        0.9201610495945826
+      ],
+      "decisions": 6030,
+      "fit": 0,
+      "matched": "6d675ca9d22f4a0f4fc4e6cce6b6f3d0b7c524004fe6236a8ad22ac9bb356da7",
+      "op": 5,
+      "score": 0.85546875,
+      "sims": 100,
+      "wdl": [
+        109,
+        1,
+        18
+      ]
+    },
+    "direct": {
+      "ci95": [
+        0.6395024200765114,
+        0.7823725799234886
+      ],
+      "decisions": 6090,
+      "fit": 1,
+      "matched": "3db3f71feb3742da11eb2c6054526a1bd0e22a5e4df323edbb7441655febf3b4",
+      "op": 3,
+      "score": 0.7109375,
+      "sims": 0,
+      "wdl": [
+        89,
+        4,
+        35
+      ]
+    },
+    "games": "11f0169f79cb0b78f31b5274a4a64a0cbeaa883aeb648cd5ca72d544186a8ca8",
+    "guided": {
+      "ci95": [
+        0.7831436099967242,
+        0.9121688900032758
+      ],
+      "decisions": 6038,
+      "fit": 0,
+      "matched": "511d7f4d7b698b0e183ee812d0f9981cf955e69e1f94ead24d02b797d9d9ad88",
+      "op": 4,
+      "score": 0.84765625,
+      "sims": 100,
+      "wdl": [
+        107,
+        3,
+        18
+      ]
+    },
+    "seed": 918440
+  }
+}
