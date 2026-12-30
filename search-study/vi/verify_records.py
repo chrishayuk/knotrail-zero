@@ -119,6 +119,17 @@ def matches():
         v = primary[str(k)][m]
         return (v.count(0) * 0.5 + sum(x > 0 for x in v)) * 100 / 256
 
+    rerun = load("replay.json")
+    assert len(rerun["sha256"]) == 36
+    for k in range(36):
+        q = load(f"confirm/games-{k}.gz")
+        cols = [q["names"].index(name) for name in ("P.2", "A.2")]
+        paths = [[row[j] for j in cols] for row in q["rows"]]
+        assert 2 * len(paths) == rerun["games_per_history"] == 512
+        assert (
+            hashlib.sha256(str(paths).encode()).hexdigest() == rerun["sha256"][str(k)]
+        )
+    print("independent rebuild matched 18,432 primary games")
     primary = load("confirm/margins.json.gz")
     for index in range(2):
         a = [
