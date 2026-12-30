@@ -1,5 +1,8 @@
 // An ordered library separate from the scoring dependencies. Its output can
 // change future proposal order without a path to the deployed score.
+#[cfg(gate)]
+#[path = "continuation.rs"]
+mod continuation;
 const INDEX: Id = 520;
 const HISTORY_LOG: Id = 521;
 const PRIORITY: Id = 522;
@@ -247,6 +250,8 @@ fn advance(repo: &mut Repository, store: &mut Store<'_>) {
     let parent = links(&g, CURRENT)[0];
     let q = evaluate(store, tip, &[ASK, TEST], vec![]);
     let stats = words(&q[1]).collect::<Vec<_>>();
+    #[cfg(gate)]
+    let mut judge = continuation::Judge::new(store, tip, &g);
     let mut best = stats[0];
     let mut selected = None;
     println!(
@@ -267,6 +272,12 @@ fn advance(repo: &mut Repository, store: &mut Store<'_>) {
             lib.push(id)
         }
         edits.extend([row(CURRENT, &[score]), row(ASK, &lib)]);
+        #[cfg(gate)]
+        edits.push(continuation::augment(
+            &Graph::open(store, tip).unwrap(),
+            &q[0][1..],
+            *rate,
+        ));
         let c = commit(store, &[tip], &edits).unwrap();
         let trial = format!("private/{t}/{j}");
         repo.branch(&trial, "main").unwrap();
@@ -274,7 +285,10 @@ fn advance(repo: &mut Repository, store: &mut Store<'_>) {
         c.admit(store).unwrap();
         let v = words(&evaluate(store, p, &[TEST], vec![])[0]).collect::<Vec<_>>();
         println!("trial {j} {} {} {} {}", v[0], v[1], v[2], code(p));
-        if v[0] < best && (mode != "safe" || v[1] >= stats[1]) {
+        let improves = v[0] < best && (mode != "safe" || v[1] >= stats[1]);
+        #[cfg(gate)]
+        let improves = judge.consider(store, p, improves);
+        if improves {
             best = v[0];
             selected = Some((edits, j, p))
         }
@@ -305,6 +319,8 @@ pub fn experiment(a: &[String]) {
                 advance(&mut r, &mut st)
             }
         }
+        #[cfg(gate)]
+        "vi-enrol" => continuation::enrol(&mut r, &mut st, a),
         "vi-show" => report(&st, tip),
         "vi-retain" | "vi-cut" => {
             let before = evaluate(&st, tip, &[CURRENT, TEST, ASK], vec![]);

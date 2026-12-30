@@ -44,8 +44,8 @@ def pred(k, fresh=False):
     }
 
 
-def check(k, fresh=False):
-    d = load(("confirm/" if fresh else "") + f"proof-{k}.gz")
+def check(k, fresh=False, folder=""):
+    d = load(("confirm/" if fresh else folder) + f"proof-{k}.gz")
     assert len(d["rows"]) == 1024
     truth = [dict(zip(a[::2], a[1::2])) for a, r in d["rows"]]
     return {

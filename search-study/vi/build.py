@@ -3,6 +3,7 @@
 from pathlib import Path
 import subprocess
 import shutil
+import sys
 
 here = Path("search-study/vi")
 old = here.parent / "consume"
@@ -22,6 +23,7 @@ def between(t, a, b, new):
 
 
 def build():
+    gate = "--gate" in sys.argv
     for d in [here.parent / "acquire/graph", old, here]:
         for p in d.glob("*.rs"):
             shutil.copyfile(p, out / p.name)
@@ -40,6 +42,12 @@ def build():
  if args[1].starts_with("use-") {consume::driver(&args);return;}
  if args[1].starts_with("vi-") {consume::experiment(&args);return;}""",
     )
+    if gate:
+        for name in ["model", "policy", "game"]:
+            original = lab / "qualification" / (name + ".rs")
+            shutil.copyfile(original, out / original.name)
+            main += f"\n#[allow(dead_code)] mod {name};\n"
+        main = edit(main, "zero-vi-syllabus/1", "zero-vi-syllabus/game-gate-1")
     (out / "main.rs").write_text(main)
     v = (old / "consume.rs").read_text()
     # Reuse the original derivative, optimizer, term evaluator and table interpreter.
@@ -61,6 +69,12 @@ def build():
  "vi_test" => consequence(x),
  "vi_index" => directory(x),""",
     )
+    if gate:
+        v = edit(
+            v,
+            '"quiet" => vec![],',
+            '"quiet" => vec![], "vi_games" => continuation::games(x),',
+        )
     (out / "consume.rs").write_text(v + "\n" + fn + '\ninclude!("six.rs");\n')
     (dep,) = Path("target/release/deps").glob("libknotrail-*.rlib")
     args = [
@@ -71,6 +85,8 @@ def build():
         "--extern",
         f"knotrail={dep}",
     ]
+    if gate:
+        args.extend(["--cfg", "gate"])
     subprocess.run(
         [
             "clippy-driver",
@@ -84,7 +100,15 @@ def build():
         check=True,
     )
     subprocess.run(
-        ["rustc", *args, "-O", "-Ccodegen-units=1", "-o", lab / "learn"], check=True
+        [
+            "rustc",
+            *args,
+            "-O",
+            "-Ccodegen-units=1",
+            "-o",
+            lab / ("gate" if gate else "learn"),
+        ],
+        check=True,
     )
 
 

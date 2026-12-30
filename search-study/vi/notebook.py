@@ -57,12 +57,14 @@ def code(s):
 
 start = code("""
 from pathlib import Path
-import hashlib, sys, json, gzip
+import hashlib
+import sys
+import gzip
 here=Path.cwd()
 if not (here/'measure.py').is_file():
     here=here/'search-study/vi'
 sys.path.insert(0,str(here.resolve()))
-from measure import load, interval
+from measure import load  # noqa: E402
 """)
 
 
