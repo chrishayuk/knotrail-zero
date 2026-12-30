@@ -1,0 +1,65 @@
+// Generated from the saved rules. No learner uses this file.
+#[inline]
+fn packed(a: u64, b: u64) -> u64 {
+    let empty = !(a | b);
+    @RAYS@
+    let mut marked = 0;
+    loop {
+        let mut possible = 0;
+        for (ours, theirs) in [(a,b),(b,a)] {
+            @BLOCKS@
+        }
+        let next = marked | ((a | b) & !possible);
+        if next == marked { return next; }
+        marked = next;
+    }
+}
+
+fn inspect(run: &Run, s: State, boards_only: bool) {
+    let reference=run.marks(s,67);
+    assert_eq!(reference,run.marks(s,63));
+    assert_eq!(reference,packed(s.mine,s.theirs));
+    if boards_only || ENV.outcome(&s).is_some() || ENV.moves(&s).as_slice().contains(&64) {
+        println!("{reference} 0");
+        return
+    }
+    let mut actions=0;
+    for models in run.variants.chunks_exact(3) {
+        let first=run.scores(s,&models[0]);
+        for q in &models[1..] {assert_eq!(first,run.scores(s,q));}
+        actions+=first.1.len();
+    }
+    println!("{reference} {actions}");
+}
+
+fn measure(run: &Run, boards: &[State], reps: usize) {
+    let width=run.variants.len();
+    for rep in 0..reps {
+        for t in 0..width {
+            let id=(t+rep)%width;
+            let model=&run.variants[id];
+            let start=cpu();
+            for _ in 0..8 {
+                for &s in boards {
+                    std::hint::black_box(run.best(std::hint::black_box(s),model));
+                }
+            }
+            let dt=(cpu()-start)/(8*boards.len()) as f64;
+            println!("{rep} {id} {dt}");
+        }
+    }
+}
+
+fn main() {
+    let args:Vec<_>=std::env::args().collect();
+    let run=Run::open(args[1].parse().unwrap(),"compiled");
+    let mut all=vec![];
+    for line in std::io::stdin().lines(){
+        let text=line.unwrap();
+        let mut it=text.split_whitespace().map(|v|v.parse().unwrap());
+        let s=State{mine:it.next().unwrap(),theirs:it.next().unwrap()};
+        assert_eq!(s.mine & s.theirs,0);
+        if args[2]=="time" { all.push(s); } else {inspect(&run,s,args[2]=="masks");}
+    }
+    if args[2]=="time"{ measure(&run,&all,18); }
+}
