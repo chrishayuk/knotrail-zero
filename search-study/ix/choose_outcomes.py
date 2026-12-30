@@ -1,7 +1,13 @@
 """Select by private match results before opening another test panel."""
 
 import random
+import sys
+from pathlib import Path
+
 from curriculum import out, methods, work, read, put, source, sha, samples
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 from qualify import panels, play
 from report import games
 
