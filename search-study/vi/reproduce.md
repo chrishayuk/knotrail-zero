@@ -9,6 +9,7 @@ Open [pair.html](pair.html) or [branch.html](branch.html) directly from disk. Th
 The following run the file and lineage audit, execute all notebook cells using Python, and compare both HTML files to reconstructed evidence. Use Python 3.12 as tested, with assertions enabled. No Jupyter server is necessary.
 
 ```sh
+(cd search-study/vi && shasum -a 256 --check --quiet SHA256SUMS)
 python3 search-study/vi/verify_records.py
 python3 search-study/vi/notebook.py
 python3 search-study/vi/trace_pair.py
