@@ -60,6 +60,9 @@ def programs(k):
             np.frombuffer(payload, dtype=np.uint8, count=WIDTH * 8).reshape(-1, 8)
         )
         weights.append(np.frombuffer(payload, dtype="<f8", offset=WIDTH * 8))
+        assert (allrules[-1][:, 0] == len(allrules) - 1).all(), name
+        if name == "pooled":
+            assert sorted(allrules[-1][:, 6]) == list(range(WIDTH))
     for src, op in [(4, 6), (5, 4)]:
         new = allrules[src].copy()
         new[:, 0] = op

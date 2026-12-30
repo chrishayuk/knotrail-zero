@@ -197,10 +197,7 @@ pub fn scan() {
     let mut data = Vec::new();
     std::io::stdin().read_to_end(&mut data).unwrap();
     let size = u32::from_le_bytes(data[..4].try_into().unwrap()) as usize;
-    let rules: Vec<[u8; 8]> = data[4..4 + 8 * size]
-        .chunks_exact(8)
-        .map(|r| r.try_into().unwrap())
-        .collect();
+    let rules = data[4..4 + 8 * size].as_chunks::<8>().0;
     let mut input = &data[4 + size * 8..];
     let mut row = Vec::with_capacity(size);
     while !input.is_empty() {
@@ -217,7 +214,7 @@ pub fn scan() {
         let count = input[0] as usize;
         for &m in &input[1..=count] {
             row.clear();
-            for &r in &rules {
+            for &r in rules {
                 row.push(atlas.response(&board, &buckets, m as usize, r));
             }
             out.write_all(&row).unwrap();

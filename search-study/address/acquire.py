@@ -99,7 +99,7 @@ def run(k):
     b, y = training(k)
     bank = proposals(k)
     pred = [b.base]
-    for op, name in enumerate(names[1:7], 1):
+    for op, name in enumerate(names[1:7]):
         payload, z = fit(b, y, bank, op)
         save(f"{k}-{name}.bin", payload)
         pred.append(z)

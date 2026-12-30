@@ -44,3 +44,16 @@ input signatures, whether newly observed inputs separate them, and actual
 decisions under exact play. Report how often matches reveal the limitation.
 The original 6077 examples are regression checks only. Keep diagnostic
 labels and test results outside every player. Keep all work local.
+
+## Implementation correction before valid qualification
+
+Commit 3d15d68 incorrectly used one-based ids for six zero-based instruction
+types. A failed local-only capacity invariant exposed the shift in the random
+diagnostic. The partial game run was stopped. All data from that pilot have
+been excluded. Preserve the old code in git, keep its disqualified starting
+positions in excluded.txt and exclude their symmetries. The corrected freeze
+uses explicit id checks at load, verifies all pooled buckets, and rechecks
+that local features can never split an existing signature. Training streams,
+budget and primary contrast stay fixed. New qualification uses seeds 681401,
+681402, 681600 onward, match ids starting at 8000 and random trajectories
+from 681704. Qualification and exact analysis start after the corrected fit.
