@@ -171,6 +171,7 @@ fn main() {
     let args: Vec<_> = std::env::args().collect();
     let panel = Panel::load(&args[2]);
     let mut calls = 0usize;
+    let mut differs = [0usize; 1056];
     for line in std::io::stdin().lines() {
         let v: Vec<u64> = line
             .unwrap()
@@ -229,6 +230,28 @@ fn main() {
                 }
                 println!()
             }
+            "varies" => {
+                let mask = panel.marked(s);
+                let features = ENV
+                    .moves(&s)
+                    .as_slice()
+                    .iter()
+                    .map(|&m| observer::probe(m.into(), s.mine, s.theirs, mask, false))
+                    .collect::<Vec<_>>();
+                let mut j = 0;
+                for l in 0..48 {
+                    for r in std::iter::once(l).chain((l / 6 + 1) * 6..48) {
+                        let head = observer::count(&features[0], l, r);
+                        differs[j] += usize::from(
+                            features[1..]
+                                .iter()
+                                .any(|x| observer::count(x, l, r) != head),
+                        );
+                        j += 1;
+                    }
+                }
+                assert_eq!(j, 1056)
+            }
             "scores" => {
                 let mask = panel.marked(s);
                 let mut scores = vec![];
@@ -243,6 +266,12 @@ fn main() {
             }
             _ => panic!(),
         }
+    }
+    if args[1] == "varies" {
+        for v in differs {
+            print!("{v} ")
+        }
+        println!()
     }
     eprintln!("opponent_calls {calls}")
 }

@@ -12,7 +12,7 @@ import tempfile
 import struct
 import gzip
 
-targets = "A P random single S Q T C B".split()
+targets = "A P random single S Q T C B K K1 Minus R3 Freq".split()
 donors = ["prior", "placebo"]
 arms = donors + ["tiny"] + targets
 
@@ -103,6 +103,19 @@ def payload(k, m):
                 struct.pack("<4i", a, b, gate, coef)
                 for _, a, b, gate, _, coef in last["terms"]
             )
+    if m in ("K", "K1", "Minus", "R3", "Freq"):
+        library = read(dst / "library.json.gz")
+        core = [tuple(t) for t, v in library["learned"] if v >= 11]
+        selected = core
+        if m == "K1":
+            selected = core[:1]
+        if m == "Freq":
+            selected = [tuple(t) for t, v in library["frequency"][:3]]
+        if m == "Minus":
+            oldlist = [tuple(t[1:3]) for t in read(path(k, "prior"))[-1]["terms"]]
+            selected = [t for t in list(dict.fromkeys(oldlist))[:32] if t not in core]
+        # random uses only the length and ignores the supplied pairs.
+        directory = bytes(x for pair in selected for x in pair)
     raw += b"".join(
         map(
             section,
@@ -141,6 +154,10 @@ def fit(k, m):
     if dest.exists() and cost.exists():
         return
     mode = "source" if m in donors + ["tiny"] else "P" if m in ("Q", "T") else m
+    if m in ("K", "K1", "Minus", "Freq"):
+        mode = "P"
+    if m == "R3":
+        mode = "random"
     steps = 6 if m in donors else 1 if m == "tiny" else 10 if m in ("A", "P") else 2
     start = cpu()
     raw, c = payload(k, m)
@@ -191,6 +208,8 @@ def seal():
             len(set(first[m] for m in targets if m not in ("B", "C"))) == 1
             and first["B"] == first["C"]
         )
+    names["library.json.gz"] = sha((dst / "library.json.gz").read_bytes())
+    costs["library"] = read(lab / "library-cost.json")
     put(dst / "freeze.json", names)
     if not (dst / "costs.json.gz").exists():
         put(dst / "costs.json.gz", costs)

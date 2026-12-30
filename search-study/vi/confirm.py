@@ -13,7 +13,7 @@ from score import move
 
 def verify():
     d = read(dst / "freeze.json")
-    assert len(d) == 36 * 14
+    assert len(d) == 36 * 19 + 1
     for name, digest in d.items():
         assert sha((dst / name).read_bytes()) == digest
 
