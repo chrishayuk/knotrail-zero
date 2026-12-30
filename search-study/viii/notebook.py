@@ -33,7 +33,10 @@ The first checkpoint includes a particular conditional assignment. In the second
     True,
 )
 add("""
-import gzip,json,hashlib,statistics as st
+import gzip
+import json
+import hashlib
+import statistics as st
 from pathlib import Path
 here=next(p for p in (Path('.'),Path('search-study/viii')) if (p/'results/restoration.json').exists())
 def load(name):
