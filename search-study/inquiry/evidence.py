@@ -7,6 +7,7 @@ import gzip
 here = Path("search-study/inquiry")
 out = here / "results"
 sys.path.insert(0, str(here.parent / "address"))
+import logbook as archive  # noqa: E402,F401
 
 
 def save(name, data):

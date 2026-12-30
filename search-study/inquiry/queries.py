@@ -41,7 +41,9 @@ class Questions:
         self.heads = heads
         self.moves = moves
         self.rows = np.ascontiguousarray(
-            np.column_stack((moves.astype(np.uint8), field.view(np.uint8))),
+            np.column_stack(
+                (moves.astype(np.uint8), field.view(np.uint8).reshape(len(gap), -1))
+            ),
             dtype=np.uint8,
         )
         assert self.rows.shape == (len(gap), 2 + self.n * ((w * h + 7) // 8))
