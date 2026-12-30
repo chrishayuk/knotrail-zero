@@ -264,6 +264,108 @@ def reuse():
     )
 
 
+def cube():
+    write(
+        "Eight-boards",
+        [
+            md("""# The score the earlier graph couldn't express
+
+History 6, player D, block 10. A deterministic examiner found a prefix of a legal Othello game with three successive binary choices. All eight resulting boards allow both D2 and A5 as the next move. Can any linear combination of the 1,056 starting features and the 112 earlier acquired terms reproduce the new change in the A5 minus D2 margin? This example was selected retrospectively. It tests exact scores, not the best move or strength.
+
+Run from the repository root or the notebook directory. No fitting, model download, solver or native build is needed."""),
+            start,
+            code("""
+from inspect_case import evaluate, observe
+from score import replay
+from witness import diff, basis
+case = next(r for r in load("certificates.json.gz") if r['k']==6 and r['depth']==3)
+run = load("run-6-D-32.json.gz")
+before, after = [r["terms"] for r in run[-2:]]
+assert len(before)==112 and after[:112]==before
+a,b = case["moves"]
+assert (a,b)==(11,32)
+def position(i):
+    path=case["prefix"]+[case["choices"][2*j+((i>>j)&1)] for j in range(3)]
+    cells, side = replay(bytes(path).hex())
+    return ''.join(cells),side
+worlds=[position(i) for i in range(8)]
+print("Moves",case['choices'], "indices 0 to 63 in row order")
+for i,(board,side) in enumerate(worlds):
+    marks = observe(board,side,1)
+    assert a in marks and b in marks
+    print(i,side,board)
+"""),
+            md("""## Choose a board
+
+Change the index from 0 to 7. The least significant bit selects the first move. The next two bits select the next two moves. Lowercase letters mark the two alternatives we compare."""),
+            code("""
+index = 5
+board,side = worlds[index]
+print(" ",*'ABCDEFGH')
+for row in range(8):
+    print(row+1,*['a' if j==a else 'b' if j==b else board[j] for j in range(row*8,row*8+8)])
+print(side,'to play')
+"""),
+            md("""## Test every possible reweighting at once
+
+Take the signed sum with coefficients **+ − − + − + + −**. If a column has signed sum zero then any multiple of it does too. Any sum of such columns still has zero signed sum. Check the original features and each earlier activation separately, including terms whose fitted weight is zero. Hold the IV scorer and learned marks fixed."""),
+            code("""
+def columns(board,side,terms):
+    u,v=[observe(board,side,1)[i][1] for i in (a,b)]
+    def activations(mask):
+        values={0:1}
+        for n,l,r,_,parent,_ in terms:
+            values[n]=(mask[l]&mask[r]).bit_count() if values[parent] else 0
+        return values
+    x,y=activations(u),activations(v)
+    return [(v[l]&v[r]).bit_count()-(u[l]&u[r]).bit_count() for l,r in basis]+[y[t[0]]-x[t[0]] for t in terms]
+contrast = [diff(c) for c in zip(*(columns(board,side,after) for board,side in worlds),strict=True)]
+assert len(basis)==1056 and not any(contrast[:1056+112])
+nonzero = [(row[0],v,row[-1]) for row,v in zip(after,contrast[1056:],strict=True) if v]
+print("Original plus previous columns with zero contrast",1056+len(before))
+print("Nonzero (term, contrast, weight)",nonzero)
+assert nonzero==[(1380,-2,-7668)]
+"""),
+            md("""## Intervene
+
+Mute a weight or bypass its condition. Muting a weight leaves the earlier activation available to its descendants. The base scorer is subtracted in both cases. The unit is one millionth of a score point."""),
+            code("""
+def test(node=None, bypass=False):
+    terms=[t.copy() for t in after]
+    for t in terms:
+        if t[0]==node:
+            if bypass:
+                t[3:5]=[-1,0]
+            else:
+                t[-1]=0
+    result=[]
+    for board,side in worlds:
+        s=evaluate(board,side,1,terms)
+        result.append(s[b][0]-s[a][0]-s[b][1]+s[a][1])
+    return result
+print("Intact",test())
+assert test()==case["learned"] and diff(test())==15336
+for node in [1064,1340,1372,1380]:
+    print(node,"muted",diff(test(node)),"unconditional",diff(test(node,True)))
+assert diff(test(1380))==diff(test(1380,True))==0
+assert diff(test())==15336
+"""),
+            md("""## Does that protect a win?
+
+Use the separate recorded intervention panel. Each comparison covers the same 1,024 six-empty roots. A win requires the frozen policy to win against every legal defence. Compare muting the score with removing the condition. Re-running the panel requires the native examiner."""),
+            code("""
+events=load("causal.json.gz")["6-1380"]["events"]
+for mode in ["mute-1380","bypass-1380"]:
+    print(mode, {k:len(v) for k,v in events[mode].items()})
+"""),
+            md(
+                """Muting the new term changes two first choices here and costs no guaranteed win. Removing its condition loses four guarantees and gains one. The last gate matters to the signed sum. Bypassing either earlier gate individually leaves that sum unchanged. This demonstrates a limit on a fixed linear span. It does not establish a minimum of four layers, an inability to choose a particular move, the invention of iteration, or a general competitive advantage. Try the other histories in the certificate file. Two of the twelve searches found no such example."""
+            ),
+        ],
+    )
+
+
 if __name__ == "__main__":
     intervention()
     reuse()
+    cube()
