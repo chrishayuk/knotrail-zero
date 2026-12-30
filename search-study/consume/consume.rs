@@ -456,7 +456,12 @@ fn infer(store: &Store<'_>, tip: Pin, path: &Path, output: &Path, ablation: &str
     if ablation == "clear" {
         obs.push((MASK, vec![0; v[0].len()]));
     }
-    let heads = evaluate(store, tip, &[CURRENT, 307, 407, HISTORY], obs);
+    let mut wanted = vec![CURRENT, 307, 407, HISTORY];
+    if ablation == "trace" {
+        let g = Graph::open(store, tip).unwrap();
+        wanted.extend(g.row(ASK).unwrap().uses().iter().skip(7).map(|e| e.target));
+    }
+    let heads = evaluate(store, tip, &wanted, obs);
     let mut raw = vec![];
     raw.extend(heads[0].iter().flat_map(|v| v.to_le_bytes()));
     for values in heads.iter().skip(1) {
@@ -464,7 +469,12 @@ fn infer(store: &Store<'_>, tip: Pin, path: &Path, output: &Path, ablation: &str
     }
     fs::write(output, raw).unwrap();
 }
+include!("research.rs");
 pub fn driver(args: &[String]) {
+    if args[1] == "use-transfer" {
+        create(Path::new(&args[2]), &fs::read(&args[3]).unwrap());
+        return;
+    }
     let mut repo = Repository::open(Path::new(&args[2]), Durability::System).unwrap();
     let mut store = repo.load(Verify::Now).unwrap();
     match args[1].as_str() {
@@ -474,9 +484,36 @@ pub fn driver(args: &[String]) {
             let mut tip = repo.head(&args[3]).unwrap().unwrap();
             match op {
                 "use-show" => describe(&store, tip),
+                "use-predict" => foreign(&store, tip, Path::new(&args[4]), Path::new(&args[5])),
                 "use-test" => {
+                    let mut edits = vec![];
                     if args[6] == "drop" {
-                        let c = commit(&store, &[tip], &[node(305, "skip", &[])]).unwrap();
+                        edits.push(node(305, "skip", &[]))
+                    }
+                    if let Some(label) = args[6].strip_prefix("omit-") {
+                        let id = label.parse::<Id>().unwrap();
+                        assert!((300..308).contains(&id));
+                        edits.push(node(id, "skip", &[]));
+                    }
+                    if let Some(label) = args[6].strip_prefix("mute-") {
+                        let id = label.parse::<Id>().unwrap();
+                        let g = Graph::open(&store, tip).unwrap();
+                        let r = g.get(id).unwrap();
+                        assert_eq!(r.record.label, "consumer");
+                        let gate = integer(&r.record, "gate");
+                        // Contradictory observations at one site never co-occur.
+                        edits.push(node(
+                            id,
+                            "consumer",
+                            &[
+                                ("left", Value::Uint(0)),
+                                ("right", Value::Uint(1)),
+                                ("gate", Value::Int(gate.into())),
+                            ],
+                        ));
+                    }
+                    if !edits.is_empty() {
+                        let c = commit(&store, &[tip], &edits).unwrap();
                         tip = c.pin();
                         c.admit(&mut store).unwrap();
                     }

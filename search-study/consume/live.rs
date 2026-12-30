@@ -35,7 +35,10 @@ impl Run {
         }
         let mut known = 0;
         for i in 0..8 {
-            if i == 5 && kind == 7 {
+            if (i == 5 && kind == 7)
+                || (kind == 40 + i)
+                || ((30..=38).contains(&kind) && i >= kind - 30)
+            {
                 continue;
             }
             let j = if kind == 2 || kind == 9 { i.min(1) } else { i };
