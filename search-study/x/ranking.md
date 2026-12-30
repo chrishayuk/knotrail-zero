@@ -1,0 +1,5 @@
+# Further details of the registered endpoint-ranking check
+
+After the ten offers, freeze every arm. Give each history's five non-frozen endpoints the same 32 new paired games against its own entry (seed 109000000+h). Break ties by a seeded shuffle (110000000+h). Lock first and second place before any external evaluation. Also test abstention when the top private score fails to exceed 50%. Report all three on the same 128 fresh pairs used to evaluate the primary arm. This additional diagnostic does not change any policy, learning rule or primary comparison. The two private samples of 16 pairs within this ranking panel can measure top choice repeatability.
+
+On the six-empty panel, assess every offered full-rate variant, including those rejected or suspended, against the incumbent from which it branched. Measure how often rules accept net losses and overlook gains. These are retrospective labels. They never enter learning. The private developmental fork is measured separately from these decisions.
