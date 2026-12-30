@@ -306,7 +306,7 @@ pub fn experiment(a: &[String]) {
             }
         }
         "vi-show" => report(&st, tip),
-        "vi-retain" => {
+        "vi-retain" | "vi-cut" => {
             let before = evaluate(&st, tip, &[CURRENT, TEST, ASK], vec![]);
             let mut head = tip;
             for (i, deps) in [vec![SALT], vec![SALT, PRIORITY]].iter().enumerate() {
@@ -324,7 +324,10 @@ pub fn experiment(a: &[String]) {
                         .flat_map(|n| n.to_le_bytes())
                         .collect::<Vec<_>>()))
                 );
-                report(&st, head)
+                report(&st, head);
+                if a[1] == "vi-cut" {
+                    break;
+                }
             }
         }
         "vi-check" => {
