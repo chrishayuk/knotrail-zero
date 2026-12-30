@@ -10,6 +10,7 @@ const SALT: Id = 523;
 const FAMILIES: [&str; 13] = [
     "source", "A", "B", "P", "C", "D", "S", "random", "single", "optim", "ungated", "safe", "G",
 ];
+#[cfg(not(reuse))]
 fn directory(x: &[&V]) -> V {
     let mut v = vec![x[0][0]];
     // Column data contains two byte-sized signal indices per proposal.
@@ -22,6 +23,18 @@ fn directory(x: &[&V]) -> V {
         }
     }
     v
+}
+// Separate operator version for the condition-transfer study. Each entry
+// carries the proposed pair and a one-based index into the imported graph.
+#[cfg(reuse)]
+fn directory(x: &[&V]) -> V {
+    let mut values = vec![x[0][0]];
+    assert_eq!(x.len(), 3);
+    assert_eq!(x[1].len(), 2 * x[2].len());
+    for ([a, b], g) in x[1].as_chunks::<2>().0.iter().zip(x[2].iter()) {
+        values.push(a * 48 + b + g * 2304);
+    }
+    values
 }
 fn mix(r: &mut u64) -> u64 {
     *r = r.wrapping_add(0x9e3779b97f4a7c15);
@@ -86,7 +99,7 @@ fn menu(base: Vec<Term>, m: i32, wave: usize, book: &[i32], available: usize) ->
         .iter()
         .map(|&key| {
             base.iter()
-                .position(|t| (t.left * 48 + t.right) as i32 == key)
+                .position(|t| (t.left * 48 + t.right) as i32 == key % 2304)
                 .unwrap()
         })
         .collect::<Vec<_>>();
@@ -118,6 +131,15 @@ fn menu(base: Vec<Term>, m: i32, wave: usize, book: &[i32], available: usize) ->
         }
     }
     let mut out = priority.into_iter().map(|i| base[i]).collect::<Vec<_>>();
+    #[cfg(reuse)]
+    {
+        assert_eq!(mode, "P");
+        for (term, key) in out.iter_mut().zip(&book[1..]) {
+            assert_eq!((term.left * 48 + term.right) as i32, key % 2304);
+            term.gate = key / 2304 - 1;
+            assert!(term.gate < available as i32);
+        }
+    }
     if matches!(mode, "D" | "safe") && available > 0 {
         // Reuse a response from the current, already qualified graph.
         for t in &mut out[48..] {
@@ -221,7 +243,7 @@ fn bootstrap(path: &Path, mode: &str, raw: &[u8]) {
     for (j, q) in v[11].as_chunks::<16>().0.iter().enumerate() {
         let term =
             std::array::from_fn(|i| i32::from_le_bytes(q[4 * i..4 * i + 4].try_into().unwrap()));
-        let id = 1000 + 2 * j as Id;
+        let id = (if cfg!(reuse) { 4000 } else { 1000 }) + 2 * j as Id;
         edits.extend(add(id, prev, term, &lib));
         prev = id + 1;
         lib.push(id)

@@ -24,6 +24,8 @@ def between(t, a, b, new):
 
 def build():
     gate = "--gate" in sys.argv
+    reuse = "--reuse" in sys.argv
+    assert not (gate and reuse)
     for d in [here.parent / "acquire/graph", old, here]:
         for p in d.glob("*.rs"):
             shutil.copyfile(p, out / p.name)
@@ -48,6 +50,8 @@ def build():
             shutil.copyfile(original, out / original.name)
             main += f"\n#[allow(dead_code)] mod {name};\n"
         main = edit(main, "zero-vi-syllabus/1", "zero-vi-syllabus/game-gate-1")
+    if reuse:
+        main = edit(main, "zero-vi-syllabus/1", "zero-vi-syllabus/conditions-1")
     (out / "main.rs").write_text(main)
     v = (old / "consume.rs").read_text()
     # Reuse the original derivative, optimizer, term evaluator and table interpreter.
@@ -87,6 +91,8 @@ def build():
     ]
     if gate:
         args.extend(["--cfg", "gate"])
+    if reuse:
+        args.extend(["--cfg", "reuse"])
     subprocess.run(
         [
             "clippy-driver",
@@ -106,7 +112,7 @@ def build():
             "-O",
             "-Ccodegen-units=1",
             "-o",
-            lab / ("gate" if gate else "learn"),
+            lab / ("gate" if gate else "reuse" if reuse else "learn"),
         ],
         check=True,
     )
