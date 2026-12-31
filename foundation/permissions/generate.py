@@ -39,15 +39,15 @@ def models():
     return programs, refs
 
 
-def stage():
+def stage(program_set=None, binary=exe, receipt="pin.json"):
     src = Path("work/consequences/native")
-    n = exe.parent
+    n = binary.parent
     n.mkdir(exist_ok=True)
     for name, pin in load(dest / "native.json").items():
         f = src / name
         assert hashlib.sha256(f.read_bytes()).hexdigest() == pin
         shutil.copyfile(f, n / name)
-    programs, refs = models()
+    programs, refs = program_set or models()
 
     def rule(z):
         r = z["rule"]
@@ -87,7 +87,7 @@ def stage():
         check=True,
     )
     write(
-        out / "pin.json",
+        out / receipt,
         dict(
             refs=refs,
             programs=digest(programs),
@@ -119,10 +119,12 @@ def prepare():
         [batch(7410301 + i, n) for i, n in enumerate([128] * 4 + [512] * 2)],
     )
 
+    return seen
 
-def query(root, ids, limited=False, opp=1):
+
+def query(root, ids, limited=False, opp=1, binary=exe):
     raw = ask(
-        [str(exe)],
+        [str(binary)],
         f"{root} {opp} {'limited' if limited else 'all'} " + " ".join(map(str, ids)),
     )
     data = []
