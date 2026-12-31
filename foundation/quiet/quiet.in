@@ -1,0 +1,34 @@
+<main><header><small>ZERO / CONDITIONAL PROOFS</small><button id="other"></button></header>
+<section><div><div id="grid" aria-label="Connect Four position"></div><div id="reply" aria-label="Defend in a column"></div></div>
+<article><small id="label"></small><h1></h1><div id="message" aria-live="polite"></div>
+<div class="buttons"><button id="start">Test the trap</button><button id="reset">Reset</button><button id="switch"></button></div>
+<p id="story"></p></article></section>
+<footer>Private replay · The board starts before the mistake. Test the trap plays that mistake and the opponent’s quiet answer. You defend as amber. Blue follows the stored argument. Each legal line was checked independently. These examples were selected after the test.</footer></main>
+<script>
+const cards=ARCHIVE,$=s=>document.querySelector(s);
+let index=0,enabled=true,playing=false,p,card;
+DRAW_BOARD
+function reset(){
+ card=cards[index];p=card.p;playing=false;
+ $('#other').textContent='Next · '+cards[(index+1)%cards.length].title;
+ $('#label').textContent=card.title.toUpperCase()+' / EDGE '+card.edge;
+ $('h1').textContent=['Seven replies. One trap.','The same rule in reverse','A second mistake'][index];
+ $('#switch').hidden=index===1;
+ $('#switch').textContent=enabled?'Withdraw rule':'Restore rule';
+ $('#start').disabled=false;
+ $('#story').textContent=[
+ 'Try column 3, then reset and try 6. After 3, blue must answer in 3. After 6, only 4 wins. The graph covers all 67 lines without searching.',
+ 'The same rule catches column 5 on a different board using reflection. Here Zero already prefers 6, so the warning changes nothing. Defend in 2 or 5 to force different replies.',
+ 'The rule avoids 4. Zero finds the only winning move, 3. Yet against a reply in 4, Zero then plays 4 and loses with perfect opposition. Only 6 would keep the win. Test the trap explores why the original 4 fails.'
+ ][index];
+ paint(index===1?'Column 5 loses. Zero already chooses the only drawing move, 6.':enabled?(index===0?'Zero rejects 3 and chooses 2, the only move that can draw.':'Zero rejects 4 and plays 3, the only move that can win.'):'With the rule withdrawn, Zero plays column '+card.bad+' and can be forced to lose.')
+}
+function step(){
+ const a=card.plays[p];p+=a;
+ const end=!Array.from({length:7},(_,i)=>Object.hasOwn(card.plays,p+i)).some(Boolean);
+ paint((p.length===card.p.length+2?'Amber tried '+card.bad+'. ':'')+'Blue plays '+(a+1)+(end?' and wins.':' · Choose an amber reply.'))
+}
+$('#other').onclick=()=>{index=(index+1)%cards.length;enabled=true;reset()};
+$('#start').onclick=()=>{playing=true;$('#start').disabled=true;p+=card.bad-1;step()};
+$('#reset').onclick=reset;$('#switch').onclick=()=>{enabled=!enabled;reset()};reset();
+</script></html>

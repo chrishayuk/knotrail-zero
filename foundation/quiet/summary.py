@@ -36,6 +36,22 @@ def panel(tag, ps, grades):
             stats["matched"] += 1
             over.add(i)
             stats["overlap"] += len(hits) > 1
+            # One invocation per root. A veto invokes fallback only when
+            # it actually rejects the incumbent. Positive grants take priority.
+            grants = [g["rules"][k] for k, r in hits if g["rules"][k][2] < 0]
+            bans = [
+                g["rules"][k]
+                for k, r in hits
+                if g["rules"][k][2] == (6 - a if r else a)
+            ]
+            if grants:
+                stats["commit"] += 1
+                stats["quiet_commit"] += grants[0][3]
+            elif bans:
+                stats["reject"] += 1
+                stats["quiet_reject"] += any(rule[3] for rule in bans)
+            else:
+                assert a == dec[0]
             for k, r in hits:
                 tests, node, d, quiet = g["rules"][k]
                 col = d if d >= 0 else g["strategy"][node][0]
@@ -199,6 +215,13 @@ if __name__ == "__main__":
     d = run()
     print(json.dumps(d))
     if "--record" in sys.argv:
-        save("summary", d)
+        save("accounting", d)
     else:
+        assert d == load("accounting")
+        for key in ("fresh", "rep"):
+            d[key]["stats"] = {
+                k: v
+                for k, v in d[key]["stats"].items()
+                if k not in ("commit", "reject", "quiet_commit", "quiet_reject")
+            }
         assert d == load("summary")
