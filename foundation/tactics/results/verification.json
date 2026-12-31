@@ -1,0 +1,24 @@
+{
+  "continuation": {
+    "play": 27,
+    "playLeaves": 405,
+    "repeat": 25,
+    "repeatLeaves": 367
+  },
+  "grid": "[15360, 30720, 0]",
+  "oracle": {
+    "fresh": {
+      "available": 8,
+      "both": 0,
+      "denied": 146,
+      "repairable": 17
+    },
+    "past": {
+      "available": 2,
+      "both": 0,
+      "denied": 56,
+      "repairable": 2
+    }
+  },
+  "proofs": "85057 1674696"
+}
