@@ -1,7 +1,7 @@
 """Generate only after the comparator files are frozen."""
 
 from judge_data import g, out, lab, seeds
-from fit import seal
+from foundation.judgement.fit import seal
 from origins import training, screening, exams, fetch, lab as previous
 
 
