@@ -1,8 +1,19 @@
 #!/bin/bash
-# One bounded job in the current macOS login session. No automatic restart.
+# Transient macOS job. No KeepAlive, interval, login installation or auto-restart.
 set -eu
 case "${1:-}" in 0|1) ;; *) exit 2 ;; esac
 cd work/long
+test ! -e PAUSE
 python3 clock.py status
-name="org.knotrail.zero.nativeclock.$1"
-launchctl submit -l "$name" -o "$PWD/$1.log" -e "$PWD/$1.err" -- /bin/bash -c 'cd "$1" && exec "$2" guard.py "$2" clock.py "$3"' bash "$PWD" "$(command -v python3)" "$1"
+python3 - "$1" <<'PY'
+import os,sys,plistlib
+from pathlib import Path
+shard=sys.argv[1]
+root=Path.cwd()
+plist=dict(Label="org.knotrail.zero.nativeclock."+shard,
+    ProgramArguments=[sys.executable,"guard.py",sys.executable,"clock.py",shard],
+    WorkingDirectory=str(root),RunAtLoad=True,KeepAlive=False,
+    StandardOutPath=str(root/(shard+".log")),StandardErrorPath=str(root/(shard+".err")))
+(root/(shard+".plist")).write_bytes(plistlib.dumps(plist))
+PY
+launchctl bootstrap "gui/$(id -u)" "$PWD/$1.plist"
