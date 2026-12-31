@@ -53,6 +53,8 @@ def alternatives(g, b, path):
 
 def act(g, b, path, program):
     a, x = alternatives(g, b, path)
+    if x is not None and isinstance(program, list):
+        return a[int(all(candidate(m, x) for m in program))]
     return a[0] if x is None else a[1 if program is None else candidate(program, x)]
 
 

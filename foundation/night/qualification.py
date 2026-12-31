@@ -14,11 +14,14 @@ from learners import (
 )
 from evidence import initial, remember, sample, key, Random, replay, pair
 from assess import match, alternatives, candidate
-from world import names
+from world import names, ask
 from pathlib import Path
 import json
 import subprocess
 import statistics
+from functools import lru_cache
+
+root_board = lru_cache(2048)(replay)
 
 
 def digest(obj):
@@ -27,6 +30,7 @@ def digest(obj):
 
 def check_seal():
     sealed = load(lab / "sealed.json")
+    assert sealed == load(Path(__file__).parent / "results/sealed.json")
     assert len(sealed) == len(games) * histories * len(methods)
     for name, value in sealed.items():
         assert sha256((lab / name).read_bytes()).hexdigest() == value
@@ -80,6 +84,8 @@ def proof(g, p, program):
         a, x = alternatives(g, b, t)
         if x is None:
             k = 0
+        elif program == "root-only":
+            k = int(t == p)
         elif program is None:
             k = 1
         elif isinstance(program, list):
@@ -89,22 +95,22 @@ def proof(g, p, program):
         stream.append(a[k])
         return visit(advance(g, b, a[k]), t + (a[k],), -1)
 
-    flag = visit(replay(g, p), p, 1)
+    flag = visit(root_board(g, p), p, 1)
     return [int(flag), bytes(stream).hex()]
 
 
 def certify(g, paths, program):
+    if program != "root-only":
+        program = canonical(program)
     f = lab / (g + "-" + digest([program, paths]) + ".proof.gz")
+    rows = load(f) if f.exists() else [proof(g, p, program) for p in paths]
+    lines = "".join(
+        bytes(p).hex() + " " + stream + "\n"
+        for p, (_, stream) in zip(paths, rows, strict=True)
+    )
+    checked = subprocess.check_output([f"work/f2/verify-{g}"], text=True, input=lines)
+    assert list(map(int, checked.split())) == [flag for flag, _ in rows]
     if not f.exists():
-        rows = [proof(g, p, program) for p in paths]
-        lines = "".join(
-            bytes(p).hex() + " " + stream + "\n"
-            for p, (_, stream) in zip(paths, rows, strict=True)
-        )
-        checked = subprocess.check_output(
-            [f"work/f2/verify-{g}"], text=True, input=lines
-        )
-        assert list(map(int, checked.split())) == [flag for flag, _ in rows]
         write(f, rows)
     return {i for i, (flag, _) in enumerate(load(f)) if flag}
 
@@ -135,7 +141,7 @@ def endgames(g, j):
     base = certify(g, paths, dict(game=names[g], entries=[]))
     other = certify(g, paths, None)
     rng = Random(9330000 + games.index(g) * 2 + j)
-    probes = [pair(g, replay(g, p), p, rng) for p in paths]
+    probes = [pair(g, root_board(g, p), p, rng) for p in paths]
     full = {i for i, y in enumerate(probes) if sum(y[1::2]) > sum(y[::2])}
     witness = {
         i
@@ -145,6 +151,7 @@ def endgames(g, j):
     assert not (base & (full | witness))
     result = dict(
         base=sorted(base),
+        first=sorted(certify(g, paths, "root-only")),
         alternative=sorted(other),
         probes=probes,
         strict=sorted(base | (other & full)),
@@ -161,7 +168,7 @@ def endgames(g, j):
         result[f"conjunction{h}"] = trajectory(base, [certify(g, paths, combined)])
         switches = set()
         for i, p in enumerate(paths):
-            _, x = alternatives(g, replay(g, p), p)
+            _, x = alternatives(g, root_board(g, p), p)
             if x is not None and candidate(final["distilled"], x):
                 switches.add(i)
         result[f"commit{h}"] = trajectory(
@@ -171,22 +178,47 @@ def endgames(g, j):
     write(lab / f"{g}{j}-outcomes.gz", result)
 
 
-def contest(g, j):
+def canonical(prog):
+    # Keep full traces in the frozen fits. Identical execution can share games.
+    if isinstance(prog, list):
+        terms = [canonical(m) for m in prog]
+        return next((m for m in terms if not m["entries"]), terms)
+    if prog is None:
+        return None
+    used = {}
+    entries = []
+    for i, e in enumerate(prog["entries"]):
+        if e["accepted"]:
+            r = e["rule"]
+            parent = r["parent"]
+            used[i] = len(entries)
+            entries.append(
+                dict(e, rule=dict(r, parent=None if parent is None else used[parent]))
+            )
+    return dict(game=prog["game"], entries=entries)
+
+
+def contest(g, j, head=False):
     starts = load(lab / f"{g}{j}-panel.json")["starts"]
     # Checkpoint paired matches. Equal seeds across players, distinct across panels.
     rival = "arena" if g == "c" else "uct300"
+    if head:
+        rival = "direct"
     players = {"base": dict(game=names[g], entries=[]), "alternative": None}
     for h in range(histories):
-        for m in ("distilled", "flat", "incremental"):
+        for m in methods:
             players[f"{m}{h}"] = load(frozen(g, h, m))["programs"][-1]
+    for h in range(histories):
+        players[f"conjunction{h}"] = [players[f"incremental{h}"], players[f"refute{h}"]]
     summary = {}
     for name, prog in players.items():
+        prog = canonical(prog)
         scores = []
         for i, r in enumerate(starts):
             path = tuple(r)
-            f = lab / f"{g}{j}-{digest(prog)}-{i}.game"
+            f = lab / f"{g}{j}-{rival}-{digest(prog)}-{i}.game"
             if not f.exists():
-                root = replay(g, path)
+                root = root_board(g, path)
                 gameset = [
                     match(g, root, path, prog, rival, 30000 + 128 * j + i, seat)
                     for seat in (0, 1)
@@ -194,6 +226,12 @@ def contest(g, j):
                 write(f, dict(root=r, pair=gameset))
             receipt = load(f)
             assert receipt["root"] == r
+            assert len(receipt["pair"]) == 2
+            for seat, (line, v) in enumerate(receipt["pair"]):
+                assert line.startswith(
+                    "".join(map(str, path)) if g == "c" else bytes(path).hex()
+                )
+                assert int(ask(["work/cup/audit"], g + " " + line)) == v * (-1) ** seat
             scores.append(50 + 25 * sum(v for _, v in receipt["pair"]))
         deltas = [
             x - y
@@ -210,7 +248,7 @@ def contest(g, j):
             ci=[diff - radius, diff + radius],
         )
         print(g, j, name, summary[name]["score"], flush=True)
-    write(lab / f"{g}{j}-matches.json", summary)
+    write(lab / f"{g}{j}-{rival}.json", summary)
 
 
 if __name__ == "__main__":

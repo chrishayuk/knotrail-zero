@@ -81,7 +81,7 @@ def stop(*args):
     raise SystemExit(2)
 
 
-def supervise(stage):
+def supervise(stage, args=()):
     if time.time() >= cutoff or (lab / "STOP").exists():
         return False
     child = subprocess.Popen(
@@ -93,6 +93,7 @@ def supervise(stage):
             "19",
             sys.executable,
             f"foundation/night/{stage}.py",
+            *args,
         ],
         env=env,
         start_new_session=True,
@@ -126,7 +127,7 @@ def supervise(stage):
                 except subprocess.TimeoutExpired:
                     pass
         if child.returncode:
-            raise SystemExit(child.returncode)
+            raise subprocess.CalledProcessError(child.returncode, child.args)
         u = resource.getrusage(resource.RUSAGE_CHILDREN)
         print(
             stamp(),
