@@ -1,0 +1,1065 @@
+{
+  "teachers": {
+    "competition": {
+      "combined": {
+        "estimate": [
+          54.98047,
+          51.44271,
+          58.51822
+        ],
+        "wdl": [
+          260,
+          43,
+          209
+        ],
+        "vsDirect": [
+          11.13281,
+          6.8867,
+          15.37893
+        ],
+        "vsTen": [
+          -0.68359,
+          -5.133,
+          3.76581
+        ]
+      },
+      "deep": {
+        "estimate": [
+          60.64453,
+          57.22561,
+          64.06345
+        ],
+        "wdl": [
+          293,
+          35,
+          184
+        ],
+        "vsDirect": [
+          16.79688,
+          12.38256,
+          21.21119
+        ],
+        "vsTen": [
+          4.98047,
+          1.23855,
+          8.72239
+        ]
+      },
+      "direct": {
+        "estimate": [
+          43.84766,
+          40.24405,
+          47.45126
+        ],
+        "wdl": [
+          209,
+          31,
+          272
+        ],
+        "vsDirect": [
+          0,
+          0.0,
+          0.0
+        ],
+        "vsTen": [
+          -11.81641,
+          -16.26163,
+          -7.37118
+        ]
+      },
+      "guided": {
+        "estimate": [
+          43.84766,
+          40.38068,
+          47.31463
+        ],
+        "wdl": [
+          205,
+          39,
+          268
+        ],
+        "vsDirect": [
+          0,
+          -4.49589,
+          4.49589
+        ],
+        "vsTen": [
+          -11.81641,
+          -16.34445,
+          -7.28836
+        ]
+      },
+      "repeat": {
+        "estimate": [
+          55.95703,
+          52.68315,
+          59.23091
+        ],
+        "wdl": [
+          271,
+          31,
+          210
+        ],
+        "vsDirect": [
+          12.10938,
+          7.49143,
+          16.72732
+        ],
+        "vsTen": [
+          0.29297,
+          -3.00635,
+          3.59228
+        ]
+      },
+      "ten": {
+        "estimate": [
+          55.66406,
+          52.37662,
+          58.9515
+        ],
+        "wdl": [
+          266,
+          38,
+          208
+        ],
+        "vsDirect": [
+          11.81641,
+          7.37118,
+          16.26163
+        ],
+        "vsTen": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "long": {
+        "estimate": [
+          55.37109,
+          52.01473,
+          58.72746
+        ],
+        "wdl": [
+          259,
+          49,
+          204
+        ],
+        "vsDirect": [
+          11.52344,
+          7.15493,
+          15.89194
+        ],
+        "vsTen": [
+          -0.29297,
+          -4.61597,
+          4.03003
+        ],
+        "vsGuided": [
+          11.52344,
+          7.38198,
+          15.6649
+        ]
+      }
+    },
+    "accuracy": {
+      "all": {
+        "arena": {
+          "n": 6705,
+          "correct": 6026,
+          "missed_win": 502,
+          "repair": 260,
+          "spoil": 409,
+          "downgrade": 997
+        },
+        "combined": {
+          "n": 6705,
+          "correct": 6333,
+          "missed_win": 271,
+          "repair": 262,
+          "spoil": 104,
+          "downgrade": 498
+        },
+        "deep": {
+          "n": 6705,
+          "correct": 6314,
+          "missed_win": 290,
+          "repair": 297,
+          "spoil": 158,
+          "downgrade": 531
+        },
+        "direct": {
+          "n": 6705,
+          "correct": 6175,
+          "missed_win": 387,
+          "repair": 0,
+          "spoil": 0,
+          "downgrade": 737
+        },
+        "guided": {
+          "n": 6705,
+          "correct": 6179,
+          "missed_win": 390,
+          "repair": 201,
+          "spoil": 197,
+          "downgrade": 737
+        },
+        "repeat": {
+          "n": 6705,
+          "correct": 6291,
+          "missed_win": 299,
+          "repair": 278,
+          "spoil": 162,
+          "downgrade": 555
+        },
+        "ten": {
+          "n": 6705,
+          "correct": 6299,
+          "missed_win": 296,
+          "repair": 287,
+          "spoil": 163,
+          "downgrade": 544
+        },
+        "long": {
+          "n": 6705,
+          "correct": 6286,
+          "missed_win": 311,
+          "repair": 262,
+          "spoil": 151,
+          "downgrade": 575
+        }
+      },
+      "middle": {
+        "arena": {
+          "n": 2400,
+          "correct": 2127,
+          "missed_win": 204,
+          "repair": 108,
+          "spoil": 148,
+          "downgrade": 418
+        },
+        "combined": {
+          "n": 2400,
+          "correct": 2247,
+          "missed_win": 113,
+          "repair": 133,
+          "spoil": 53,
+          "downgrade": 218
+        },
+        "deep": {
+          "n": 2400,
+          "correct": 2242,
+          "missed_win": 120,
+          "repair": 135,
+          "spoil": 60,
+          "downgrade": 222
+        },
+        "direct": {
+          "n": 2400,
+          "correct": 2167,
+          "missed_win": 180,
+          "repair": 0,
+          "spoil": 0,
+          "downgrade": 348
+        },
+        "guided": {
+          "n": 2400,
+          "correct": 2161,
+          "missed_win": 179,
+          "repair": 88,
+          "spoil": 94,
+          "downgrade": 361
+        },
+        "repeat": {
+          "n": 2400,
+          "correct": 2226,
+          "missed_win": 133,
+          "repair": 132,
+          "spoil": 73,
+          "downgrade": 250
+        },
+        "ten": {
+          "n": 2400,
+          "correct": 2222,
+          "missed_win": 132,
+          "repair": 126,
+          "spoil": 71,
+          "downgrade": 248
+        },
+        "long": {
+          "n": 2400,
+          "correct": 2199,
+          "missed_win": 154,
+          "repair": 117,
+          "spoil": 85,
+          "downgrade": 303
+        }
+      },
+      "odd_middle": {
+        "arena": {
+          "n": 1213,
+          "correct": 1071,
+          "missed_win": 105,
+          "repair": 63,
+          "spoil": 75,
+          "downgrade": 217
+        },
+        "combined": {
+          "n": 1213,
+          "correct": 1127,
+          "missed_win": 63,
+          "repair": 67,
+          "spoil": 23,
+          "downgrade": 124
+        },
+        "deep": {
+          "n": 1213,
+          "correct": 1128,
+          "missed_win": 61,
+          "repair": 71,
+          "spoil": 26,
+          "downgrade": 121
+        },
+        "direct": {
+          "n": 1213,
+          "correct": 1083,
+          "missed_win": 101,
+          "repair": 0,
+          "spoil": 0,
+          "downgrade": 189
+        },
+        "guided": {
+          "n": 1213,
+          "correct": 1077,
+          "missed_win": 103,
+          "repair": 42,
+          "spoil": 48,
+          "downgrade": 202
+        },
+        "repeat": {
+          "n": 1213,
+          "correct": 1118,
+          "missed_win": 72,
+          "repair": 73,
+          "spoil": 38,
+          "downgrade": 139
+        },
+        "ten": {
+          "n": 1213,
+          "correct": 1115,
+          "missed_win": 69,
+          "repair": 67,
+          "spoil": 35,
+          "downgrade": 135
+        },
+        "long": {
+          "n": 1213,
+          "correct": 1099,
+          "missed_win": 87,
+          "repair": 60,
+          "spoil": 44,
+          "downgrade": 167
+        }
+      },
+      "exclude_previous": {
+        "arena": {
+          "n": 6128,
+          "correct": 5552,
+          "missed_win": 437,
+          "repair": 178,
+          "spoil": 363,
+          "downgrade": 874
+        },
+        "combined": {
+          "n": 6128,
+          "correct": 5878,
+          "missed_win": 185,
+          "repair": 222,
+          "spoil": 81,
+          "downgrade": 343
+        },
+        "deep": {
+          "n": 6128,
+          "correct": 5872,
+          "missed_win": 187,
+          "repair": 244,
+          "spoil": 109,
+          "downgrade": 348
+        },
+        "direct": {
+          "n": 6128,
+          "correct": 5737,
+          "missed_win": 292,
+          "repair": 0,
+          "spoil": 0,
+          "downgrade": 560
+        },
+        "guided": {
+          "n": 6128,
+          "correct": 5726,
+          "missed_win": 303,
+          "repair": 161,
+          "spoil": 172,
+          "downgrade": 579
+        },
+        "repeat": {
+          "n": 6128,
+          "correct": 5847,
+          "missed_win": 204,
+          "repair": 229,
+          "spoil": 119,
+          "downgrade": 382
+        },
+        "ten": {
+          "n": 6128,
+          "correct": 5852,
+          "missed_win": 199,
+          "repair": 230,
+          "spoil": 115,
+          "downgrade": 372
+        },
+        "long": {
+          "n": 6128,
+          "correct": 5828,
+          "missed_win": 225,
+          "repair": 213,
+          "spoil": 122,
+          "downgrade": 426
+        }
+      }
+    }
+  },
+  "signal": {
+    "guided": {
+      "n": 776,
+      "hard_correct": 640,
+      "soft_correct": 646,
+      "ties": 40,
+      "excluded": 23,
+      "any": 654,
+      "all": 633,
+      "repair": 14,
+      "damage": 8
+    },
+    "long": {
+      "n": 776,
+      "hard_correct": 662,
+      "soft_correct": 662,
+      "ties": 1,
+      "excluded": 1,
+      "any": 663,
+      "all": 662,
+      "repair": 0,
+      "damage": 0
+    }
+  },
+  "students": {
+    "ten": {
+      "teacher": "ten",
+      "positions": [
+        4736,
+        5248,
+        5120,
+        4864,
+        5504,
+        5760
+      ],
+      "cpu": [
+        33.702640999999566,
+        49.23120299999991
+      ],
+      "mean_cost": 13.822307333333246,
+      "dev": [
+        61.3444,
+        60.26855,
+        62.42025
+      ],
+      "assessment": {
+        "all": {
+          "n": 6705,
+          "correct": 6173,
+          "missed_win": 381,
+          "repair": 98.33333333333333,
+          "spoil": 100.33333333333333,
+          "downgrade": 734,
+          "agreed": 5280.333333333333,
+          "teacher_only": 281.8333333333333,
+          "student_only": 155.83333333333334,
+          "both_bad": 250.16666666666666,
+          "opportunity": 287,
+          "captured": 80.66666666666667
+        },
+        "middle": {
+          "n": 2400,
+          "correct": 2175.8333333333335,
+          "missed_win": 167.83333333333334,
+          "repair": 48.666666666666664,
+          "spoil": 39.833333333333336,
+          "downgrade": 327.8333333333333,
+          "agreed": 1840,
+          "teacher_only": 114.83333333333333,
+          "student_only": 68.66666666666667,
+          "both_bad": 109.33333333333333,
+          "opportunity": 126,
+          "captured": 39.333333333333336
+        },
+        "odd_middle": {
+          "n": 1213,
+          "correct": 1091,
+          "missed_win": 92.33333333333333,
+          "repair": 25.833333333333332,
+          "spoil": 17.833333333333332,
+          "downgrade": 174.5,
+          "agreed": 930.5,
+          "teacher_only": 59,
+          "student_only": 35,
+          "both_bad": 63,
+          "opportunity": 67,
+          "captured": 21
+        },
+        "exclude_previous": {
+          "n": 6128,
+          "correct": 5730.666666666667,
+          "missed_win": 290.5,
+          "repair": 82.66666666666667,
+          "spoil": 89,
+          "downgrade": 564.3333333333334,
+          "agreed": 4915.5,
+          "teacher_only": 227,
+          "student_only": 105.66666666666667,
+          "both_bad": 170.33333333333334,
+          "opportunity": 230,
+          "captured": 69.83333333333333
+        }
+      },
+      "probes": 244,
+      "storage": [
+        7475200,
+        7766016
+      ]
+    },
+    "deep": {
+      "teacher": "deep",
+      "positions": [
+        2944,
+        3328,
+        2688,
+        2688,
+        3200,
+        3328
+      ],
+      "cpu": [
+        54.201763000000106,
+        39.524462000000064
+      ],
+      "mean_cost": 15.621037500000028,
+      "dev": [
+        59.7819,
+        58.81509,
+        60.74871
+      ],
+      "assessment": {
+        "all": {
+          "n": 6705,
+          "correct": 6163.166666666667,
+          "missed_win": 388.8333333333333,
+          "repair": 101.83333333333333,
+          "spoil": 113.66666666666667,
+          "downgrade": 751.3333333333334,
+          "agreed": 5260.166666666667,
+          "teacher_only": 306.3333333333333,
+          "student_only": 155.5,
+          "both_bad": 235.5,
+          "opportunity": 297,
+          "captured": 80.5
+        },
+        "middle": {
+          "n": 2400,
+          "correct": 2167,
+          "missed_win": 179.66666666666666,
+          "repair": 49.333333333333336,
+          "spoil": 49.333333333333336,
+          "downgrade": 348,
+          "agreed": 1826.5,
+          "teacher_only": 137.66666666666666,
+          "student_only": 62.666666666666664,
+          "both_bad": 95.33333333333333,
+          "opportunity": 135,
+          "captured": 37.166666666666664
+        },
+        "odd_middle": {
+          "n": 1213,
+          "correct": 1085.5,
+          "missed_win": 99.16666666666667,
+          "repair": 25.166666666666668,
+          "spoil": 22.666666666666668,
+          "downgrade": 186.66666666666666,
+          "agreed": 925.6666666666666,
+          "teacher_only": 72.5,
+          "student_only": 30,
+          "both_bad": 55,
+          "opportunity": 71,
+          "captured": 19.166666666666668
+        },
+        "exclude_previous": {
+          "n": 6128,
+          "correct": 5722.166666666667,
+          "missed_win": 298.6666666666667,
+          "repair": 84,
+          "spoil": 98.83333333333333,
+          "downgrade": 581.6666666666666,
+          "agreed": 4895.333333333333,
+          "teacher_only": 255.66666666666666,
+          "student_only": 105.83333333333333,
+          "both_bad": 150.16666666666666,
+          "opportunity": 244,
+          "captured": 68
+        }
+      },
+      "probes": 244,
+      "storage": [
+        7077888,
+        7606272
+      ]
+    },
+    "guided": {
+      "teacher": "guided",
+      "positions": [
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072
+      ],
+      "cpu": [
+        52.04678799999995,
+        41.495395
+      ],
+      "mean_cost": 15.590363833333324,
+      "dev": [
+        53.80859,
+        52.5399,
+        55.07728
+      ],
+      "assessment": {
+        "all": {
+          "n": 6705,
+          "correct": 6084,
+          "missed_win": 471,
+          "repair": 132,
+          "spoil": 223,
+          "downgrade": 904.8333333333334,
+          "agreed": 5783,
+          "teacher_only": 210.83333333333334,
+          "student_only": 115.83333333333333,
+          "both_bad": 410.1666666666667,
+          "opportunity": 201,
+          "captured": 108.5
+        },
+        "middle": {
+          "n": 2400,
+          "correct": 2126.3333333333335,
+          "missed_win": 218.33333333333334,
+          "repair": 62.166666666666664,
+          "spoil": 102.83333333333333,
+          "downgrade": 425,
+          "agreed": 2030,
+          "teacher_only": 86.83333333333333,
+          "student_only": 52.166666666666664,
+          "both_bad": 186.83333333333334,
+          "opportunity": 88,
+          "captured": 48.5
+        },
+        "odd_middle": {
+          "n": 1213,
+          "correct": 1064.3333333333333,
+          "missed_win": 119.33333333333333,
+          "repair": 34.166666666666664,
+          "spoil": 52.833333333333336,
+          "downgrade": 230.5,
+          "agreed": 1035,
+          "teacher_only": 40.5,
+          "student_only": 27.833333333333332,
+          "both_bad": 108.16666666666667,
+          "opportunity": 42,
+          "captured": 25.666666666666668
+        },
+        "exclude_previous": {
+          "n": 6128,
+          "correct": 5636.5,
+          "missed_win": 378.6666666666667,
+          "repair": 99.5,
+          "spoil": 200,
+          "downgrade": 735.8333333333334,
+          "agreed": 5332.833333333333,
+          "teacher_only": 181.33333333333334,
+          "student_only": 91.83333333333333,
+          "both_bad": 310.1666666666667,
+          "opportunity": 161,
+          "captured": 82
+        }
+      },
+      "probes": 244,
+      "storage": [
+        7675904,
+        7815168
+      ]
+    },
+    "same": {
+      "teacher": "ten",
+      "positions": [
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072
+      ],
+      "cpu": [
+        19.82846899999978,
+        41.200642000000016
+      ],
+      "mean_cost": 10.171518499999966,
+      "dev": [
+        60.04232,
+        58.9187,
+        61.16594
+      ],
+      "assessment": {
+        "all": {
+          "n": 6705,
+          "correct": 6157.666666666667,
+          "missed_win": 391.6666666666667,
+          "repair": 99.66666666666667,
+          "spoil": 117,
+          "downgrade": 756.5,
+          "agreed": 5256.166666666667,
+          "teacher_only": 296.8333333333333,
+          "student_only": 155.5,
+          "both_bad": 250.5,
+          "opportunity": 287,
+          "captured": 77.83333333333333
+        },
+        "middle": {
+          "n": 2400,
+          "correct": 2169.1666666666665,
+          "missed_win": 174.33333333333334,
+          "repair": 50.333333333333336,
+          "spoil": 48.166666666666664,
+          "downgrade": 341.6666666666667,
+          "agreed": 1817.8333333333333,
+          "teacher_only": 122,
+          "student_only": 69.16666666666667,
+          "both_bad": 108.83333333333333,
+          "opportunity": 126,
+          "captured": 39.333333333333336
+        },
+        "odd_middle": {
+          "n": 1213,
+          "correct": 1087.3333333333333,
+          "missed_win": 96,
+          "repair": 27,
+          "spoil": 22.666666666666668,
+          "downgrade": 183.16666666666666,
+          "agreed": 921.1666666666666,
+          "teacher_only": 62.666666666666664,
+          "student_only": 35,
+          "both_bad": 63,
+          "opportunity": 67,
+          "captured": 21
+        },
+        "exclude_previous": {
+          "n": 6128,
+          "correct": 5718.666666666667,
+          "missed_win": 298.5,
+          "repair": 82.83333333333333,
+          "spoil": 101.16666666666667,
+          "downgrade": 582,
+          "agreed": 4898.333333333333,
+          "teacher_only": 239.33333333333334,
+          "student_only": 106,
+          "both_bad": 170,
+          "opportunity": 230,
+          "captured": 67.83333333333333
+        }
+      },
+      "probes": 244,
+      "storage": [
+        7344128,
+        7593984
+      ]
+    },
+    "high": {
+      "teacher": "long",
+      "positions": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "cpu": [
+        59.97433200000001,
+        6.515345999999985
+      ],
+      "mean_cost": 11.081612999999999,
+      "dev": [
+        52.57161,
+        51.3542,
+        53.78903
+      ],
+      "assessment": {
+        "all": {
+          "n": 6705,
+          "correct": 6056.166666666667,
+          "missed_win": 490,
+          "repair": 134.33333333333334,
+          "spoil": 253.16666666666666,
+          "downgrade": 940.3333333333334,
+          "agreed": 5487.833333333333,
+          "teacher_only": 346.3333333333333,
+          "student_only": 116.5,
+          "both_bad": 302.5,
+          "opportunity": 262,
+          "captured": 106
+        },
+        "middle": {
+          "n": 2400,
+          "correct": 2112.5,
+          "missed_win": 228.5,
+          "repair": 62,
+          "spoil": 116.5,
+          "downgrade": 441.6666666666667,
+          "agreed": 1880.1666666666667,
+          "teacher_only": 146.33333333333334,
+          "student_only": 59.833333333333336,
+          "both_bad": 141.16666666666666,
+          "opportunity": 117,
+          "captured": 47.666666666666664
+        },
+        "odd_middle": {
+          "n": 1213,
+          "correct": 1059.1666666666667,
+          "missed_win": 121.5,
+          "repair": 35.333333333333336,
+          "spoil": 59.166666666666664,
+          "downgrade": 233.33333333333334,
+          "agreed": 955.1666666666666,
+          "teacher_only": 75.66666666666667,
+          "student_only": 35.833333333333336,
+          "both_bad": 78.16666666666667,
+          "opportunity": 60,
+          "captured": 24.666666666666668
+        },
+        "exclude_previous": {
+          "n": 6128,
+          "correct": 5613.333333333333,
+          "missed_win": 395.5,
+          "repair": 102.16666666666667,
+          "spoil": 225.83333333333334,
+          "downgrade": 764.8333333333334,
+          "agreed": 5094.333333333333,
+          "teacher_only": 298.1666666666667,
+          "student_only": 83.5,
+          "both_bad": 216.5,
+          "opportunity": 213,
+          "captured": 83.16666666666667
+        }
+      },
+      "probes": 244,
+      "storage": [
+        5816320,
+        6082560
+      ]
+    },
+    "narrow": {
+      "teacher": "ten",
+      "positions": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "cpu": [
+        3.1129500000000174,
+        6.418905000000009
+      ],
+      "mean_cost": 1.5886425000000044,
+      "dev": [
+        55.06185,
+        53.31462,
+        56.80908
+      ],
+      "assessment": {
+        "all": {
+          "n": 6705,
+          "correct": 6070,
+          "missed_win": 463,
+          "repair": 113,
+          "spoil": 218,
+          "downgrade": 902.5,
+          "agreed": 5137,
+          "teacher_only": 382,
+          "student_only": 153,
+          "both_bad": 253,
+          "opportunity": 287,
+          "captured": 83.33333333333333
+        },
+        "middle": {
+          "n": 2400,
+          "correct": 2133.3333333333335,
+          "missed_win": 207.83333333333334,
+          "repair": 55.166666666666664,
+          "spoil": 88.83333333333333,
+          "downgrade": 403.8333333333333,
+          "agreed": 1769.8333333333333,
+          "teacher_only": 156.33333333333334,
+          "student_only": 67.66666666666667,
+          "both_bad": 110.33333333333333,
+          "opportunity": 126,
+          "captured": 40.666666666666664
+        },
+        "odd_middle": {
+          "n": 1213,
+          "correct": 1069.3333333333333,
+          "missed_win": 111.16666666666667,
+          "repair": 30.666666666666668,
+          "spoil": 44.333333333333336,
+          "downgrade": 213.83333333333334,
+          "agreed": 897.6666666666666,
+          "teacher_only": 79,
+          "student_only": 33.333333333333336,
+          "both_bad": 64.66666666666667,
+          "opportunity": 67,
+          "captured": 22.666666666666668
+        },
+        "exclude_previous": {
+          "n": 6128,
+          "correct": 5643.5,
+          "missed_win": 360.5,
+          "repair": 92.33333333333333,
+          "spoil": 185.83333333333334,
+          "downgrade": 707.1666666666666,
+          "agreed": 4801.833333333333,
+          "teacher_only": 312.8333333333333,
+          "student_only": 104.33333333333333,
+          "both_bad": 171.66666666666666,
+          "opportunity": 230,
+          "captured": 71.5
+        }
+      },
+      "probes": 244,
+      "storage": [
+        5566464,
+        5931008
+      ]
+    }
+  },
+  "hold": {
+    "new": {
+      "designated": [
+        62.5,
+        57.50043,
+        67.49957
+      ],
+      "mean": [
+        60.54688,
+        56.931,
+        64.16275
+      ],
+      "by_fit": [
+        60.54688,
+        58.89156,
+        62.20219
+      ],
+      "individual": [
+        62.5,
+        59.5703125,
+        61.328125,
+        61.328125,
+        58.0078125,
+        60.546875
+      ]
+    },
+    "versus": {
+      "designated": [
+        52.34375,
+        47.70547,
+        56.98203
+      ],
+      "mean": [
+        50.65104,
+        47.94951,
+        53.35257
+      ],
+      "by_fit": [
+        50.65104,
+        48.41036,
+        52.89172
+      ],
+      "individual": [
+        52.34375,
+        51.171875,
+        50,
+        53.515625,
+        47.65625,
+        49.21875
+      ]
+    },
+    "old": [
+      56.64062,
+      51.4205,
+      61.86075
+    ],
+    "change": [
+      3.90625,
+      -0.66573,
+      8.47823
+    ]
+  },
+  "verified": [
+    14464,
+    28928,
+    0
+  ],
+  "external": {
+    "new": {
+      "designated": [
+        45.50781,
+        41.95489,
+        49.06074
+      ],
+      "mean": [
+        44.66146,
+        41.98168,
+        47.34124
+      ],
+      "by_fit": [
+        44.66146,
+        43.94055,
+        45.38237
+      ],
+      "individual": [
+        45.5078125,
+        43.84765625,
+        44.82421875,
+        45.3125,
+        43.9453125,
+        44.53125
+      ]
+    },
+    "old": [
+      43.26172,
+      39.7053,
+      46.81813
+    ],
+    "change": [
+      1.39974,
+      -1.56865,
+      4.36813
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Second choice · Zero Direct</title>
+<style>
+*{box-sizing:border-box}body{background:#111721;color:#f8f6ef;font:16px/1.5 system-ui;margin:auto;max-width:1060px;padding:4vw 5vw}small{font:600 12px monospace;letter-spacing:.14em;color:#86e1d4}h1{font:normal clamp(32px,5vw,60px)/1.08 Georgia;margin:.35em 0 .65em}main{display:grid;grid-template-columns:1.3fr 1fr;gap:5%;align-items:center}#grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;background:#223452;border-radius:14px;padding:12px;text-align:center;font:14px monospace}i{aspect-ratio:1;border-radius:50%;background:#101b30;display:grid;place-items:center;color:#0e1622;font:bold 1.25em sans-serif}.a{background:#ff837a}.b{background:#ffd46e}.placed{outline:3px solid white;outline-offset:1px}button{background:transparent;color:inherit;padding:10px 12px;border:1px solid #47556b;border-radius:9px;font:inherit;cursor:pointer;margin:3px 0}button[aria-pressed=true]{background:#86e1d4;color:#111721}#move button{display:block;width:100%;text-align:left;margin:6px 0}p{color:#c7d1e2}h2{font-size:22px;margin:.7em 0 0}#example{margin-bottom:16px}footer{border-top:1px solid #435064;margin-top:25px;font-size:14px;color:#a4b5cf;padding:13px 0} @media(max-width:700px){main{display:block}#grid{margin-bottom:12px}button{padding:6px 8px;font-size:14px}body{padding:5vw}p{margin:8px 0}}
+</style>
+<small>ZERO / FOUNDATION 2 · CONNECT FOUR</small>
+<h1>What did the student keep?</h1>
+<div id=example><button>401 · Missed</button> <button>578 · Recovered</button></div>
+<main><div><div id=grid></div><p id=turn></p></div><div><small>COMPARE A MOVE</small><div id=move></div>
+<h2 id=answer aria-live=polite></h2><p id=why></p></div></main>
+<footer>Two selected decisions from real Direct games. The ring marks a proposed placement. Outcome classes assume perfect subsequent play by both sides. The solver was used only for assessment. No search runs here.</footer>
+<script>
+const samples=WITNESSES, el=id=>document.getElementById(id)
+let j=0,k=0
+function show(){
+const s=samples[j],moves=[s.old,s.rows[0][0],s.rows[0][1],s.teacher],m=moves[k],a=Array.from({length:7},()=>[])
+for(let t=0;t<s.p.length;t++)a[+s.p[t]].push(t%2?'b':'a')
+const row=a[m].length
+a[m].push(s.p.length%2?'b':'a')
+el('grid').innerHTML=a.map((_,i)=>'<span>'+(1+i)+'</span>').join('')
+for(let r=5;r>=0;r--)for(let i=0;i<7;i++){
+ const active=r===row&&i===m
+ el('grid').innerHTML+='<i class="'+(a[i][r]||'')+(active?' placed':'')+'">'+(active?'+':'')+'</i>'
+}
+el('turn').textContent=s.p.length+' stones · '+(s.p.length%2?'Yellow':'Coral')+' to play'
+el('answer').textContent='Column '+(m+1)+' · '+['Loss','Draw','Win'][s.y[m]+1]
+el('why').textContent=j?'All six students adopted the teacher’s winning move. Their second choice also wins.':'All six students ranked the only winning move second. The fallback left their first choice unchanged.'
+el('move').replaceChildren()
+;['Frozen Direct','Student · first choice','Student · second choice','12-ply teacher'].forEach((n,i)=>{
+const b=document.createElement('button');b.textContent=n+'  →  '+(moves[i]+1);b.onclick=()=>{k=i;show();el('move').children[i].focus({preventScroll:true})};b.setAttribute('aria-pressed',i===k);el('move').append(b)})
+Array.from(el('example').children).forEach((b,i)=>{b.onclick=()=>{j=i;k=0;show()};b.setAttribute('aria-pressed',i===j)})
+}
+show()
+</script></html>
