@@ -73,5 +73,10 @@ if __name__ == "__main__":
     (folder / "Judgement.html").write_text(
         (folder / "viewer.template")
         .read_text()
-        .replace("ARCHIVE_HERE", json.dumps([cases, numbers], separators=(",", ":")))
+        .replace(
+            "ARCHIVE_HERE",
+            json.dumps(
+                [cases, numbers, g.load(out / "witness.gz")], separators=(",", ":")
+            ),
+        )
     )
