@@ -7,20 +7,19 @@ from functools import lru_cache
 from hashlib import sha256
 
 sys.path.insert(0, "foundation/two")
-from train import cycle
+from train import cycle as cycle
 from world import (
     load,
-    write,
+    write as write,
     moves,
     choose,
     context,
     advance,
     key,
-    new,
     replay,
     sample,
     exclusions,
-    outcome,
+    outcome as outcome,
 )
 
 old = Path("foundation/two/results")

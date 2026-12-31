@@ -1,6 +1,19 @@
 """Generate autonomous evidence. No exact outcomes against exhaustive defences."""
 
-from players import *
+from players import (
+    sign,
+    playout,
+    draw,
+    offers,
+    context,
+    probe,
+    key,
+    forbidden,
+    Random,
+    sha256,
+    write,
+    out,
+)
 import json
 
 

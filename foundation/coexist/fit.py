@@ -1,6 +1,7 @@
 """Private graph fitting and secondary search priority comparison."""
 
-import subprocess, tempfile
+import subprocess
+import tempfile
 from players import cycle, scratch, out, load, write, Random, sha256, parents
 from pathlib import Path
 
