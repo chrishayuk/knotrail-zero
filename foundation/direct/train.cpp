@@ -6,6 +6,7 @@
 #include <ctime>
 using namespace std;
 vector<Row> rows;
+vector<vector<unsigned char>> columns;
 vector<int> rootEnds;
 vector<double> residual;
 mt19937_64 rng;
@@ -23,9 +24,9 @@ void grow(Tree &tree,vector<int>& index,int start,int stop,int depth){
  double best=gain(sum,n)+0.002;
  for(int j=0;j<fields;j++){
   if(rng()%100>=62)continue;
-  Hist h[32]={};
+  Hist h[32]={};auto &x=columns[j];
   for(int i=start;i<stop;i++){
-   int k=index[i];auto &b=h[rows[k].x[j]];
+   int k=index[i];auto &b=h[x[k]];
    b.y+=residual[k];b.n++;
   }
   int left=0;double y=0;
@@ -66,12 +67,23 @@ int main(int argc,char **argv){
   assert(int(rows.size())>=before+2);rootEnds.push_back(rows.size());
  }
  fields=rows.front().n;
+ columns.resize(fields);
+ for(int j=0;j<fields;j++)for(auto &r:rows)columns[j].push_back(r.x[j]);
  cout<<level<<'\n';
  vector<int> indices;
+ auto teacher=residual;
+ vector<double> pred(rows.size());
+ if(mode==2)eta=.34;
  for(int t=0;t<rounds;t++){
   indices.clear();
   int start=0;
   for(int stop:rootEnds){
+   // Match relative odds of choosing each alternative on the same board.
+   if(mode==2){
+    double z=0,y=0;
+    for(int i=start;i<stop;i++){z+=exp(pred[i]*5);y+=exp(teacher[i]*5);}
+    for(int i=start;i<stop;i++)residual[i]=exp(teacher[i]*5)/y-exp(pred[i]*5)/z;
+   }
    double avg=mode==1?0:accumulate(residual.begin()+start,residual.begin()+stop,0.)/(stop-start);
    bool keep=rng()%rootEnds.size()<min(double(rootEnds.size())*.78,3000.);
    for(int i=start;i<stop;i++){
@@ -82,7 +94,10 @@ int main(int argc,char **argv){
   }
   Tree tree;
   grow(tree,indices,0,indices.size(),depth);
-  for(int i=0;i<int(rows.size());i++)residual[i]-=apply_tree(tree,rows[i])/100000.;
+  for(int i=0;i<int(rows.size());i++){
+   auto v=apply_tree(tree,rows[i])/100000.;
+   if(mode==2)pred[i]+=v;else residual[i]-=v;
+  }
   cout<<tree.size();
   for(auto n:tree)cout<<" "<<n.key<<" "<<n.cut<<" "<<n.right<<" "<<n.score;
   cout<<"\n";

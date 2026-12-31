@@ -30,7 +30,7 @@ int main(){
    assert((holes(a)&~a)==simple(a));
    auto t=permitted(a,b);assert(t&&!(t&~l));
    U m=lo(t);
-   auto u=features(a,b,m,2),v=features(flip(a),flip(b),flip(m),2);
+   auto u=features(a,b,m,3),v=features(flip(a),flip(b),flip(m),3);
    for(int j=0;j<u.n;j++)if(u.x[j]!=v.x[j])cerr<<j<<" "<<(int)u.x[j]<<" "<<(int)v.x[j]<<" "<<a<<" "<<b<<" "<<m<<endl;
    assert(equal(u.x,u.x+u.n,v.x));
    for(int i=rng()%pop(l);i;i--)l&=l-1;

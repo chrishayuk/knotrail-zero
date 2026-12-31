@@ -119,6 +119,74 @@ inline Row features(U a,U b,U m,int level){
   r.count(t&(us.live<<1));r.count(t&~above&~e->win);
   r.count(answer&~q->pairs);r.count(answer&(us.live<<1));
  }
+ if(level>=3){
+  // Height and parity of the contested space below the lowest threat per file.
+  U free=0,low=0,buried=0;
+  int all=0,shared=0;
+  for(int i=0;i<7;i++){
+   U f=col(i)&~z,c=(us.win|them.win)&f;
+   U h=c?f&(lo(c)-1):f;
+   low|=lo(c);free|=h;buried|=f&~(h|lo(c));
+   all+=pop(h)%2;shared+=!!(h&L);
+  }
+  r.put(pop(free)%2);r.count(free);r.put(all);r.put(shared);
+  r.count(low&us.win&them.win);r.count(low&high);r.count(low&L);
+  r.put(pop(L&~(us.win>>1))%2);
+  U demand=us.live;
+  U restricted=demand?demand:L;
+  U pressure=(L&~demand)|((demand<<1)&full);
+  for(auto q:{&us,&them}){
+   auto e=q==&us?&them:&us;
+   U good=(first==(q==&us))?odd:even;
+   U cap=low&q->win;
+   r.count(cap&~e->win);r.count(cap&~e->win&~high&good);
+   r.count(cap&high);r.count(cap&(q->win>>1));
+   r.count(cap&~good&~high);
+   int twin=0,near=0,dead=0,clean=0,wide=0,vertical=0;
+   U alt=0,forced=0,stack=0,urgent=0;
+   for(U v=L;v;v&=v-1){
+    U p=lo(v);
+    U conn=q->link[idx(p)];
+    U open=conn&(L|(p<<1));
+    U follow=e->link[idx(p)]&(L|(p<<1));
+    if(p&demand)forced|=open;
+    if((p&restricted)&&!(p&(e->win>>1))){
+     if(open&(open-1))twin++;
+     if((open&(q->win>>1))||(open&(open>>1)))stack|=p;
+     if(open&&!(open&~(e->win>>1)))dead++;
+     if(open&&(open&~e->pairs)&&!(open&(e->win>>1)))clean++;
+     if(open&&follow)urgent|=p;
+    }
+    if(open&&!(p&(e->win>>1))){
+     U f=conn&high&~(p<<1);
+     if(f&good)near++;
+     if(f&~e->pairs)wide++;
+    }
+   }
+   for(U v=pressure;v;v&=v-1){
+    U p=lo(v),edges=q->link[idx(p)]&~demand;
+    U open=edges&(pressure|(p<<1));
+    if((p&(e->win>>1)))continue;
+    if(open&(open-1))alt|=p;
+    if(open&(q->win>>1))vertical++;
+   }
+   r.put(twin);r.count(stack);r.put(clean);r.put(dead);r.put(near);
+   r.put(wide);r.count(urgent);r.count(alt);r.count(forced&alt);r.put(vertical);
+   r.count(forced&(q->win>>1));r.count(forced&~e->pairs);
+   r.count(forced&~(e->win>>1));r.count(forced&high);
+   // Can the gaps in a segment coexist below the caps?
+   int pair=0,one=0,aligned=0,both=0;
+   for(auto w:lines){
+    U gap=w&~z;
+    if((w&(q==&us?b:(a|m)))||(gap&buried))continue;
+    if(pop(gap)==2){
+     pair++;aligned+=!(gap&~good);both+=!(gap&~pressure);
+    }
+    if(pop(gap)==3)one++;
+   }
+   r.put(pair);r.put(one);r.put(aligned);r.put(both);
+  }
+ }
  return r;
 }
 struct Node{int key=-1,cut=0,right=0,score=0;};

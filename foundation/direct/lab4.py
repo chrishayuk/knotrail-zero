@@ -108,3 +108,13 @@ if __name__ == "__main__":
         data = games(dev, m)
         save(R / f"{name}.gz", data)
         print(name, mean(points(data)), flush=True)
+
+p4.guarded.argtypes = p4.score_actions.argtypes
+p4.guarded.restype = None
+
+
+class Guarded(Model):
+    def score(self, line):
+        a = (ct.c_int * 7)()
+        p4.guarded(self.p, line.encode(), a)
+        return tuple(a)
