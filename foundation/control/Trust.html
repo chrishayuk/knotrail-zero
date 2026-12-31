@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zero • Would you trust this correction?</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.45 system-ui;color:#202b2b;background:#f6f3eb;margin:auto;padding:6vh 5vw;max-width:1320px}small{font:13px/1.5 monospace;letter-spacing:.08em;color:#365956}h1{font:normal clamp(38px,5vw,68px)/1.1 Georgia;letter-spacing:-.035em;margin:.28em 0 .7em}main{display:grid;grid-template-columns:1.25fr 1fr;gap:6vw}button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid #798d88;color:inherit;background:none;padding:.55em}button[aria-pressed=true]{background:#175955;color:white}button:focus-visible{outline:3px solid #d38418}nav{display:flex;gap:5px}#cells{display:grid;gap:5px;grid-template-columns:2em repeat(6,1fr);margin-top:16px;align-items:center;text-align:center;font-size:clamp(12px,1.5vw,18px);font-variant-numeric:tabular-nums}
+#cells button{border:0;border-radius:5px;padding:0;aspect-ratio:1.28;width:100%}#cells .sel{box-shadow:0 0 0 3px #172828}#value{font:normal 48px Georgia;margin:.3em 0}#ex{min-height:5.5em}.col{color:#7b4c12}aside{background:#ebe7dd;padding:20px;border-radius:12px;margin-top:20px}#bars{margin:14px 0}i{display:block;height:12px;background:#137264;margin:.45em 0 .9em}p{margin:.7em 0}footer{border-top:1px solid #b5c0b6;margin-top:26px;padding:12px 0;font-size:14px;color:#45605a}
+@media(max-width:820px){main{display:block}body{padding:22px 5vw;font-size:16px;max-width:560px}section{margin-bottom:25px}#cells{grid-template-columns:16px repeat(6,1fr);font-size:12px;gap:4px}#cells button{min-height:39px}#ex{min-height:0}}
+</style>
+<small>ZERO / FOUNDATION 2 · OTHELLO · RECORDED EXPERIMENT</small>
+<h1>Would you trust this correction?</h1>
+<main><section><b>Which games taught the later decisions?</b>
+<p>Columns A–F identify six learned continuations. Rows A–F choose the games used to judge the first correction. Select a square.</p>
+<div id="cells"></div>
+<p><small>Change in game score in percentage points<br>Green = benefit · Rust = harm</small></p></section>
+<section><small id="who"></small><div id="value" aria-live="polite"></div>
+<p id="ex"></p><nav><button id="own">Reuse its games</button><button id="other">Change games</button></nav>
+<aside><b>What happened on fresh openings?</b>
+<div id="bars"></div>
+<span id="verdict"></span></aside></section></main>
+<footer>Each teaching panel contains 48 paired openings. Each square measures the benefit of allowing the first correction and following the column’s continuation, relative to stopping. The fresh test averages over 256 other paired openings and 12 source policies. The comparisons share policies and openings. No perfect-play claims.</footer>
+<script>
+const {matrix,evaluation:e}={"matrix": [3.1684027777777777, -4.253472222222222, -4.296875, -0.2170138888888889, -1.9097222222222223, -2.517361111111111, -1.6927083333333333, 3.90625, -0.2170138888888889, -1.171875, 0.043402777777777776, -2.8211805555555554, 0.08680555555555555, 1.3020833333333333, 6.944444444444445, 0.8246527777777778, 1.5190972222222223, 1.3888888888888888, -1.3454861111111112, -2.6909722222222223, -1.0416666666666667, 2.907986111111111, -2.6475694444444446, -2.2569444444444446, -0.5642361111111112, -0.4340277777777778, 0.6944444444444444, -1.5625, 5.251736111111111, -2.6475694444444446, -3.2118055555555554, -1.5625, -1.9965277777777777, -1.8229166666666667, -1.4322916666666667, 4.470486111111111], "evaluation": {"distinct_gain": [5.202908, 4.77551, 5.630306], "distinct_grant": [26.400825, 25.844794, 26.956855], "distinct_loss": [5.496419, 5.053973, 5.938866], "distinct_score": [49.705946, 49.29059, 50.121303], "distinct_vs_once": [-0.18826, -1.905373, 1.528854], "grant_diff": [40.971137, 39.985123, 41.957151], "once": [49.894206, 48.091427, 51.696984], "reuse_gain": [13.389757, 12.386283, 14.393231], "reuse_grant": [67.371962, 66.570428, 68.173496], "reuse_loss": [14.328342, 13.258141, 15.398544], "reuse_score": [49.012587, 48.203915, 49.821259], "score_diff": [0.693359, -0.010634, 1.397352]}}
+const $=id=>document.getElementById(id),abc='ABCDEF',pct=v=>v.toFixed(2)+'%',pp=v=>(v>0?'+':'')+v.toFixed(2)+' pp'
+let idx=0
+const els=[]
+function label(t){const s=document.createElement('span');s.textContent=t;$('cells').append(s)}
+label('');for(const l of abc)label(l)
+for(let j=0;j<36;j++){
+ if(j%6===0)label(abc[j/6])
+ const b=document.createElement('button'),n=matrix[j]
+ b.textContent=(n>0?'+':'')+n.toFixed(2)
+ b.style.backgroundColor='rgba('+(n>=0?'15,110,92,':'174,66,37,')+Math.min(.94,.12+.126*Math.abs(n))+')'
+ b.style.color=Math.abs(n)>3.2?'white':'#142e2e'
+ b.setAttribute('aria-label','Teaching '+abc[Math.floor(j/6)]+', continuation '+abc[j%6]+', '+pp(n))
+ b.onclick=()=>choose(j);els.push(b);$('cells').append(b)
+}
+function choose(j){
+ idx=j
+ const r=Math.floor(j/6),c=j%6,same=r===c
+ const adjusted=matrix.filter((x,k)=>k%6===c&&k!==7*c).reduce((a,b)=>a+b,0)/5
+ $('who').textContent='Teaching '+abc[r]+' · Continuation '+abc[c]
+ $('value').textContent=pp(matrix[j])
+ $('ex').textContent=(same?'These games also taught the continuation. ':'These games were withheld when the continuation learned. ')+'On its own games, continuation '+abc[c]+' measured '+pp(matrix[7*c])+'. Across the other five panels it averaged '+pp(adjusted)+'.'
+ els.forEach((b,k)=>{b.className=k===j?'sel':'';b.setAttribute('aria-pressed',k===j)})
+}
+$('own').onclick=()=>choose(7*(idx%6))
+$('other').onclick=()=>{let j=(idx+6)%36;if(j%7===0)j=(j+6)%36;choose(j)}
+document.onkeydown=a=>{const n={ArrowRight:1,ArrowLeft:-1,ArrowDown:6,ArrowUp:-6,Home:-idx}[a.key];if(n!==undefined){a.preventDefault();choose((idx+n+36)%36);els[idx].focus({preventScroll:true})}}
+for(const [key,label] of [['reuse','Reused'],['distinct','Disjoint']]){
+ const v=e[key+'_grant'][0]
+ $('bars').innerHTML+=label+' · '+pct(v)+' of games corrected<i style="width:'+v+'%"></i>'
+}
+$('verdict').textContent='Using disjoint evidence moved the score from '+pct(e.reuse_score[0])+' to '+pct(e.distinct_score[0])+'. The confidence interval for the difference includes zero.'
+choose(0)
+</script></html>

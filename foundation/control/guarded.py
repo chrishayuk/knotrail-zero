@@ -19,6 +19,9 @@ for task in sys.argv[1:]:
         "verify_control",
         "reuse",
         "verify_reuse",
+        "paired",
+        "native_exam",
+        "audit_native",
     )
 
     def run():
