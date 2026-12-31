@@ -16,6 +16,8 @@ def label(r, m):
     margin = sum(b) - sum(a)
     if m == "strict":
         sign = 1 if margin > 0 else -1
+    elif m == "reverse":
+        sign = (margin < 0) - (margin > 0)
     elif m == "release":
         sign = 1 if margin < 0 else -1
     elif m == "alarm":

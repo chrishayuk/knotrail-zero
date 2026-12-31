@@ -13,7 +13,17 @@ guard.cutoff = time.time() + 3600
 guard.lab = Path("work/repair2")
 signal.signal(signal.SIGTERM, guard.stop)
 for task in sys.argv[1:]:
-    assert task in ("trace", "build", "collect", "fit", "assess", "check")
+    assert task in (
+        "trace",
+        "build",
+        "collect",
+        "fit",
+        "repair_exam",
+        "check",
+        "reverse",
+        "guided",
+        "competition",
+    )
 
     def run():
         if not guard.supervise("../repair/" + task):

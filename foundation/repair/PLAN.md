@@ -50,3 +50,26 @@ commitment to the chosen Direct policy without further search, disclosing
 unused budget. Verify baseline fixed-simulation parity and terminal games.
 Report paired-opening uncertainty, actual CPU and probe counts. A pilot,
 not a promotion or a guarantee of preserving the Guided player's wins.
+
+Early fitting check, before assessment. Strict release produced no
+proposals on the first three training histories. Retain that arm and
+add an exploratory reverse relative selector on the same rows, treating
+equal scores as neutral when deciding whether to release B. Do not
+substitute it for the primary contrast. Temporary release is one-way
+at a later actual decision. Forced passes are not decisions. A two-turn
+hold renews after every two non-pass own moves.
+
+Guided control before clock access. Foundation 1 Guided uses fit 0 (B)
+as the root prior, whereas A is the Direct incumbent. Include a fourth
+arm that simply changes the prior to A in the final eight empties.
+This isolates the added value of probing. Randomise arm order by opening.
+Time engine decisions with the Foundation CPU clock. Use the same random
+streams across arms, alternate seats, no endgame solver, no opening book.
+
+Exploratory complete-game check after endgame diagnosis, before Direct
+games. Reuse the Guided opening list for paired, search-free matches
+against A. Apply the all-phase neutral imitation programme on every
+disagreement. For late programmes use A until six empties, then evaluate
+commit, renew, two-turn, both release policies and the repair selector
+as in the proof experiment. All histories, both colours. Different move
+budgets and opponents preclude comparing raw Direct and Guided scores.
