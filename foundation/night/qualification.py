@@ -32,22 +32,27 @@ def check_seal():
         assert sha256((lab / name).read_bytes()).hexdigest() == value
 
 
+def earlier_othello():
+    for study, panels in (
+        ("coexist", ("first", "second", "replica")),
+        ("refute", ("first", "second")),
+    ):
+        for name in panels:
+            data = load(Path("foundation") / study / "results" / (name + ".gz"))
+            rows = data["rows"] if name == "replica" else data
+            if len(rows) != 2048:
+                raise ValueError(f"incomplete exclusion panel {study}/{name}")
+            yield from rows
+
+
 def prepare(g):
     seen, blocked = initial(g)
     for h in range(histories):
         for j in range(blocks):
             remember(g, seen, load(file(g, h, j)))
     if g == "o":
-        for f in [
-            "coexist/first",
-            "coexist/second",
-            "coexist/replica",
-            "refute/first",
-            "refute/second",
-        ]:
-            data = load(Path("foundation") / (f + ".gz"))
-            for row in data["rows"] if isinstance(data, dict) else data:
-                seen.add(key(g, replay(g, bytes.fromhex(row["root"]))))
+        for row in earlier_othello():
+            seen.add(key(g, replay(g, bytes.fromhex(row["root"]))))
     for j in range(2):
         rng = Random(9320000 + 100 * games.index(g) + j)
 

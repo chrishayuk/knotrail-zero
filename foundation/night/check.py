@@ -3,12 +3,13 @@
 import json
 from pathlib import Path
 from priorities import nominate, trial
-from qualification import trajectory, proof, match
+from qualification import trajectory, proof, match, earlier_othello
 from evidence import load, foundation
 from learners import cycle
 
 
 def check():
+    assert len({r["root"] for r in earlier_othello()}) == 5 * 2048
     ns = {}
     for cell in json.loads(Path("foundation/night/Refutation.ipynb").read_text())[
         "cells"
