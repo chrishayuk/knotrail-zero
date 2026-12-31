@@ -50,3 +50,21 @@ To request a controlled stop, place a STOP marker under work/depth. Clear the ma
 * fit-H.gz contains the retained definitions, upstream pins, reopened scope views and each private game. Learn 0.2.0-alpha.1 issues lab-only acquisition and qualification records. The SET of private proposals cites the union of evidence and the inherited producer grant. Individual teaching tapes keep source and endpoint identities separate. The legacy lineage is incomplete. Qualification on disjoint games is performed by Zero. Neither a private grant nor a selected rule is a release approval.
 * exam.gz specifies every fresh root. Panel JSON files map history and arm to the shared policy bank. The compressed chunks store root, both seats and each distinct post-opening move trace, signed result and changed action count. Handoff rows store the replacement suffix path including the original common prefix, result, length of prefix and early terminal flag. The head field is a direct game against RC1. Shared outcomes may appear in multiple summaries.
 * Seeds and hypotheses are in [PLAN.md](PLAN.md) and [BOUNDARY.md](BOUNDARY.md). No exact solver, neural model or external engine participates in fitting. The ray scanner checks legal terminal paths and verdicts. It is separate from native player attribution and does not prove perfect-play outcomes.
+
+## Follow-up controls
+
+After the main comparisons the driver also runs the following commands.
+
+```sh
+python3 "$p/contrast.py"
+python3 "$p/roles.py"
+python3 "$p/once.py" o
+python3 "$p/finish.py" o
+python3 "$p/proofs.py"
+python3 "$p/ablate.py" o
+python3 "$p/explorer.py"
+```
+
+The first-change test and six-empty all-reply checks use the original panels. The opponent-source ablation reuses the same training histories and registered a third 256-pair examination after the main results. Single-role labels are doubled to maintain weight scale, with half the distinct role observations. The original teacher pricing stays frozen.
+
+For offline review replace the ablation command with `python3 "$p/ablate.py" --review` and skip once.py and finish.py. Review uses archived intervention paths and checks the endgame proof trees with an independent Rust scanner. The scanner alone cannot reconstruct which player chose a move. The native comparison is a separate check requiring the original inputs.

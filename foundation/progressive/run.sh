@@ -15,3 +15,10 @@ python3 "$p/diagnose.py"
 python3 "$p/analyse.py"
 python3 "$p/verify.py"
 python3 "$p/native.py" o
+python3 "$p/contrast.py"
+python3 "$p/roles.py"
+python3 "$p/once.py" o
+python3 "$p/finish.py" o
+python3 "$p/proofs.py"
+python3 "$p/ablate.py" o
+python3 "$p/explorer.py"
