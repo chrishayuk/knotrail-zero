@@ -90,3 +90,5 @@ git diff --exit-code -- foundation/depth/results
 Use one heavy worker. The acquisition and evaluation scripts check for work/depth/STOP at batch boundaries and pause under load. Resume after clearing a requested stop. Exact replay depends on the original floating point stack. The portable summaries and independent scanner do not require retraining or access to private research archives.
 
 The two example responses were 23 (H3) and 3 (the fourth column). The offline browser rehearsal used Playwright with installed Chrome at 1440×900 and 390×844. Run python3 foundation/depth/browser.py to repeat it. The script exercises the manual reveal, reply, back, worst-case finish, policy change and reset. The notebook ran in a local Jupyter kernel. Its outputs are cleared for review.
+
+Use python3 foundation/depth/timing.py to compare the recorded arm costs. The current transfer --check path clears both adapter and regression caches. It compares regenerated content with the frozen files and appends new timing rows to work/depth/t-cold.jsonl. Read only a single complete execution at a time.
