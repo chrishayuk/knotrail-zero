@@ -13,3 +13,13 @@ After seeing only fit 0 development preferences, add a secondary cross-fit rule.
 ### Additional teacher diagnostic
 
 The first three private histories showed that a different number of legal actions changes chance agreement. Inspecting those three prompted a separate analysis on histories 3–5 (zero based). Without tuning any policy, compare the first random continuation's favourite, the two-role favourite, the trained 512 additive policy and A on the independent second uniform response stream. Use mean points over ties and report each phase separately. This second stream was reserved for noise assessment and never used for fitting. The test concerns one action followed by RC1 against uniform play. Its outcomes cannot qualify complete players. Treat these tiny held-history estimates as exploratory.
+
+### Exploratory six-empty delivery check
+
+After opening the first complete panel, add an outcome audit on the two already registered panels. Follow the actual games against A down to six empty squares, including the actual player to move. From there check whether the frozen final player can win against every legal response. Count early terminals separately, credit only actual wins on those. Contrast the original RC1 trajectory with learned stopping and with all four 512 bands enabled. This checks the quality of the realised six-empty states, not guarantees from earlier positions. Keep all results out of model construction.
+
+### Intervention on teacher composition, after both internal panels
+
+On 29–32 checks all moves won on a single uniform tape on 70% of roots. Test whether those weak-opponent labels actually caused the competitive decline. Refit the four 512-root layers from the existing inherited tapes using (i) A responses only, (ii) uniform responses only and (iii) one role per root, changing every group of four to balance empties. Compare to both roles unchanged and RC1. All trials use the original regression with the same per-root centring, action options and subsequent RC1 play. Keep total weight scale by doubling the single role contribution. Force the four bands. Use 256 new paired 8/16-ply prefixes with seed 964500, excluding the earlier panels. Primary diagnostic is fixed only minus both. For a positive result require both paired lower bounds above zero. These are new openings on existing training histories. No release decision or test-time tuning.
+
+Other post hoc diagnostics hold the first actual move change fixed before withdrawing further changes, count reversals with different finishes and split local comparisons by response role. They cannot substitute for independent confirmation.
