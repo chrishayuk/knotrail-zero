@@ -1,4 +1,6 @@
 from freeze import *
+
+sys.path.insert(0, str(ar.quiet))
 from examine import fresh, openings
 from link import Join, decide, dispatch
 from direct import grade, compile_policy, select
