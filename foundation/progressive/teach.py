@@ -1,6 +1,6 @@
 """All legal actions, common random tapes. No exam access."""
 
-from shared import *
+from protocol import *
 
 
 def clear():
