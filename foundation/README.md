@@ -4,6 +4,12 @@ The branch `foundation/learn` starts at the published Zero research snapshot `1d
 
 [Architecture and Learn requirements](ARCHITECTURE.md) · [Protocol and amendment](PROTOCOL.md) · [Qualification report](REPORT.md) · [Acquisition notebook](Acquisition.ipynb) · [Qualification notebook](Qualification.ipynb)
 
+## Current work
+
+[Native ARENA clock extension](native-clock/README.md) ·
+[Foundation 2 acquisition trial](two/README.md) ·
+[Inspect the Othello switch](two/Intervention.ipynb)
+
 ## Competitive track
 
 [Foundation Championship 1](cup/README.md) covers Connect Four III and

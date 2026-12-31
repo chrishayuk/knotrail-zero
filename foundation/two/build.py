@@ -10,7 +10,20 @@ candidate = out / "nominate"
 (candidate / "src").mkdir(exist_ok=True, parents=True)
 api = candidate / "src/lib.rs"
 if len(sys.argv) > 1:
-    code = Path(sys.argv[1]).read_bytes()
+    source = Path(sys.argv[1])
+    code = (
+        subprocess.check_output(
+            [
+                "git",
+                "-C",
+                source,
+                "show",
+                "6705d557b9f06ea9d7a4602024e6bd8ee8321173:experiments/learn/src/lib.rs",
+            ]
+        )
+        if source.is_dir()
+        else source.read_bytes()
+    )
     assert (
         hashlib.sha256(code).hexdigest()
         == "824b451cfaa7c8fe62428af56338e58548f83bfd779570bff73709cb3f6c3ca9"
@@ -61,6 +74,7 @@ def section(s, a, b, new):
 # Keep the consumer's offer generation, ordering, graph and gain computation.
 # Delegate history filtering, eligibility, stable choice and counts.
 f = Path("src/foundation.rs").read_text()
+f = replace(f, "pub use store::{acquire, begin", "pub use store::{begin")
 f = section(
     f,
     "        let previous:",
