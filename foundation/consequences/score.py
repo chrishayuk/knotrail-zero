@@ -188,6 +188,44 @@ def matches():
     print()
 
 
+def mismatch(label="once", start=0):
+    ds = [read(f"{label}{j}.gz") for j in range(2)]
+    print("\n## Single intervention versus repeated deployment\n")
+    print(f"Histories {start} to {start + 5}\n")
+    for j, panels in enumerate([[ds[0]], [ds[1]], ds]):
+
+        def by_arm(i):
+            return [
+                [
+                    mean((1 + g[i][1]) / 2 for g in pair)
+                    for d in panels
+                    for pair in d["games"][str(h + start)]
+                ]
+                for h in range(6)
+            ]
+
+        once = by_arm(0)
+        repeated = by_arm(1)
+        print(
+            "*",
+            ["First", "Second", "Combined"][j],
+            "once",
+            ci(map(mean, zip(*once))),
+            "repeated",
+            ci(map(mean, zip(*repeated))),
+            "paired pp",
+            avg_delta(once, repeated),
+        )
+    print(
+        "\n| Fit | Once | Repeated | Better once | Worse once | Repeated at least twice |\n|---|---:|---:|---:|---:|---:|"
+    )
+    for h in range(6):
+        items = [g for d in ds for pair in d["games"][str(h + start)] for g in pair]
+        print(
+            f"|{h + start}|{mean(once[h]):.2%}|{mean(repeated[h]):.2%}|{sum(a[1] > b[1] for a, b in items)}|{sum(a[1] < b[1] for a, b in items)}|{sum(b[2] > 1 for a, b in items)}|"
+        )
+
+
 if __name__ == "__main__":
     print("# Consequence receipts\n")
     lessons()
@@ -198,3 +236,5 @@ if __name__ == "__main__":
         print("##", title, "guarantee panel\n")
         verdicts(group)
     matches()
+    mismatch()
+    mismatch("validation", 6)

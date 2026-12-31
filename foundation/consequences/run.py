@@ -13,7 +13,7 @@ guard.cutoff = time.time() + 3600
 guard.lab = Path("work/consequences")
 signal.signal(signal.SIGTERM, guard.stop)
 for task in sys.argv[1:]:
-    assert task in ("backward", "examine", "direct_fit", "matches")
+    assert task in ("backward", "examine", "direct_fit", "matches", "replicate")
 
     def run():
         if not guard.supervise("../consequences/" + task):

@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When Zero changes its mind</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101c20;color:#f3f0df;font:17px/1.45 system-ui}
+main{max-width:1100px;margin:auto;padding:clamp(16px,4vw,60px)}
+h1{letter-spacing:-.045em;font:500 clamp(32px,5vw,58px)/1.1 Georgia;margin:.2em 0 .6em}
+header,nav,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header{justify-content:space-between}
+small,label{font:14px ui-monospace,monospace;color:#aececa}
+button,select{background:#1b343a;padding:.65em .8em;border:1px solid #577176;border-radius:7px;color:inherit;cursor:pointer;font:inherit}
+button[aria-pressed=true],#forward{background:#f0c778;color:#172229}button:disabled{opacity:.5}
+section{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(18px,5vw,72px);align-items:center}
+#grid{display:grid;grid-template-columns:repeat(9,1fr);aspect-ratio:1}
+#grid div{display:grid;place-items:center;font:15px ui-monospace,monospace;color:#a9ccc4}
+.cell{background:#256c5d;border:1px solid #122f2e}.cell:after{content:"";width:79%;aspect-ratio:1;border-radius:50%}
+.B:after{background:#101616;box-shadow:0 2px 3px #153d35}.W:after{background:#f2f0de;box-shadow:0 2px 3px #153d35}
+.hit{outline:3px solid #f0c778;outline-offset:-3px}
+p{margin:.8em 0}#explain{min-height:8em;color:#e2dece}b{color:#f0c778}
+@media(max-width:710px){section{display:block}#grid{max-width:390px;margin:0 auto 16px}body{font-size:15px}button{padding:.5em}}
+</style>
+<main><header><small>ZERO / FOUNDATION 2 · OTHELLO</small><select id="pick" aria-label="Recorded example"></select></header>
+<h1>When Zero changes its mind</h1>
+<section><div id="grid" role="img"></div>
+<div><small id="source"></small><p id="caption"></p>
+<label>Starting policy</label><nav><button id="a">A</button><button id="b">B</button></nav>
+<p><label>Later decisions</label></p><nav><button id="stay">Keep policy</button><button id="switch">Learned switches</button></nav>
+<div id="explain" aria-live="polite"></div>
+<div class="bar"><button id="reset">Reset</button><button id="prev">←</button><button id="forward">Next →</button></div></div></section>
+<p><small>Recorded evidence · Black to play · Use ← and → to step. Change either setting at any step. A guaranteed victory means every legal White response loses. One legal draw or defeat refutes that guarantee. Selected examples only.</small></p></main>
+<script>
+const cases=[{"index":102,"panel":0,"history":0,"rows":[{"win":false,"loss":["A1 H3 G1 F1 B1 pass B2",27,37],"moves":["A1","H3","G1"],"who":"A","boards":["..WBB..BW.WWWWBWWWWWWBW.WWWBWBWBWWWBWWBBWWBBWBWBWWWWWWWWBWWWWBBB","B.WBB..BB.WWWWBWBWWWWBW.BWWBWBWBBWWBWWBBBWBBWBWBBWWWWWWWBWWWWBBB","B.WBB..BB.WWWWBWBWWWWBWWBWWBWBWWBWWBWWBWBWBBWBWWBWWWWWWWBWWWWBBB","B.WBB.BBB.WWWBBWBWWWBBWWBWWBWBWWBWWBWWBWBWBBWBWWBWWWWWWWBWWWWBBB"]},{"win":true,"loss":null,"moves":["A1","H3","B1"],"who":"B","boards":["..WBB..BW.WWWWBWWWWWWBW.WWWBWBWBWWWBWWBBWWBBWBWBWWWWWWWWBWWWWBBB","B.WBB..BB.WWWWBWBWWWWBW.BWWBWBWBBWWBWWBBBWBBWBWBBWWWWWWWBWWWWBBB","B.WBB..BB.WWWWBWBWWWWBWWBWWBWBWWBWWBWWBWBWBBWBWWBWWWWWWWBWWWWBBB","BBBBB..BB.WWWWBWBWWWWBWWBWWBWBWWBWWBWWBWBWBBWBWWBWWWWWWWBWWWWBBB"]},{"win":true,"loss":null,"moves":["A1","H3","B1"],"who":"B","boards":["..WBB..BW.WWWWBWWWWWWBW.WWWBWBWBWWWBWWBBWWBBWBWBWWWWWWWWBWWWWBBB","B.WBB..BB.WWWWBWBWWWWBW.BWWBWBWBBWWBWWBBBWBBWBWBBWWWWWWWBWWWWBBB","B.WBB..BB.WWWWBWBWWWWBWWBWWBWBWWBWWBWWBWBWBBWBWWBWWWWWWWBWWWWBBB","BBBBB..BB.WWWWBWBWWWWBWWBWWBWBWWBWWBWWBWBWBBWBWWBWWWWWWWBWWWWBBB"]},{"win":false,"loss":["A1 H3 G1 F1 B1 pass B2",27,37],"moves":["A1","H3","G1"],"who":"A","boards":["..WBB..BW.WWWWBWWWWWWBW.WWWBWBWBWWWBWWBBWWBBWBWBWWWWWWWWBWWWWBBB","B.WBB..BB.WWWWBWBWWWWBW.BWWBWBWBBWWBWWBBBWBBWBWBBWWWWWWWBWWWWBBB","B.WBB..BB.WWWWBWBWWWWBWWBWWBWBWWBWWBWWBWBWBBWBWWBWWWWWWWBWWWWBBB","B.WBB.BBB.WWWBBWBWWWBBWWBWWBWBWWBWWBWWBWBWBBWBWWBWWWWWWWBWWWWBBB"]}],"choices":["B","A"],"comment":"Black starts with A1 under both policies. Watch which policy answers H3."},{"index":15,"panel":1,"history":4,"rows":[{"win":false,"loss":["A5 H3 G2 G1 H1 E1",31,33],"moves":["A5","H3","G2"],"who":"A","boards":["BBWB.W..BBWWBB.WBBWWWBW.BBWWWWBB.WWWWBBBWWWBBBBBWBBBBBBBBBBWWWWW","BBWB.W..BBWWBB.WBBWWWBW.BBWWWWBBBBBBBBBBBBWBBBBBBBBBBBBBBBBWWWWW","BBWB.W..BBWWBB.WBBWWWBWWBBWWWWBWBBBBBBBWBBWBBBBWBBBBBBBWBBBWWWWW","BBWB.W..BBWWBBBWBBWWWBBWBBWWWWBWBBBBBBBWBBWBBBBWBBBBBBBWBBBWWWWW"]},{"win":true,"loss":null,"moves":["A5","H3","E1"],"who":"B","boards":["BBWB.W..BBWWBB.WBBWWWBW.BBWWWWBB.WWWWBBBWWWBBBBBWBBBBBBBBBBWWWWW","BBWB.W..BBWWBB.WBBWWWBW.BBWWWWBBBBBBBBBBBBWBBBBBBBBBBBBBBBBWWWWW","BBWB.W..BBWWBB.WBBWWWBWWBBWWWWBWBBBBBBBWBBWBBBBWBBBBBBBWBBBWWWWW","BBWBBW..BBWBBB.WBBBWWBWWBBWWWWBWBBBBBBBWBBWBBBBWBBBBBBBWBBBWWWWW"]},{"win":true,"loss":null,"moves":["A5","H3","E1"],"who":"B","boards":["BBWB.W..BBWWBB.WBBWWWBW.BBWWWWBB.WWWWBBBWWWBBBBBWBBBBBBBBBBWWWWW","BBWB.W..BBWWBB.WBBWWWBW.BBWWWWBBBBBBBBBBBBWBBBBBBBBBBBBBBBBWWWWW","BBWB.W..BBWWBB.WBBWWWBWWBBWWWWBWBBBBBBBWBBWBBBBWBBBBBBBWBBBWWWWW","BBWBBW..BBWBBB.WBBBWWBWWBBWWWWBWBBBBBBBWBBWBBBBWBBBBBBBWBBBWWWWW"]},{"win":false,"loss":["A5 H3 G2 G1 H1 E1",31,33],"moves":["A5","H3","G2"],"who":"A","boards":["BBWB.W..BBWWBB.WBBWWWBW.BBWWWWBB.WWWWBBBWWWBBBBBWBBBBBBBBBBWWWWW","BBWB.W..BBWWBB.WBBWWWBW.BBWWWWBBBBBBBBBBBBWBBBBBBBBBBBBBBBBWWWWW","BBWB.W..BBWWBB.WBBWWWBWWBBWWWWBWBBBBBBBWBBWBBBBWBBBBBBBWBBBWWWWW","BBWB.W..BBWWBBBWBBWWWBBWBBWWWWBWBBBBBBBWBBWBBBBWBBBBBBBWBBBWWWWW"]}],"choices":["B","A"],"comment":"Both start on A5. Does the same reversal appear in another history?"},{"index":374,"panel":0,"history":4,"rows":[{"win":true,"loss":null,"moves":["G5","H3","A8"],"who":"A","boards":["WWWWBBBBBBBWWBBBBBWWWWB.BBWWWWWWBBWWWW.WBBWB.WWWWWWWWWWW.W.BBB.W","WWWWBBBBBBBWWBBBBBWWWWB.BBWWWWBWBBBBBBBWBBWB.BWWWWWWBWWW.W.BBB.W","WWWWBBBBBBBWWBBBBBWWWWWWBBWWWWBWBBBBBBBWBBWB.BWWWWWWBWWW.W.BBB.W","WWWWBBBBBBBWWBBBBBWWWWWWBBWWWWBWBBBBBBBWBBBB.BWWBBWWBWWWBW.BBB.W"]},{"win":false,"loss":["G5 H3 C8 A8 E6 G8",31,33],"moves":["G5","H3","C8"],"who":"B","boards":["WWWWBBBBBBBWWBBBBBWWWWB.BBWWWWWWBBWWWW.WBBWB.WWWWWWWWWWW.W.BBB.W","WWWWBBBBBBBWWBBBBBWWWWB.BBWWWWBWBBBBBBBWBBWB.BWWWWWWBWWW.W.BBB.W","WWWWBBBBBBBWWBBBBBWWWWWWBBWWWWBWBBBBBBBWBBWB.BWWWWWWBWWW.W.BBB.W","WWWWBBBBBBBWWBBBBBWWWWWWBBWWWWBWBBBBBBBWBBBB.BWWWBBWBWWW.WBBBB.W"]},{"win":true,"loss":null,"moves":["C8","H3","A8"],"who":"B","boards":["WWWWBBBBBBBWWBBBBBWWWWB.BBWWWWWWBBWWWW.WBBWB.WWWWWWWWWWW.W.BBB.W","WWWWBBBBBBBWWBBBBBBWWWB.BBBWWWWWBBBWWW.WBBBB.WWWWBBWWWWW.WBBBB.W","WWWWBBBBBBBWWBBBBBBWWWWWBBBWWWWWBBBWWW.WBBBB.WWWWBBWWWWW.WBBBB.W","WWWWBBBBBBBWWBBBBBBWWWWWBBBWWWWWBBBWWW.WBBBB.WWWBBBWWWWWBBBBBB.W"]},{"win":false,"loss":["C8 H3 G5 G8 A8 E6",30,34],"moves":["C8","H3","G5"],"who":"A","boards":["WWWWBBBBBBBWWBBBBBWWWWB.BBWWWWWWBBWWWW.WBBWB.WWWWWWWWWWW.W.BBB.W","WWWWBBBBBBBWWBBBBBBWWWB.BBBWWWWWBBBWWW.WBBBB.WWWWBBWWWWW.WBBBB.W","WWWWBBBBBBBWWBBBBBBWWWWWBBBWWWWWBBBWWW.WBBBB.WWWWBBWWWWW.WBBBB.W","WWWWBBBBBBBWWBBBBBBWWWBWBBBWWWBWBBBBBBBWBBBB.BWWWBBWBWWW.WBBBB.W"]}],"choices":["B","B"],"comment":"Each source wins alone. Can either survive the later switches?"}], el=id=>document.getElementById(id);
+let k=0,later=0,n=0;
+cases.forEach((c,i)=>el('pick').add(new Option('Board '+c.index,i)));
+function show(){
+ const d=cases[el('pick').selectedIndex],r=d.rows[2*k+later],pos=r.boards[Math.min(3,n)],last=r.moves[Math.min(3,n)-1];
+ el('source').textContent='PANEL '+d.panel+' / HISTORY '+d.history;
+ el('caption').textContent=d.comment;
+ ['a','b','stay','switch'].forEach((x,i)=>el(x).setAttribute('aria-pressed',String(i===k||i===later+2)));
+ let html='';const col=' ABCDEFGH';
+ for(let y=0;y<=8;y++)for(let x=0;x<=8;x++){
+ const coord=col[x]+y,stone=pos[(y-1)*8+x-1];
+ html+=x*y?'<div class="cell '+stone+(last===coord?' hit':'')+'"></div>':'<div>'+(y||col[x])+'</div>'}
+ el('grid').innerHTML=html;el('grid').setAttribute('aria-label','Board '+d.index+' after '+r.moves.slice(0,n).join(' ')+'. Rows '+pos.match(/.{8}/g).join(' '));
+ const [u,v,w]=r.moves;
+ const text=['Black to play. Pick a starting policy and decide whether to allow later changes.',
+ 'Policy '+'AB'[k]+' plays <b>'+u+'</b>.','White replies <b>'+v+'</b>. Which decision will Black make?',
+ 'Black '+(r.who==='AB'[k]?'continues with ':'switches to ')+r.who+' and plays <b>'+w+'</b>.',
+ (r.win?'<b>Guaranteed win.</b> All opposing replies checked.':'<b>Guarantee refuted.</b> '+r.loss?.[0]+' ends '+r.loss?.[1]+'–'+r.loss?.[2]+'.')+'<br>Starting choices learned from fixed and switching lessons were '+d.choices.join(' and ')+', respectively.'];
+ el('explain').innerHTML='<p>'+text[n]+'</p>';el('prev').disabled=!n;el('forward').disabled=n===4;el('forward').textContent=n===3?'Reveal result':'Next →'
+}
+el('pick').onchange=()=>{n=k=later=0;show()};el('reset').onclick=el('pick').onchange;
+['a','b','stay','switch'].forEach((x,i)=>el(x).onclick=()=>{if(i<2)k=i;else later=i-2;show()});
+el('forward').onclick=()=>{if(n<4)n++;show()};el('prev').onclick=()=>{if(n)n--;show()};
+onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')el('forward').click();if(e.key==='ArrowLeft')el('prev').click()};show()
+</script></html>

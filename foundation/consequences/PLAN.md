@@ -51,3 +51,23 @@ Primary contrast is the final mean score against 50%, with both panels
 above parity and the paired 95% lower bound above 50% to advance.
 Check for additional harm against B with the same starts. Only an
 independent later qualification can promote. Save negative results.
+
+## Direct mismatch follow-up
+
+The original final score vs A was 46.09%. A teacher allowed one correction
+and thereafter A, whereas a fit could keep intervening. Freeze the same
+six terminal programmes. On a further two panels of 64 fresh paired
+openings each (352801 and 352802), compare intervening at most once vs
+repeated intervention against A, always taking the first proposed change
+in common. Require a positive pooled paired interval and matching panel
+directions to support an improvement. Separately compare once with 50%.
+Include unchanged histories. No retraining or threshold selection.
+
+## Independent replication registered after mismatch
+
+The initial paired one-use advantage was +4.65 pp but two fits dominated
+the gains. Repeat unchanged with histories 6–11, learning seeds 353006 to
+353011 and fresh openings 352811 and 352812. Do not mix the samples.
+Require both panel directions and a positive pooled paired lower bound for
+the contrast. Show spread across fits separately. Advancing over A still
+requires the independent >50% screen. No history exclusions or tuning.

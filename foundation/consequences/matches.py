@@ -16,14 +16,14 @@ def choice(b, p):
     return a, x
 
 
-def play(p, b, seat, model, other, archive):
+def play(p, b, seat, model, other, archive, once=False):
     changes = 0
     while legal := moves("o", b):
         if len(legal) == 1:
             m = legal[0]
         elif len(p) % 2 != seat:
             m = direct("o", b, p, other)
-        elif 16 <= b.count(".") <= 40:
+        elif 16 <= b.count(".") <= 40 and not (once and changes):
             a, x = choice(b, p)
             archive[bytes(p).hex()] = (a, x)
             switch = candidate(model, x)

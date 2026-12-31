@@ -87,12 +87,10 @@ def teach(h, seen):
     return rows
 
 
-if __name__ == "__main__":
-    build()
-    seen = exclusion()
+def acquire(seen, start=0, name="solo"):
     archive = {}
     fits = {}
-    for h in range(6):
+    for h in range(start, start + 6):
         path = lab / f"direct{h}.gz"
         if not path.exists():
             write(path, teach(h, seen.copy()))
@@ -103,6 +101,11 @@ if __name__ == "__main__":
         fits[str(h)] = train(
             "o", h, "solo", [{k: v for k, v in r.items() if k != "seed"} for r in rows]
         )
-    write(dest / "solo-lessons.gz", archive)
-    write(dest / "solo.gz", fits)
-    write(dest / "solo-seal.json", {k: digest(v) for k, v in fits.items()})
+    write(dest / f"{name}-lessons.gz", archive)
+    write(dest / f"{name}.gz", fits)
+    write(dest / f"{name}-seal.json", {k: digest(v) for k, v in fits.items()})
+
+
+if __name__ == "__main__":
+    build()
+    acquire(exclusion())
