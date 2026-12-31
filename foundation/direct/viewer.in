@@ -1,0 +1,46 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The move and the finish · Zero Direct</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;color:#f3f1ea;background:#101820;font:17px/1.5 system-ui,sans-serif;max-width:1050px;padding:4vh 22px}button{font:600 15px system-ui;color:inherit;border:1px solid #55717f;border-radius:8px;padding:12px;background:transparent;cursor:pointer}button:hover:not(:disabled),button[aria-pressed=true]{background:#a3eed8;border-color:#a3eed8;color:#111d24}button:disabled{opacity:.4;cursor:default}small,label{letter-spacing:.12em;text-transform:uppercase;color:#a3eed8;font:600 13px monospace}h1{font-size:clamp(27px,4.5vw,48px);letter-spacing:-.045em;line-height:1.07;margin:.3em 0 .65em}main{display:grid;grid-template-columns:1.3fr 1fr;gap:4%;align-items:center;margin-top:3vh}#board{display:grid;grid-template-columns:repeat(7,1fr);gap:1.4%;padding:3% 3% 5%;background:#284e67;border-radius:16px;aspect-ratio:7/6.6}#board div{display:flex;flex-direction:column-reverse;gap:5%}i{aspect-ratio:1;display:block;background:#0f212e;border-radius:50%}i.a{background:#ff715e}i.b{background:#ffdb7a}i.last{outline:3px solid #fff;outline-offset:3px}#drop{display:grid;grid-template-columns:repeat(7,1fr);padding:0 2%;gap:2%;margin-bottom:10px}#drop button{padding:5px 0;border:0}nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav span{font:14px monospace;margin-left:auto}h2{font-size:28px;letter-spacing:-.04em;margin:.45em 0}p{color:#c5d3da;margin:.8em 0}footer{margin-top:28px;font:14px/1.6 system-ui;color:#a4bbc6;border-top:1px solid #405462;padding:12px 0}#note{min-height:4.5em}#controls{margin-top:18px}#line{font:14px monospace;overflow-wrap:anywhere}@media(max-width:730px){main{display:block}body{padding:15px;font-size:15px}section{margin-top:16px}h2{font-size:22px}button{font-size:14px;padding:10px}#note{min-height:0}#board{max-height:50vh;margin:auto}article{max-width:52vh;margin:auto}i.last{outline-offset:1px;outline-width:2px}}
+</style>
+<small>Zero · Direct / Strategy lab</small>
+<h1>The move and the finish</h1>
+<nav><button id=b60>60 · One winning column</button><button id=b37>37 · Same first move</button></nav>
+<main><article><div id=drop></div><div id=board></div>
+<nav id=controls><button id=prev>← Back</button><button id=next>Next →</button><button id=reset>Reset</button><span id=index></span></nav></article>
+<section><small id=tag></small><h2 id=headline></h2>
+<nav><button id=original>Foundation 1</button><button id=learnt></button></nav>
+<p id=note></p><button id=test>Challenge the winning strategy</button><p id=message aria-live=polite></p><div id=line></div></section></main>
+<footer>Recorded strategy checks on a previously used 96-position panel. The evaluator tried every legal reply until it found a counterexample or proved the win. The players used no search. These are curated cases, separate from the ARENA games. Use ← and → to step, R to reset and 1–7 to reply in challenge mode.</footer>
+<script>
+const data=DATA_HERE, el=id=>document.getElementById(id)
+let id=60,k=1,path='',test=false
+const sel=()=>data[id][k]
+function pick(n,t){id=n;k=t;path='';test=false;paint()}
+function paint(){
+ let q=sel(),cols=Array.from({length:7},()=>[]),s=q.root+path
+ for(let i=0;i<s.length;i++)cols[s[i]].push('<i class="'+(i%2?'b':'a')+(i===s.length-1&&path?' last':'')+'"></i>')
+ const end=test?!Object.keys(q.moves).some(p=>p.startsWith(path)):q.line===path
+ el('board').innerHTML=cols.map(c=>'<div>'+c.join('')+'<i></i>'.repeat(6-c.length)+'</div>').join('')
+ el('drop').replaceChildren()
+ cols.forEach((c,i)=>{let b=document.createElement('button');b.textContent=i+1;b.disabled=!test||end||c.length===6;b.onclick=()=>reply(i);el('drop').append(b)})
+ for(let [n,on] of Object.entries({b60:id===60,b37:id===37,original:k===0,learnt:k===1,test}))el(n).setAttribute('aria-pressed',on)
+ el('learnt').textContent='Foundation 2 · fit '+(id===60?0:4)
+ el('tag').textContent='Board '+id+' / '+(q.root.length%2?'Yellow':'Red')+' to play at the root'
+ el('headline').textContent=end?(q.win?'The strategy wins.':'The guarantee fails.'):test?'Choose a column.':path.length?'Placement '+path.length+' · Column '+(+path.at(-1)+1):'Which move survives?'
+ el('note').textContent=id===60?'Column 3 is the only winning move. Foundation 1 played 7. All six new fits picked 3 and won against every reply.':'Both players start in column 4. After the same reply, they diverge on placement three. Fit 4 loses a guarantee Foundation 1 held.'
+ el('message').textContent=test?(end?'Try a different reply with Back.':'Play the other colour. The recorded strategy answers automatically.'):q.win?'This is one line from the verified winning strategy. Try your own defence.':'This legal reply sequence refutes the selected policy. Other strategies might still win.'
+ el('line').textContent='Moves · '+(Array.from(path,c=>+c+1).join(' ')||'—')
+ el('index').textContent=path.length+(test?' moves':' / '+q.line.length)
+ el('prev').disabled=path.length<=(test?1:0);el('next').disabled=test||end
+ el('test').textContent=test?'Back to replay':'Challenge the winning strategy'
+}
+function reply(i){if(!test||el('drop').children[i].disabled)return;let p=path+i;path=p+sel().moves[p];paint()}
+el('prev').onclick=()=>{path=path.slice(0,test?-2:-1);paint()}
+el('next').onclick=()=>{path=sel().line.slice(0,path.length+1);paint()}
+el('reset').onclick=()=>pick(id,k)
+el('b60').onclick=()=>pick(60,1);el('b37').onclick=()=>pick(37,1)
+el('original').onclick=()=>pick(id,0);el('learnt').onclick=()=>pick(id,1)
+el('test').onclick=()=>{k=id===60?1:0;test=!test;path=test?sel().moves['']:'';paint()}
+document.onkeydown=e=>{if(e.repeat)return;let a={ArrowLeft:'prev',ArrowRight:'next',r:'reset'}[e.key];if(a)el(a).click();if(/^[1-7]$/.test(e.key))reply(+e.key-1)}
+paint()
+</script></html>
