@@ -11,8 +11,10 @@ subprocess.run(
     check=True,
 )
 checks = []
-starts = get("bank.gz")
-data = [v for j in range(0, 256, 16) for v in get(f"bank-{j}.gz")]
+repeat = "--repeat" in sys.argv
+starts = get("repeat.gz" if repeat else "bank.gz")
+first = 256 if repeat else 0
+data = [v for j in range(first, first + len(starts), 16) for v in get(f"bank-{j}.gz")]
 results = {}
 for a in ["0", "1", "5", "7"]:
     times = [[], []]
@@ -60,4 +62,4 @@ for a in ["0", "1", "5", "7"]:
     print(a, value)
     results[a] = value
 subprocess.run([exe], input="\n".join(checks) + "\n", text=True, check=True)
-put("credit.json", results)
+put("rep-credit.json" if repeat else "credit.json", results)

@@ -57,12 +57,15 @@ if __name__ == "__main__":
         block(p for p, _, _ in read(Z / f"o-confirm{h}.gz"))
     for name in ["guided", "o-test0", "o-test1", "o-test2"]:
         block(read(Z / (name + ".gz")))
+    first, stop = (256, 768) if "--repeat" in sys.argv else (0, 256)
     rng = Random(974800)
-    starts = [sample(rng, 8 + 8 * (i % 2), seen) for i in range(256)]
-    save(Z / "bank.gz", starts)
+    starts = [sample(rng, 8 + 8 * (i % 2), seen) for i in range(stop)]
+    save(Z / "bank.gz", starts[:256])
+    if first:
+        save(Z / "repeat.gz", starts[first:])
     proc = subprocess.Popen([exe], text=True, stdin=-1, stdout=-1)
     try:
-        for j in range(0, 256, 16):
+        for j in range(first, stop, 16):
             guard()
             target = Z / f"bank-{j}.gz"
             if target.exists():

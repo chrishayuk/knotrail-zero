@@ -182,8 +182,8 @@ def guided():
                     row
                     for pair in pairs
                     for seat, v in enumerate(pair)
-                    for row in v[2][seat ^ side :: 2]
-                    if row[2] > 0
+                    for i, row in enumerate(v[2])
+                    if i % 2 == (seat ^ side) and v[0][2 * i : 2 * i + 2] != "40"
                 ]
                 d[name] = dict(
                     n=len(moves),
