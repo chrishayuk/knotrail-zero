@@ -14,7 +14,11 @@ binary = lab / "native/branches"
 
 
 def panel(k):
-    starts = g.load(out / "starts.json")[k]
+    starts = (
+        g.load(out / "starts.json")
+        + (g.load(out / "extra.json") if k >= 9 else [])
+        + (g.load(out / "native-starts.json") if k >= 11 else [])
+    )[k]
     pin = g.load(out / "pin.json")
     count = 12 if k < 7 else 18
     rows = []
@@ -40,7 +44,7 @@ def programs():
     return [entries[i] for i in final] + new_programs()[1:7]
 
 
-if __name__ == "__main__":
+def extra(follow=False, native=False):
     seen = g.prepare()
     for group in g.load(g.out / "new-lessons.gz").values():
         for r in group:
@@ -49,12 +53,26 @@ if __name__ == "__main__":
         for r, _ in g.load(g.out / f"{name}.gz"):
             g.mark(seen, bytes.fromhex(r), True)
     starts = []
-    for k, n in enumerate([48] * 6 + [64, 128, 128]):
+    for k, n in enumerate(
+        [48] * 6
+        + [64, 128, 128]
+        + ([128, 128] if follow else [])
+        + ([128, 128] if native else [])
+    ):
         rng = g.Random(7510601 + k)
         starts.append(
             [bytes(g.fresh(rng, seen, 8 + 8 * (i % 2))[0]).hex() for i in range(n)]
         )
-    g.write(out / "starts.json", starts)
+    g.write(out / "starts.json", starts[:9])
+    if follow:
+        g.write(out / "extra.json", starts[9:11])
+        if native:
+            g.write(out / "native-starts.json", starts[11:])
+        return
+
+
+if __name__ == "__main__":
+    extra()
     entries = programs()
     g.out = out
     g.stage((entries, list(range(18))), binary)
