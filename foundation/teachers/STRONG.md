@@ -1,0 +1,3 @@
+## Supplementary high-budget teaching test
+
+The exploratory Guided 4096 player also beat ARENA Direct. The registered 256/512 training rule might therefore test an underpowered teacher. Before reviewing any student scores, add a separate 4,096-simulation student over the same first 512 training roots per history and depth ten on that same narrow prefix. Use the same soft target rule with 4,096 for both initial and reflected passes and proportional close-visit cutoff. Report total costs alongside the registered trials. Run the same development and post-freeze evaluation only. No second chance at nomination or use of the external screen for this supplementary comparison.
