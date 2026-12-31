@@ -1,0 +1,7 @@
+# Prospective tactical check
+
+The archived Direct trajectories gave zero new wins under every spatial control. The complete supplied grammar fired on only 21 of 5,862 decisions. A counter can occasionally win immediately on top of the block. Count that separately from a successful double finish. Freeze the existing six banks and all controls. No additional fitting or policy selection.
+
+Test transfer on 16,384 new boards at 8–19 stones. Draw an even six-stone origin with replacement, select one target length uniformly, advance by uniform admissible choices, drop terminal or forced roots, transpositions into the used board inventory of static_test, repeated boards and archived assessment boards. Only training-side six-stone origins. Ancestors can overlap. This changes the distribution and tests a tactical mechanism, never an estimate of match strength. No access to unused odd origins, competitive panels or opening continuations for confirmation.
+
+Record decisions before using Pons. For every activation, independently enumerate responses by grid to verify the claim. Grade the incumbent and proposed moves with the external solver. Count changed moves, exact wins acquired and lost, compare with the entire grammar, abstention, shuffled and 100 equal-size random offset sets per fit. Reuse prior control seeds. Keep history zero designated. Test whether the acquired spatial restriction contributes anything beyond the supplied grammar. No competitive admission regardless of outcome.
