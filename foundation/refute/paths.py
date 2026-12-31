@@ -3,7 +3,7 @@
 from pathlib import Path
 import sys
 
-sys.path[:0] = ["foundation/coexist", "foundation/two"]
+sys.path.insert(0, "foundation/coexist")
 from players import load, out as previous, parents, vote, choose, context, moves
 from functools import lru_cache
 from hashlib import sha256
