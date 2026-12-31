@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One strategy, new columns · Zero</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101917;color:#f3f2e9;font:17px/1.5 system-ui}main{max-width:1080px;margin:5vh auto;padding:20px}section{display:grid;grid-template-columns:1fr .9fr;gap:5%;align-items:center}header,.buttons,#reply{display:flex;gap:8px;flex-wrap:wrap}header{justify-content:space-between;align-items:center;border-bottom:1px solid #3c4b44;padding-bottom:16px;margin-bottom:4vh}small{font:600 13px ui-monospace,monospace;letter-spacing:.1em;color:#98dfbc}h1{font:500 clamp(32px,4.2vw,60px)/1.06 Georgia;margin:.4em 0}p{color:#c9d6cf}button{font:inherit;padding:.6em .85em;cursor:pointer;background:#23352f;border:1px solid #537166;border-radius:8px;color:inherit}button:hover,button:focus-visible{border-color:#f7bc64}button:disabled{opacity:.28;cursor:default}#start{background:#afeac5;color:#0e3022;font-weight:600}#grid,#reply{display:grid;grid-template-columns:repeat(7,1fr);gap:2%;padding:3%}#grid{background:#29443e;border-radius:16px;aspect-ratio:7/6}i{aspect-ratio:1;border-radius:50%;background:#142622}i.a{background:#f2ae5e}i.b{background:#a1dfe4}.last{box-shadow:inset 0 0 0 5px #fff}#reply button{padding:.4em 0}#message{min-height:3.4em;color:#f6c584;font-weight:550}footer{margin-top:4vh;color:#99ada5;font-size:.9em}#story{min-height:6.8em}@media(max-width:740px){main{margin:0 auto;padding:15px;max-width:530px}header{margin-bottom:12px}section{display:flex;flex-direction:column;align-items:stretch}article{display:contents}h1{order:-2}small#label{order:-3}#message{margin:5px 0}.buttons{order:1}#story{order:2}footer{margin:10px 0}body{font-size:15px}}
+</style>
+<main><header><small>ZERO / STRATEGIC ABSTRACTION</small><button id="other"></button></header>
+<section><div><div id="grid" aria-label="Connect Four board"></div><div id="reply"></div>
+<div id="roles"></div></div>
+<article><small id="label"></small><h1></h1><div id="message" aria-live="polite"></div>
+<div class="buttons"><button id="start">Challenge Zero</button><button id="reset">Reset</button><button id="switch"></button></div>
+<p id="story"></p></article></section>
+<footer>Offline · Selected after assessment. Try every defence. The browser plays recorded graph decisions. Move grades come from a separate solver. Each of the four starting boards needs more than a permutation of one old proof.</footer></main>
+<script>
+const cards=[{"i":4640,"h":2,"p":"612612505223311166","title":"Board 4,640","edge":10026943,"old":4,"move":6,"plays":{"612612505223311166":5,"61261250522331116650":5,"61261250522331116651":5,"61261250522331116652":5,"61261250522331116653":5,"61261250522331116654":5,"61261250522331116655":3,"6126125052233111665530":4,"612612505223311166553040":4,"612612505223311166553041":4,"612612505223311166553042":4,"612612505223311166553043":4,"612612505223311166553044":4,"612612505223311166553045":4,"612612505223311166553046":4,"6126125052233111665531":4,"612612505223311166553140":4,"612612505223311166553142":4,"612612505223311166553143":4,"612612505223311166553144":4,"612612505223311166553145":4,"612612505223311166553146":4,"6126125052233111665532":4,"612612505223311166553240":4,"612612505223311166553241":4,"612612505223311166553242":4,"612612505223311166553243":4,"612612505223311166553244":4,"612612505223311166553245":4,"612612505223311166553246":4,"6126125052233111665533":4,"612612505223311166553340":4,"612612505223311166553341":4,"612612505223311166553342":4,"612612505223311166553343":4,"612612505223311166553344":4,"612612505223311166553345":4,"612612505223311166553346":4,"6126125052233111665534":4,"6126125052233111665535":4,"612612505223311166553540":4,"612612505223311166553541":4,"612612505223311166553542":4,"612612505223311166553543":4,"612612505223311166553544":4,"612612505223311166553545":4,"612612505223311166553546":4,"6126125052233111665536":4,"612612505223311166553640":4,"612612505223311166553641":4,"612612505223311166553642":4,"612612505223311166553643":4,"612612505223311166553644":4,"612612505223311166553645":4,"612612505223311166553646":4,"61261250522331116656":5},"n":48},{"i":2395,"h":1,"p":"54122465532","title":"Board 2,395","edge":10026729,"old":5,"move":4,"plays":{"54122465532":3,"5412246553230":6,"5412246553231":6,"5412246553232":6,"5412246553233":6,"5412246553234":6,"5412246553235":6,"5412246553236":4,"541224655323640":4,"541224655323641":4,"541224655323642":4,"541224655323643":4,"541224655323644":5,"541224655323645":4,"541224655323646":4},"n":13,"other":{"54122465532":3,"5412246553230":6,"5412246553231":6,"5412246553232":6,"5412246553233":6,"5412246553234":6,"5412246553235":6,"5412246553236":4,"541224655323640":5,"541224655323641":5,"541224655323642":5,"541224655323643":5,"541224655323644":5,"541224655323645":4,"541224655323646":5}},{"i":4499,"h":1,"p":"1204235425526","title":"Board 4,499","edge":10026729,"old":5,"move":4,"plays":{"1204235425526":3,"120423542552630":6,"120423542552631":6,"120423542552632":6,"120423542552633":6,"120423542552634":6,"120423542552635":6,"120423542552636":4,"12042354255263640":4,"12042354255263641":4,"12042354255263642":4,"12042354255263643":4,"12042354255263644":5,"12042354255263645":4,"12042354255263646":4},"n":13,"other":{"1204235425526":3,"120423542552630":6,"120423542552631":6,"120423542552632":6,"120423542552633":6,"120423542552634":6,"120423542552635":6,"120423542552636":4,"12042354255263640":5,"12042354255263641":5,"12042354255263642":5,"12042354255263643":5,"12042354255263644":5,"12042354255263645":4,"12042354255263646":5}},{"i":117,"p":"46300100442536522","title":"Fresh board 117","old":7,"move":4,"n":13,"plays":{"46300100442536522":3,"4630010044253652230":4,"4630010044253652231":4,"4630010044253652232":4,"4630010044253652233":4,"4630010044253652234":6,"463001004425365223460":6,"463001004425365223461":6,"463001004425365223462":6,"463001004425365223463":6,"463001004425365223464":6,"463001004425365223465":6,"463001004425365223466":5,"4630010044253652235":4,"4630010044253652236":4},"h":1,"other":{"46300100442536522":3,"4630010044253652230":4,"4630010044253652231":4,"4630010044253652232":4,"4630010044253652233":4,"4630010044253652234":6,"463001004425365223460":5,"463001004425365223461":5,"463001004425365223462":5,"463001004425365223463":5,"463001004425365223464":5,"463001004425365223465":6,"463001004425365223466":5,"4630010044253652235":4,"4630010044253652236":4}}],$=s=>document.querySelector(s);
+let index=0,stage=0,playing=false,p,card;
+function policy(){return stage===1?card.other:card.plays}
+function paint(msg){
+ const b=Array.from({length:7},()=>[]);[...p].forEach((c,i)=>b[c].push(i));
+ $('#grid').innerHTML=Array.from({length:42},(_,j)=>{let i=b[j%7][5-Math.floor(j/7)];
+ return '<i class="'+(i===undefined?'':(i%2?'b':'a')+(i===p.length-1&&playing?' last':''))+'"></i>'}).join('');
+ $('#message').textContent=msg;
+ $('#reply').replaceChildren();
+ b.forEach((col,j)=>{let n=document.createElement('button');n.textContent=j+1;n.disabled=!playing||col.length>=6||!Object.hasOwn(policy(),p+j);n.onclick=()=>{p+=j;step()};$('#reply').append(n)});
+}
+
+function reset(){
+ card=cards[index];p=card.p;playing=false;
+ const off=stage===2;
+ $('#other').textContent='Next · '+cards[(index+1)%cards.length].title;
+ $('#label').textContent=card.title.toUpperCase()+' / BUILD '+card.h;
+ $('h1').textContent=index===3?'Same rule, new roles':index?'Two ways to win':'The quiet follow-up';
+ $('#switch').textContent=index?['Withdraw 43','Withdraw 46 too','Restore both'][stage]:['Withdraw ending','Restore ending'][stage/2];
+ $('#start').disabled=off;
+ $('#roles').textContent=index===3?'4 → block 5 → 7 → finish in 7 or 6':index?'4 → block 7 → 5 → finish in 5 or 6':'6 → block 6 → 4 → finish in 5';
+ $('#story').textContent=index===3?'This position was held out. On board 2,395 the opponent had to block in 7. Now it’s 5. The very same graph edge uses 7 for the follow-up instead. Remove both alternatives and Zero plays the losing 7.':index?'Argument 43 combines a forcing move from one proof with a finish from another. Remove 43 and argument 46 covers the same fork with the finishing columns reversed. Remove both and the original scorer chooses 5. Try blocking in 7.':'Zero saw the pattern starting in columns 1 and 5. Here it starts in 6. Block in 6 to reach the quiet move. The new threat uses two winning squares stacked above each other in column 5.';
+ paint(off?'With the rule withdrawn, Zero plays column '+card.old+'. Perfect play gives '+(index===2?'a draw.':'a loss.'):(index?'Argument '+(stage?46:43):'Application 20 + ending 6')+' selects '+card.move+', the only winning move. All '+card.n+' lines win.')
+}
+function step(){
+ let a=policy()[p];
+ const who=p.length%2?'Blue':'Amber';
+ p+=a;
+ const end=!Array.from({length:7},(_,i)=>Object.hasOwn(policy(),p+i)).some(Boolean);
+ paint(who+' plays '+(a+1)+(end?' and wins.':' · Choose your defence.'))
+}
+$('#other').onclick=()=>{index=(index+1)%cards.length;stage=0;reset()};
+$('#start').onclick=()=>{playing=true;$('#start').disabled=true;step()};
+$('#reset').onclick=reset;
+$('#switch').onclick=()=>{stage=index?(stage+1)%3:2-stage;reset()};reset();
+</script></html>

@@ -3,7 +3,7 @@ from check import replay
 import subprocess, tempfile
 
 
-def bound():
+def bound(fresh=False):
     nodes = []
     grants = []
     keys = []
@@ -20,6 +20,31 @@ def bound():
     ys = old("newgrades")
     ds = old("sample0")
     before = old("coverage")
+    if fresh:
+        ps = read("roots")
+        ys = read("abstract_grades")
+        ds = read("actions0")
+        from assess import home
+
+        with tempfile.TemporaryDirectory() as td:
+            cmd = Path(td) / "ceiling"
+            subprocess.run(
+                ["clang++", "-std=c++17", "-O3", home / "ceiling.cpp", "-o", cmd],
+                check=True,
+            )
+            tape = "".join(f"{p} {r[0]}\n" for p, r in zip(ps, ds, strict=True))
+            lines = subprocess.check_output([cmd], input=tape, text=True).splitlines()
+        before = {}
+        for i, (line, p, y, (a, *_)) in enumerate(zip(lines, ps, ys, ds, strict=True)):
+            q, *v = line.split()
+            assert p == q
+            u, b = map(int, v[-2:])
+            if u >= 0:
+                assert y[u] == 1
+            if b >= 0:
+                assert y[a] == -1
+            if y[a] < max(z for z in y if z is not None) and max(u, b) >= 0:
+                before[str(i)] = []
     for key in before:
         i = int(key)
         y = ys[i]
@@ -37,7 +62,8 @@ def bound():
     out = {}
     for line in lines.splitlines():
         i, base, u, a, v, b = line.split()
-        assert int(base) == len(before[i])
+        if not fresh:
+            assert int(base) == len(before[i])
         proofs = []
         for case in (a, b):
             if case == "-":
@@ -67,3 +93,13 @@ if __name__ == "__main__":
         sum(bool(x[3]) for x in out.values()),
     )
     record("ceiling", out)
+    if "--fresh" in sys.argv:
+        f = bound(True)
+        print(
+            len(f),
+            [sum(x[i] > 0 for x in f.values()) for i in range(3)],
+            sum(bool(x[3]) for x in f.values()),
+            "117",
+            f.get("117"),
+        )
+        record("newCeiling", f)
