@@ -18,9 +18,9 @@ import sys
 
 sys.path.insert(0, "foundation/invent")
 from exam import play, certify, bank_for
-from audit import population, check
+from audit import population, verify_replication
 from pathlib import Path
-import sys, tempfile
+import tempfile
 
 
 def exclusions():
@@ -101,32 +101,6 @@ def evaluate():
     write(out / "rep-index.json", aliases)
 
 
-def verify():
-    terminal = []
-    proof = []
-    paths = set()
-    for i in range(12):
-        for rows in load(out / f"r{i}.gz")["batches"]:
-            for r in rows:
-                paths.add(r["path"])
-                for p, z in r["lines"]:
-                    terminal.append((r["path"] + p, z * (-1) ** (len(p) // 2)))
-    count = len(terminal)
-    for i in range(12):
-        for r in load(out / f"rep{i:02}.gz"):
-            paths.add(r["root"])
-            for record in r["results"]:
-                if i < 8:
-                    for seat, (p, z) in enumerate(record):
-                        terminal.append(
-                            (r["root"] + p, z * (-1) ** (len(p) // 2 - seat))
-                        )
-                else:
-                    proof.append((r["root"] + " " + record[0], record[1]))
-    assert len(paths) == 3072
-    check("c", count, terminal, proof, paths)
-
-
 if __name__ == "__main__" and sys.argv[1] == "play":
     evaluate()
-    verify()
+    verify_replication()

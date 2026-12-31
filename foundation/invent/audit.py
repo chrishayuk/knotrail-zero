@@ -3,7 +3,7 @@
 from pathlib import Path
 import gzip, json, subprocess, sys
 
-root = Path("foundation/invent")
+root = Path(__file__).resolve().parent
 out = root / "results"
 
 
@@ -97,6 +97,34 @@ def check(g, training, terminal, proof, paths):
     )
 
 
+def verify_replication():
+    terminal = []
+    proof = []
+    paths = set()
+    for i in range(12):
+        for rows in load(out / f"r{i}.gz")["batches"]:
+            for r in rows:
+                paths.add(r["path"])
+                for p, z in r["lines"]:
+                    terminal.append((r["path"] + p, z * (-1) ** (len(p) // 2)))
+    count = len(terminal)
+    for i in range(12):
+        for r in load(out / f"rep{i:02}.gz"):
+            paths.add(r["root"])
+            for record in r["results"]:
+                if i < 8:
+                    for seat, (p, z) in enumerate(record):
+                        terminal.append(
+                            (r["root"] + p, z * (-1) ** (len(p) // 2 - seat))
+                        )
+                else:
+                    proof.append((r["root"] + " " + record[0], record[1]))
+    assert len(paths) == 3072
+    check("c", count, terminal, proof, paths)
+
+
 if __name__ == "__main__":
     for g in sys.argv[1] if len(sys.argv) > 1 else "oc":
         verify(g)
+    if len(sys.argv) == 1:
+        verify_replication()
