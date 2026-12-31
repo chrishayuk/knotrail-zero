@@ -3,7 +3,7 @@
 from archive import *
 import subprocess, tempfile, statistics, time
 from bindings import Matcher
-from control import count
+from control import count, offers
 from cases import execute
 
 
@@ -43,6 +43,7 @@ def validate():
                     row = native[0][0]
                     assert row[3] == v[0]
             print(h, len(m.rows), round(us, 2), flush=True)
+        offers(so)
         print(count(read("abstract_grades")))
     if "--record" in sys.argv:
         record("cost", elapsed)

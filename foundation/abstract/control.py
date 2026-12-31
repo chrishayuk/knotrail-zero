@@ -24,7 +24,7 @@ def reduce(r):
     return (kind, len(v), len(set(v)))
 
 
-def offers():
+def offers(lib="work/abstract/roles.lib"):
     ps = read("roots")
     allrows = universe()
     c = read("learn")["clauses"]
@@ -35,9 +35,21 @@ def offers():
         return dict(clauses=c, patterns=[[0, t, list(v), [], [], -1] for t, v in pairs])
 
     def measure(m):
-        return [i for i, p in enumerate(ps) if m(p)[0]]
+        from cases import execute
 
-    whole = Matcher(mk(allrows))
+        y = read("abstract_grades")
+        ds = read("actions0")
+        matches = []
+        for i, p in enumerate(ps):
+            hits = m(p)[0]
+            if hits:
+                matches.append(i)
+                assert y[i][hits[0][3]] == 1
+                if y[i][ds[i][0]] != 1:
+                    execute(p, hits[0])
+        return matches
+
+    whole = Matcher(mk(allrows), lib=lib)
     out = dict(all=measure(whole), full_size=len(whole.rows), builds=[])
     for h in range(6):
         g = read(f"joined{h}")
@@ -50,7 +62,7 @@ def offers():
             r = random.choice([z for z in stock if reduce(z) == reduce((t, v))])
             selected.append(r)
             stock.remove(r)
-        pool = Matcher(mk(selected))
+        pool = Matcher(mk(selected), lib=lib)
         assert len(pool.rows) == sum(1 for z in rows(g) if z[2] == -1)
         observed = [
             i
