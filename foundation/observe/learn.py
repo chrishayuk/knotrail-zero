@@ -82,6 +82,10 @@ def predict(model, bits):
 
 def fit(h, name):
     meta, prog, data = teaching(h, name)
+    return fit_rows(meta, prog, data)
+
+
+def fit_rows(meta, prog, data):
     signature = g.digest(data)
     dbfile = work / f"{signature}.core.gz"
     cache = work / f"{signature}.json"
