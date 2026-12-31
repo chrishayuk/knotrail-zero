@@ -74,7 +74,7 @@ def fit(h, tmp):
                 assert entry["producer"] == producer
             else:
                 ss = [replay(paths[j]) for j in order]
-                for func in [base, score, obs, moves]:
+                for func in [base, score, obs, moves, o.direct, o.obs, o.moves]:
                     func.cache_clear()
                 lines, cpu = investigate(ss, chain, seed)
                 # Equal and priced share the first 256 fit and 96 private roots.
@@ -99,7 +99,9 @@ def fit(h, tmp):
                 )
                 fitcpu = time.process_time() - t
                 entry = dict(producer=producer, trial=trial_row, lines=lines, take=take)
-                with (work / "t-cpu.jsonl").open("a") as stream:
+                with (
+                    work / ("t-cold.jsonl" if "--check" in sys.argv else "t-cpu.jsonl")
+                ).open("a") as stream:
                     print(json.dumps([h, i, a, cpu, fitcpu]), file=stream)
             stage[a] = entry
             register_stage(

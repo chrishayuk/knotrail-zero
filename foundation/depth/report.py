@@ -111,15 +111,8 @@ def costs(g):
     times = [json.loads(s) for s in (out / f"{g}-cpu.jsonl").read_text().splitlines()]
     assert len(times) == len(ledger) == len(set(tuple(t[:3]) for t in times))
     for r, (h, i, a, cpu, fit, rss) in zip(ledger, times, strict=True):
-        assert (
-            h,
-            a,
-            (
-                [2, 4, 6, 8, 10, 12, 16, 32, 60 if g == "o" else 42][i]
-                if g == "o" or i < 7
-                else 42
-            ),
-        ) == (r["h"], r["arm"], r["limit"])
+        levels = [2, 4, 6, 8, 10, 12, 16] + ([32, 60] if g == "o" else [42])
+        assert (h, a, levels[i]) == (r["h"], r["arm"], r["limit"])
         r.update(cpu=cpu + fit, fit=fit, rss=rss)
 
     def bill(rows):

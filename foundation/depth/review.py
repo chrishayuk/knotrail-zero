@@ -34,9 +34,9 @@ def compare(rows, k, a, b=None):
         byFit=fits,
         panels=[mean(roots[:128]), mean(roots[128:])],
         wdl=[sum(x == j for x, y in z) for j in [1, 0, -1]],
-        gained=sum(x == 1 and y != 1 for x, y in z),
-        lost=sum(x != 1 and y == 1 for x, y in z),
-        kept=sum(x == y == 1 for x, y in z),
+        gained=None if b is None else sum(x == 1 and y != 1 for x, y in z),
+        lost=None if b is None else sum(x != 1 and y == 1 for x, y in z),
+        kept=None if b is None else sum(x == y == 1 for x, y in z),
     )
 
 
