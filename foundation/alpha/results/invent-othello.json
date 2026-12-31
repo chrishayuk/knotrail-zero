@@ -1,0 +1,468 @@
+{
+  "fitted": {
+    "runs": {
+      "bothfresh": {
+        "selected": {
+          "body": 1000004,
+          "content": "545e5f41eea663e4b67d9add58dde2b66da9eba4bac17351f199fefbd96ade63",
+          "pin": "9122e90def5b07cd7eaa7b6538a0a57a6f392c63c9e6bc111261c90f66d03115",
+          "route": "duplicate_redirect"
+        },
+        "trials": [
+          {
+            "body": 1000003,
+            "kind": "edit_branch",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 24
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_branch",
+            "route": "substitute",
+            "sibling_errors": 30,
+            "target_errors": 24
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_union",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 42
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_union",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 42
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_except",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 42
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_meet",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 0
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_meet",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 0
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_move",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 12
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_move",
+            "route": "substitute",
+            "sibling_errors": 38,
+            "target_errors": 12
+          },
+          {
+            "body": 1000004,
+            "kind": "edit_branch",
+            "route": "duplicate_redirect",
+            "sibling_errors": 0,
+            "target_errors": 24
+          },
+          {
+            "body": 1000004,
+            "kind": "edit_branch",
+            "route": "duplicate_redirect",
+            "sibling_errors": 0,
+            "target_errors": 24
+          },
+          {
+            "body": 1000004,
+            "kind": "edit_union",
+            "route": "duplicate_redirect",
+            "sibling_errors": 0,
+            "target_errors": 42
+          },
+          {
+            "body": 1000004,
+            "kind": "edit_union",
+            "route": "duplicate_redirect",
+            "sibling_errors": 0,
+            "target_errors": 42
+          },
+          {
+            "body": 1000004,
+            "kind": "edit_except",
+            "route": "duplicate_redirect",
+            "sibling_errors": 0,
+            "target_errors": 42
+          },
+          {
+            "body": 1000004,
+            "kind": "edit_meet",
+            "route": "duplicate_redirect",
+            "sibling_errors": 0,
+            "target_errors": 0
+          }
+        ],
+        "visits": 4410
+      },
+      "bothtransfer": {
+        "selected": {
+          "body": 1000004,
+          "content": "545e5f41eea663e4b67d9add58dde2b66da9eba4bac17351f199fefbd96ade63",
+          "pin": "9122e90def5b07cd7eaa7b6538a0a57a6f392c63c9e6bc111261c90f66d03115",
+          "route": "duplicate_redirect"
+        },
+        "trials": [
+          {
+            "body": 1000004,
+            "kind": "edit_except",
+            "route": "transferred",
+            "sibling_errors": 0,
+            "target_errors": 42
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_branch",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 24
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_branch",
+            "route": "substitute",
+            "sibling_errors": 30,
+            "target_errors": 24
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_union",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 42
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_union",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 42
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_except",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 42
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_meet",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 0
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_meet",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 0
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_move",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 12
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_move",
+            "route": "substitute",
+            "sibling_errors": 38,
+            "target_errors": 12
+          },
+          {
+            "body": 1000004,
+            "kind": "edit_branch",
+            "route": "duplicate_redirect",
+            "sibling_errors": 0,
+            "target_errors": 24
+          },
+          {
+            "body": 1000004,
+            "kind": "edit_branch",
+            "route": "duplicate_redirect",
+            "sibling_errors": 0,
+            "target_errors": 24
+          },
+          {
+            "body": 1000004,
+            "kind": "edit_union",
+            "route": "duplicate_redirect",
+            "sibling_errors": 0,
+            "target_errors": 42
+          },
+          {
+            "body": 1000004,
+            "kind": "edit_union",
+            "route": "duplicate_redirect",
+            "sibling_errors": 0,
+            "target_errors": 42
+          },
+          {
+            "body": 1000004,
+            "kind": "edit_meet",
+            "route": "duplicate_redirect",
+            "sibling_errors": 0,
+            "target_errors": 0
+          }
+        ],
+        "visits": 4410
+      },
+      "whitefresh": {
+        "selected": {
+          "body": 1000004,
+          "content": "551a3e4a94970f99142b7e55447254689d4939fd5a687796d6f66fb827f175be",
+          "pin": "97f73392ee2c6ca08778f74fc05f90237032e162372524eb854fa92fd0dbfa3f",
+          "route": "duplicate_redirect"
+        },
+        "trials": [
+          {
+            "body": 1000003,
+            "kind": "edit_branch",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 30
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_branch",
+            "route": "substitute",
+            "sibling_errors": 30,
+            "target_errors": 42
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_union",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 42
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_union",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 42
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_except",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 0
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_meet",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 42
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_meet",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 42
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_move",
+            "route": "substitute",
+            "sibling_errors": 42,
+            "target_errors": 38
+          },
+          {
+            "body": 1000003,
+            "kind": "edit_move",
+            "route": "substitute",
+            "sibling_errors": 38,
+            "target_errors": 42
+          },
+          {
+            "body": 1000004,
+            "kind": "edit_branch",
+            "route": "duplicate_redirect",
+            "sibling_errors": 0,
+            "target_errors": 30
+          },
+          {
+            "body": 1000004,
+            "kind": "edit_branch",
+            "route": "duplicate_redirect",
+            "sibling_errors": 0,
+            "target_errors": 42
+          },
+          {
+            "body": 1000004,
+            "kind": "edit_union",
+            "route": "duplicate_redirect",
+            "sibling_errors": 0,
+            "target_errors": 42
+          },
+          {
+            "body": 1000004,
+            "kind": "edit_union",
+            "route": "duplicate_redirect",
+            "sibling_errors": 0,
+            "target_errors": 42
+          },
+          {
+            "body": 1000004,
+            "kind": "edit_except",
+            "route": "duplicate_redirect",
+            "sibling_errors": 0,
+            "target_errors": 0
+          }
+        ],
+        "visits": 4116
+      },
+      "whitetransfer": {
+        "selected": {
+          "body": 1000004,
+          "content": "551a3e4a94970f99142b7e55447254689d4939fd5a687796d6f66fb827f175be",
+          "pin": "97f73392ee2c6ca08778f74fc05f90237032e162372524eb854fa92fd0dbfa3f",
+          "route": "transferred"
+        },
+        "trials": [
+          {
+            "body": 1000004,
+            "kind": "edit_except",
+            "route": "transferred",
+            "sibling_errors": 0,
+            "target_errors": 0
+          }
+        ],
+        "visits": 294
+      }
+    },
+    "source": {
+      "edit": {
+        "after": "966156ef7d196c550973daf058423f548caa395c8502b51f982111997cd72896",
+        "before": "df86d1d2afd30e86e5a30d99a23b4b213a61e2943e18a22f6456bb2bff701159",
+        "local": true,
+        "ok": true,
+        "operator": "",
+        "pin": "f229e1f71e443b8e1f91910b8377436079ea56fb7aa0ef4ea2dc7ff3301bf549",
+        "ports": [
+          1,
+          0
+        ],
+        "program": 1000005
+      },
+      "permission_pin": "4785fe3c480f72dbcfd177daa504cf633ef1db8d85c65b0edc902776175d0361",
+      "tried": 10,
+      "visits": 2940
+    },
+    "start": "b5570516429289bd049983fae8a54599eb0de174e49a16dfa39418f099c9acb8"
+  },
+  "grid": "d5060f240130901ef85b7457fb3387d3a6f5d3fc32baa42ece485260f5e55556",
+  "panels": [
+    {
+      "cases": 128,
+      "inputs": "b50392b73c3daf69d3ff349462f3f04d5ab84f2c28a26e6cc3f733fdeb0d4e85",
+      "scores": {
+        "bothfresh": {
+          "after": 128,
+          "answers": "42691c323cbef886d0a27e40519b8b7fe4329ac4e08513dfa7b2fc07003b3e25",
+          "before": 27,
+          "fixed_swap": 47,
+          "shared_rewrite_losses": 101,
+          "sibling_retained": 128
+        },
+        "bothtransfer": {
+          "after": 128,
+          "answers": "42691c323cbef886d0a27e40519b8b7fe4329ac4e08513dfa7b2fc07003b3e25",
+          "before": 27,
+          "fixed_swap": 47,
+          "shared_rewrite_losses": 101,
+          "sibling_retained": 128
+        },
+        "whitefresh": {
+          "after": 128,
+          "answers": "fa328d4e8208732fd259066b90aba7770f7798a40908e91b003fca9cd6c048c0",
+          "before": 2,
+          "fixed_swap": 128,
+          "shared_rewrite_losses": 126,
+          "sibling_retained": 128
+        },
+        "whitetransfer": {
+          "after": 128,
+          "answers": "fa328d4e8208732fd259066b90aba7770f7798a40908e91b003fca9cd6c048c0",
+          "before": 2,
+          "fixed_swap": 128,
+          "shared_rewrite_losses": 126,
+          "sibling_retained": 128
+        }
+      },
+      "seed": 820092,
+      "unique": 96
+    },
+    {
+      "cases": 128,
+      "inputs": "1ae60f77245bf3900585158a94a74d482379009af26f23edd8b64b8241266c40",
+      "scores": {
+        "bothfresh": {
+          "after": 128,
+          "answers": "e7aaaad3f3c075cbf4daa1b05c4756bb2917d04a6c60b906cc33c094162b0624",
+          "before": 32,
+          "fixed_swap": 45,
+          "shared_rewrite_losses": 96,
+          "sibling_retained": 128
+        },
+        "bothtransfer": {
+          "after": 128,
+          "answers": "e7aaaad3f3c075cbf4daa1b05c4756bb2917d04a6c60b906cc33c094162b0624",
+          "before": 32,
+          "fixed_swap": 45,
+          "shared_rewrite_losses": 96,
+          "sibling_retained": 128
+        },
+        "whitefresh": {
+          "after": 128,
+          "answers": "b620d78727cec71caff27e81bbd562d90da4a941645f6fd9a0de05f9336280a5",
+          "before": 0,
+          "fixed_swap": 128,
+          "shared_rewrite_losses": 128,
+          "sibling_retained": 128
+        },
+        "whitetransfer": {
+          "after": 128,
+          "answers": "b620d78727cec71caff27e81bbd562d90da4a941645f6fd9a0de05f9336280a5",
+          "before": 0,
+          "fixed_swap": 128,
+          "shared_rewrite_losses": 128,
+          "sibling_retained": 128
+        }
+      },
+      "seed": 820093,
+      "unique": 98
+    }
+  ],
+  "worker": "98cce0d4abafe7692ab346717dceb6d9c9ddeeba5f5e466bd4825a2df27b5c2a"
+}
