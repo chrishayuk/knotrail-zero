@@ -139,7 +139,7 @@ def evaluate():
                 first = original[0]
                 teach = fetch(f"h{h}b0")
                 force, whole = gain(teach, original)
-                estimate = 50 * first["margin"] / (len(teach) * 24)
+                estimate = 100 * first["margin"] / (len(teach) * 24)
                 if m != "cross":
                     assert abs(estimate - force) < 1e-10
                 # Cross-fitted estimate replays each example against its own held-out suffix.
