@@ -8,8 +8,8 @@ No deployment, promotion or push. Do not interrupt the two clock shards.
 Use one background research process tree, one CPU thread, no GPU, sleep
 under resource pressure. Read work/night/log and resource log. Use STOP
 in work/night to stop only this job. Keep experimental changes local.
-Run bash foundation/night/backup.sh for milestone bundles. Verify local
-restoration, disclose same disk. Never commit scratch binaries.
+Use Git commits for milestones. Preserve essential evidence and reproduction
+instructions. Verify in disposable directories. Never commit scratch binaries.
 
 ## Wave 1 · predeclared shared acquisition trial
 

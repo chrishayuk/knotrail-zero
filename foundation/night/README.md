@@ -106,9 +106,7 @@ the protocol. The guard refuses new research stages after cutoff.
   preserve both colours. Native ARENA is external to learning.
 - Keep a compact reproducible selection of inputs, freezes and outcomes
   under foundation/night/results after auditing. Exclude working databases,
-  native binaries, third-party assets and local paths. Run
-  `bash foundation/night/backup.sh` after milestone commits. Each bundle
-  includes the research branch and both historical tags, with the pinned
-  Learn experiment stored alongside. Bare clones and fsck are independent
-  restoration checks on the same physical disk. Runtime inputs outside Git
-  require the upstream reproduction setup. No remote backup or release.
+  native binaries, third-party assets and local paths.
+  The historical command `bash foundation/night/backup.sh` checks the
+  revision, tag resolution and connectivity. Milestones use Git commits.
+  See [retention and replay](../RETENTION.md).

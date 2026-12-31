@@ -220,8 +220,6 @@ It was corrected to read only pre-outcome fields, with identical models,
 game records and protocol. A later verification import collision was
 fixed by qualifying the local module name.
 
-Run the backup via `bash foundation/observe/backup.sh`
-at the Foundation root for private local recovery. It creates a history
-bundle with both championship tags, restores a bare clone and replays
-the audit, notebook, demo generation and native clock records. A local
-duplicate cannot protect against loss of the physical disk.
+Run `bash foundation/observe/backup.sh` at the Foundation root to replay
+the committed source with local inputs in a temporary directory. The script
+removes the directory on exit. Keep the original inputs and worker.

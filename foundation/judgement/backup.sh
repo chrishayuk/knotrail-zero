@@ -1,18 +1,11 @@
 #!/bin/bash
-# Complete research branch and two championships, plus private local evidence.
+# Compatibility command for replay of the original committed experiment.
 set -euo pipefail
-bash foundation/night/backup.sh
-root="$PWD/work/night/recovery/$(git rev-parse HEAD)"
-orig="$PWD/work/night/recovery/6cc63cadd840c8a64e327a447c706b81e026bd94"
-(cd "$orig" && shasum -a 256 -c ANCESTRY.sha256)
-cp -n "$orig/evidence.zip" "$orig/inputs.zip" "$root/"
-test -f "$root/judgement.zip" || zip -q "$root/judgement.zip" work/judgement/*.core.gz
-(cd "$root"
- shasum -a 256 inputs.zip evidence.zip judgement.zip > JUDGEMENT.sha256
- shasum -a 256 -c JUDGEMENT.sha256
- unzip -tq judgement.zip
- repo=$(mktemp -d "$root/test.XXXXXX")
- git -C test.git archive HEAD foundation search-study/othello-replay neural | tar -xf - -C "$repo"
+revision=6a88b71be0f4a860546f967f06091b912164ad47
+manifest=JUDGEMENT
+source foundation/night/replay-temp.sh
+(
+ git -C "$source_repo" archive "$revision" foundation search-study/othello-replay neural | tar -xf - -C "$repo"
  cd "$repo"
  unzip -q "$root/inputs.zip"
  unzip -q "$root/judgement.zip"
@@ -33,7 +26,7 @@ for c in n.cells:
 print("Notebook passed on restored branch")
 PY
  mkdir original
- git --git-dir="$root/test.git" archive HEAD "$D" | tar -xf - -C original
+ git -C "$source_repo" archive "$revision" "$D" | tar -xf - -C original
  diff -r -x __pycache__ "original/$D" "$D"
- echo "Recovered and replayed $root"
+ echo "Verified replay of $revision"
 )

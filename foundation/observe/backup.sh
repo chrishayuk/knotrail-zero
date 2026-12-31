@@ -1,17 +1,11 @@
 #!/bin/bash
-# Private recovery on this machine. Never put the worker or databases in Git.
+# Compatibility command for replay of the original committed experiment.
 set -euo pipefail
-bash foundation/night/backup.sh
-root="$PWD/work/night/recovery/$(git rev-parse HEAD)"
-cp -n "${LEARN_AUTHORITY:-/private/tmp/learn-authority-v1}" "$root/authority"
-test "$(shasum -a 256 "$root/authority" | cut -d' ' -f1)" = d213afee47a18207d04ab8df064e3ccf6cebf0a49acf5b4c36255ba2fbfee37b
-test -f "$root/observe.zip" || zip -q "$root/observe.zip" work/observe/*.core.gz work/observe/native/*.rs work/observe/partition/*.rs work/observe/cross/*.rs work/ancestry/native/*.rs work/ancestry/excluded.gz
-(cd "$root"
- shasum -a 256 observe.zip authority > OBSERVE.sha256
- shasum -a 256 -c OBSERVE.sha256
- unzip -tq observe.zip
- repo=$(mktemp -d "$root/replay.XXXXXX")
- git -C test.git archive HEAD foundation search-study/othello-replay neural | tar -xf - -C "$repo"
+revision=02f6ff400e9a1b6f4b6e5f7b5e235a5cc8c84561
+manifest=OBSERVE
+source foundation/night/replay-temp.sh
+(
+ git -C "$source_repo" archive "$revision" foundation search-study/othello-replay neural | tar -xf - -C "$repo"
  cd "$repo"
  unzip -q "$root/observe.zip"
  export LEARN_AUTHORITY="$root/authority"
@@ -31,7 +25,7 @@ for c in n.cells:
 print("Notebook passed on restored branch")
 PY
  mkdir original
- git --git-dir="$root/test.git" archive HEAD "$D" | tar -xf - -C original
+ git -C "$source_repo" archive "$revision" "$D" | tar -xf - -C original
  diff -r -x __pycache__ "original/$D" "$D"
- echo "Recovered and replayed $root"
+ echo "Verified replay of $revision"
 )
