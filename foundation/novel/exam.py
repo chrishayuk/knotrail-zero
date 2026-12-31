@@ -15,13 +15,18 @@ def collection():
         == "0db52afb7e69cb13d58e3779ec5721cf4f44bc4632c9c824fb42e299c1bdff8e"
     )
     check = read(out / "withdraw.json")
+    return index(data, check)
+
+
+def index(data, check=None):
     aliases = []
     unique = {}
     stages = [None]
     keys = {digest(None): 0}
     for h, fit in enumerate(data):
         a = {}
-        fit["recheck"] = fit["main"] if check[h]["reenable"] else fit["noMiddle"]
+        if check:
+            fit["recheck"] = fit["main"] if check[h]["reenable"] else fit["noMiddle"]
         for name, chain in fit.items():
             rule = []
             for spec in chain:
@@ -76,7 +81,7 @@ def probe(s, tape):
     return ys
 
 
-def simulate(p, bank, stages, game=False, seat=0, archived=None):
+def simulate(p, bank, stages, game=False, seat=0, archived=None, opponent=None):
     root = replay(bytes.fromhex(p))
     probes = {}
     mapset = {}
@@ -85,6 +90,18 @@ def simulate(p, bank, stages, game=False, seat=0, archived=None):
     def action(s, k):
         if not k:
             return direct(s)
+        if isinstance(stages[k], str):
+
+            def rank(m):
+                after = play(s, m)
+                score = (
+                    -diff(after)
+                    if stages[k] == "discs"
+                    else -lib.legal_mask(*after).bit_count()
+                )
+                return score, m == direct(s), -m
+
+            return max(moves(s), key=rank)
         return decision(s, [stages[k]] * 3)
 
     def pick(s, mode, suffix, prior):
@@ -136,7 +153,7 @@ def simulate(p, bank, stages, game=False, seat=0, archived=None):
             if len(seq) % 2 == seat:
                 m, prior = pick(s, mode, seq, prior)
             else:
-                m = direct(s)
+                m = direct(s) if opponent is None else opponent(s, len(seq))
             seq += bytes([m])
             s = play(s, m)
         return [seq.hex(), sign(diff(s)) * (-1) ** (len(seq) - seat)]
