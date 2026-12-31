@@ -3,7 +3,7 @@ from static_test import panel, origins
 from itertools import product
 
 
-def fresh():
+def fresh(nrows=8192, seed=9840121, additional=()):
     seen = (
         origins()
         | {group(p) for p, a in panel()}
@@ -11,8 +11,9 @@ def fresh():
         | set(map(group, bank("roots")))
     )
     roots = []
-    rng = Random(9840121)
-    while len(roots) < 8192:
+    seen.update(map(group, additional))
+    rng = Random(seed)
+    while len(roots) < nrows:
         p = "".join(str(rng.randrange(7)) for _ in range(6))
         if group(p) % 2:
             continue
