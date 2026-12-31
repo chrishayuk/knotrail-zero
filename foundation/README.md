@@ -4,6 +4,14 @@ The branch `foundation/learn` starts at the published Zero research snapshot `1d
 
 [Architecture and Learn requirements](ARCHITECTURE.md) · [Protocol and amendment](PROTOCOL.md) · [Qualification report](REPORT.md) · [Acquisition notebook](Acquisition.ipynb) · [Qualification notebook](Qualification.ipynb)
 
+## Competitive track
+
+[Foundation Championship 1](cup/README.md) covers Connect Four III and
+Othello I. The [offline scorecard](cup/Scorecard.html) and
+[championship notebook](Championship.ipynb) use recorded games. The
+[competition process](COMPETITION.md) keeps challenger training and
+promotion separate from incumbent qualification.
+
 ## Run from the repository root
 
 Use a recent stable Rust toolchain with Cargo, Python 3.12 and Node. Initial dependency resolution requires access to crates.io and the pinned Knotrail Git revision. No model downloads or training are needed. Avoid Python optimisation flags because the independent verifiers use assertions.
@@ -12,7 +20,7 @@ Use a recent stable Rust toolchain with Cargo, Python 3.12 and Node. Initial dep
 nice -n 17 bash foundation/check.sh
 ```
 
-This builds the Learn example and competitive runners, reproduces the decision digests, checks the frozen Connect Four WASM, scores paired Othello openings, reruns both acquisition histories and executes the two notebook bodies. The notebooks also open in Jupyter. For a short notebook-only path run the following first.
+This builds the Learn example and competitive runners, reproduces the decision digests, checks the frozen Connect Four WASM, scores paired Othello openings, reruns both acquisition histories and executes the notebook bodies. The notebooks also open in Jupyter. For a short notebook-only path run the following first.
 
 ```sh
 mkdir -p work
