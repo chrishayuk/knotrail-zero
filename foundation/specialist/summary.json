@@ -1,0 +1,126 @@
+{
+  "egaroucid": {
+    "1": {
+      "native_decisions": 4130,
+      "passes": 790,
+      "results": {
+        "champion": {
+          "ci": [
+            0.015625,
+            0.125
+          ],
+          "score": 0.0625,
+          "wdl": [
+            4,
+            0,
+            60
+          ]
+        },
+        "direct": {
+          "ci": [
+            0.0,
+            0.0625
+          ],
+          "score": 0.0234375,
+          "wdl": [
+            1,
+            1,
+            62
+          ]
+        },
+        "guided": {
+          "ci": [
+            0.0,
+            0.0859375
+          ],
+          "score": 0.0390625,
+          "wdl": [
+            2,
+            1,
+            61
+          ]
+        }
+      }
+    },
+    "3": {
+      "native_decisions": 3952,
+      "passes": 1010,
+      "results": {
+        "champion": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "score": 0.0,
+          "wdl": [
+            0,
+            0,
+            64
+          ]
+        },
+        "direct": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "score": 0.0,
+          "wdl": [
+            0,
+            0,
+            64
+          ]
+        },
+        "guided": {
+          "ci": [
+            0.0,
+            0.046875
+          ],
+          "score": 0.015625,
+          "wdl": [
+            1,
+            0,
+            63
+          ]
+        }
+      }
+    }
+  },
+  "pons": {
+    "champion": {
+      "multiple": 3594,
+      "multiple_draw_loss": 51,
+      "multiple_optimal": 3322,
+      "multiple_win_draw": 105,
+      "multiple_win_loss": 116,
+      "unique": 3111,
+      "unique_draw_loss": 117,
+      "unique_optimal": 2726,
+      "unique_win_draw": 101,
+      "unique_win_loss": 167
+    },
+    "direct": {
+      "multiple": 3594,
+      "multiple_draw_loss": 46,
+      "multiple_optimal": 3290,
+      "multiple_win_draw": 109,
+      "multiple_win_loss": 149,
+      "unique": 3111,
+      "unique_draw_loss": 120,
+      "unique_optimal": 2683,
+      "unique_win_draw": 108,
+      "unique_win_loss": 200
+    },
+    "guided": {
+      "multiple": 3594,
+      "multiple_draw_loss": 44,
+      "multiple_optimal": 3357,
+      "multiple_win_draw": 95,
+      "multiple_win_loss": 98,
+      "unique": 3111,
+      "unique_draw_loss": 104,
+      "unique_optimal": 2772,
+      "unique_win_draw": 93,
+      "unique_win_loss": 142
+    }
+  }
+}
