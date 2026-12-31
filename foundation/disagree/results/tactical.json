@@ -1,0 +1,256 @@
+{
+  "all": {
+    "active": 955,
+    "changed": 604,
+    "gains": 3,
+    "losses": 0
+  },
+  "cases": [
+    {
+      "choices": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hits": [
+        [
+          1,
+          [
+            -1,
+            -1
+          ]
+        ]
+      ],
+      "index": 3926,
+      "line": "3236631041321400",
+      "old": 2,
+      "wdl": [
+        -1,
+        1,
+        0,
+        -1,
+        -1,
+        0,
+        -1
+      ]
+    },
+    {
+      "choices": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "hits": [
+        [
+          4,
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          4,
+          [
+            -1,
+            2
+          ]
+        ]
+      ],
+      "index": 10909,
+      "line": "5051100415114232630",
+      "old": 2,
+      "wdl": [
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        -1
+      ]
+    },
+    {
+      "choices": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "hits": [
+        [
+          5,
+          [
+            -2,
+            0
+          ]
+        ]
+      ],
+      "index": 11193,
+      "line": "5011242022364466",
+      "old": 3,
+      "wdl": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "fits": {
+    "0": {
+      "acquired": {
+        "active": 883,
+        "changed": 567,
+        "gains": 2,
+        "losses": 0
+      },
+      "random": {
+        "active": 313.43,
+        "changed": 215.4,
+        "gains": 0.93,
+        "losses": 0
+      },
+      "shuffled": {
+        "active": 750,
+        "changed": 513,
+        "gains": 1,
+        "losses": 0
+      }
+    },
+    "1": {
+      "acquired": {
+        "active": 856,
+        "changed": 543,
+        "gains": 3,
+        "losses": 0
+      },
+      "random": {
+        "active": 261.65,
+        "changed": 182.16,
+        "gains": 0.85,
+        "losses": 0
+      },
+      "shuffled": {
+        "active": 760,
+        "changed": 492,
+        "gains": 3,
+        "losses": 0
+      }
+    },
+    "2": {
+      "acquired": {
+        "active": 895,
+        "changed": 581,
+        "gains": 3,
+        "losses": 0
+      },
+      "random": {
+        "active": 396.08,
+        "changed": 271.2,
+        "gains": 1.28,
+        "losses": 0
+      },
+      "shuffled": {
+        "active": 560,
+        "changed": 381,
+        "gains": 2,
+        "losses": 0
+      }
+    },
+    "3": {
+      "acquired": {
+        "active": 902,
+        "changed": 570,
+        "gains": 3,
+        "losses": 0
+      },
+      "random": {
+        "active": 301.23,
+        "changed": 208.4,
+        "gains": 0.97,
+        "losses": 0
+      },
+      "shuffled": {
+        "active": 811,
+        "changed": 529,
+        "gains": 2,
+        "losses": 0
+      }
+    },
+    "4": {
+      "acquired": {
+        "active": 898,
+        "changed": 564,
+        "gains": 3,
+        "losses": 0
+      },
+      "random": {
+        "active": 335.43,
+        "changed": 230.25,
+        "gains": 1.03,
+        "losses": 0
+      },
+      "shuffled": {
+        "active": 816,
+        "changed": 516,
+        "gains": 3,
+        "losses": 0
+      }
+    },
+    "5": {
+      "acquired": {
+        "active": 871,
+        "changed": 561,
+        "gains": 3,
+        "losses": 0
+      },
+      "random": {
+        "active": 207.06,
+        "changed": 146.2,
+        "gains": 0.65,
+        "losses": 0
+      },
+      "shuffled": {
+        "active": 846,
+        "changed": 547,
+        "gains": 2,
+        "losses": 0
+      }
+    }
+  },
+  "mean": {
+    "acquired": {
+      "active": 884.1666666666666,
+      "changed": 564.3333333333334,
+      "gains": 2.8333333333333335,
+      "losses": 0
+    },
+    "random": {
+      "active": 302.48,
+      "changed": 208.935,
+      "gains": 0.9516666666666667,
+      "losses": 0
+    },
+    "shuffled": {
+      "active": 757.1666666666666,
+      "changed": 496.3333333333333,
+      "gains": 2.1666666666666665,
+      "losses": 0
+    }
+  },
+  "proof": {
+    "early": 12,
+    "fork": 1496
+  }
+}

@@ -1,0 +1,158 @@
+[
+  {
+    "cases": [
+      null,
+      {
+        "failure": 0,
+        "five": false,
+        "guard": true,
+        "leaves": 43,
+        "max": 9
+      },
+      {
+        "failure": 0,
+        "five": false,
+        "guard": false,
+        "leaves": 5479,
+        "max": 17
+      }
+    ],
+    "five": 662,
+    "triggered": 883
+  },
+  {
+    "cases": [
+      {
+        "failure": 0,
+        "five": false,
+        "guard": true,
+        "leaves": 1975,
+        "max": 13
+      },
+      {
+        "failure": 0,
+        "five": true,
+        "guard": true,
+        "leaves": 13,
+        "max": 5
+      },
+      {
+        "failure": 0,
+        "five": false,
+        "guard": false,
+        "leaves": 841,
+        "max": 15
+      }
+    ],
+    "five": 652,
+    "triggered": 856
+  },
+  {
+    "cases": [
+      {
+        "failure": 0,
+        "five": false,
+        "guard": true,
+        "leaves": 1407,
+        "max": 17
+      },
+      {
+        "failure": 0,
+        "five": false,
+        "guard": true,
+        "leaves": 193,
+        "max": 13
+      },
+      {
+        "failure": 0,
+        "five": false,
+        "guard": false,
+        "leaves": 3663,
+        "max": 17
+      }
+    ],
+    "five": 660,
+    "triggered": 895
+  },
+  {
+    "cases": [
+      {
+        "failure": 0,
+        "five": false,
+        "guard": true,
+        "leaves": 1975,
+        "max": 13
+      },
+      {
+        "failure": 0,
+        "five": false,
+        "guard": true,
+        "leaves": 247,
+        "max": 13
+      },
+      {
+        "failure": 0,
+        "five": false,
+        "guard": false,
+        "leaves": 947,
+        "max": 19
+      }
+    ],
+    "five": 675,
+    "triggered": 902
+  },
+  {
+    "cases": [
+      {
+        "failure": 0,
+        "five": false,
+        "guard": true,
+        "leaves": 1997,
+        "max": 15
+      },
+      {
+        "failure": 0,
+        "five": false,
+        "guard": true,
+        "leaves": 247,
+        "max": 13
+      },
+      {
+        "failure": 0,
+        "five": false,
+        "guard": false,
+        "leaves": 1123,
+        "max": 19
+      }
+    ],
+    "five": 668,
+    "triggered": 898
+  },
+  {
+    "cases": [
+      {
+        "failure": 0,
+        "five": false,
+        "guard": true,
+        "leaves": 73,
+        "max": 9
+      },
+      {
+        "failure": 0,
+        "five": true,
+        "guard": true,
+        "leaves": 13,
+        "max": 5
+      },
+      {
+        "failure": 0,
+        "five": false,
+        "guard": false,
+        "leaves": 233,
+        "max": 15
+      }
+    ],
+    "five": 668,
+    "triggered": 871
+  }
+]
