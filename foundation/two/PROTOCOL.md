@@ -49,3 +49,14 @@ Success requires sustained acquisitions with no independent losses,
 and a positive paired strength result against Direct in every history.
 Repeated refusals do not count. This pilot cannot promote a candidate
 without the full competition gate including cost and browser checks.
+
+## Exploratory addendum before generating any independent positions
+
+Strict qualification refused all 49 attempts across the six training
+histories. To distinguish vetoes from a lack of promising proposals, run
+a second branch from each identical starting evidence set using Foundation
+1's unchanged positive-net, complete-coverage qualification. Same ranking,
+offer order, ten-attempt cap, private storage and fresh evaluation.
+This comparison is motivated by the training outcome. Do not choose a
+threshold, fit or model using the assessment results. Rejection of every
+change fails cumulative acquisition. Report both branches.
