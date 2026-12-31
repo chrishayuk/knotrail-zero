@@ -120,5 +120,5 @@ def gains(z):
 
 
 def coarse(z):
-    _, n, _, x, _, _ = z
+    n, x = z[1], z[3]
     return [int(n <= 28), int(x[0] <= 100000), x[1], int(x[2] <= 250000)]
