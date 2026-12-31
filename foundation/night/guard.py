@@ -44,20 +44,33 @@ def snapshot(group):
                 for tag in ["qlm", "maths", "organise", "learn-bench"]
             ):
                 projects += float(cpu)
-    therm = subprocess.run(
-        ["pmset", "-g", "therm"], capture_output=True, text=True, timeout=4
-    )
-    levels = re.findall(r"CPU_Speed_Limit\s*=\s*(\d+)", therm.stdout)
+    load = round(os.getloadavg()[0], 1)
+    try:
+        therm = subprocess.run(
+            ["pmset", "-g", "therm"], capture_output=True, text=True, timeout=4
+        )
+        levels = re.findall(r"CPU_Speed_Limit\s*=\s*(\d+)", therm.stdout)
+    except subprocess.TimeoutExpired:
+        levels = []
     speed = int(levels[-1]) if levels else None
     pause = (
         pressure != 1
         or space < 40
+        or load > 20
         or outside > 800
         or projects > 350
         or rss > 3 * 1024 * 1024
         or (speed is not None and speed < 95)
     )
-    return pause, (pressure, space, round(outside), round(projects), rss // 1024, speed)
+    return pause, (
+        pressure,
+        space,
+        round(outside),
+        round(projects),
+        rss // 1024,
+        speed,
+        load,
+    )
 
 
 def stamp():

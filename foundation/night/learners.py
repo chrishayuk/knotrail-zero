@@ -1,6 +1,9 @@
 """Each acquisition and export runs in a new process against the same graph."""
 
 from evidence import file, blocks, histories, games, load, write, lab
+import sys
+
+sys.path.insert(0, "foundation/two")
 from train import cycle
 from world import names
 import json
