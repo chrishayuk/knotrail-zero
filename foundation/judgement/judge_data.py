@@ -18,14 +18,14 @@ seeds = (7734001, 7734002)
 
 @lru_cache
 def source(h):
-    m = fetch(f"model{h}")
+    m = fetch(f"model{h}") if h < 6 else g.load(out / f"suffix{h}.gz")
     ids = m["paths"]["8"]["cross"]
     first = m["nodes"][ids[0]]
     deployed = [m["nodes"][i] for i in ids[1:]]
     folds = {}
     for link in first["origin"]:
         label = [m["nodes"][k] for k in link["labels"]]
-        assert not set(link["groups"]).intersection(*[set(label[0]["closure"])])
+        assert set(link["groups"]).isdisjoint(label[0]["closure"])
         for root in link["groups"]:
             folds[root] = label
     return deployed, folds, first
@@ -67,7 +67,11 @@ def training(h, arm):
     blocks = {"reuse": [0], "cross": [0], "independent": [1], "larger": range(1, 8)}[
         arm
     ]
-    panel = [entry for b in blocks for entry in fetch(f"h{h}b{b}")]
+    panel = (
+        [entry for b in blocks for entry in fetch(f"h{h}b{b}")]
+        if h < 6
+        else g.load(out / f"teach{h}.gz")
+    )
     if arm in ("independent", "larger"):
         assert set(r for r, _ in panel).isdisjoint(first["closure"])
     records = []

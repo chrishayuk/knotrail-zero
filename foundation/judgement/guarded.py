@@ -11,7 +11,15 @@ guard.lab = Path("work/judgement")
 guard.cutoff = time.time() + 1800
 signal.signal(signal.SIGTERM, guard.stop)
 for task in sys.argv[1:]:
-    assert task in ("fit", "panels", "evaluate", "verify")
+    assert task in (
+        "fit",
+        "panels",
+        "evaluate",
+        "verify",
+        "new_fits",
+        "replicate",
+        "check_replica",
+    )
 
     def run():
         if not guard.supervise("../judgement/" + task):

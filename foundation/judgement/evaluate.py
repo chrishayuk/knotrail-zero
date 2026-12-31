@@ -12,15 +12,6 @@ def quota(n, r):
     return (n * r + 50) // 100
 
 
-def allocation(score, k):
-    if not k:
-        return np.zeros_like(score, dtype=float)
-    v = np.partition(score, len(score) - k)[-k]
-    tied = score == v
-    chosen = score > v
-    return chosen + tied * ((k - chosen.sum()) / tied.sum())
-
-
 def case_values(seq, suffix, full):
     j = 1 + decide(seq[1:], suffix) if full else 1
     a = seq[0][1]
@@ -46,7 +37,7 @@ def case_values(seq, suffix, full):
     )
 
 
-def batch(panel, h):
+def batch(panel, h, quotas=rates):
     examples = list(rows(panel))
     predictions = scores(
         g.load(out / f"fit{h}.gz"), np.asarray([e[4] for e in examples])
@@ -64,7 +55,7 @@ def batch(panel, h):
         }
         matrix = np.asarray(list(ranking.values()))
         index = np.array([e[2] for e in examples])
-        for r in rates:
+        for r in quotas:
             sums = np.zeros((len(ranking), len(fields)))
             for i in range(12):
                 mask = index == i
@@ -97,7 +88,7 @@ def batch(panel, h):
 
 
 def interval(x):
-    t = {32: 2.039513, 6: 2.570582}[len(x)]
+    t = {32: 2.039513, 6: 2.570582, 18: 2.109816}[len(x)]
     err = t * x.std(ddof=1) / np.sqrt(len(x))
     return [float(x.mean() + s * err) for s in (0, -1, 1)]
 
@@ -106,7 +97,7 @@ def describe(x):
     return dict(
         batch=interval(x.mean(0)),
         history=interval(x.mean(1)),
-        panels=x.reshape(6, 2, 16).mean(axis=(0, 2)).tolist(),
+        panels=x.reshape(-1, 2, 16).mean(axis=(0, 2)).tolist(),
         fits=x.mean(1).tolist(),
     )
 
@@ -119,7 +110,7 @@ def summary(data):
         for method in methods:
             a = np.asarray([[batch[key][method] for batch in h] for h in data["grid"]])
             delta[method] = 100 * a[:, :, 10] / batch_size
-            sums = dict(zip(fields, a.sum((0, 1)) / 6))
+            sums = dict(zip(fields, a.sum((0, 1)) / len(a)))
             records[method] = dict(
                 **sums,
                 score=describe(50 + delta[method]),
