@@ -13,7 +13,23 @@ import guided
 from common import load, write, digest
 from collect import fresh, mark
 from world import ask, moves, advance, outcome
-import o as cup
+
+# Load the championship adapter without importing the old study's unrelated
+# "evidence" module, which conflicts with Foundation's module of that name.
+import types
+
+rivals = types.ModuleType("rivals")
+rivals.lab = Path("work/cup/rivals")
+adapter = Path("search-study/twin/rivals.py").read_text()
+assert adapter.count("from shared import external as lab") == 1
+exec(
+    compile(
+        adapter.replace("from shared import external as lab", ""), "rivals.py", "exec"
+    ),
+    vars(rivals),
+)
+sys.modules["rivals"] = rivals
+import o as cup  # noqa: E402
 
 lab = Path("work/retain")
 results = Path("foundation/retain/results")

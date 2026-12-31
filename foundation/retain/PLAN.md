@@ -28,3 +28,25 @@ qualification. Compare a learned conditional release with unconditional
 reconsideration and commitment on the same independent endgames, measuring
 every-reply guarantees and switch counts. No assessment labels in learning.
 These mechanism checks are exploratory. Log negative results.
+
+### Implementation detail before diagnostic labels
+
+Use 32-ply Connect Four positions from legal nonterminal random trajectories,
+two panel seeds 936201 and 936202. Supply gravity and adjacency counts on
+four axes, a left-to-right tournament between unused actions and a second
+fit on disjoint evidence for permission. Score the uniform unused alternative
+by its exact expectation conditional on the same board. Separately replay the
+known prefix. Othello uses frozen Repair relative fits to start a commitment,
+new release fits trained on later decisions with the current policy first,
+age in own decisions, initial policy identity and local context. Compare
+against the same start fit held, renewed, or conditionally replaced. Examine
+two further panels of 512 six-empty positions, seeds 944122 and 944123.
+
+### Exploratory transfer after the 32-ply ceiling
+
+A was optimal on 1,021 of 1,024 roots. Without changing a fit or selecting
+one history, add two fresh 512-root panels at 20 plies (seeds 936311/12).
+Exclude either side having an immediate winning placement. Selection is
+based only on the position, before source choices or solver queries.
+Primary diagnostic is optimal coverage on roots missed by both sources,
+against uniform unused actions. Break out roots with a forced win.
