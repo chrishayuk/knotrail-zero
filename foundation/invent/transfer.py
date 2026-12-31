@@ -75,8 +75,9 @@ def unique(s):
     return space, ids
 
 
-def transfer(g, d, prior):
-    specs, episodes = prepare(g)
+def transfer(g, d, prior, prefix=None, n=6):
+    prefix = prefix or g
+    specs, episodes = prepare(g, prefix, n)
     receipts = {}
     for arm, policy, count in [
         ("apply", "apply", 1),
@@ -94,7 +95,7 @@ def transfer(g, d, prior):
             prior if policy in ("order", "apply") else None,
         )
     for j, (s, ep) in enumerate(zip(specs, episodes, strict=True)):
-        _, nom, check = load(out / f"{g}{s['history']}.gz")["batches"]
+        _, nom, check = load(out / f"{prefix}{s['history']}.gz")["batches"]
         s["arms"] = a = {"before": None}
         s["grow"] = grow(s, nom, check)
         for arm, res in receipts.items():
@@ -112,7 +113,7 @@ def transfer(g, d, prior):
         assert pick(ep, ids)[0] == a["all"]
         print(g, j, receipts["apply"]["episodes"][j]["rank"], a["apply"], a["all"], ids)
     write(
-        out / f"{g}-transfer.gz",
+        out / f"{prefix}-transfer.gz",
         dict(specs=specs, receipts=receipts, episodes=episodes),
     )
     return specs

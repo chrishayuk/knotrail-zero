@@ -72,11 +72,12 @@ def targets(name):
     )
 
 
-def prepare(name):
+def prepare(name, prefix=None, n=6):
+    prefix = prefix or name
     specs = []
     episodes = []
-    for h in range(6):
-        fit, nom, check = load(out / f"{name}{h}.gz")["batches"]
+    for h in range(n):
+        fit, nom, check = load(out / f"{prefix}{h}.gz")["batches"]
         for g, i, k in targets(name):
             m = load(old / f"{g}{i}-net.json")["models"][k + 1]
             for cue in [0, 1]:

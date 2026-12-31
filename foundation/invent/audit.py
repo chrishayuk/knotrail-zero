@@ -57,6 +57,10 @@ def verify(g):
                         record(r["root"], line, seat)
                 else:
                     proof.append((r["root"] + " " + policy[0], policy[1]))
+    check(g, training, terminal, proof, paths)
+
+
+def check(g, training, terminal, proof, paths):
     for f, panel in [
         (root / "replay.rs", terminal),
         (Path("foundation/two/verify.rs"), proof),

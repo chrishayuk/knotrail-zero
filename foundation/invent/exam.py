@@ -24,9 +24,13 @@ def players(g):
         digest(book)
         == "4bf6e073546960fc4a8af15a855110077ac8e144c5b56cec61cbacecda053af8"
     )
+    return bank_for(book["specs"][g])
+
+
+def bank_for(specs):
     unique = {}
     aliases = []
-    for s in book["specs"][g]:
+    for s in specs:
         row = {}
         for arm in [*s["arms"], "growth", "A", "B"]:
             if arm in ("A", "B"):
