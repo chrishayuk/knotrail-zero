@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can both strategies survive? · Zero Foundation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11191c;color:#f4f1de;font:16px/1.45 system-ui,sans-serif}
+main{width:min(96%,1050px);margin:auto;padding:4vh 12px}
+h1{font:500 clamp(29px,5vw,54px)/1.05 Georgia,serif;margin:12px 0 24px}
+small,label,summary{color:#abc1c4;font-size:14px}small{letter-spacing:2px;text-transform:uppercase}
+section{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;margin:24px 0}
+button,select{font:inherit;border-radius:9px;padding:10px;background:#223036;border:1px solid #496168;color:inherit;cursor:pointer}
+select{display:block;width:100%;margin:6px 0 14px}button[aria-pressed=true]{background:#e8cb89;color:#11191c}button:disabled{opacity:.38}
+button:hover,select:hover{border-color:#fff}nav{display:flex;gap:6px;flex-wrap:wrap}
+#board{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;background:#152b2b;padding:3px;border-radius:8px;overflow:hidden}
+.cell{aspect-ratio:1;background:#287460;display:grid;place-items:center;position:relative}
+.cell:before{content:"";border-radius:50%;width:80%;height:80%}
+.B:before,.W:before{background:radial-gradient(at 35% 24%,#36434a,#05090a 75%);box-shadow:0 3px 4px #1119}
+.W:before{background:radial-gradient(at 35% 24%,white,#d9d9cc 85%)}
+.cell b{position:absolute;color:white;font-size:clamp(12px,2.2vw,22px)}.picked{background:#e8cb89}.picked b{color:#132123}
+#steps{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:10px 0}
+#steps span{font-size:14px;text-align:center}
+#verdict{min-height:5em;margin:12px 0}strong{color:#edd08e}#bars{display:grid;gap:6px;margin:12px 0}
+.row{display:grid;grid-template-columns:repeat(9,1fr);gap:3px}.row>*{text-align:center;line-height:2.2;border-radius:4px;font-size:14px}
+.win{background:#25594a}.draw{background:#55492d}.loss{background:#803f39}
+details{padding:12px 0;border-top:1px solid #3d555d}summary{cursor:pointer}
+@media(max-width:720px){section{display:block}main{width:min(100%,480px);padding-top:16px}button{padding:9px}#steps{margin-bottom:18px}small{font-size:11px}#verdict{min-height:0}}
+</style>
+<main>
+<small>Zero Foundation 2 · Othello / recorded replay</small>
+<h1>Can both strategies survive?</h1>
+<nav id="tabs" aria-label="Board"></nav>
+<section>
+<div>
+<div id="board" role="img"></div>
+<div id="steps"><button id="prev" aria-label="Previous">←</button><span id="caption"></span><button id="next" aria-label="Next">→</button></div>
+</div>
+<div>
+<label>Choose a decision rule<select id="rule">
+<option>Learned path · histories 1 and 2</option>
+<option>Learned path · history 3</option>
+<option>History 3 with a preservation veto</option>
+<option>Always A</option><option>Always B</option>
+</select></label>
+<div>Eight paired continuations</div>
+<div id="bars"></div>
+<label>Final disc margin. Each column uses the same random stream for both policies. A draw scores zero.</label>
+<p id="selection"></p>
+<button id="reveal">Check every defence</button> <button id="reset">Reset</button>
+<div id="verdict" aria-live="polite"></div>
+</div>
+</section>
+<details><summary>What is being replayed?</summary>
+<p>At six empty squares Zero commits to one policy. The first two fits pick B only for a better sum of win (+1), draw (0) and loss (−1) scores. The third also accepts B if the worst paired change in disc margin exceeds −6. The added veto keeps A when all eight of its samples win.</p>
+<p>Use ← and → to follow the common prefix of a refutation until the policies diverge. Gold marks the chosen move. The reply tree was verified separately under Rust game rules. Checking reveals the saved result. No further search runs here. Boards 63, 98 and 111 are withheld illustrations. Board 1970 was selected after assessment from the first fresh panel to illustrate failure.</p>
+</details>
+</main>
+<script>
+const records=[{"name":"63","margins":[[22,2,4,10,6,0,2,10],[22,2,4,10,6,4,2,10]],"win":[0,1],"steps":[{"board":"BBBBBBBBW.BWWBBWWWWWBBB.BBBBBBBB...WWWBBBBBWBBBBWWWBBBBWWWWWW.BW","choices":[23,23],"played":23},{"board":"BBBBBBBBW.BWWBBBWWWWBBBBBBBBBBBB...WWWBBBBBWBBBBWWWBBBBWWWWWW.BW","choices":null,"played":33},{"board":"BBBBBBBBW.BWWBBBWWWWBBBBBWWBBBBB.W.WWWBBBWWWBBBBWWWWBBBWWWWWW.BW","choices":[9,9],"played":9},{"board":"BBBBBBBBWBBWWBBBWWBWBBBBBWWBBBBB.W.WWWBBBWWWBBBBWWWWBBBWWWWWW.BW","choices":null,"played":61},{"board":"BBBBBBBBWBBWWBBBWWBWBBBBBWWBBBBB.W.WWWBBBWWWBWBBWWWWWWBWWWWWWWWW","choices":[32,34],"played":32}],"line":[23,33,9,61,32,34],"learned":[1,1,1]},{"name":"98","margins":[[10,4,12,12,12,12,12,10],[6,8,0,8,4,-4,4,2]],"win":[1,0],"steps":[{"board":"BBBWWWWWBBBBBBWWBBWWBWWWBBBBWB...BWWWBBBWBWWWBBBBWWWW.WBWWWW..WB","choices":[32,53],"played":53}],"line":[53,30,31,32,61,60],"learned":[0,0,0]},{"name":"111","margins":[[4,12,4,4,12,4,8,12],[18,0,18,2,12,0,2,0]],"win":[1,0],"steps":[{"board":"BBBBBBBWWBWWBBBB.BWBBWBBWBBWWWBWWBWWWBW.WBWWBWBWWWWBBBW.WW.WBW..","choices":[16,63],"played":63}],"line":[63,16,39,62,55,58],"learned":[0,0,0]},{"name":"1970","margins":[[6,2,22,6,20,2,20,6],[20,8,24,20,24,8,24,20]],"win":[1,0],"steps":[{"board":"BWB.BBBBWWWWBWB...BWBWWW.WWBBWWW.WWBBBWWWWBBWBBWWWWBBBBBBWWWWWWB","choices":[15,15],"played":15},{"board":"BWB.BBBBWWWWBWBB..BWBWBB.WWBBBWB.WWBBBWBWWBBWBBBWWWBBBBBBWWWWWWB","choices":null,"played":3},{"board":"BWWWBBBBWWWWWWBB..BWBWBB.WWBBBWB.WWBBBWBWWBBWBBBWWWBBBBBBWWWWWWB","choices":[24,16],"played":16}],"line":[15,3,16,17,24,32],"learned":[0,0,1]}]
+const el=id=>document.getElementById(id)
+const coord=m=>m===64?'pass':'ABCDEFGH'[m%8]+(1+Math.floor(m/8))
+let index=0,step=0,shown=false
+const buttons=records.map((r,i)=>{
+ const b=document.createElement('button')
+ b.textContent='Board '+r.name
+ b.onclick=()=>{index=i;step=0;shown=false;render()}
+ el('tabs').append(b)
+ return b
+})
+function render(){
+ const r=records[index],s=r.steps[step],mode=el('rule').selectedIndex
+ buttons.forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
+ const scores=r.margins.map(a=>a.reduce((v,d)=>v+Math.sign(d),0))
+ const which=[r.learned[0],r.learned[2],scores[0]===8?0:r.learned[2],0,1][mode]
+ el('board').innerHTML=[...s.board].map((c,i)=>{
+ const label=s.choices?.[0]===i?(s.choices[1]===i?'AB':'A'):s.choices?.[1]===i?'B':''
+ const selected=s.choices?.[which]===i
+ return '<div class="cell '+c+(selected?' picked':'')+'" title="'+coord(i)+'"><b>'+label+'</b></div>'
+ }).join('')
+ el('board').setAttribute('aria-label','Board '+r.name+', '+(s.choices?'A plays '+coord(s.choices[0])+', B plays '+coord(s.choices[1]):'Opponent to move'))
+ const seq=r.steps.slice(0,step).map(t=>coord(t.played)).join(' ')
+ el('caption').textContent=(seq||'Starting board')+' · '+(step===r.steps.length-1?'paths diverge':step%2?'White plays next':'both agree')
+ el('prev').disabled=step===0
+ el('next').disabled=step===r.steps.length-1
+ el('bars').innerHTML=r.margins.map((row,i)=>'<div class="row"><b>'+'AB'[i]+'</b>'+row.map(v=>'<span class="'+(v>0?'win':v<0?'loss':'draw')+'">'+(v>0?'+':'')+v+'</span>').join('')+'</div>').join('')
+ el('selection').innerHTML='Scores &nbsp; A '+scores[0]+' &nbsp; B '+scores[1]+' &nbsp; → &nbsp; <strong>Follow '+'AB'[which]+'</strong>'
+ el('reveal').textContent=shown?'Hide result':'Check every defence'
+ el('verdict').innerHTML=shown?'<strong>'+ (r.win[which]?'Guaranteed win.':'A defence refutes this choice.')+'</strong> '+(r.win[0]?'A':'B')+' wins against every reply. A refutation of '+(r.win[0]?'B':'A')+' follows '+r.line.map(coord).join(' ')+'.':''
+}
+el('rule').onchange=render
+el('prev').onclick=()=>{step--;render()}
+el('next').onclick=()=>{step++;render()}
+el('reveal').onclick=()=>{shown=!shown;render()}
+el('reset').onclick=()=>{index=step=el('rule').selectedIndex=0;shown=false;render()}
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT')return
+ const id={ArrowRight:'next',ArrowLeft:'prev',r:'reset'}[e.key]
+ if(id){e.preventDefault();el(id).click()}
+})
+render()
+</script>
+</html>
