@@ -1,5 +1,5 @@
 from teach import panel, out, g
-from metrics import report, frozen, screen
+from control_metrics import report, frozen, screen
 
 if __name__ == "__main__":
     models = frozen()
