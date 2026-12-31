@@ -1,0 +1,55 @@
+{
+  "vi": [
+    {
+      "initial": "6a0ce0d5e2cf31151ca803c134a13dcd955a7f65f24240efc56576696ed1dd0d",
+      "ledger": "8033d13f50a41d481e7c904f2db1cc2925a02f59da7b18957c484bd4e868f533",
+      "promote": true,
+      "steps": [
+        "554d4dc7e9013dc0147e9283667b315228f4eb3902e0449a30f6907506e4a899",
+        "51e872f6719d2d8449ea1974eb085e484345f9f921da16a4ef55775bd58059d0"
+      ]
+    },
+    {
+      "initial": "6a0ce0d5e2cf31151ca803c134a13dcd955a7f65f24240efc56576696ed1dd0d",
+      "ledger": "caeae59144052df1dbe5f05bd40ae82034ffb4d3f3eabb855765fe63278a337c",
+      "promote": false,
+      "steps": [
+        "4c3d1b22a68af2e20bf21fdca28fdf0922e8aec33394297bc4b1fad954312ebe",
+        "1a9f70c5b5811abafa5f859e58d5c9318f7772bbd1b180c688b78d473fd02ba7"
+      ]
+    }
+  ],
+  "viii": {
+    "events": [
+      {
+        "digest": "6f511da21f608959a16fdc50df6e4c624e7ce8dbfa8037570b11fc2e544f506d",
+        "event": "original",
+        "scores": 42,
+        "states": 22,
+        "tip": "7586fb67ada9dc34020f357dc05126dfc2d64f6615531caef5e6a5243452e7ff"
+      },
+      {
+        "digest": "f0bfc47b6ce8c1608a4eb42e2da24519961f61110f5ccdd3acdad98c4cd9af71",
+        "event": "refit",
+        "scores": 42,
+        "states": 22,
+        "tip": "cd251dde38c3a7a86a0692ba1d3905034cd126fd6caac5e579138b21f16e3b83"
+      },
+      {
+        "digest": "6f511da21f608959a16fdc50df6e4c624e7ce8dbfa8037570b11fc2e544f506d",
+        "event": "restore",
+        "scores": 42,
+        "states": 22,
+        "tip": "7586fb67ada9dc34020f357dc05126dfc2d64f6615531caef5e6a5243452e7ff"
+      },
+      {
+        "digest": "6f511da21f608959a16fdc50df6e4c624e7ce8dbfa8037570b11fc2e544f506d",
+        "event": "replay",
+        "scores": 42,
+        "states": 22,
+        "tip": "7586fb67ada9dc34020f357dc05126dfc2d64f6615531caef5e6a5243452e7ff"
+      }
+    ],
+    "ledger": "e3deb0c96744ab11eedfce1cafcbefd2cf404b02f953e2d96eb76d19f048c680"
+  }
+}
