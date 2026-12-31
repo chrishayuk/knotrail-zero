@@ -1,7 +1,7 @@
 """Freeze development choices before generating the private qualification games."""
 
 from generate import digest, run, load, write, out, models
-from measure import final, refs, ids, caps, summary, pin, games, frontier
+from permission_scores import final, refs, ids, caps, summary, pin, games, frontier
 
 
 def nominate(rows):

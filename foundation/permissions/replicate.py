@@ -1,5 +1,5 @@
 from generate import run, out, write, load, digest
-from measure import games, paired, stats, final
+from permission_scores import games, paired, stats, final
 
 
 def replicate(rows, vs=1):

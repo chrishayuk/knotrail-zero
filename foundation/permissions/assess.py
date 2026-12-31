@@ -1,5 +1,5 @@
 from generate import load, write, out, run, digest
-from measure import summary, final, frontier, caps, pin
+from permission_scores import summary, final, frontier, caps, pin
 
 
 def assess(rows):
