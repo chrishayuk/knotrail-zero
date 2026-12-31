@@ -67,9 +67,11 @@ def decision(z, k, control):
     return int(scores[1] > scores[0])
 
 
-def independent(games):
-    slots = g.load(out / "grants.gz")
-    inputs = list(exposed(games, g.load(out / "examread.gz")))
+def independent(games, prefix=""):
+    slots = g.load(out / (prefix + "grants.gz"))
+    inputs = list(
+        exposed(games, g.load(out / ("freshread.gz" if prefix else "examread.gz")))
+    )
     for i, name in enumerate(["natural", "disjoint"]):
         effect = []
         score = []
@@ -95,7 +97,7 @@ def independent(games):
                 gains.append(decision(z, order, inputs[idx]) * (b - a) / 2)
             score.append(50 * sum(gains) / len(games))
             effect.append(50 * (sum(gains) - sum(baseline)) / len(games))
-        a = g.load(out / (name + ".json"))["methods"]["learned"]
+        a = g.load(out / (prefix + name + ".json"))["methods"]["learned"]
         for label, series in [("gain", score), ("vs_random", effect)]:
             assert (
                 max(abs(x - y) for x, y in zip(series, a[label]["fits"], strict=True))
@@ -109,11 +111,16 @@ def audit(full):
     ledger = {}
     offers = 0
     n = 0
-    for i in range(10):
+    for i in range(14):
         n += inspect(i, seen, ledger)
         offers += len(list(events(panel(i))))
+    from foundation.investigate.recheck import extra_roots, reproduce
+
     if full:
-        for i, opp, R in roots():
+        from games import build
+
+        assert build() == g.load(out / "native.json")
+        for i, opp, R in [*roots(), *extra_roots()]:
             assert [tuple(t[:2]) for t in panel(i)] == R
             assert query(opp, R[:4]) == panel(i)[:4]
             if i < 6:
@@ -131,8 +138,20 @@ def audit(full):
     print("Verified terminals", n, len(ledger), flush=True)
     run(full)
     independent(sum([panel(i) for i in range(6, 10)], []))
+    if full:
+        from policy import predict
+
+        games = sum([panel(i) for i in range(10, 14)], [])
+        values = public(games, "freshread")
+        inputs = list(exposed(games, values))
+        for h, expected in enumerate(g.load(out / "fresh-grants.gz")):
+            m = g.load(out / f"learner{h}.json")
+            for k in expected:
+                assert predict(m[k], m["parent"], inputs) == expected[k]
+    reproduce(False)
+    independent(sum([panel(i) for i in range(10, 14)], []), "fresh-")
     stats = dict(openings=len(seen), offers=offers, records=n, distinct=len(ledger))
-    g.write(out / "audit.json", stats)
+    g.write(out / "verified.json", stats)
     print(stats)
 
 
