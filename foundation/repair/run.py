@@ -23,6 +23,8 @@ for task in sys.argv[1:]:
         "reverse",
         "guided",
         "competition",
+        "repair_witness",
+        "holdout",
     )
 
     def run():

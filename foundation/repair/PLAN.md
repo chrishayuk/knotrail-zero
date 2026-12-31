@@ -73,3 +73,23 @@ disagreement. For late programmes use A until six empties, then evaluate
 commit, renew, two-turn, both release policies and the repair selector
 as in the proof experiment. All histories, both colours. Different move
 budgets and opponents preclude comparing raw Direct and Guided scores.
+
+## Exploratory after the primary results
+
+Test the supplied witness rule at each decision. Compare initial
+commitment against resetting to A or keeping the current policy as the
+default until a legal non-win for it and a paired win for the other
+policy occur. Use the same six completed paired lines at any reached
+node, including same-action decisions. Preserve the original root tapes.
+Proof labels only check the completed policies. Log every node on the
+checked trees, distinguish victories unavailable to either policy and
+count what was lost from the initial commitment. A static commitment
+costs fewer probes. No new fit or competitive claim. The panels have
+already been examined, so new empirical gains need independent testing.
+
+Holdout for the witness comparison after panels 0 and 1. No policy
+changes. Draw one additional excluded-by-symmetry panel of 512 six-empty
+roots (seed 9664019, root probe seed 9664020). Require all hold wins
+preserved, at least one additional guarantee outside both fixed policies,
+and report both directions of disagreement with reset. No inference
+about relative competitive strength. Reuse the identical witness code.
