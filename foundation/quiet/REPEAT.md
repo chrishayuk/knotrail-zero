@@ -1,0 +1,3 @@
+# Follow-up after four quiet hits
+
+Freeze all six 2fd62dec pins unchanged. 65,536 additional positions, seed 31809227, same distribution and exclusions plus the first 8,192. An activation is a matched argument whose training certificate contained a quiet step. Report matched, invoked, changed, better, worse, unique roots and repeated observations separately. Grade only the union of hits after recording all choices. Compare the combined, quiet-only and forcing-only arms with the original Direct choice, including cases where multiple grants overlap. No competitive reselection. Test whether first quiet choices ever require genuinely different continuations within the certified horizon and check against the prior forcing language. Post hoc examples remain demonstrations.
