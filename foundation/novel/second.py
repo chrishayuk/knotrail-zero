@@ -3,7 +3,7 @@
 from game import *
 from exam import simulate, index
 from roots import excluded
-import subprocess, sys
+import subprocess
 
 
 def panels():

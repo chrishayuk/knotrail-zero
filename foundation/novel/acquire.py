@@ -164,6 +164,6 @@ def learn(h, folder):
 
 
 if __name__ == "__main__":
-    for h in map(int, sys.argv[1:] or range(6)):
+    for h in map(int, [x for x in sys.argv[1:] if x != "--check"] or range(6)):
         with tempfile.TemporaryDirectory(dir=tmp) as d:
             learn(h, Path(d))

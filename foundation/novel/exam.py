@@ -4,7 +4,6 @@ from game import *
 from roots import excluded, repair
 from model import decision, layer
 from time import process_time
-from collections import defaultdict
 import sys
 
 

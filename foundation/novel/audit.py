@@ -1,7 +1,7 @@
 """Standard library + Rust. No dependency on learners, native players or teaching code."""
 
 from pathlib import Path
-import json, gzip, subprocess, tempfile, hashlib
+import json, gzip, subprocess, tempfile
 
 out = Path(__file__).resolve().parent / "results"
 
@@ -45,9 +45,17 @@ def lines():
                         assert len(offers) == 4
                         for path, d in offers:
                             yield f"L {path} {d}"
-    for name in ["old", "ends", "new-ends", "starts", "new-starts", "new-uct"]:
+    for name in [
+        "parents",
+        "old",
+        "ends",
+        "new-ends",
+        "starts",
+        "new-starts",
+        "new-uct",
+    ]:
         for j in range(3 if name == "old" else 2):
-            for row in panel(name, j):
+            for row in read(f"parents{j}.gz") if name == "parents" else panel(name, j):
                 if isinstance(row, list):
                     assert len(row) == 2 and row[0]["path"] == row[1]["path"]
                     yield record(row[0]["path"])
