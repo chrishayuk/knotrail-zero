@@ -135,7 +135,6 @@ def main():
     signal.signal(signal.SIGTERM, guard.stop)
     manifest = lab / "resume-inputs.json"
     state = lab / "resume-state.json"
-    done = json.loads(state.read_text()) if state.exists() else {}
 
     def log(*args):
         print(guard.stamp(), *args, flush=True)
@@ -143,7 +142,13 @@ def main():
             print(json.dumps([guard.stamp(), *args]), file=f)
 
     try:
+        done = json.loads(state.read_text()) if state.exists() else {}
+        if not set(done) <= set(tasks):
+            raise ValueError("unknown stage in checkpoint")
         hashes = inputs()
+        trusted = Path(__file__).parent / "results/resume-inputs.json"
+        if trusted.exists() and hashes != json.loads(trusted.read_text()):
+            raise ValueError("input set differs from the frozen local receipt")
         if manifest.exists():
             if hashes != json.loads(manifest.read_text()):
                 raise ValueError("inputs changed")
@@ -151,6 +156,8 @@ def main():
             atomic(manifest, hashes)
         for task in tasks:
             if task in done:
+                if {p.name for p in outputs(task)} != set(done[task]):
+                    raise ValueError(f"incomplete checkpoint for {task}")
                 verify(lab, done[task])
                 log(task, "reused")
                 continue
