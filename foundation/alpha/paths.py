@@ -1,6 +1,6 @@
 """Whole-path lab use on frozen policies. No outcomes enter the selector."""
 
-from consumer import Path, item, reopen, save, use, digest, json
+from consumer import call, Path, item, reopen, save, use, digest, json
 import sys
 import tempfile
 import subprocess
@@ -127,6 +127,31 @@ def coexistence(root):
         old = wins
     total = compare(ids, start, old)
     assert (total["improved"], total["degraded"]) == (94, 0)
+    changed = call("withdraw", root / "paths", ledger["pin"], "6")
+    assert changed == call("read", root / "paths")
+    assert changed["rows"][6]["execute"] is None
+    active = []
+    for i, row in enumerate(changed["rows"]):
+        if i != 6:
+            assert row == ledger["rows"][i]
+            active.append(data["paths"].index(use(row, scope)["path"]))
+    fewer, _ = assess(active)
+    diff = compare(ids, old, fewer)
+    restored = call("revision", root / "paths", ledger["pin"])
+    assert restored == ledger
+    replay = [data["paths"].index(use(row, scope)["path"]) for row in restored["rows"]]
+    assert assess(replay) == (old, prefix[-1]["routes"])
+    save(
+        "learn-withdraw",
+        dict(
+            before=ledger["pin"],
+            after=changed["pin"],
+            remaining=active,
+            wins=sum(fewer),
+            change=diff,
+            restored=restored["pin"],
+        ),
+    )
     control = controls(rows)
     assert control == load(out / "budget.json")
     save(

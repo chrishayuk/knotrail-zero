@@ -2,8 +2,16 @@
 //! both scoring and eligibility for the next nomination.
 use super::*;
 use zero::{Authority, Game};
-fn scope(game: Game) -> String {
-    format!("XII/{game:?}/paired-weighted-6/greedy/once/v1")
+fn scope(game: Game, definition: &J) -> String {
+    let panels = &definition["evidence"];
+    if panels[0]
+        .as_str()
+        .is_some_and(|v| v.starts_with("results/"))
+    {
+        format!("XII/{game:?}/paired-weighted-6/greedy/once/v1")
+    } else {
+        format!("F2/{game:?}/paired-weighted-6/greedy/once/v1/{panels}")
+    }
 }
 
 fn validate(path: &Path, game: Game) -> Result<Vec<J>> {
@@ -16,7 +24,7 @@ fn validate(path: &Path, game: Game) -> Result<Vec<J>> {
     }
     for (r, a) in rules.iter().zip(rows) {
         let d = &a["definition"];
-        if a["scope"] != scope(game)
+        if a["scope"] != scope(game, d)
             || r["rule"] != d["rule"]
             || r["accepted"] != d["accepted"]
             || r["authority"]["discovery"] != a["promote"]
@@ -65,7 +73,7 @@ pub(super) fn step(path: &Path, game: Game) -> Result<J> {
             Item {
                 definition: trial.clone(),
                 producers: vec![],
-                scope: scope(game),
+                scope: scope(game, &trial),
                 origins,
                 checks: vec![origin(1)],
                 complete: false,
@@ -82,7 +90,7 @@ pub(super) fn step(path: &Path, game: Game) -> Result<J> {
     }
     let receipt = read(path)?;
     let row = &receipt["rows"][i as usize];
-    if row["scope"] != scope(game) {
+    if row["scope"] != scope(game, &trial) {
         return Err("wrong deployment".into());
     }
     let mask = Authority {
@@ -97,4 +105,9 @@ pub(super) fn step(path: &Path, game: Game) -> Result<J> {
     trial["overlap"] = row["overlap"].clone();
     trial["revision"] = read(path)?["pin"].clone();
     Ok(trial)
+}
+
+pub(super) fn export(path: &Path, game: Game) -> Result<J> {
+    validate(path, game)?;
+    Ok(serde_json::to_value(zero::restore(path, game)?)?)
 }

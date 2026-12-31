@@ -206,14 +206,14 @@ fn report(s: &Store, h: &History) -> Result<J> {
         if *a != acquisition(i) || e.id != grant(i) {
             return Err("unexpected event sequence".into());
         }
-        let p = view.standing(*a, scope).ok_or("no valid grant")?;
+        let p = view.standing(*a, scope);
         let definition: J = match g.get(subject(i))?.record.get("payload") {
             Some(Value::Bytes(bytes)) => serde_json::from_slice(bytes)?,
             _ => return Err("missing definition".into()),
         };
         rows.push(
-            json!({"definition":definition,"scope":scope,"execute":p.execute,
-            "promote":p.promote,"overlap":independence}),
+            json!({"definition":definition,"scope":scope,"execute":p.map(|x|x.execute),
+            "promote":p.map(|x|x.promote),"overlap":independence}),
         );
     }
     Ok(json!({"pin":hex(&h.head()),"rows":rows,"audits":audits}))
@@ -247,15 +247,63 @@ fn import(path: &Path) -> Result<J> {
     }
     report(&s, &h)
 }
+// One deliberate intervention on an isolated copy of the eight-path library.
+fn withdraw(path: &Path, expected: &str, index: usize) -> Result<J> {
+    let (mut repo, mut s, mut h) = open(path)?;
+    let before = report(&s, &h)?;
+    if before["pin"] != expected
+        || Graph::open(&s, h.head())?.get(1)?.record.label != "zero_replay"
+        || before["rows"][index]["execute"] != true
+        || h.get(3).is_some()
+    {
+        return Err("unexpected library".into());
+    }
+    let c = commit(
+        &s,
+        &[h.head()],
+        &[record(
+            2,
+            "zero_finding",
+            &json!("counterfactual withdrawal"),
+        )?],
+    )?;
+    publish(&mut repo, &mut s, &mut h, c)?;
+    append(
+        &mut repo,
+        &mut s,
+        &mut h,
+        3,
+        Decision::Revoke {
+            target: grant(index as Id),
+            finding: 2,
+            reason: "measure selection under loss of one replay grant".into(),
+        },
+    )?;
+    report(&s, &h)
+}
+
+fn revision(path: &Path, expected: &str) -> Result<J> {
+    let (_, s, h) = open(path)?;
+    let pin = h
+        .entries()
+        .find(|e| hex(&e.revision) == expected)
+        .ok_or("not a recorded event")?
+        .revision;
+    report(&s, &History::open(&s, pin)?)
+}
 mod live;
 fn main() -> Result<()> {
-    let args: Vec<_> = env::args().collect();
-    let db = Path::new(&args[2]);
-    let result = match args[1].as_str() {
+    let args: Vec<_> = env::args().skip(1).collect();
+    let arg = |i: usize| args.get(i).map(String::as_str).ok_or("missing argument");
+    let db = Path::new(arg(1)?);
+    let result = match arg(0)? {
         "import" => import(db)?,
         "read" => read(db)?,
-        "step" => live::step(db, serde_json::from_str(&args[3])?)?,
-        _ => return Err("expected import/read/step".into()),
+        "withdraw" => withdraw(db, arg(2)?, arg(3)?.parse()?)?,
+        "revision" => revision(db, arg(2)?)?,
+        "export" => live::export(db, serde_json::from_str(arg(2)?)?)?,
+        "step" => live::step(db, serde_json::from_str(arg(2)?)?)?,
+        _ => return Err("expected import/read/step/export/withdraw/revision".into()),
     };
     println!("{}", result);
     Ok(())
