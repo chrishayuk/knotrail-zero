@@ -1,0 +1,5 @@
+# Exploratory parent intervention after qualification
+
+The primary comparison of teaching by earlier acquired stages versus A was inconclusive. Board 70 in confirmation panel 0 separated execution of earlier stages from picking H5. Board 14 in that panel, fit 9, required both earlier layers for execution and had a different first move after replacing both teachers with A. These are deliberately selected examples.
+
+Run a two-by-two parent ablation in final-stage teaching on all six confirmation histories. Freeze the four-empty scorer even if the two-empty parent is omitted, isolating each as an executable teacher. Generate counterfactual evidence on the original training positions and common random streams only. Compare none (A), two, four and both teachers, each deployed with the same original two and four layers. Record which guarantees were gained, lost and uniquely enabled, and individual board interventions on the already opened examination. Do not use this follow-up to change the primary player or select a new one. These are paired mechanistic diagnostics. No new significance claim or selection on the public champion.
