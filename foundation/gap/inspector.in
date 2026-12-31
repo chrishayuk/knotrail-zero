@@ -1,0 +1,46 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>The tree that changes the move</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vh 25px 30px;max-width:1050px;font:16px/1.5 system-ui,sans-serif;background:#0c1820;color:#f5f2eb}h1{font-size:clamp(29px,4.4vw,48px);letter-spacing:-.047em;line-height:1.05;margin:14px 0 24px}small,code{font:13px/1.5 monospace;color:#8de3cf}small{letter-spacing:.12em;text-transform:uppercase}main{display:grid;grid-template-columns:46% 1fr;gap:5%}#grid{background:#234861;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:15px;border-radius:14px}.hole{background:#0c1820;border-radius:50%;aspect-ratio:1}.red{background:#ff775f}.yellow{background:#ffd678}.ghost{border:3px dashed #ff775f}nav{display:flex;gap:6px;margin:12px 0}button{font:600 15px system-ui;background:transparent;color:inherit;border:1px solid #476471;border-radius:8px;padding:11px 14px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#9ce9d9;color:#0c1820}#cols{padding:0 15px}#cols button{padding:7px 0;flex:1}#cols button.chosen{border-color:#ff775f}h2{font-size:27px;letter-spacing:-.03em;margin:4px 0 10px}p{color:#c0cdd5;margin:8px 0 18px}aside{border-bottom:1px solid #344a59;padding-bottom:16px}table{font:14px/1.5 monospace;border-collapse:collapse;width:100%;text-align:left}td,th{padding:8px 0;border-bottom:1px solid #2a404c;font-weight:normal}th{color:#97b6c8}summary{cursor:pointer;margin-top:10px}footer{font-size:14px;border-top:1px solid #334955;margin-top:22px;padding-top:15px;color:#94aebe}#score{margin-top:11px}strong{color:#f8da87}#toggle button{flex:1}#explain{min-height:4.6em}code{overflow-wrap:anywhere} @media(max-width:760px){main{display:block}body{padding:20px 15px}article{max-width:470px;margin:auto}td,th{font-size:12px}#explain{min-height:0}section{margin-top:24px}}
+</style>
+<small>Connect Four · Frozen Direct · Fit 0</small><h1>The tree that changes the move</h1>
+<main><article>
+<div id=grid></div><nav id=cols></nav>
+<p>Red to play. Pick a column to inspect its path. The dashed disc shows Zero’s choice.</p>
+<nav id=toggle><button id=withdraw>Withdraw tree 1</button><button id=restore>Restore revision</button></nav>
+<aside aria-live=polite><small id=count></small><h2 id=decision></h2><div id=explain></div></aside>
+</article><section>
+<small>Recorded predicate path · tree 1</small>
+<h2 id=path></h2>
+<table><thead><tr><th>Node</th><th>Input</th><th>Test</th><th>Edge</th><th>Next</th></tr></thead><tbody id=steps></tbody></table>
+<p id=leaf></p>
+<table><thead><tr><th>Column</th><th>Score</th><th>Tree 1 used</th></tr></thead><tbody id=values></tbody></table>
+<details><summary>Inspect revision identity</summary><code id=revision></code></details></section></main>
+<footer>This offline viewer replays a controlled intervention on a development opening. Both revisions were checked in Knotrail. Withdrawal removes one connection from the sum. Every other tree stays fixed. The choice changes even though the highest-scoring column stays the same. No outcome or competitive gain is implied.</footer>
+<script>
+const d=DATA_HERE, $=s=>document.getElementById(s), fmt=v=>(v/100000).toFixed(5)
+let active=true, focusCol=3
+function paint(){
+ const scores=d.cols.map(r=>r.score-(active?0:r.amount))
+ const best=scores.indexOf(Math.max(...scores)), gap=scores[best]-scores[4], chosen=gap>5000?best:4
+ const cols=Array.from({length:7},()=>[])
+ Array.from(d.line,(x,i)=>cols[x].push(i%2?'yellow':'red'))
+ $('grid').innerHTML=Array.from({length:42},(_,i)=>{
+ const j=i%7,k=5-Math.floor(i/7)
+ return '<div class="hole '+(cols[j][k]||(j===chosen&&k===cols[j].length?'ghost':''))+'"></div>'}).join('')
+ $('cols').replaceChildren()
+ d.cols.forEach((r,j)=>{let b=document.createElement('button');b.textContent=j+1;b.setAttribute('aria-pressed',j===focusCol);if(j===chosen)b.className='chosen';b.onclick=()=>{focusCol=j;paint()};$('cols').append(b)})
+ $('decision').textContent='Zero chooses column '+(chosen+1)
+ $('count').textContent=active?'220 contributions':'219 contributions'
+ $('explain').innerHTML='Column 4 leads column 5 by <strong>'+fmt(gap)+'</strong>. '+(gap>5000?'That clears the 0.05000 threshold, so Zero overrides Foundation 1.':'That falls within 0.05000, so Zero keeps Foundation 1’s move.')
+ const q=d.cols[focusCol]
+ $('path').textContent='Column '+(focusCol+1)
+ $('steps').innerHTML=q.steps.map(([node,key,x,t,edge,to])=>'<tr><td>'+node+'</td><td>'+key+'</td><td>'+x+(x<=t?' ≤ ':' > ')+t+'</td><td>'+edge+'</td><td>'+to+'</td></tr>').join('')
+ $('leaf').textContent='Leaf '+q.leaf+' returns '+fmt(q.amount)+(active?'. Its contribution is included.':'. The path is retained but its contribution is withheld.')
+ $('values').innerHTML=Array.from(new Set([3,4,focusCol]),j=>'<tr><td>'+(j+1)+'</td><td>'+fmt(scores[j])+'</td><td>'+(active?fmt(d.cols[j].amount):'—')+'</td></tr>').join('')
+ $('revision').textContent='Sum edge '+d.edge+' · '+(active?d.pin:d.without)
+ $('withdraw').setAttribute('aria-pressed',!active);$('restore').setAttribute('aria-pressed',active)
+}
+$('withdraw').onclick=()=>{active=false;paint()}
+$('restore').onclick=()=>{active=true;paint()}
+paint()
+</script></html>
