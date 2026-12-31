@@ -1,4 +1,4 @@
-> **Experimental research branch** · [Studies, reproducibility and publication notes](RESEARCH.md) · [Stable release](https://github.com/chrishayuk/knotrail-zero/tree/main)
+> **Foundation development branch** · [Learn migration, player fixtures and notebooks](foundation/README.md) · [Studies, reproducibility and publication notes](RESEARCH.md) · [Stable release](https://github.com/chrishayuk/knotrail-zero/tree/main)
 
 # Knotrail Zero
 
@@ -9,7 +9,7 @@ It has two aims:
 - **Make strong players that learn as AlphaZero does, without a neural network.** Self-play, search and learned judgement, with everything that was learned open to inspection.
 - **Prove the Knotrail engine.** Zero is a consumer of [Knotrail](https://github.com/chrishayuk/knotrail) with a workload unlike any other: it uses only the public interface, checks every result bit for bit, and measures where the engine should improve.
 
-A research project begun on 27 December 2026. It plays games against itself, searches with Monte Carlo tree search, and learns an evaluation that is a small graph of generic operations. No neural network, no human games, and no tactic written by hand. The learning loop keeps its state in Knotrail v0.8.0, one published commit for each step, and Knotrail can run what was learned.
+A research project begun on 27 December 2026. It plays games against itself, searches with Monte Carlo tree search, and learns an evaluation that is a small graph of generic operations. No neural network, no human games, and no tactic written by hand. The learning loop keeps its state in Knotrail Core 0.10.2. This branch uses Knotrail Learn 0.1.0 for paired qualification, controlled discovery comparisons and historical reopening. See the [migration guide](foundation/README.md) before opening legacy repositories.
 
 **This is an experiment, not a library.** Results, failures and limits are in [REPORT.md](REPORT.md). In short: on tic-tac-toe and Connect Four the loop works, and on Connect Four the learned player is slightly ahead of conventional search at equal processor time (0.53 to 0.59 of the points, by training run). Training three times as long lost that lead. In a [shorter trial with varied starting positions](REPORT.md#starting-some-games-from-a-position-already-in-play), the learned player averaged 49.75% of the points against conventional search with ten times the simulations. Only one of three seeds reached 50%.
 
