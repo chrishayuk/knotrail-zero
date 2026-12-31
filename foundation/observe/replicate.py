@@ -52,7 +52,7 @@ def build():
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def new_roots():
+def new_roots(cross=False):
     from foundation.judgement.panels import excluded
     from lab import old
 
@@ -70,7 +70,13 @@ def new_roots():
         for h in ids:
             for r, _, _ in load(stage, h):
                 g.mark(used, bytes.fromhex(r), True)
-    for i, seed in enumerate((7862001, 7862002)):
+    seeds = (7862001, 7862002)
+    if cross:
+        seeds = (7863001, 7863002)
+        for h in range(2):
+            for r, _, _ in load("confirm", h):
+                g.mark(used, bytes.fromhex(r), True)
+    for i, seed in enumerate(seeds):
         rng = g.Random(seed)
         yield (
             i,
@@ -81,24 +87,18 @@ def new_roots():
         )
 
 
-if __name__ == "__main__":
-    assert freeze() == g.load(out / "freeze.json")
-    pin = build()
-    g.write(
-        out / "confirm.json",
-        dict(source=pin, models=g.digest(g.load(out / "investigation.json"))),
-    )
-    for h, roots in new_roots():
+def generate(pin, stage, target):
+    for h, roots in new_roots(stage == "cross"):
         records = []
         for j in range(0, len(roots), 8):
-            file = work / f"confirm{h}-{j}.gz"
+            file = work / f"{stage}{h}-{j}.gz"
             batch = roots[j : j + 8]
             if not file.exists():
                 rec = [
                     [
                         r,
                         seed,
-                        json.loads(ask([str(work / "partition/tapes")], f"{r} {seed}")),
+                        json.loads(ask([str(work / target / "tapes")], f"{r} {seed}")),
                     ]
                     for r, seed in batch
                 ]
@@ -108,5 +108,15 @@ if __name__ == "__main__":
                 s == pin and d == g.digest(rec) and batch == [(r, i) for r, i, _ in rec]
             )
             records += rec
-        g.write(out / f"confirm{h}.gz", records)
+        g.write(out / f"{stage}{h}.gz", records)
         print(h, flush=True)
+
+
+if __name__ == "__main__":
+    assert freeze() == g.load(out / "freeze.json")
+    pin = build()
+    g.write(
+        out / "confirm.json",
+        dict(source=pin, models=g.digest(g.load(out / "investigation.json"))),
+    )
+    generate(pin, "confirm", "partition")

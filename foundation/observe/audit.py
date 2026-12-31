@@ -7,6 +7,8 @@ from foundation.observe.replicate import new_roots
 from foundation.observe.probes import discover
 from foundation.observe.qualify import run
 from foundation.observe.challenge import challenge
+from foundation.observe.cross import assess
+from foundation.observe.view import field, render
 from world import replay, moves, key
 from paired import request
 import subprocess
@@ -75,6 +77,7 @@ def collect(panel, ledger, roots, confirm=False):
                     and len(set(acts)) == 2
                     and len(fields) == 254
                 )
+                assert field(b) == fields[40]
                 assert 15883 < x[0] <= 57272
                 assert all(
                     int(s[:2], 16) == acts[i % 2] for i, (s, v) in enumerate(paths)
@@ -121,7 +124,9 @@ def audit(online):
         allpanels.extend((load(part, h), False) for h in range(8))
     exam = load("exam", 8) + load("exam", 9)
     confirm = load("confirm", 0) + load("confirm", 1)
-    allpanels.extend([(exam, False), (confirm, True)])
+    allpanels.extend(
+        [(exam, False), (confirm, True), (load("cross", 0) + load("cross", 1), True)]
+    )
     if online:
         for h, expected in starts():
             panel = (
@@ -132,6 +137,8 @@ def audit(online):
             assert expected == [(r, i) for r, i, _ in panel]
         for h, expected in new_roots():
             assert expected == [(r, i) for r, i, _ in load("confirm", h)]
+        for h, expected in new_roots(True):
+            assert expected == [(r, i) for r, i, _ in load("cross", h)]
     ledger = {}
     roots = set()
     n = sum(collect(p, ledger, roots, c) for p, c in allpanels)
@@ -158,11 +165,13 @@ def audit(online):
             g.load(out / "investigation.json")[h], training(h)[1], confirm, online, True
         )
         print("history", h, flush=True)
+    assess()
+    render()
     manual(exam, models)
     run()
     g.write(out / "challenge.json", challenge(confirm))
     g.write(
-        out / "audit.json",
+        out / "all-audit.json",
         dict(records=n, unique=len(ledger), roots=len(roots), decisions=decisions),
     )
 
