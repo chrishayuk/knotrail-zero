@@ -16,8 +16,8 @@ def compare(panel):
     pair_counts = Counter()
     cases = []
     for x, values in sorted(strata.items()):
-        for l, (j, s, a, b, p) in enumerate(values):
-            for k, t, c, d, q in values[l + 1 :]:
+        for ix, (j, s, a, b, p) in enumerate(values):
+            for k, t, c, d, q in values[ix + 1 :]:
                 if j == k or a * c >= 0:
                     continue
                 pair_counts["first_opposite"] += 1
