@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two winning moves? · Zero research</title>
+<style>
+*{box-sizing:border-box}body{background:#101e27;color:#f1efe5;font:17px/1.45 system-ui;margin:0;display:grid;min-height:100svh;place-items:center}
+main{width:min(1100px,93vw);display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;padding:18px 0}#board{display:grid;grid-template-columns:repeat(7,1fr);padding:2.5%;background:#234653;border-radius:16px;gap:1%}
+b{font:650 12px system-ui;color:#b5dccd;text-align:center}i{display:block;background:#101e27;aspect-ratio:1;border-radius:50%;margin:4%}
+.r{background:#fb7866}.y{background:#f3d66e}.last{outline:3px solid white;outline-offset:2px}
+h1{font-size:clamp(29px,4vw,52px);line-height:1.04;letter-spacing:-.04em;margin:16px 0}small{color:#9ddcc0;font-weight:600;letter-spacing:.1em}
+button{background:#21414c;color:white;border:1px solid #58818b;border-radius:10px;padding:12px;font:600 15px system-ui;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}button:hover:enabled,button:focus-visible,#next{color:#13272c;background:#9ddcc0}
+#board button{border:0;padding:2%;background:transparent}#board button:disabled{opacity:1}
+#board button:enabled{box-shadow:inset 0 0 0 2px #9ddcc0}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}footer{color:#aac6cf;font-size:14px}#label{margin:12px 0;color:#b5dccd}
+@media(max-width:720px){main{display:block;max-width:450px}h1{margin:8px 0}body{font-size:15px}#board{max-width:37svh;margin:auto}button{padding:10px}.last{outline-width:2px;outline-offset:0}}
+</style>
+<main><section><div id="board"></div><div id="label"></div></section>
+<section><small>ZERO &nbsp; / &nbsp; CONNECT FOUR &nbsp; 033</small><article aria-live="polite"><h1></h1><p></p></article>
+<nav><button id="back">← Back</button><button id="next">Next →</button><button id="reset">Reset</button></nav>
+<nav><button id="old">Play the refutation</button><button id="try">Challenge the new player</button></nav>
+<footer>Yellow is Zero. Red is its opponent. Use ← → and R. In challenge mode select a column or press 1–7. Each reply comes from the verified strategy for this position. No search runs here.</footer></section></main>
+<script>
+const d=DATA_HERE, $=s=>document.querySelector(s)
+let step=0,mode='story',line='',hist=[]
+function grid(){
+ const a=Array.from({length:7},()=>[]);let won=false,last
+ for(const m of d.start+line){
+ const x=Number(m)-1,y=a[x].length,v=a.flat().length%2?'y':'r';a[x].push(v);last=[x,y]
+ for(let [u,w] of [[0,1],[1,0],[1,-1],[1,1]])for(let k=-3;k<=0;k++)
+ if([0,1,2,3].every(i=>a[x+u*(k+i)]?.[y+w*(k+i)]===v))won=v
+ }return {a,won,last}
+}
+const story=[
+['','Which move wins?','After 23 stones, two versions of Zero face the same board. Both have a winning strategy available.'],
+['5','They agree.','Both choose column 5. A perfect solver confirms that this move can force a win.'],
+['57','Red chooses 7.','What should Yellow do now? This was the last turn where the new model could influence play.'],
+['574','Foundation 1 chooses 4.','Column 4 can win under perfect play. This player can still lose from there. Step through the refutation.'],
+['577','The new player chooses 7.','Column 7 can also win. The original player takes over again. Every legal Red reply now leads to a Yellow win. Try to break the strategy.']]
+function paint(){
+ if(mode==='story')line=story[step][0]
+ let {a,won,last}=grid();let html=''
+ for(let x=0;x<7;x++)html+='<button aria-label="Column '+(x+1)+'" '+(mode==='try'&&!won&&a[x].length<6?'':'disabled')+' onclick="reply('+(x+1)+')"><b>'+(x+1)+'</b>'+[5,4,3,2,1,0].map(y=>'<i class="'+(a[x][y]||'')+(line&&last[0]===x&&last[1]===y?' last':'')+'"></i>').join('')+'</button>'
+ $('#board').innerHTML=html
+ const [title,body]=mode==='story'?story[step].slice(1):mode==='try'?[won?'Yellow wins.':'Your move as Red',won?'Try another reply. The complete strategy was checked against every Red choice.':'Select a legal column. Zero replies immediately.']: [won?'Red wins.':'Replay the counterexample',won?'One defeat refutes a guarantee for this player. It does not prove a forced loss with perfect defence.':'Next advances one recorded move.']
+ $('h1').textContent=title;$('p').textContent=body;$('#label').textContent='Stones '+(23+line.length)+' / 42    ·    '+(line.split('').join(' ')||'Starting position')
+ $('#next').disabled=mode==='try'||(mode==='story'?step===4:line===d.loss)
+ $('#back').disabled=mode==='story'&&!step
+ $('#old').hidden=$('#try').hidden=step<3
+}
+function reply(n){let {a,won}=grid();if(mode!=='try'||won||a[n-1].length===6)return;hist.push(line);line+=n;if(!grid().won){if(!(line in d.tree))throw Error('Missing evidence');line+=d.tree[line]}paint()}
+$('#old').onclick=()=>{step=3;mode='old';line='574';paint()}
+$('#try').onclick=()=>{step=4;mode='try';line='5';hist=[];paint()}
+$('#reset').onclick=()=>{step=0;mode='story';paint()}
+$('#next').onclick=()=>{if(mode==='story')step++;else line=d.loss.slice(0,line.length+1);paint()}
+$('#back').onclick=()=>{if(mode==='story')step--;else if(mode==='try'&&hist.length)line=hist.pop();else if(mode==='old'&&line.length>3)line=line.slice(0,-1);else mode='story';paint()}
+onkeydown=e=>{if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#back').click();if(e.key.toLowerCase()==='r')$('#reset').click();if(/^[1-7]$/.test(e.key))reply(e.key)}
+paint()
+</script></html>

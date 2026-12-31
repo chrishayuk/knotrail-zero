@@ -1,0 +1,71 @@
+{
+ "caps": [
+  [
+   0,
+   7,
+   1039,
+   229,
+   0
+  ],
+  [
+   8,
+   13,
+   1200,
+   181,
+   139
+  ],
+  [
+   14,
+   19,
+   1200,
+   122,
+   87
+  ],
+  [
+   20,
+   25,
+   1200,
+   90,
+   76
+  ],
+  [
+   26,
+   31,
+   1200,
+   73,
+   0
+  ],
+  [
+   32,
+   41,
+   866,
+   37,
+   0
+  ]
+ ],
+ "distinct": 819,
+ "first": [
+  {
+   "better-better": 34,
+   "better-same": 32,
+   "better-worse": 3,
+   "same-better": 47,
+   "same-same": 467,
+   "same-worse": 63,
+   "worse-better": 3,
+   "worse-same": 27,
+   "worse-worse": 41
+  },
+  {
+   "better-better": 18,
+   "better-same": 24,
+   "better-worse": 8,
+   "same-better": 49,
+   "same-same": 482,
+   "same-worse": 82,
+   "worse-better": 2,
+   "worse-same": 31,
+   "worse-worse": 43
+  }
+ ]
+}
