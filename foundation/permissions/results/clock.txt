@@ -1,0 +1,13 @@
+7278 verified games of 8192
+100 arena 1820 1728838365 simulations 2270.808 CPU seconds
+100 guided 910 1517120419 simulations 1137.807 CPU seconds
+100 uct 910 1725963262 simulations 1121.41 CPU seconds
+250 arena 1820 4861382831 simulations 5727.009 CPU seconds
+250 guided 910 4046891212 simulations 2854.762 CPU seconds
+250 uct 910 4307081495 simulations 2852.026 CPU seconds
+500 arena 1818 10334212921 simulations 11449.011 CPU seconds
+500 guided 910 8428809532 simulations 5721.522 CPU seconds
+500 uct 908 8436625617 simulations 5706.058 CPU seconds
+1000 arena 1820 22025167726 simulations 22985.015 CPU seconds
+1000 guided 910 17514450962 simulations 11497.036 CPU seconds
+1000 uct 910 16689132785 simulations 11459.132 CPU seconds

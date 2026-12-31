@@ -3,8 +3,8 @@
 from generate import out, models, digest, load, write
 from permission_scores import pin, at, stop, frontier, caps
 from select_fit import nominate, screen
-from assess import assess
-from replicate import replicate
+from foundation.permissions.assess import assess
+from foundation.permissions.replicate import replicate
 from seeds import scores, new_programs
 from world import key, replay, advance, outcome, moves
 from base import candidate

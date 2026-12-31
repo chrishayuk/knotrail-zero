@@ -13,7 +13,15 @@ guard.cutoff = time.time() + 3600
 guard.lab = Path("work/permissions")
 signal.signal(signal.SIGTERM, guard.stop)
 for task in sys.argv[1:]:
-    assert task in ("generate", "select_fit", "assess", "replicate", "seeds", "verify", "feedback")
+    assert task in (
+        "generate",
+        "select_fit",
+        "assess",
+        "replicate",
+        "seeds",
+        "verify",
+        "feedback",
+    )
 
     def run():
         if not guard.supervise("../permissions/" + task):

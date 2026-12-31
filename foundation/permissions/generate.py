@@ -12,6 +12,8 @@ from base import digest, exclusion, mark, load, write, dest
 from world import ask
 from collect import fresh
 
+sys.path.append(str(Path.cwd()))
+
 lab = Path("work/permissions")
 out = Path("foundation/permissions/results")
 exe = lab / "native/branches"
@@ -39,7 +41,7 @@ def models():
     return programs, refs
 
 
-def stage(program_set=None, binary=exe, receipt="pin.json"):
+def stage(program_set=None, binary=exe, receipt="pin.json", factorial=False):
     src = Path("work/consequences/native")
     n = binary.parent
     n.mkdir(exist_ok=True)
@@ -68,10 +70,13 @@ def stage(program_set=None, binary=exe, receipt="pin.json"):
         + "];"
     )
     f = n / "main.rs"
-    f.write_text(
-        f.read_text().split("fn main()")[0]
-        + Path("foundation/permissions/branches.rs").read_text()
-    )
+    driver = Path("foundation/permissions/branches.rs").read_text()
+    if factorial:
+        driver = (
+            driver.split("fn main()")[0]
+            + Path("foundation/permissions/feedback.rs").read_text()
+        )
+    f.write_text(f.read_text().split("fn main()")[0] + driver)
     subprocess.run(
         [
             "rustc",
