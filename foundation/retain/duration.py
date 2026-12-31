@@ -78,7 +78,7 @@ def acquire():
     return seen
 
 
-def panel(j, seen):
+def panel(j, seen, intervene=False):
     fits = load(res / "o-fits.gz")
     assert len(fits) == 6 and load(res / "o-seal.json") == {
         k: digest(v) for k, v in fits.items()
@@ -87,9 +87,15 @@ def panel(j, seen):
     roots = [fresh(rng, seen, 54) for _ in range(512)]
     paths = [p for p, b in roots]
     traces = {}
+    if intervene:
+        archived = load(res / f"o{j}.gz")
+        assert [list(p) for p in paths] == archived["paths"]
+        traces.update(archived["traces"])
 
     @lru_cache(None)
     def read(b, p):
+        if bytes(p).hex() in traces:
+            return traces[bytes(p).hex()]
         a, x = observe(b, p)
         traces[bytes(p).hex()] = (a, x)
         return a, x
@@ -111,8 +117,13 @@ def panel(j, seen):
                 current = 1
             elif current is None or mode == "renew":
                 current = candidate(fit["start"], x)
-            elif mode == "learn" and candidate(fit["model"], view(x, current, age)):
-                current = 1 - current
+            elif mode in ("learn", "visible", "restart"):
+                if mode == "restart":
+                    current = candidate(fit["start"], x)
+                if (mode != "visible" or a[0] != a[1]) and candidate(
+                    fit["model"], view(x, current, age)
+                ):
+                    current = 1 - current
             if before is not None:
                 counts[0] += 1
                 if before != current:
@@ -127,7 +138,8 @@ def panel(j, seen):
     proofs = {}
     for h, fit in fits.items():
         check_load()
-        for mode in (["A", "B"] if h == "0" else []) + ["hold", "renew", "learn"]:
+        roles = (["A", "B"] if h == "0" else []) + ["hold", "renew", "learn"]
+        for mode in ["learn", "visible", "restart"] if intervene else roles:
             seq = []
             for p, b in roots:
                 stream = []
@@ -148,10 +160,21 @@ def panel(j, seen):
             ) == [r[0] for r in seq]
             proofs[mode + h] = seq
             print(j, mode, h, sum(r[0] for r in seq))
-    write(res / f"o{j}.gz", dict(paths=paths, proofs=proofs, traces=traces))
+    if intervene:
+        for h in fits:
+            assert digest(proofs["learn" + h]) == digest(
+                archived["proofs"]["learn" + h]
+            )
+            del proofs["learn" + h]
+        new = {k: v for k, v in traces.items() if k not in archived["traces"]}
+        write(res / f"ablate{j}.gz", dict(proofs=proofs, traces=new))
+    else:
+        write(res / f"o{j}.gz", dict(paths=paths, proofs=proofs, traces=traces))
 
 
 if __name__ == "__main__":
+    import sys
+
     seen = acquire()
     for j in range(2):
-        panel(j, seen)
+        panel(j, seen, "--intervene" in sys.argv)

@@ -50,3 +50,21 @@ Exclude either side having an immediate winning placement. Selection is
 based only on the position, before source choices or solver queries.
 Primary diagnostic is optimal coverage on roots missed by both sources,
 against uniform unused actions. Break out roots with a forced win.
+
+### Accounting control, diagnostic only
+
+Use the first 32 paired 5 ms retain-vs-base openings. On the first
+investigated decision of each game, replay all twelve lines and compare
+with short circuit on the same state, random tapes and incoming commitment
+at a fresh 5 ms allowance. Alternate timing order. Both must choose the
+same prior. Compare probes and achieved simulation counts. Independently
+replay every investigated decision on those games and verify the logged
+prior, line count and final move with its recorded simulation count.
+
+### Exploratory state interventions after Direct assessment
+
+No accepted release predicate used duration. With the fits fixed, suppress
+switches that leave the emitted action unchanged, or reconstruct current
+policy from the initial selector on each later turn before applying the
+same release fit. Reuse exactly the same assessment roots. Check for newly
+lost and gained guarantees and report both directions. This is diagnostic.
