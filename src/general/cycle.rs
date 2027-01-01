@@ -230,15 +230,18 @@ mod tests {
         let (calm, size) = grow::calm(g, &whole.mind, &lessons, 1, 4);
         assert!(size > 0.0);
         let (a, b) = (Ready::new(g, &whole.mind), Ready::new(g, &calm));
-        let same = lessons
-            .iter()
-            .filter(|l| a.choose(g, &l.s) == b.choose(g, &l.s))
-            .count();
-        assert!(
-            same * 100 >= lessons.len() * 99,
-            "{same} of {}",
-            lessons.len()
-        );
+        for l in &lessons {
+            // Moves that are as good as each other may change places by rounding.
+            let scores = a.scores(g, &l.s, &l.moves, usize::MAX);
+            let best = scores.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+            let m = b.choose(g, &l.s);
+            let at = l.moves.iter().position(|&x| x == m).unwrap();
+            assert!(
+                best - scores[at] < 1e-9,
+                "{} below the best",
+                best - scores[at]
+            );
+        }
         assert_eq!(whole.book.mind(whole.book.tip).unwrap(), whole.mind);
         assert_eq!(whole.book.history().unwrap().len(), 4);
         assert!(Cycle::open(g, &two, small(4, 4), HashSet::new()).is_err());
