@@ -78,7 +78,7 @@ This is an experiment, not a library. It is built on [Knotrail](https://github.c
 | `src/knot/` | The evaluation and a search as Knotrail graphs. `names.rs` holds every label and number of the format | No |
 | `src/bin/zero/` | The experiments, one file each | |
 | `src/bin/perf/` | ZERO-PERF, the benchmarks of the engine | |
-| `src/foundation.rs` | The acquisition path that both games share, on Knotrail Learn | No |
+| `src/foundation.rs` | The acquisition path that both games share, on Knotrail Learn | The sizes of Connect Four and Othello |
 | `championship2/`, `tactic/` | Zero III as it played, and its tactic as a Knotrail graph | Connect Four |
 | `neural/` | The neural opponents, and the programs that play them | Connect Four |
 | `web/`, `othello-web/` | The engines in the browser | One each |

@@ -153,15 +153,6 @@ dependencies = [
 
 [[package]]
 name = "knotrail"
-version = "0.8.0"
-source = "git+https://github.com/chrishayuk/knotrail?tag=v0.8.0#da17de7f90a6431fc90a43d95a83e1405257ef31"
-dependencies = [
- "rusqlite",
- "sha2",
-]
-
-[[package]]
-name = "knotrail"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1b716e53f34f909eba8763a852f4f2ca3214d6116e794e456e36215e2d96139c"
@@ -175,7 +166,7 @@ name = "knotrail-learn"
 version = "0.1.0"
 source = "git+https://github.com/chrishayuk/knotrail?rev=56ecf21478a6bd8b935a72377f8bb58ecd0be546#56ecf21478a6bd8b935a72377f8bb58ecd0be546"
 dependencies = [
- "knotrail 0.10.2",
+ "knotrail",
  "serde",
  "serde_json",
 ]
@@ -184,7 +175,7 @@ dependencies = [
 name = "knotrail-zero"
 version = "0.1.0"
 dependencies = [
- "knotrail 0.10.2",
+ "knotrail",
  "knotrail-learn",
  "libc",
  "serde",
@@ -469,7 +460,7 @@ dependencies = [
 name = "zero-tactic"
 version = "0.1.0"
 dependencies = [
- "knotrail 0.8.0",
+ "knotrail",
  "knotrail-zero",
  "zero-iii",
 ]
