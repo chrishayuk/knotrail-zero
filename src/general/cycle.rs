@@ -111,7 +111,7 @@ impl<'a, R: Rules> Cycle<'a, R> {
         Mind {
             shapes: discover::never(g, &boards, &discover::Cfg::default()),
             steady: steady::learn(g, &see(1), &see(2), &steady::Cfg::new(threads)),
-            patterns: vec![],
+            ..Default::default()
         }
     }
     /// One generation, in words.

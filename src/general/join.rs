@@ -38,7 +38,8 @@ pub fn join<R: Rules>(g: &R, all: &[Mind]) -> Option<Mind> {
     };
     let mut have: HashMap<(Option<u32>, Ask), u32> = HashMap::new();
     for mind in all {
-        if (&mind.shapes, &mind.steady) != (&first.shapes, &first.steady) {
+        if (&mind.shapes, &mind.steady, &mind.ideas) != (&first.shapes, &first.steady, &first.ideas)
+        {
             return None;
         }
         let part = size / spread(g, mind) / all.len() as f64;

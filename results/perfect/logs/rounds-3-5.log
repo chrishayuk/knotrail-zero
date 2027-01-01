@@ -1,0 +1,12 @@
+round 3: LOST 1.0093% (best so far 2.1645%), 587 wrong boards through move 9. At moves 1 to 4: 0 0 0 2 . Deeper, sampled: 0.11% wrong. on 91.02% of unseen boards. ARENA 138/12/106 130/13/113 
+  kept
+3510 boards played wrongly now and 6619 ever, of 305631. 111127 lessons and 12099 held back
+40736 patterns, 4734 new
+round 4: LOST 0.2020% (best so far 1.0093%), 412 wrong boards through move 9. At moves 1 to 4: 0 0 0 0 . Deeper, sampled: 0.14% wrong. on 91.22% of unseen boards. ARENA 142/13/101 133/12/111 
+  kept
+3168 boards played wrongly now and 6692 ever, of 323856. 112509 lessons and 12263 held back
+46406 patterns, 5670 new
+round 5: LOST 0.2241% (best so far 0.2020%), 321 wrong boards through move 9. At moves 1 to 4: 0 0 0 0 . Deeper, sampled: 0.10% wrong. on 90.98% of unseen boards. ARENA 138/15/103 126/10/120 
+  not kept
+3351 boards played wrongly now and 6902 ever, of 342188. 115878 lessons and 12875 held back
+44525 patterns, error 0.12871, on boards held back 0.14554 | 406 s

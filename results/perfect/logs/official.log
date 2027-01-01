@@ -1,0 +1,24 @@
+move  boards  checked  kept the win  to a draw  to a loss  won here
+   1       1        1        1 100.0%         0         0         0   exact  0 s
+   2       7        7        5  71.4%         2         0         0   exact  0 s
+   3      35       35       35 100.0%         0         0         0   exact  1 s
+   4     211      211      206  97.6%         5         0        43   exact  1 s
+   5     788      788      776  98.5%         6         6       279   exact  2 s
+   6    2380     2380     2350  98.7%         8        22       809   exact  10 s
+   7    7301     7301     7222  98.9%        24        55      2711   exact  28 s
+   8   21641    21641    21517  99.4%        58        66      8223   exact  72 s
+   9   61844    61844    61596  99.6%       114       134     22546   exact  114 s
+  10  172679     4000     3990  99.8%         3         7      1549   sampled  117 s
+  11   14885     4000     3989  99.7%         7         4      1610   sampled  120 s
+  12   13401     4000     3992  99.8%         4         4      1732   sampled  123 s
+  13   11686     4000     3990  99.8%         7         3      1871   sampled  126 s
+  14    9846     4000     3996  99.9%         2         2      2008   sampled  129 s
+  15    8182     4000     3993  99.8%         5         2      2339   sampled  132 s
+  16    5844     4000     3997  99.9%         1         2      2540   sampled  135 s
+  17    4203     4000     4000 100.0%         0         0      2892   sampled  137 s
+  18    2587     2587     2586 100.0%         0         1      2004   sampled  138 s
+  19    1158     1158     1158 100.0%         0         0       833   sampled  139 s
+  20     397      397      397 100.0%         0         0       339   sampled  139 s
+  21      61       61       61 100.0%         0         0        61   sampled  139 s
+LOST 30.9312 percent: how often a defender who picks replies at random is given the win back, through move 9.
+WRONG 500 of 94208 boards through move 9. Reserved boards left out: 2.

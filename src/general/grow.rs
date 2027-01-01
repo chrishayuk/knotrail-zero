@@ -2,7 +2,7 @@
 //! patterns should look first. In each round it takes patterns where much is
 //! still unexplained and adds the question to them that explains most of it.
 //! Lessons of other games decide what stays.
-use super::mind::{Ask, Eye, Mind, Pattern, Ready, View, PARITY};
+use super::mind::{Ask, Eye, Mind, Pattern, Ready, View};
 use super::{Cell, Move, Rules};
 use crate::par;
 use crate::policy::softmax;
@@ -161,7 +161,7 @@ fn questions(
     for layer in eye.layers(cfg.counts, cfg.places) {
         places.extend(eye.offsets().into_iter().map(|(dy, dx)| (layer, dy, dx)));
     }
-    places.push((PARITY, 0, 0));
+    places.extend(eye.wholes().into_iter().map(|layer| (layer, 0, 0)));
     for (layer, dy, dx) in places {
         let index: Vec<u32> = (0..eye.images[0].len())
             .map(|c| eye.index(layer, dy, dx, c as Cell) as u32)

@@ -27,6 +27,13 @@ pub const CAN: u8 = 8;
 /// Which of the four kinds of place a cell is, by even or odd row and column.
 /// It belongs to the board, so it does not turn with what is on it.
 pub const PLACE: u8 = 9;
+/// The first layer of an idea. An idea is a rule: questions around a cell. It
+/// has two layers. One says of each cell whether the rule fits there, in any
+/// image of the board. The next has no place: in how many of the empty cells
+/// the rule fits, wherever they are. So a pattern can ask about something that
+/// was learned, near its move or anywhere. Ideas come in pairs: after each one
+/// the same with the sides exchanged.
+pub const IDEA: u8 = 10;
 const LAYERS: usize = 10;
 const MARKS: usize = 4;
 /// Counts stop here.
@@ -54,6 +61,8 @@ pub struct Mind {
     pub shapes: Vec<Shape>,
     /// What it knows of pieces that stay.
     pub steady: Vec<Rule>,
+    /// What it can ask about as one thing. A rule may ask about earlier ideas.
+    pub ideas: Vec<Rule>,
     pub patterns: Vec<Pattern>,
 }
 impl Mind {
@@ -71,10 +80,12 @@ impl Mind {
             let cells: Vec<String> = s.iter().map(|c| format!("{},{}", c.0, c.1)).collect();
             out += &format!("shape {}\n", cells.join(" "));
         }
-        for r in &self.steady {
-            let ask = |a: &Ask| format!("{},{},{},{}", a.layer, a.dy, a.dx, a.mask);
-            let asks: Vec<String> = r.iter().map(ask).collect();
-            out += &format!("steady {}\n", asks.join(" "));
+        for (name, rules) in [("steady", &self.steady), ("idea", &self.ideas)] {
+            for r in rules {
+                let ask = |a: &Ask| format!("{},{},{},{}", a.layer, a.dy, a.dx, a.mask);
+                let asks: Vec<String> = r.iter().map(ask).collect();
+                out += &format!("{name} {}\n", asks.join(" "));
+            }
         }
         for p in &self.patterns {
             let parent = p.parent.map_or("-".into(), |i| i.to_string());
@@ -104,7 +115,7 @@ impl Mind {
                     out.shapes
                         .push(w[1..].iter().map(cell).collect::<Option<_>>()?);
                 }
-                ("steady", 2..) => {
+                ("steady" | "idea", 2..) => {
                     let ask = |a: &&str| {
                         let mut n = a.split(',');
                         Some(Ask {
@@ -114,8 +125,12 @@ impl Mind {
                             mask: n.next()?.parse().ok()?,
                         })
                     };
-                    out.steady
-                        .push(w[1..].iter().map(ask).collect::<Option<_>>()?);
+                    let rule = w[1..].iter().map(ask).collect::<Option<_>>()?;
+                    if w[0] == "idea" {
+                        out.ideas.push(rule)
+                    } else {
+                        out.steady.push(rule)
+                    }
                 }
                 ("pattern", 8) => {
                     let parent = match w[1] {
@@ -146,6 +161,14 @@ impl Mind {
     /// For people.
     pub fn show<R: Rules>(&self, g: &R, i: u32) -> String {
         let p = &self.patterns[i as usize];
+        let k = p.ask.layer.saturating_sub(IDEA) / 2 + 1;
+        let named: Vec<String> = match p.ask.layer {
+            l if l < IDEA => vec![],
+            l if (l - IDEA).is_multiple_of(2) => vec![format!("not idea {k}"), format!("idea {k}")],
+            _ => (0..=MOST)
+                .map(|i| format!("idea {k} at {i} moves"))
+                .collect(),
+        };
         let mut words: Vec<&str> = match p.ask.layer {
             CONTENT => g.contents().to_vec(),
             MARK => vec!["no shape", "my shape", "their shape", "shape of both"],
@@ -182,6 +205,7 @@ impl Mind {
                     .map(|s| s.as_str()),
             );
         }
+        words.extend(named.iter().map(|s| s.as_str()));
         words.push("off");
         let said: Vec<&str> = (words.iter().enumerate())
             .filter(|(i, _)| p.ask.mask >> i & 1 == 1)
@@ -208,6 +232,39 @@ pub struct Eye {
     longest: usize,
     watch: Option<Watch>,
     pub images: Vec<Vec<Cell>>,
+    layers: usize,
+    /// For each idea, cell and image: where its rule looks, and what it accepts.
+    ideas: Vec<Vec<Vec<Placed>>>,
+}
+/// A rule around one cell in one image: where it looks, and what it accepts.
+type Placed = Vec<(u32, u32)>;
+/// The same question with the sides exchanged.
+pub fn exchanged(a: Ask, contents: usize) -> Ask {
+    let swap = |mask: u32, x: u32, y: u32| {
+        let (at_x, at_y) = (mask >> x & 1, mask >> y & 1);
+        mask & !(1 << x | 1 << y) | at_x << y | at_y << x
+    };
+    match a.layer {
+        CONTENT => Ask {
+            mask: (1..contents as u32)
+                .step_by(2)
+                .fold(a.mask, |m, c| swap(m, c, c + 1)),
+            ..a
+        },
+        MARK | STEADY | CAN => Ask {
+            mask: swap(a.mask, 1, 2),
+            ..a
+        },
+        FULL..STEADY => Ask {
+            layer: ((a.layer - FULL) ^ 1) + FULL,
+            ..a
+        },
+        l if l >= IDEA => Ask {
+            layer: IDEA + (((l - IDEA) / 2) ^ 1) * 2 + (l - IDEA) % 2,
+            ..a
+        },
+        _ => a,
+    }
 }
 impl Eye {
     pub fn new<R: Rules>(g: &R, mind: &Mind) -> Eye {
@@ -216,7 +273,7 @@ impl Eye {
             shapes.iter().all(|s| s.len() < 28),
             "a shape too large to count"
         );
-        Eye {
+        let mut eye = Eye {
             watch: (!mind.steady.is_empty()).then(|| Watch::new(g, &mind.steady)),
             longest: shapes.iter().map(Vec::len).max().unwrap_or(0),
             w: g.size().0 as i32,
@@ -225,7 +282,35 @@ impl Eye {
             contents: g.contents().len(),
             lines: shapes.iter().flat_map(|s| placements(g, s)).collect(),
             images: g.symmetries(),
-        }
+            layers: LAYERS + 2 * mind.ideas.len(),
+            ideas: vec![],
+        };
+        // A rule around a cell as an image has it, read in the board itself.
+        let n = eye.cells;
+        let placed = |rule: &Rule, cell: usize, map: &Vec<Cell>| {
+            let mut back = vec![0; n];
+            (map.iter().enumerate()).for_each(|(i, &c)| back[c as usize] = i);
+            (rule.iter())
+                .map(|a| {
+                    let at = eye.index(a.layer, a.dy, a.dx, map[cell]);
+                    let (layer, x) = (at / (n + 1), at % (n + 1));
+                    let x = if x == n || a.layer == PLACE {
+                        x
+                    } else {
+                        back[x]
+                    };
+                    ((layer * (n + 1) + x) as u32, a.mask)
+                })
+                .collect()
+        };
+        eye.ideas = (mind.ideas.iter())
+            .map(|rule| {
+                (0..n)
+                    .map(|c| eye.images.iter().map(|map| placed(rule, c, map)).collect())
+                    .collect()
+            })
+            .collect();
+        eye
     }
     /// The layers that have a place, with the counts or without them, and with
     /// what is about the cells themselves or without it.
@@ -243,6 +328,13 @@ impl Eye {
         if places {
             out.extend([CAN, PLACE]);
         }
+        out.extend((0..self.ideas.len()).map(|k| IDEA + 2 * k as u8));
+        out
+    }
+    /// The layers that have no place.
+    pub fn wholes(&self) -> Vec<u8> {
+        let mut out = vec![PARITY];
+        out.extend((0..self.ideas.len()).map(|k| IDEA + 2 * k as u8 + 1));
         out
     }
     /// How many answers a layer has, with that of being off the board.
@@ -254,13 +346,14 @@ impl Eye {
             FULL..MANY => self.longest + 2,
             STEADY => 3,
             CAN | PLACE => 4,
+            l if l >= IDEA && (l - IDEA).is_multiple_of(2) => 2,
             _ => MOST + 1,
         }
     }
     pub fn see<R: Rules>(&self, g: &R, s: &R::State, out: &mut View) {
         let (n, v) = (self.cells, &mut out.0);
         v.clear();
-        v.resize(LAYERS * (n + 1), 0);
+        v.resize(self.layers * (n + 1), 0);
         g.look(s, &mut v[..n]);
         v[n] = self.contents as u8;
         let (content, rest) = v.split_at_mut(n + 1);
@@ -312,11 +405,27 @@ impl Eye {
         }
         let filled = content[..n].iter().filter(|c| **c != 0).count();
         rest[layer(PARITY)..layer(PARITY) + n + 1].fill((filled % 2) as u8);
+        if self.ideas.is_empty() {
+            return;
+        }
+        let open: Vec<usize> = (0..n).filter(|&c| v[c] == 0).collect();
+        for (k, idea) in self.ideas.iter().enumerate() {
+            let at = (LAYERS + 2 * k) * (n + 1);
+            for c in 0..n {
+                let fits = |asks: &Placed| {
+                    (asks.iter()).all(|&(at, mask)| mask >> v[at as usize] & 1 == 1)
+                };
+                v[at + c] = idea[c].iter().any(fits) as u8;
+            }
+            v[at + n] = 2;
+            let count = open.iter().filter(|&&c| v[at + c] == 1).count().min(MOST);
+            v[at + n + 1..at + 2 * (n + 1)].fill(count as u8);
+        }
     }
     /// The same board after a symmetry.
     pub fn turn(&self, v: &View, image: usize, out: &mut View) {
         out.0.clone_from(&v.0);
-        for layer in (0..LAYERS).filter(|&l| l != PLACE as usize) {
+        for layer in (0..self.layers).filter(|&l| l != PLACE as usize) {
             let at = layer * (self.cells + 1);
             for (i, &to) in self.images[image].iter().enumerate() {
                 out.0[at + to as usize] = v.0[at + i];
@@ -475,7 +584,7 @@ mod tests {
         let mut mind = Mind {
             shapes,
             steady,
-            patterns: vec![],
+            ..Default::default()
         };
         let (eye, mut patterns) = (Eye::new(g, &mind), vec![]);
         for i in 0..200 {

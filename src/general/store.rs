@@ -170,6 +170,9 @@ impl Book {
         candidate: &Mind,
         accepted: bool,
     ) -> Result<Pin, String> {
+        if !candidate.ideas.is_empty() {
+            return Err("ideas are not stored in the graph yet".into());
+        }
         let setup = self.setup()?;
         let mut all = edits(holder, candidate)?;
         all.push(progress(&setup, generation, candidate)?);

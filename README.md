@@ -47,6 +47,8 @@ The newer learner in `src/general/` learned Connect Four and Othello with the sa
 
 It then practised against itself without search, and two such players were joined into one. In a match whose rules and openings were fixed beforehand, that player **beat the network with no search on either side: 53.98% [52.87, 55.09] over 4,096 games**. It has 27,430 patterns that can be read, no neural network, and no supplied check for a win or a block. It then [won a championship without search](results/general/field/README.md) against the network and two earlier Zeros. One command then [repeated the whole training from a new seed](results/general/again/README.md): that player scored 53.93% [52.79, 55.07] on other openings. [The match, and how it learned](results/general/official/README.md). [The learner, and what did not help](results/general/README.md).
 
+**Research in progress: a perfect player.** Connect Four is solved, so a player could be taught until it wins against every defence. [Where that stands](results/perfect/README.md): a solver-taught player that holds the win against random defence, and what stalled after that.
+
 ## Read on
 
 - [REPRODUCE.md](REPRODUCE.md): one command for each claim, what reproduces exactly, what failed, and the earlier work this stands on
