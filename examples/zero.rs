@@ -1,4 +1,5 @@
 //! The general loop. zero learn GAME FILE GENERATIONS SEED THREADS GAMES SIMS [RESERVE [PRACTICE STEPS]]
+//! zero train GAME FOLDER SEED THREADS [RESERVE]    the whole way, from nothing to a player. FOLDER/player.knot
 //! zero practise GAME FILE OUT THREADS STEPS GAMES RATE [RESERVE [PARENTS]]    games without search; files are exports
 //! zero join GAME OUT PLAYER...    one player that adds up the votes of several
 //! zero keep GAME FILE PLAYER [RESERVE]    put a practised player into the history that it came from
@@ -10,6 +11,7 @@ use knotrail_zero::{
     arena::cpu,
     game::C4,
     general::{
+        course,
         cycle::*,
         games::Othello,
         mind::{Mind, Ready},
@@ -52,6 +54,15 @@ fn run<R: Rules>(g: &R, a: &[String]) {
             let t = Instant::now();
             while (c.generation as usize) < n(4) {
                 println!("{} | {:.0} s", c.step().unwrap(), t.elapsed().as_secs_f32())
+            }
+        }
+        "train" => {
+            let cfg = course::Cfg::new(n(4) as u64, n(5));
+            let reserve = a.get(6).map_or(HashSet::new(), |f| reserved(g, f));
+            let mut c = course::Course::open(g, Path::new(&a[3]), cfg, reserve).unwrap();
+            let t = Instant::now();
+            while let Some(told) = c.step().unwrap() {
+                println!("{told} | {:.0} s", t.elapsed().as_secs_f32())
             }
         }
         "practise" => {

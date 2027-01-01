@@ -23,6 +23,8 @@ pub struct Cfg {
     pub opening: usize,
     /// Random games that the discoveries are made from.
     pub look: usize,
+    /// Loops with the same seed here discover the same, and can be joined.
+    pub look_seed: u64,
 }
 impl Cfg {
     pub fn new(seed: u64, threads: usize) -> Cfg {
@@ -50,10 +52,11 @@ impl Cfg {
             pairs: 1000,
             opening: 4,
             look: 1500,
+            look_seed: seed,
         }
     }
     /// All that decides a result, so not the threads.
-    fn text<R: Rules>(&self, g: &R, reserve: &HashSet<R::State>) -> String {
+    pub(super) fn text<R: Rules>(&self, g: &R, reserve: &HashSet<R::State>) -> String {
         let mut all: Vec<_> = reserve.iter().collect();
         all.sort();
         use sha2::{Digest, Sha256};
@@ -65,7 +68,7 @@ impl Cfg {
             p.threads = 0;
         }
         format!(
-            "general 3\ngame {}\nreserve {} {mark}\n{cfg:?}\n",
+            "general 4\ngame {}\nreserve {} {mark}\n{cfg:?}\n",
             g.name(),
             all.len()
         )
@@ -101,7 +104,7 @@ impl<'a, R: Rules> Cycle<'a, R> {
     }
     /// What can be found out before any skill: by random games.
     fn discover(&self) -> Mind {
-        let (g, seed, n) = (self.g, self.cfg.seed, self.cfg.look);
+        let (g, seed, n) = (self.g, self.cfg.look_seed, self.cfg.look);
         let threads = self.cfg.play.threads;
         let boards = discover::boards(g, n, seed);
         let see = |k| steady::watch(g, n, 4, seed * 100 + k, threads);

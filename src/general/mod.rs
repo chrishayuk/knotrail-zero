@@ -1,6 +1,7 @@
 //! Zero for any board game. A game gives its rules through `Rules`, and nothing
 //! else in here knows which game it is. The published players are of the older
 //! modules beside this one, which stay as they are.
+pub mod course;
 pub mod cycle;
 pub mod discover;
 pub mod games;
