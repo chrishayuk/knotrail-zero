@@ -1,0 +1,19 @@
+# Zero against ARENA without search
+
+Written and committed, with its openings, before the player was chosen.
+
+**The question.** Does Zero, with no search, score more than half of the points against ARENA Education's network, with no search?
+
+**No search** means that a player looks at the board once and plays the legal move that it likes best. Zero gets no check for a win or a block.
+
+**The player.** It learned only from its own games, and its patterns and its history are in Knotrail. The player that is frozen here is read from that graph. Of the players that are ready, it is the one with the highest mean on the two sets of openings used in development. The match is played only if the whole 95% range of that mean, over 2,048 games, is above 50%.
+
+**The openings.** 2,048 boards after eight random legal stones, [openings.txt](openings.txt). None is among the reserved openings, in any order of moves or in a mirror. None begins like an opening of a championship, belongs to a group that Foundation set aside, or was met after eight stones in a game of development against the network. Zero has practised from random positions in games with itself, so it can have met some of them there. Each is played twice, with the sides exchanged.
+
+**The match.** 4,096 games against the network. Zero wins the match if the whole 95% range of its share of the points is above 50%. The range is over openings. It is played once. Whatever comes out is published.
+
+**Two more events on the same openings,** which decide nothing:
+- The same player against the network with a check added, which wins at once, blocks, and does not open a winning square. It says how much simple oversights of the network matter.
+- Zero as it was before its long practice against the network.
+
+All games are replayed by an independent referee.

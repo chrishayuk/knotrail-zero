@@ -1,5 +1,6 @@
 //! The general loop. zero learn GAME FILE GENERATIONS SEED THREADS GAMES SIMS [RESERVE [PRACTICE STEPS]]
 //! zero practise GAME FILE OUT THREADS STEPS GAMES RATE [RESERVE [PARENTS]]    games without search; files are exports
+//! zero keep GAME FILE PLAYER [RESERVE]    put a practised player into the history that it came from
 //! zero show GAME FILE           what it knows, for people
 //! zero export GAME FILE OUT     the player as text
 //! zero play GAME FILE           one line in, BUDGET MOVES; one line out, MOVE 0 CPU_US 1 0. FILE is an export
@@ -67,6 +68,31 @@ fn run<R: Rules>(g: &R, a: &[String]) {
                 let (x, k) = play::duel(g, &now, &first, 1000, 6, &reserve, 9, cfg.threads);
                 println!("step {step}: {} patterns, {:.1}% against its opponents in practice; best moves only, {:.1}% against the player it began as in {} games | {:.0} s", m.patterns.len(), 100. * points, 100. * x, 2 * k, t.elapsed().as_secs_f32());
             });
+        }
+        "keep" => {
+            // A practised player goes into the history that it came from, as its next generation.
+            let path = Path::new(&a[3]);
+            let mut b = Book::open(path, &Book::read(path).unwrap()).unwrap();
+            let holder = b.mind(b.tip).unwrap();
+            let next = Mind::from_text(&fs::read_to_string(&a[4]).unwrap()).unwrap();
+            let (x, y) = (Ready::new(g, &next), Ready::new(g, &holder));
+            let reserve = a.get(5).map_or(HashSet::new(), |f| reserved(g, f));
+            let (points, games) = play::duel(g, &x, &y, 1000, 4, &reserve, 77, 8);
+            assert!(points > 0.5, "no better than the holder: {points}");
+            let now = b.generation(b.tip).unwrap() + 1;
+            let pin = b.finish(now, &holder, &next, true).unwrap();
+            let again = Book::open(path, &Book::read(path).unwrap()).unwrap();
+            assert_eq!(
+                again.mind(again.tip).unwrap(),
+                next,
+                "the graph gives back another player"
+            );
+            println!(
+                "generation {now}: {:.1}% against the holder in {} games, {}",
+                100.0 * points,
+                2 * games,
+                knotrail_zero::general::store::name(&pin)
+            );
         }
         "show" | "export" => {
             let b = Book::open(Path::new(&a[3]), &Book::read(Path::new(&a[3])).unwrap()).unwrap();
