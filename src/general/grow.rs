@@ -32,6 +32,10 @@ pub struct Cfg {
     pub caution: f64,
     /// Rounds between two looks at the other games.
     pub block: usize,
+    /// How many blocks in a row may bring nothing before it stops.
+    pub patience: usize,
+    /// All votes are set again together after every block.
+    pub tune: Option<Tune>,
     /// Whether a question can be about how full the shapes are.
     pub counts: bool,
     /// Whether a question can be about who can move to a cell, and its place.
@@ -49,8 +53,10 @@ impl Cfg {
             rate: 0.7,
             caution: 3.0,
             block: 40,
+            patience: 2,
+            tune: Some(Tune::default()),
             counts: true,
-            places: true,
+            places: false,
             threads,
         }
     }
@@ -225,6 +231,7 @@ pub fn revise<R: Rules>(
     let mut sums = d.sums(&ready, cfg.threads);
     let mut best = (o.loss(&o.sums(&ready, cfg.threads)), now.clone());
     let mut rng = Rng::of(seed, 22, 0);
+    let mut idle = 0;
     for round in 1..=cfg.rounds {
         let ready = Ready::new(g, &now);
         // A part of the lessons, other ones in every round.
@@ -331,8 +338,15 @@ pub fn revise<R: Rules>(
         for (old, new) in sums.iter_mut().zip(next) {
             *old += size * (new - *old);
         }
-        let ready = Ready::new(g, &now);
         if round % cfg.block == 0 || round == cfg.rounds {
+            let mut ready = Ready::new(g, &now);
+            if let Some(t) = &cfg.tune {
+                settle(&mut ready, &d, t, seed + round as u64, cfg.threads);
+                for (k, &id) in ready.order.iter().enumerate() {
+                    now.patterns[id as usize].weight = ready.weights[k];
+                }
+                sums = d.sums(&ready, cfg.threads);
+            }
             let other = o.loss(&o.sums(&ready, cfg.threads));
             let p = Progress {
                 patterns: now.patterns.len(),
@@ -340,11 +354,106 @@ pub fn revise<R: Rules>(
                 other,
             };
             tell(&p, &now);
-            if other >= best.0 {
-                break;
+            if other < best.0 {
+                best = (other, now.clone());
+                idle = 0;
+            } else {
+                idle += 1;
+                if idle == cfg.patience {
+                    break;
+                }
             }
-            best = (other, now.clone());
         }
     }
     best.1
+}
+
+/// How all the votes are set again together.
+#[derive(Clone, Copy, Debug)]
+pub struct Tune {
+    /// How often to go through the lessons.
+    pub passes: usize,
+    /// The first size of a step. Later ones shrink to nothing.
+    pub rate: f64,
+    /// How strongly a vote is held near zero.
+    pub hold: f64,
+}
+impl Default for Tune {
+    fn default() -> Tune {
+        Tune {
+            passes: 3,
+            rate: 0.01,
+            hold: 0.001,
+        }
+    }
+}
+/// Lessons in one step, and into how many pieces they are split.
+const BATCH: usize = 1024;
+const PARTS: usize = 16;
+
+/// The same patterns with other votes: all are moved together, downhill.
+fn settle(ready: &mut Ready, d: &Seen, t: &Tune, seed: u64, threads: usize) {
+    let n = ready.weights.len();
+    let (mut slope, mut power) = (vec![0f64; n], vec![0f64; n]);
+    let mut all: Vec<u32> = (0..d.lessons() as u32).collect();
+    let steps = t.passes * all.len().div_ceil(BATCH);
+    let (mut step, mut rng) = (0, Rng::of(seed, 23, 0));
+    for _ in 0..t.passes {
+        for i in (1..all.len()).rev() {
+            all.swap(i, rng.below(i + 1));
+        }
+        for batch in all.chunks(BATCH) {
+            let parts: Vec<&[u32]> = batch.chunks(batch.len().div_ceil(PARTS)).collect();
+            let down = par::map(&parts, threads, |_, part| {
+                let mut down = vec![0f64; n];
+                for &i in *part {
+                    let v = &d.views[i as usize];
+                    let moves = d.moves(i as usize);
+                    let mut p: Vec<f64> =
+                        moves.clone().map(|m| ready.score(v, d.cell[m])).collect();
+                    softmax(&mut p);
+                    for (m, p) in moves.zip(p) {
+                        let miss = d.share[m] as f64 - p;
+                        ready.each(v, d.cell[m], |k| down[k] += miss);
+                    }
+                }
+                down
+            });
+            step += 1;
+            let rate = t.rate * (1.0 - (step - 1) as f64 / steps as f64);
+            let (a, b) = (1.0 - 0.9f64.powi(step), 1.0 - 0.999f64.powi(step));
+            for k in 0..n {
+                let sum: f64 = down.iter().map(|x| x[k]).sum();
+                let e = sum / batch.len() as f64 - t.hold * ready.weights[k];
+                slope[k] = 0.9 * slope[k] + 0.1 * e;
+                power[k] = 0.999 * power[k] + 0.001 * e * e;
+                ready.weights[k] += rate * (slope[k] / a) / ((power[k] / b).sqrt() + 1e-8);
+            }
+        }
+    }
+}
+/// Set all votes again together. The errors are on the lessons and on others.
+pub fn tune<R: Rules>(
+    g: &R,
+    mind: &Mind,
+    lessons: &[Lesson<R::State>],
+    others: &[Lesson<R::State>],
+    t: &Tune,
+    seed: u64,
+    threads: usize,
+) -> (Mind, Progress) {
+    let mut ready = Ready::new(g, mind);
+    let d = Seen::new(g, &ready.eye, lessons, seed, threads);
+    let o = Seen::new(g, &ready.eye, others, seed + 1, threads);
+    settle(&mut ready, &d, t, seed, threads);
+    let mut out = mind.clone();
+    for (k, &id) in ready.order.iter().enumerate() {
+        out.patterns[id as usize].weight = ready.weights[k];
+    }
+    let progress = Progress {
+        patterns: out.patterns.len(),
+        known: d.loss(&d.sums(&ready, threads)),
+        other: o.loss(&o.sums(&ready, threads)),
+    };
+    (out, progress)
 }

@@ -39,12 +39,23 @@ fn main() {
         if sum > 0.5 { all.push(Lesson { s, moves, share: v.iter().map(|x| x / sum).collect() }) }
     }
     let others = all.split_off(all.len() * 19 / 20);
+    if a[3] == "tune" {
+        // general LESSONS MAX tune FILE THREADS OUT PASSES RATE HOLD
+        let mind = Mind::from_text(&fs::read_to_string(&a[4]).unwrap()).unwrap();
+        let x = |i: usize| a[i].parse::<f64>().unwrap();
+        let how = grow::Tune { passes: x(7) as usize, rate: x(8), hold: x(9) };
+        let t = Instant::now();
+        let (m, p) = grow::tune(&C4, &mind, &all, &others, &how, 1, x(5) as usize);
+        fs::write(&a[6], m.to_text()).unwrap();
+        println!("tuned {how:?}: patterns {} error {:.4}, on other games {:.4}, keeps the value {:.2}% (before {:.2}%) after {:.0} s", p.patterns, p.known, p.other, exam(&m), exam(&mind), t.elapsed().as_secs_f32());
+        return;
+    }
     let mut mind = Mind::default();
     if a[4] != "plain" {
         let cfg = discover::Cfg::default();
         mind.shapes = discover::never(&C4, &discover::boards(&C4, cfg.games, 1), &cfg);
     }
-    let cfg = grow::Cfg { rounds: a[3].parse().unwrap(), counts: a[4] == "counts" || a[4] == "places", places: a[4] == "places", ..grow::Cfg::new(a[5].parse().unwrap()) };
+    let cfg = grow::Cfg { rounds: a[3].parse().unwrap(), counts: a[4] == "counts" || a[4] == "places", places: a[4] == "places", tune: Some(grow::Tune { hold: env::var("HOLD").map_or(0.001, |h| h.parse().unwrap()), ..Default::default() }), ..grow::Cfg::new(a[5].parse().unwrap()) };
     let t = Instant::now();
     let m = grow::revise(&C4, &mind, &all, &others, &cfg, 1, 1, |p, m| {
         println!("{:6} patterns {:5} error {:.4}, on other games {:.4}, keeps the value {:.2}% after {:.0} s", a[4], p.patterns, p.known, p.other, exam(m), t.elapsed().as_secs_f32());

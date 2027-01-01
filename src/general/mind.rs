@@ -313,7 +313,7 @@ impl Eye {
 /// the tree of what depends on what, so that a no skips all that depends on it.
 pub struct Ready {
     pub eye: Eye,
-    weights: Vec<f64>,
+    pub(super) weights: Vec<f64>,
     /// Where to go on after a no.
     skip: Vec<u32>,
     /// For each cell of a move: where each pattern looks, and what it accepts.
