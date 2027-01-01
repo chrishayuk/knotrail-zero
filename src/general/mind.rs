@@ -22,7 +22,12 @@ pub const MANY: u8 = 5;
 /// Whose piece a cell holds that will never change hands again: nobody's that is
 /// known, mine or theirs.
 pub const STEADY: u8 = 7;
-const LAYERS: usize = 8;
+/// Who could make a move into a cell at once. The rules say so.
+pub const CAN: u8 = 8;
+/// Which of the four kinds of place a cell is, by even or odd row and column.
+/// It belongs to the board, so it does not turn with what is on it.
+pub const PLACE: u8 = 9;
+const LAYERS: usize = 10;
 const MARKS: usize = 4;
 /// Counts stop here.
 const MOST: usize = 3;
@@ -135,6 +140,8 @@ impl Mind {
             CONTENT => g.contents().to_vec(),
             MARK => vec!["no shape", "my shape", "their shape", "shape of both"],
             PARITY => vec!["even", "odd"],
+            CAN => vec!["no move here", "I can move here", "they can move here", "both can move here"],
+            PLACE => vec!["even row and column", "even row, odd column", "odd row, even column", "odd row and column"],
             STEADY => vec!["not known to stay", "mine for good", "theirs for good"],
             _ => vec![],
         };
@@ -192,8 +199,9 @@ impl Eye {
             images: g.symmetries(),
         }
     }
-    /// The layers that have a place, with the counts or without them.
-    pub fn layers(&self, counts: bool) -> Vec<u8> {
+    /// The layers that have a place, with the counts or without them, and with
+    /// what is about the cells themselves or without it.
+    pub fn layers(&self, counts: bool, places: bool) -> Vec<u8> {
         let mut out = vec![CONTENT];
         if !self.lines.is_empty() {
             out.push(MARK);
@@ -203,6 +211,9 @@ impl Eye {
         }
         if self.watch.is_some() {
             out.push(STEADY);
+        }
+        if places {
+            out.extend([CAN, PLACE]);
         }
         out
     }
@@ -214,6 +225,7 @@ impl Eye {
             PARITY => 2,
             FULL..MANY => self.longest + 2,
             STEADY => 3,
+            CAN | PLACE => 4,
             _ => MOST + 1,
         }
     }
@@ -255,6 +267,18 @@ impl Eye {
         if let Some(w) = &self.watch {
             w.mark(content, &mut rest[layer(STEADY)..][..n]);
         }
+        let (mut moves, waiting) = (vec![], g.waiting(s));
+        for (who, s) in [Some(s), waiting.as_ref()].into_iter().enumerate() {
+            let Some(s) = s else { continue };
+            g.moves(s, &mut moves);
+            for to in moves.iter().filter_map(|&m| g.place(s, m).to) {
+                rest[layer(CAN) + to as usize] |= 1 << who;
+            }
+        }
+        for c in 0..n {
+            let (x, y) = (c % self.w as usize, c / self.w as usize);
+            rest[layer(PLACE) + c] = (2 * (y % 2) + x % 2) as u8;
+        }
         for l in MARK..LAYERS as u8 {
             rest[layer(l) + n] = self.answers(l) as u8 - 1;
         }
@@ -264,7 +288,7 @@ impl Eye {
     /// The same board after a symmetry.
     pub fn turn(&self, v: &View, image: usize, out: &mut View) {
         out.0.clone_from(&v.0);
-        for layer in 0..LAYERS {
+        for layer in (0..LAYERS).filter(|&l| l != PLACE as usize) {
             let at = layer * (self.cells + 1);
             for (i, &to) in self.images[image].iter().enumerate() {
                 out.0[at + to as usize] = v.0[at + i];
@@ -416,6 +440,28 @@ mod tests {
         mind.patterns = patterns;
         mind
     }
+    #[test]
+    fn it_sees_who_can_move_where_and_the_kind_of_place() {
+        let eye = Eye::new(&Othello, &Mind::default());
+        let (mut v, mut turned) = (View::default(), View::default());
+        eye.see(&Othello, &Othello.start(), &mut v);
+        let at = |v: &View, layer, cell| v.0[eye.index(layer, 0, 0, cell)];
+        let count = |who| (0..64).filter(|&c| at(&v, CAN, c) == who).count();
+        // Four moves for each side at the start, all to different cells.
+        assert_eq!((count(1), count(2), count(3)), (4, 4, 0));
+        for k in 0..eye.images.len() {
+            eye.turn(&v, k, &mut turned);
+            for c in 0..64 {
+                assert_eq!(at(&turned, CAN, eye.images[k][c as usize]), at(&v, CAN, c));
+                assert_eq!(at(&turned, PLACE, c), (2 * (c / 8 % 2) + c % 2) as u8);
+            }
+        }
+        let eye = Eye::new(&C4, &Mind::default());
+        eye.see(&C4, &C4.start(), &mut v);
+        let open = (0..42).filter(|&c| v.0[eye.index(CAN, 0, 0, c)] == 1).count();
+        assert_eq!(open, 7);
+    }
+
     fn agrees<R: Rules>(g: &R, seed: u64) {
         let mut rng = Rng::new(seed);
         let mind = any(g, &mut rng);

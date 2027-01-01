@@ -34,6 +34,8 @@ pub struct Cfg {
     pub block: usize,
     /// Whether a question can be about how full the shapes are.
     pub counts: bool,
+    /// Whether a question can be about who can move to a cell, and its place.
+    pub places: bool,
     pub threads: usize,
 }
 impl Cfg {
@@ -48,6 +50,7 @@ impl Cfg {
             caution: 3.0,
             block: 40,
             counts: true,
+            places: true,
             threads,
         }
     }
@@ -143,7 +146,7 @@ fn questions(
 ) -> Vec<(f64, Ask, f64)> {
     let mut out = vec![];
     let mut places: Vec<(u8, i8, i8)> = vec![];
-    for layer in eye.layers(cfg.counts) {
+    for layer in eye.layers(cfg.counts, cfg.places) {
         places.extend(eye.offsets().into_iter().map(|(dy, dx)| (layer, dy, dx)));
     }
     places.push((PARITY, 0, 0));

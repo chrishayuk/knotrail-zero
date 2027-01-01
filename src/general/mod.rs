@@ -41,6 +41,11 @@ pub trait Rules: Sync {
     /// What each cell holds, as an index of `contents`.
     fn look(&self, s: &Self::State, out: &mut [u8]);
     fn place(&self, s: &Self::State, m: Move) -> Place;
+    /// The same board if the other player had the move, where that has a
+    /// meaning and is not the same for both.
+    fn waiting(&self, _s: &Self::State) -> Option<Self::State> {
+        None
+    }
     /// Where each cell goes under every symmetry of the rules, itself first.
     fn symmetries(&self) -> Vec<Vec<Cell>>;
     fn cells(&self) -> usize {

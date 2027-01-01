@@ -174,6 +174,9 @@ impl Rules for Othello {
         let lead = s.mine.count_ones() as i32 - s.theirs.count_ones() as i32;
         over.then(|| lead.signum() as f64)
     }
+    fn waiting(&self, s: &State) -> Option<State> {
+        Some(s.turned())
+    }
     fn look(&self, s: &State, out: &mut [u8]) {
         stones(s, |i| 1 << i, out);
     }
