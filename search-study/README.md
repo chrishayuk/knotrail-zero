@@ -139,7 +139,7 @@ Neither parity at 25 ms nor a change in the crossover has been established.
 
 ## Reproduction
 
-Run from the private Zero root on macOS. Use a fresh checkout for reruns.
+Run from the repository root on macOS. Use a fresh checkout for reruns.
 Python 3.12, NumPy, CPU PyTorch and the external assets described in
 [the crossover study](../results/crossover/README.md) are needed. The solver
 answer file is checked by digest. Only the reserve exclusion routine reads

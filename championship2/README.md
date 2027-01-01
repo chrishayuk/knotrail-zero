@@ -15,12 +15,12 @@ moves, terminal outcomes, start and colour order, trial counts and CPU
 allowances. It reads the original Championship I metadata to label the
 historical players. To recheck WDL counts, supply the Pons file described
 in [crossover](../results/crossover/README.md) under work/crossover. Without
-the file only the archived solver aggregates are available.
+the file only the archived solver aggregates are available. The audit insists
+on the source of the matches, so `records` runs it on the published revision.
+It needs a full clone.
 
 ```sh
-python3 championship2/audit.py
-python3 championship2/compare.py
-git diff --exit-code -- results/championship2 arena/Players/championship2.json
+python3 scripts/reproduce.py records
 cargo build --release --locked --manifest-path championship2/Cargo.toml
 cargo test --release --locked --manifest-path championship2/Cargo.toml
 cargo clippy --release --locked --manifest-path championship2/Cargo.toml --all-targets -- -D warnings
@@ -98,4 +98,4 @@ Run `bash championship2/web/export.sh` to collect the handoff in work/ii/site.
 Serve that folder over local HTTP and open discovery.html. Test with
 `python3 championship2/web/browser_test.py` using Playwright, optionally
 setting CHROMIUM to an installed browser executable. The standalone recorded
-replay remains in inspect.html. All material is for review before publication.
+replay remains in inspect.html.

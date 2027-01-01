@@ -1,6 +1,6 @@
 # The studies
 
-Every experiment of Knotrail Zero, with what failed as well as what worked. [REPORT.md](REPORT.md) is the full report, and [REPRODUCE.md](REPRODUCE.md) has one command for each published claim.
+The experiments of Knotrail Zero up to Championship II, with what failed as well as what worked. Later ones are in [RESEARCH.md](RESEARCH.md) and [foundation](foundation/README.md). [REPORT.md](REPORT.md) is the full report, and [REPRODUCE.md](REPRODUCE.md) has one command for each published claim.
 
 **What did Zero learn to do without search?** Across every four-move opening played in both colours, the three mixed-start policies averaged 64.60% against 30 simulations per move and 40.46% against 100. One earlier checkpoint scored 52.14% against 100 across five fresh match seeds. The [search-free study](results/composition/README.md) also tests recursive composition, tactical retention and what happens when the teacher gets more search.
 
@@ -30,7 +30,7 @@ Every experiment of Knotrail Zero, with what failed as well as what worked. [REP
 
 **[Independent ARENA comparison](results/crossover/README.md)** measures the frozen players on 6,705 solver positions, matches them against ARENA Education’s published neural checkpoint and records actual search throughput on six CPU clocks. [Review a game](results/crossover/review.html) to see exactly which moves surrender a win.
 
-## Current research question
+## The question behind the retention studies
 
 **Can Zero keep earlier abilities as it learns new ones?** Cumulative learning is the priority. One search-free Connect Four policy cleared all three original retention targets and scored 54.79% against 100 simulations per move on fresh four-move match streams. On unseen positions it lost nine solved answers relative to the later player. The [retention study](results/retention/README.md) traces 202 lost answers, tests five interventions and follows six training runs for 100 generations each. The [offline explorer](results/retention/explorer.html) shows how individual weight changes affected play.
 

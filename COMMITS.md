@@ -30,6 +30,7 @@ The reports and their sealed records still name the old identifiers, because cha
 | `9883614` | `b2a7004` | Predeclare matched structural learning and reserve disjoint Direct panels |
 | `4c75b21` | `01bd234` | Freeze three search-free students and 512 unseen openings before assessment |
 | `8de244a` | `bf3eb8d` | Open Zero III with paired Direct diagnostics and predeclare the frozen student test |
+| `61b2781` | `dec9d29` | The tag zero-championship-v2 |
 | `e16ac22` | `c7f5edf` | Report 5,632 frozen-player games and account for terminal revisits in the pilot |
 | `3defa4f` | `557064c` | Predeclare one-second primary test and freeze the paired clock championship |
 | `48ec754` | `4a264e7` | Benchmark the frozen ARENA model across CPU clocks and trace opening errors |

@@ -1,6 +1,6 @@
 # Knotrail Zero · Experimental history
 
-This branch continues the [search study](search-study/README.md) from 0b47e0b. It publishes research through Zero XV and the [measurement proposal for XVI](search-study/xvi/CONTRIBUTION.md). The competitive releases and the website have separate release processes.
+These studies continue the [search study](search-study/README.md) from 0b47e0b, through Zero XV and the [measurement proposal for XVI](search-study/xvi/CONTRIBUTION.md). The work after them is in [foundation](foundation/README.md). No study here changed a released player.
 
 ## Where to start
 

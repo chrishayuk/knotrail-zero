@@ -31,24 +31,27 @@ Zero also learns to play, by playing against itself. It has no neural network, n
 
 Against [ARENA Education's network](https://huggingface.co/arena-education/2.5-alphazero-connect4-weights), trained by somebody else in the style of AlphaZero:
 
+Championship II, where the network ran in our Python search:
+
 | Time for each move | Zero III's share of the points |
 |---|---:|
 | No search | 35.55% |
 | 100 ms | 50.05% |
 | 1 second | 58.45% |
 
-It is not DeepMind's AlphaZero. **How much of that is learning, and how much is fast search, is still open.** In a small test at one second, ordinary search with nothing learned scored 55.30% against the same network, and Zero III 58.33%, over 66 games each. That is too few to separate them. At 100 simulations each, what Zero learned shows: 32.35% against 14.71%. [The full test](search-study/iii/controls.md). More objections, and what we can answer: [Why you might not be impressed](https://knotrail.org/zero/doubts).
+It is not DeepMind's AlphaZero. **A faster opponent made it closer.** We then ran the same network in faster native code. At one second Zero III scored 53.91% and ordinary search with nothing learned 44.68%, over 1,024 games each on the same openings. At 100 ms Zero III scored 47.07%, and lost. So at one second what Zero learned is worth about nine points against this opponent, on this machine. [The rematch](foundation/native-clock/RESULTS.md). [An earlier, smaller test](search-study/iii/controls.md) could not separate the two. More objections, and what we can answer: [Why you might not be impressed](https://knotrail.org/zero/doubts).
 
 ## Read on
 
 - [REPRODUCE.md](REPRODUCE.md): one command for each claim, what reproduces exactly, what failed, and the earlier work this stands on
-- [STUDIES.md](STUDIES.md): every experiment
+- [STUDIES.md](STUDIES.md): the experiments up to Championship II
 - [REPORT.md](REPORT.md): the full report
-- [foundation](foundation/README.md): the later work on Knotrail Core 0.10.2 and Knotrail Learn 0.1.0. Read its migration guide before opening older repositories
+- [foundation](foundation/README.md): the later work. What was tried to make the players better, what helped and what did not
+- [othello-web](othello-web/README.md): the same ideas on Othello, in your browser. Open `othello-web/standalone.html`
 - [RESEARCH.md](RESEARCH.md): the later studies, and how to reproduce them
 - [knotrail.org/zero](https://knotrail.org/zero): play against it, and look inside
 
-This is an experiment, not a library. It is built on [Knotrail](https://github.com/chrishayuk/knotrail), an engine for versioned computation, and uses only its public interface. The learning loop of the original player keeps its state there. The three patterns and the tactic are a graph in [tactic](tactic/src/lib.rs), where you can take out a pattern and see the tactic fall. The search that found them, and the fast player, are ordinary Rust.
+This is an experiment, not a library. It is built on [Knotrail](https://github.com/chrishayuk/knotrail), an engine for versioned computation, and uses only its public interface. The source uses Knotrail 0.10.2. The championships were played on 0.8.0. The learning loop of the original player keeps its state there. The three patterns and the tactic are a graph in [tactic](tactic/src/lib.rs), where you can take out a pattern and see the tactic fall. The search that found them, and the fast player, are ordinary Rust.
 
 ## What is in it
 
@@ -75,6 +78,11 @@ This is an experiment, not a library. It is built on [Knotrail](https://github.c
 | `src/knot/` | The evaluation and a search as Knotrail graphs. `names.rs` holds every label and number of the format | No |
 | `src/bin/zero/` | The experiments, one file each | |
 | `src/bin/perf/` | ZERO-PERF, the benchmarks of the engine | |
+| `src/foundation.rs` | The acquisition path that both games share, on Knotrail Learn | No |
+| `championship2/`, `tactic/` | Zero III as it played, and its tactic as a Knotrail graph | Connect Four |
+| `neural/` | The neural opponents, and the programs that play them | Connect Four |
+| `web/`, `othello-web/` | The engines in the browser | One each |
+| `search-study/`, `foundation/` | The later studies, each with its own programs | Connect Four and Othello |
 | `arena/` | [Zero Arena](arena/README.md), a macOS app to watch, play and look inside | |
 
 ## Run it

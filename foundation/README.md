@@ -1,14 +1,20 @@
 # Zero Foundation
 
-The branch `foundation/learn` starts at the published Zero research snapshot `1d1f669`. Six competitive profiles have executable regression fixtures. Both games now exercise the same experimental acquisition and qualification path. The first downstream tests moved in opposite directions. **No competitive player was replaced.**
+This work starts at the published research snapshot `1d1f669`, and is now part of `main`. Six competitive profiles have executable regression fixtures. Both games now exercise the same experimental acquisition and qualification path. The first downstream tests moved in opposite directions. **No competitive player was replaced.**
 
 [Architecture and Learn requirements](ARCHITECTURE.md) · [Protocol and amendment](PROTOCOL.md) · [Qualification report](REPORT.md) · [Acquisition notebook](Acquisition.ipynb) · [Qualification notebook](Qualification.ipynb)
 
-## Current work
+## Later work
 
-[Native ARENA clock extension](native-clock/README.md) ·
-[Foundation 2 acquisition trial](two/README.md) ·
-[Inspect the Othello switch](two/Intervention.ipynb)
+No experiment here has replaced a released player so far.
+
+- [Native ARENA rematch](native-clock/RESULTS.md): the same network in faster code, and plain search as a control
+- [Foundation 2, first trial](two/README.md): no challenger qualified. [Inspect the Othello switch](two/Intervention.ipynb)
+- [Direct](direct/README.md) and [the final gap](gap/README.md): closer to ARENA without search, still behind
+- [Same strategy, different columns](abstract/README.md): an argument put together from two earlier ones
+- [Seven replies](relations/README.md): six new guarantees on selected positions, and no reliable gain in whole games
+
+Some later experiments used Knotrail Learn 0.2.0-alpha.1, which is not published. Their programs cannot be rebuilt from this repository. Their recorded results can still be read.
 
 ## Competitive track
 
@@ -47,7 +53,11 @@ do
 done
 ```
 
-Use `CARGO_NET_OFFLINE=true` once all dependencies have been cached. The historical campaigns retain their original reproduction procedures at the baseline commit. Before resuming a pre-0.9 learning database, convert a closed copy with `knotrail-convert --repository OLD NEW`, inspect the conversion report and verify the required pins. Keep the original and any companion files. The converter carries branch-reachable commits. It does not restore an arbitrary old session.
+Use `CARGO_NET_OFFLINE=true` once all dependencies have been cached. The historical campaigns retain their original reproduction procedures at the baseline commit. 
+
+## Opening an older repository
+
+Before resuming a pre-0.9 learning database, convert a closed copy with `knotrail-convert --repository OLD NEW`, inspect the conversion report and verify the required pins. Keep the original and any companion files. The converter carries branch-reachable commits. It does not restore an arbitrary old session.
 
 ## Competitive interface
 
@@ -60,7 +70,7 @@ printf '34628173824 68853694464 direct 918440 0 100\n' | work/othello/zero-othel
 
 Use direct, guided or champion for either game. Othello also supports uct. Direct ignores the simulation budget. The [frozen registry](results/baseline.json) binds model hashes, fit IDs, roles, budgets, openings and decisions. [All Othello games](results/games.json) include both colours in successive rows, a hexadecimal byte per action and results from Zero's seat. [The independent verifier](verify_players.py) reconstructs positions from the initial board without relying on the candidate's move generator.
 
-The local private parity path is optional. For custodians with the original binaries, export only the frozen Othello source tree into scratch storage. The website and private materials are excluded from this branch.
+This last check needs a commit and binaries that were not published. It is kept as a record.
 
 ```sh
 mkdir -p work/snapshot
@@ -74,7 +84,7 @@ The optional checks use rustc, Clippy, wasm32-unknown-unknown and Node. OLD_CONN
 
 ## Development policy
 
-* `main` holds reviewed competitive releases. `foundation/learn` owns the shared path. `research/zero-*` holds hypotheses and unqualified models. No branch automatically updates another.
+* `main` holds the released players and this research. Nothing here replaces a released player automatically. Older reports name the branch `foundation/learn`, where this work was done.
 * New research should supply a game adapter, a frozen incumbent, evidence identity and an explicit comparison. Use the common library for admission and matched accounting wherever applicable. Keep solver and teacher diagnostics independent. Carry the source revision, observation order, evidence roles, operator version, parents and rejected alternatives with the result.
 * A proposal may be retained, made eligible for discovery, or permitted to score under separate controls. Qualified promotion makes a predicate available for subsequent discovery by default. An explicit withdrawal records a new revision. Reopening the old pin remains possible.
 * Competitive review is a separate manual gate. Require sealed paired matches against the incumbent and external controls, repeated training histories, gross acquisition and loss identities, a declared regression allowance, matched budgets, model and runtime costs, exact recovery, and native/browser parity. If inconclusive, keep research status. Archive negative results. No command in this directory changes the competitive registry automatically.

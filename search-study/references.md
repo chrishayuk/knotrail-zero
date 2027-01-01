@@ -1,5 +1,7 @@
 # Frozen references · 29 December 2026
 
+Written while the repository was private. The tags now lead to `c7f5edf` and `dec9d29`. See [COMMITS.md](../COMMITS.md).
+
 The default branch of the private repository is main. Both releases are
 independent of this study. These are the annotated objects and commits read back
 from the remote. The current private plan refused ruleset protection. Anyone
