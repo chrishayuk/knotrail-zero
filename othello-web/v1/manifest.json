@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "status": "local review only",
+  "status": "published",
   "reference": "value",
   "files": {
     "LICENSE.txt": {
@@ -8,8 +8,8 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "NOTICE.txt": {
-      "bytes": 641,
-      "sha256": "bef2e18f18ef2766ab9f598d0d4dec92d293269dcd2bcc88264be1391c69ab43"
+      "bytes": 696,
+      "sha256": "e8b2ffa5f54a2105c318008e4af47a961f47149ebad076b01deaa73dc4afe48f"
     },
     "data/address.json": {
       "bytes": 2939,

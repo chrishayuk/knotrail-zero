@@ -74,7 +74,7 @@ def main():
         == json.loads(read("evidence/metrics.json"))["sha256"]
     )
     manifest = dict(
-        version=version, status="local review only", reference="value", files=items
+        version=version, status="published", reference="value", files=items
     )
     (here / "v1/manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     files = {
