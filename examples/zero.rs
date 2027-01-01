@@ -4,7 +4,7 @@
 //! zero join GAME OUT PLAYER...    one player that adds up the votes of several
 //! zero keep GAME FILE PLAYER [RESERVE]    put a practised player into the history that it came from
 //! zero show GAME FILE           what it knows, for people
-//! zero export GAME FILE OUT     the player as text
+//! zero export GAME FILE OUT [GENERATION]    the player as text, or an earlier generation of it
 //! zero play GAME FILE           one line in, BUDGET MOVES; one line out, MOVE 0 CPU_US 1 0. FILE is an export
 //! zero against-search GAME FILE SIMS PAIRS THREADS SEED    without search, against plain search
 use knotrail_zero::{
@@ -119,7 +119,13 @@ fn run<R: Rules>(g: &R, a: &[String]) {
         }
         "show" | "export" => {
             let b = Book::open(Path::new(&a[3]), &Book::read(Path::new(&a[3])).unwrap()).unwrap();
-            let m = b.mind(b.tip).unwrap();
+            let pin = a.get(5).map_or(b.tip, |k| {
+                let k: u32 = k.parse().unwrap();
+                *(b.history().unwrap().iter())
+                    .find(|p| b.generation(**p).unwrap() == k)
+                    .expect("no such generation")
+            });
+            let m = b.mind(pin).unwrap();
             if a[1] == "export" {
                 return fs::write(&a[4], m.to_text()).unwrap();
             }

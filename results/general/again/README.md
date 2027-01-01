@@ -40,3 +40,15 @@ cmp work/player.mind results/general/again/player.mind
 ```
 
 This recounts all 12,288 games and plays 161,674 moves of the two Zeros again. With the network installed, adding `network` asks it for its 38,056 moves of the test. All were the same.
+
+## Every version of it
+
+[curve.txt](curve.txt) has the score of all 17 versions in this training against the network, without search on either side: the version, its games, its score and the 95% range. They go from 42.38% and 44.41% after the first lessons to 53.93%. All played the openings of the match. Only the last line is the registered match. The others were played afterwards, to see the curve, and no choice depended on them.
+
+The histories `loop-1.knot` and `loop-2.knot` are made by the training command, and hold every version:
+
+```sh
+target/release/examples/zero export connect-four work/course/loop-1.knot work/generation-3.mind 3
+```
+
+`examples/training.rs` plays the games of a generation again and writes the lessons it learned from. For the first two generations of the first loop it gives 193,037 and 219,502 lessons, as in [training.log](training.log).
