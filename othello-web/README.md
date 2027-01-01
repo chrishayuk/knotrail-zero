@@ -1,6 +1,6 @@
 # Zero Othello · browser handoff 1.0.0
 
-**Local review only.** Othello is the second experiment. Connect Four asked what winning looks like. Here the question is what can never change. Zero learned relationships that predict whether a disc keeps its colour. The game rules, observation language, operators and iteration machinery were supplied. A mark during play is a prediction. Only the independently checked examples support statements about all continuations.
+Othello is the second experiment. Connect Four asked what winning looks like. Here the question is what can never change. Zero learned relationships that predict whether a disc keeps its colour. The game rules, observation language, operators and iteration machinery were supplied. A mark during play is a prediction. Only the independently checked examples support statements about all continuations.
 
 ## First run
 

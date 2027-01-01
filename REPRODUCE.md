@@ -1,6 +1,6 @@
 # Check it yourself
 
-You need Rust 1.98 or later, Python 3.12 and Git. The first build fetches [Knotrail](https://github.com/chrishayuk/knotrail) v0.8.0 at the commit fixed in `Cargo.lock`. The commands below need no other download, no network weights and no solver.
+You need Rust 1.98 or later, Python 3.12 and Git. The first build fetches [Knotrail](https://github.com/chrishayuk/knotrail) at the versions fixed in each `Cargo.lock`. The commands below need no other download, no network weights and no solver.
 
 | Claim | Command | Time on an Apple M3 Max |
 |---|---|---|
@@ -11,6 +11,8 @@ You need Rust 1.98 or later, Python 3.12 and Git. The first build fetches [Knotr
 | Both championships add up, game by game | `python3 scripts/reproduce.py records` | seconds |
 
 Each command stops with an error if a result differs from the record.
+
+The matches were played on Knotrail v0.8.0. The source has since moved to 0.10.2, so `records` takes the published revision out of Git and runs the audits there, on the records as they are now. It needs a full clone.
 
 ## What comes out the same, and what does not
 

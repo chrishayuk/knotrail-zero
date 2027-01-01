@@ -40,6 +40,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
+name = "const-oid"
+version = "0.10.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
+
+[[package]]
 name = "cpufeatures"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -64,6 +70,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
 dependencies = [
  "block-buffer",
+ "const-oid",
  "crypto-common",
 ]
 
@@ -146,11 +153,22 @@ dependencies = [
 
 [[package]]
 name = "knotrail"
-version = "0.8.0"
-source = "git+https://github.com/chrishayuk/knotrail?tag=v0.8.0#da17de7f90a6431fc90a43d95a83e1405257ef31"
+version = "0.10.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1b716e53f34f909eba8763a852f4f2ca3214d6116e794e456e36215e2d96139c"
 dependencies = [
  "rusqlite",
  "sha2",
+]
+
+[[package]]
+name = "knotrail-learn"
+version = "0.1.0"
+source = "git+https://github.com/chrishayuk/knotrail?rev=56ecf21478a6bd8b935a72377f8bb58ecd0be546#56ecf21478a6bd8b935a72377f8bb58ecd0be546"
+dependencies = [
+ "knotrail",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -158,7 +176,11 @@ name = "knotrail-zero"
 version = "0.1.0"
 dependencies = [
  "knotrail",
+ "knotrail-learn",
  "libc",
+ "serde",
+ "serde_json",
+ "sha2",
 ]
 
 [[package]]
@@ -252,6 +274,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
 dependencies = [
  "serde_core",
+ "serde_derive",
 ]
 
 [[package]]

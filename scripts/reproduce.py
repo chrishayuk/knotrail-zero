@@ -11,14 +11,18 @@ python3 scripts/reproduce.py all
 import csv
 from pathlib import Path
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 
 os.chdir(Path(__file__).resolve().parent.parent)
 sys.path.insert(0, "scripts")
 from discover import expand, games, generate, root, seeds, winning  # noqa: E402
 
 SIZE = 512
+#: The revision that both championships were published from.
+PUBLISHED = "2642d958336c3bd40ea668fdaf5c51cf223e771a"
 nobody = (lambda s: s, frozenset())
 
 
@@ -189,22 +193,38 @@ def tactic():
 
 
 def records():
+    """The audits insist on the source of the matches, and the source has moved on since.
+    So they run on a copy of the published revision, holding the records as they are here."""
     sys.stdout.flush()
-    for script in [
-        "scripts/cup-audit.py",
-        "championship2/audit.py",
-        "scripts/test_discover.py",
-    ]:
-        print(f"\n{script}", flush=True)
-        done = subprocess.run(
-            [sys.executable, script], env={**os.environ, "PYTHONPATH": "scripts:neural"}
-        )
-        if done.returncode:
-            sys.exit(f"{script} failed")
-    changed = sh("git", "status", "--porcelain", "--", "results")
-    sys.exit("The audits changed files: " + ", ".join(changed)) if changed else print(
-        "\nNo recorded result changed."
-    )
+    with tempfile.TemporaryDirectory() as folder:
+        copy = Path(folder)
+        tree = subprocess.run(
+            ["git", "archive", PUBLISHED], stdout=subprocess.PIPE, check=True
+        ).stdout
+        subprocess.run(["tar", "-x", "-C", copy], input=tree, check=True)
+        for part in ("results", "arena/Players"):
+            shutil.rmtree(copy / part)
+            shutil.copytree(part, copy / part)
+        if Path("work/crossover").exists():
+            (copy / "work").mkdir()
+            (copy / "work/crossover").symlink_to(Path("work/crossover").resolve())
+        for script in [
+            "scripts/cup-audit.py",
+            "championship2/audit.py",
+            "scripts/test_discover.py",
+        ]:
+            print(f"\n{script}", flush=True)
+            done = subprocess.run(
+                [sys.executable, script],
+                cwd=copy,
+                env={**os.environ, "PYTHONPATH": "scripts:neural"},
+            )
+            if done.returncode:
+                sys.exit(f"{script} failed")
+        for part in ("results", "arena/Players"):
+            if subprocess.run(["diff", "-rq", part, copy / part]).returncode:
+                sys.exit("The audits changed the records")
+    print("\nNo recorded result changed.")
 
 
 if __name__ == "__main__":

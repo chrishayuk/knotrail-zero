@@ -1,4 +1,6 @@
-# Release review · private working document
+# Release review · working document
+
+Written on 30 December 2026, before publication, and kept as it was. The package was published with the repository in January 2027, so the instructions below not to push no longer apply. The limits on external opponents, their weights and the reserved Connect Four positions still do.
 
 ## Boundary
 

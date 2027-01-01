@@ -26,7 +26,7 @@ The [identifier map](search-study/public-commits.tsv) lists the original researc
 The review covered historical file versions, including superseded files, notebook cells, nested ZIP and gzip evidence and embedded SQLite bytes. It checked credential patterns, personal paths, large objects, external inputs and release boundaries. A scan cannot guarantee the absence of sensitive information.
 
 * One local rehearsal path now uses a repository-relative name. Its dependent checksum records were updated. Experimental observations were preserved.
-* The browser integration step contributes only the [independent replay helpers](search-study/othello-replay) used in later investigations. Imports and their manifests reflect that extraction. The Othello browser distribution and release working documents are excluded.
+* The browser integration step contributes only the [independent replay helpers](search-study/othello-replay) used in later investigations. Imports and their manifests reflect that extraction. That step left out the Othello browser package. It was added to main later, in [othello-web](othello-web/README.md), with its models and evidence.
 * Separate language model measurements were omitted from two notes. The proposed counterfactual tests remain.
 * Large research files include compressed graph snapshots. The largest is the 28 MiB learning checkpoint under search-study/consume/results. The study keeps these for reproducibility. Scratch builds and local working archives are excluded.
 
