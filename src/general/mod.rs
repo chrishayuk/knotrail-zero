@@ -4,8 +4,11 @@
 pub mod discover;
 pub mod games;
 pub mod grow;
+pub mod cycle;
 pub mod mind;
+pub mod play;
 pub mod steady;
+pub mod store;
 
 /// A legal move, by a number that only its game understands.
 pub type Move = u16;

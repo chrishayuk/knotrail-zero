@@ -123,6 +123,10 @@ impl Seen {
     }
 }
 
+/// Into how many pieces the lessons are split. It is not the number of threads,
+/// since sums in another order are not the same bits.
+const PIECES: usize = 48;
+
 #[derive(Clone, Copy, Default)]
 struct Sum {
     miss: f64,
@@ -234,7 +238,7 @@ pub fn revise<R: Rules>(
             }
         }
         // Where much is unexplained.
-        let pieces: Vec<&[u32]> = part.chunks(n.div_ceil(4 * cfg.threads)).collect();
+        let pieces: Vec<&[u32]> = part.chunks(n.div_ceil(PIECES)).collect();
         let heat = par::map(&pieces, cfg.threads, |_, part| {
             let mut heat = vec![0f64; now.patterns.len()];
             for &i in *part {
