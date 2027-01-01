@@ -17,3 +17,7 @@ Written and committed, with its openings, before the player was chosen.
 - Zero as it was before its long practice against the network.
 
 All games are replayed by an independent referee.
+
+## Added before the match, after the players were ready
+
+Two players had the same mean, 52.6611%, and the rule above did not say what to do then. They are the two best players joined into one, and the same after practice of its own. The second is taken, since it won 55.0% of the points against the first in 1,992 games. On 2,048 more games of development, which chose nothing, it scored 52.12% [50.43, 53.82] against the network. No game on the openings of the match had been played when this was written.
