@@ -5,6 +5,7 @@ pub mod cycle;
 pub mod discover;
 pub mod games;
 pub mod grow;
+pub mod join;
 pub mod mind;
 pub mod play;
 pub mod practise;

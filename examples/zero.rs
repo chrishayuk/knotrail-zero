@@ -1,5 +1,6 @@
 //! The general loop. zero learn GAME FILE GENERATIONS SEED THREADS GAMES SIMS [RESERVE [PRACTICE STEPS]]
 //! zero practise GAME FILE OUT THREADS STEPS GAMES RATE [RESERVE [PARENTS]]    games without search; files are exports
+//! zero join GAME OUT PLAYER...    one player that adds up the votes of several
 //! zero keep GAME FILE PLAYER [RESERVE]    put a practised player into the history that it came from
 //! zero show GAME FILE           what it knows, for people
 //! zero export GAME FILE OUT     the player as text
@@ -92,6 +93,17 @@ fn run<R: Rules>(g: &R, a: &[String]) {
                 100.0 * points,
                 2 * games,
                 knotrail_zero::general::store::name(&pin)
+            );
+        }
+        "join" => {
+            let read = |f: &String| Mind::from_text(&fs::read_to_string(f).unwrap()).unwrap();
+            let all: Vec<Mind> = a[4..].iter().map(read).collect();
+            let m = knotrail_zero::general::join::join(g, &all).expect("not the same shapes");
+            fs::write(&a[3], m.to_text()).unwrap();
+            println!(
+                "{} patterns from {:?}",
+                m.patterns.len(),
+                all.iter().map(|m| m.patterns.len()).collect::<Vec<_>>()
             );
         }
         "show" | "export" => {
