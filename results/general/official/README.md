@@ -51,4 +51,4 @@ target/release/examples/zero train connect-four work/course 11 12
 target/release/examples/zero export connect-four work/course/player.knot work/player.mind
 ```
 
-11 is the seed and 12 the number of threads. It takes hours. This is the same recipe with one schedule for both loops, so it does not give the player of the match again. That player can be read, checked and played, but its own training has not been repeated from beginning to end. A first run of the command, from a new seed, has started and has no result yet.
+11 is the seed and 12 the number of threads. It takes hours. This is the same recipe with one schedule for both loops, so it does not give the player of the match again. That player can be read, checked and played, but its own training has not been repeated step by step. The first finished run of the command made a new player that scored [53.93% against the network](../again/README.md), on new openings.

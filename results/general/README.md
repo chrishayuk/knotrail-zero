@@ -2,7 +2,7 @@
 
 `src/general/` is a second, newer learner. It gets the rules of a game and nothing else, and plays itself. The same code learned Connect Four and Othello from nothing. The published players come from the older modules beside it, which have not changed.
 
-**A later player beat the network without search, in a registered match: [53.98% over 4,096 games](official/README.md).** What follows on this page came before that. These are results from development, on openings that were used while the learner was being built.
+**A later player beat the network without search, in a registered match: [53.98% over 4,096 games](official/README.md). A [second run of the training](again/README.md) scored 53.93%.** What follows on this page came before that. These are results from development, on openings that were used while the learner was being built.
 
 ## What it is given, and what it finds
 
