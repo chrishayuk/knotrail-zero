@@ -10,6 +10,7 @@ You need Rust 1.98 or later, Python 3.12 and Git. The first build fetches [Knotr
 | The tactic, stored as a Knotrail graph, gives the scores of Zero III bit for bit in 99,248 positions, and falls when a pattern that it needs is taken out | `python3 scripts/reproduce.py tactic` | 3 minutes |
 | Both championships add up, game by game | `python3 scripts/reproduce.py records` | seconds |
 | Zero beat the network without search: all 12,288 games add up, and the stored player makes the same 117,889 moves | `cargo build --release --example zero`, then `python3 results/general/official/check.py target/release/examples/zero` | a minute, mostly the build |
+| The championship without search: 12,288 games add up, and the new Zero makes the same moves | `cargo build --release --example zero`, then `python3 results/general/field/check.py target/release/examples/zero` | a minute, mostly the build |
 | The newer learner's 1,024 games against the network add up, and its stored player makes the same 9,821 moves | `cargo build --release --example zero`, then `python3 results/general/check.py target/release/examples/zero` | a minute, mostly the build |
 
 Each command stops with an error if a result differs from the record.

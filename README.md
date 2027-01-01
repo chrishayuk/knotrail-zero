@@ -45,7 +45,7 @@ It is not DeepMind's AlphaZero. **A faster opponent made it closer.** We then ra
 
 The newer learner in `src/general/` learned Connect Four and Othello with the same code, from the rules and its own games. In Connect Four, after four generations from nothing, it scored 41.65% against the same network with no search on either side. Zero III scored 39.31% on those openings. Those were development games.
 
-It then practised against itself without search, and two such players were joined into one. In a match whose rules and openings were fixed beforehand, that player **beat the network with no search on either side: 53.98% [52.87, 55.09] over 4,096 games**. It has 27,430 patterns that can be read, no neural network, and no supplied check for a win or a block. [The match, and how it learned](results/general/official/README.md). [The learner, and what did not help](results/general/README.md).
+It then practised against itself without search, and two such players were joined into one. In a match whose rules and openings were fixed beforehand, that player **beat the network with no search on either side: 53.98% [52.87, 55.09] over 4,096 games**. It has 27,430 patterns that can be read, no neural network, and no supplied check for a win or a block. It then [won a championship without search](results/general/field/README.md) against the network and two earlier Zeros. [The match, and how it learned](results/general/official/README.md). [The learner, and what did not help](results/general/README.md).
 
 ## Read on
 

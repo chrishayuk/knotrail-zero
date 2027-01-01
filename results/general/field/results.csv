@@ -1,0 +1,7 @@
+player,opponent,games,wins,draws,losses,score,low,high
+zero,zero-iii,2048,1288,139,621,66.28,64.75,67.82
+zero,zero-i,2048,1574,101,373,79.32,77.83,80.81
+zero,network,2048,1045,145,858,54.57,52.93,56.20
+zero-iii,zero-i,2048,1235,292,521,67.43,65.91,68.95
+zero-iii,network,2048,742,145,1161,39.77,38.09,41.45
+zero-i,network,2048,446,130,1472,24.95,23.41,26.50

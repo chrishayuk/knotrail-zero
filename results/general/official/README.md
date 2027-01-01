@@ -42,4 +42,13 @@ target/release/examples/zero show connect-four results/general/official/player.k
 
 The first check recounts all 12,288 games from their moves and plays Zero's 117,889 moves again. With the network installed, adding `network` asks it for its 77,439 moves in the match again. All were the same. The logs of the training are in [history](history).
 
-Training again from nothing takes hours, and has not been repeated from beginning to end.
+## Train another one
+
+One command now does the whole of this, from the rules to a player: two loops, the long practice, the joining and the last practice. Every stage is a generation in Knotrail, and a run that was stopped goes on with the stage it was in. The same seed gives the same player, whatever the number of threads.
+
+```sh
+target/release/examples/zero train connect-four work/course 11 12
+target/release/examples/zero export connect-four work/course/player.knot work/player.mind
+```
+
+11 is the seed and 12 the number of threads. It takes hours. This is the same recipe with one schedule for both loops, so it does not give the player of the match again. That player can be read, checked and played, but its own training has not been repeated from beginning to end. A first run of the command, from a new seed, has started and has no result yet.
