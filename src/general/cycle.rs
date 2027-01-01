@@ -65,7 +65,7 @@ impl Cfg {
             p.threads = 0;
         }
         format!(
-            "general 2\ngame {}\nreserve {} {mark}\n{cfg:?}\n",
+            "general 3\ngame {}\nreserve {} {mark}\n{cfg:?}\n",
             g.name(),
             all.len()
         )
@@ -147,7 +147,12 @@ impl<'a, R: Rules> Cycle<'a, R> {
             error.push(format!("{:.4}", p.other))
         });
         let next = match &cfg.practise {
-            Some(p) => practise::practise(g, &next, p, &self.reserve, seed, |_, _, _| ()),
+            Some(p) => {
+                let next = practise::practise(g, &next, p, &self.reserve, seed, |_, _, _| ());
+                let (next, size) = grow::calm(g, &next, &others, seed, cfg.play.threads);
+                error.push(format!("votes times {size:.3}"));
+                next
+            }
             None => next,
         };
         let (a, b) = (Ready::new(g, &next), Ready::new(g, &self.mind));
@@ -220,6 +225,20 @@ mod tests {
             assert_eq!(whole.book.tip, again.book.tip);
         }
         assert!(!whole.mind.patterns.is_empty());
+        // Other sizes of the votes, and the same moves.
+        let lessons = play::lessons(g, &whole.mind, &whole.cfg.play, &HashSet::new(), 9).concat();
+        let (calm, size) = grow::calm(g, &whole.mind, &lessons, 1, 4);
+        assert!(size > 0.0);
+        let (a, b) = (Ready::new(g, &whole.mind), Ready::new(g, &calm));
+        let same = lessons
+            .iter()
+            .filter(|l| a.choose(g, &l.s) == b.choose(g, &l.s))
+            .count();
+        assert!(
+            same * 100 >= lessons.len() * 99,
+            "{same} of {}",
+            lessons.len()
+        );
         assert_eq!(whole.book.mind(whole.book.tip).unwrap(), whole.mind);
         assert_eq!(whole.book.history().unwrap().len(), 4);
         assert!(Cycle::open(g, &two, small(4, 4), HashSet::new()).is_err());

@@ -493,6 +493,35 @@ pub(super) fn sprout<R: Rules>(
         .collect()
 }
 
+/// All votes times one number, the one that makes the chances of the moves fit
+/// the lessons best. The order of the moves stays, and so does how it plays.
+/// Practice makes votes large, and a search needs to know how sure they are.
+pub fn calm<R: Rules>(
+    g: &R,
+    mind: &Mind,
+    lessons: &[Lesson<R::State>],
+    seed: u64,
+    threads: usize,
+) -> (Mind, f64) {
+    let ready = Ready::new(g, mind);
+    let d = Seen::new(g, &ready.eye, lessons, seed, threads);
+    let sums = d.sums(&ready, threads);
+    let loss = |x: f64| d.loss(&sums.iter().map(|s| s * x.exp()).collect::<Vec<_>>());
+    // The error has one lowest point in this number.
+    let (mut low, mut high) = (-8.0, 2.0);
+    for _ in 0..30 {
+        let (a, b) = (low + (high - low) / 3.0, high - (high - low) / 3.0);
+        if loss(a) < loss(b) {
+            high = b;
+        } else {
+            low = a;
+        }
+    }
+    let size = f64::exp((low + high) / 2.0);
+    let mut out = mind.clone();
+    out.patterns.iter_mut().for_each(|p| p.weight *= size);
+    (out, size)
+}
 /// How all the votes are set again together.
 #[derive(Clone, Copy, Debug)]
 pub struct Tune {
