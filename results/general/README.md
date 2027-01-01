@@ -2,7 +2,7 @@
 
 `src/general/` is a second, newer learner. It gets the rules of a game and nothing else, and plays itself. The same code learned Connect Four and Othello from nothing. The published players come from the older modules beside it, which have not changed.
 
-**These are results from development.** The Connect Four openings were used while the learner was being built. There has been no registered match, and the network is still ahead.
+**A later player beat the network without search, in a registered match: [53.98% over 4,096 games](official/README.md).** What follows on this page came before that. These are results from development, on openings that were used while the learner was being built.
 
 ## What it is given, and what it finds
 
@@ -50,6 +50,8 @@ With 57,000 positions from the searches of Zero Guided, one run each. The error 
 | Also about how full shapes are | 0.3384 |
 | Also about who can move to a cell and what kind of place it is | 0.3414, no help. Off unless asked for |
 | Without that, but all votes set again together after every block of patterns | 0.3151 |
+
+Against the network, learning to copy the search better did not help: a player with the last change scored 42.53%, as before. What helped was practice without search, where votes learn from who won. Looking for new patterns in those wins and losses did not.
 
 The last one is in the source now. The two players here were made before it.
 

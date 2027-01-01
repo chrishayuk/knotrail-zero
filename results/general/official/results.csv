@@ -1,0 +1,4 @@
+player,opponent,games,wins,draws,losses,score,low,high
+player,arena,4096,2099,224,1773,53.98,52.87,55.09
+player,arena-checked,4096,1998,240,1858,51.71,50.61,52.80
+before,arena,4096,1688,161,2247,43.18,41.98,44.37
