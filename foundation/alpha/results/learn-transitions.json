@@ -1,0 +1,82 @@
+{
+  "matched": {
+    "both_absent": 0,
+    "degraded": 29,
+    "equal": 6092,
+    "gained_coverage": 0,
+    "gross_gain": 23,
+    "gross_loss": 29,
+    "improved": 23,
+    "lost_coverage": 0,
+    "net": -6,
+    "scored_pairs": 6144
+  },
+  "outcomes": "9d1fdc6654b5bdb127f4fce982297b1ff2b1624f0c45293ea1eab74e9807388c",
+  "pin": "37dc18a86856628bea10102ea08844318103c9af101704151491f80e2f9bc4fa",
+  "witnesses": [
+    {
+      "allow": false,
+      "h1": [
+        "A",
+        "H1"
+      ],
+      "history": 0,
+      "next": [
+        "B",
+        "A1"
+      ],
+      "refutation": [
+        "F8 F1 H1 A5 A1 G1",
+        32,
+        32
+      ],
+      "win": false
+    },
+    {
+      "allow": true,
+      "h1": [
+        "B",
+        "H1"
+      ],
+      "history": 0,
+      "next": [
+        "A",
+        "G1"
+      ],
+      "refutation": null,
+      "win": true
+    },
+    {
+      "allow": false,
+      "h1": [
+        "A",
+        "H1"
+      ],
+      "history": 1,
+      "next": [
+        "A",
+        "G1"
+      ],
+      "refutation": null,
+      "win": true
+    },
+    {
+      "allow": true,
+      "h1": [
+        "B",
+        "H1"
+      ],
+      "history": 1,
+      "next": [
+        "B",
+        "A1"
+      ],
+      "refutation": [
+        "F8 F1 H1 A5 A1 G1",
+        32,
+        32
+      ],
+      "win": false
+    }
+  ]
+}

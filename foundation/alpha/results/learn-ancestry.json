@@ -1,0 +1,100 @@
+{
+  "histories": [
+    {
+      "checks": 70,
+      "depth8_overlap": {
+        "ancestral": 0,
+        "cross": 0,
+        "direct": 16,
+        "reused": 16
+      },
+      "models": 74,
+      "pin": "153f48fbbd97e352bb976256fd087fef31e523c22eb61eacac4858bc68301583"
+    },
+    {
+      "checks": 70,
+      "depth8_overlap": {
+        "ancestral": 0,
+        "cross": 0,
+        "direct": 16,
+        "reused": 16
+      },
+      "models": 74,
+      "pin": "55171c277752ae5ce1bd2fd034a374496f107b93bd456cdde1bac9b132e594f0"
+    },
+    {
+      "checks": 70,
+      "depth8_overlap": {
+        "ancestral": 0,
+        "cross": 0,
+        "direct": 16,
+        "reused": 16
+      },
+      "models": 74,
+      "pin": "b51add1390f640344f7f3019991a00e485128fa23cd51fb54e4f7f06054e249c"
+    },
+    {
+      "checks": 70,
+      "depth8_overlap": {
+        "ancestral": 0,
+        "cross": 0,
+        "direct": 16,
+        "reused": 16
+      },
+      "models": 74,
+      "pin": "87a22577089039307232c69f2fbb51bae3910a55aeb626341b76042628991964"
+    },
+    {
+      "checks": 70,
+      "depth8_overlap": {
+        "ancestral": 0,
+        "cross": 0,
+        "direct": 16,
+        "reused": 16
+      },
+      "models": 74,
+      "pin": "e507d1bf8ad7aaa47d341522688555f0cf54fc5a3e1fb87d50d1f593a20ac96b"
+    },
+    {
+      "checks": 70,
+      "depth8_overlap": {
+        "ancestral": 0,
+        "cross": 0,
+        "direct": 16,
+        "reused": 16
+      },
+      "models": 74,
+      "pin": "0a2717584ed7bef182c20e831912eb969cf8b3a1d25f6ef7cbde620fba25d1d1"
+    }
+  ],
+  "optimism_pp": {
+    "1": {
+      "ancestral": -0.9657118055555554,
+      "cross": -0.9657118055555554,
+      "direct": -0.9657118055555554,
+      "prospective": -0.4123263888888888,
+      "reused": -0.9657118055555554
+    },
+    "2": {
+      "ancestral": 0.9711371527777777,
+      "cross": 0.863986545138889,
+      "direct": 0.9711371527777777,
+      "prospective": 1.62353515625,
+      "reused": 4.444715711805555
+    },
+    "4": {
+      "ancestral": 0.36078559027777785,
+      "cross": 0.4163953993055557,
+      "direct": 2.2515190972222223,
+      "prospective": 0.7703993055555556,
+      "reused": 7.009548611111111
+    },
+    "8": {
+      "ancestral": 0.4855685763888889,
+      "cross": -0.10579427083333352,
+      "direct": 2.2583007812500004,
+      "prospective": 0.436740451388889,
+      "reused": 8.455403645833334
+    }
+  }
+}

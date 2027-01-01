@@ -1,0 +1,98 @@
+{
+  "champion minus direct": {
+    "half_width_pp": 9.025942071181294,
+    "mean_pp": 14.453125,
+    "paired": {
+      "both_absent": 0,
+      "degraded": 7,
+      "equal": 33,
+      "gained_coverage": 0,
+      "gross_gain": 51,
+      "gross_loss": 14,
+      "improved": 24,
+      "lost_coverage": 0,
+      "net": 37,
+      "scored_pairs": 64
+    }
+  },
+  "champion minus guided": {
+    "half_width_pp": 7.706254137271502,
+    "mean_pp": 0.78125,
+    "paired": {
+      "both_absent": 0,
+      "degraded": 8,
+      "equal": 46,
+      "gained_coverage": 0,
+      "gross_gain": 20,
+      "gross_loss": 18,
+      "improved": 10,
+      "lost_coverage": 0,
+      "net": 2,
+      "scored_pairs": 64
+    }
+  },
+  "champion vs even": {
+    "half_width_pp": 6.469229959458251,
+    "mean_pp": 35.546875,
+    "paired": {
+      "both_absent": 0,
+      "degraded": 2,
+      "equal": 14,
+      "gained_coverage": 0,
+      "gross_gain": 95,
+      "gross_loss": 4,
+      "improved": 48,
+      "lost_coverage": 0,
+      "net": 91,
+      "scored_pairs": 64
+    }
+  },
+  "direct vs even": {
+    "half_width_pp": 7.143507992348862,
+    "mean_pp": 21.09375,
+    "paired": {
+      "both_absent": 0,
+      "degraded": 4,
+      "equal": 29,
+      "gained_coverage": 0,
+      "gross_gain": 60,
+      "gross_loss": 6,
+      "improved": 31,
+      "lost_coverage": 0,
+      "net": 54,
+      "scored_pairs": 64
+    }
+  },
+  "guided minus direct": {
+    "half_width_pp": 9.034510666509473,
+    "mean_pp": 13.671875,
+    "paired": {
+      "both_absent": 0,
+      "degraded": 6,
+      "equal": 32,
+      "gained_coverage": 0,
+      "gross_gain": 50,
+      "gross_loss": 15,
+      "improved": 26,
+      "lost_coverage": 0,
+      "net": 35,
+      "scored_pairs": 64
+    }
+  },
+  "guided vs even": {
+    "half_width_pp": 6.451264000327587,
+    "mean_pp": 34.765625,
+    "paired": {
+      "both_absent": 0,
+      "degraded": 2,
+      "equal": 14,
+      "gained_coverage": 0,
+      "gross_gain": 93,
+      "gross_loss": 4,
+      "improved": 48,
+      "lost_coverage": 0,
+      "net": 89,
+      "scored_pairs": 64
+    }
+  }
+}

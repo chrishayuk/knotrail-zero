@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zero · When should I take over?</title>
+<style>
+*{box-sizing:border-box}body{background:#10202a;color:#fff8ea;font:clamp(16px,1.25vw,26px)/1.5 system-ui;margin:0;min-height:100svh;display:grid;place-items:center}main{width:min(93%,1260px);padding:3vh 0}header,nav,.pair{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;justify-content:space-between}small{font-weight:bold;letter-spacing:.16em;color:#80dfc1}h1{font-size:clamp(31px,4.6vw,76px);line-height:1.1;letter-spacing:-.055em;margin:.3em 0}p{margin:.6em 0;color:#d2dad8}select,button{font:inherit;background:#2a4250;color:inherit;border:0;padding:.55em .8em;border-radius:.35em;cursor:pointer}button:hover,button:focus-visible{outline:2px solid #83dfbf}#show{background:#ffdc88;color:#132832;font-weight:650}section{border-top:1px solid #4c6169;padding-block:1em;margin-top:1em}.bar{flex:1;display:grid;grid-template-rows:1fr auto;text-align:center;align-items:end;padding:0;background:transparent;height:100%;color:#c5d4da}.fill{display:block;width:85%;background:#569d93;margin:auto auto 0;border-radius:3px 3px 0 0}.bar[aria-pressed=true] .fill{background:#ffdc88}.bar[aria-pressed=true],strong{color:#ffdc88}#chart{height:clamp(140px,28vh,350px);display:flex;gap:.28em;padding:0;border-bottom:1px solid #4c6169;background:linear-gradient(transparent calc(50% - .5px),#3c535c 50%,transparent calc(50% + .5px)) 0 -0.75em}#chart span{font-variant-numeric:tabular-nums}b{font-size:1.45em;letter-spacing:-.03em}#readout{min-height:5.7em;background:#182f3b;border-radius:8px;padding:.8em 1em;margin:.6em 0}footer{font-size:.83em;color:#b1c5cc}nav{justify-content:flex-start}#test{max-width:100%}#test[hidden]{display:none}
+@media(max-width:600px){#chart{font-size:12px;gap:2px}.bar{min-width:0}.pair{gap:.25em}#readout{min-height:9em}}
+</style>
+<main>
+<header><small>ZERO / OTHELLO</small><select id="history" aria-label="Training history"></select></header>
+<h1>When should I take over?</h1>
+<p>RC1 can play the final 16 empty squares. Choose how much earlier the new layers may start. Each bar shows the score against Foundation 1 on 64 development openings, played from both seats.</p>
+<div id="chart" aria-label="Development score, 0 to 100 percent"></div>
+<div class="pair"><span>Empty squares remaining</span><span>50% reference line</span></div>
+<section>
+<div class="pair"><div id="trial"></div><select id="test" aria-label="Fresh opponent" hidden><option value="one">Foundation 1 · panel 1</option><option value="two">Foundation 1 · panel 2</option><option value="uct300">UCT 300</option><option value="uct1000">UCT 1,000</option><option value="azg">AlphaZero General Direct</option><option value="edax">Edax level 1</option></select></div>
+<div id="readout" aria-live="polite"></div>
+<nav><button id="prev" aria-label="Lower threshold">←</button><button id="next" aria-label="Raise threshold">→</button><button id="show">Reveal the learned choice</button><button id="reset">Reset</button></nav>
+</section>
+<footer>Use ← → to choose, Enter to reveal and R to reset. Each result follows the same frozen fit. One history is illustrative. Consult the report for uncertainty across openings and histories.</footer></main>
+<script>
+const [dev,panels]=/*DATA*/,by=id=>document.getElementById(id),pct=n=>n.toFixed(2)+'%';
+let cut=16,reveal=false;
+for(let i=0;i<6;i++)by('history').add(new Option('History '+(i+1)+(i===0?' · RC1 build':''),i));
+function render(){
+ const h=by('history').selectedIndex, d=dev[h],p=panels[by('test').value];
+ by('test').hidden=!reveal;by('chart').replaceChildren();
+ d.cutScores.forEach((v,i)=>{const b=document.createElement('button');b.className='bar';b.setAttribute('aria-pressed',cut===16+i);b.title=(i+16)+' empties · '+pct(v);b.innerHTML='<span class="fill" style="height:'+v+'%"></span><span>'+(i+16)+'</span>';b.onclick=()=>{cut=16+i;render()};by('chart').append(b)});
+ by('trial').innerHTML='Your choice <strong>'+cut+'</strong> · development <b>'+pct(d.cutScores[cut-16])+'</b>';
+ const name=cut===d.cut?'learned':({16:'rc',20:'cut20',24:'cut24',28:'cut28',32:'512'})[cut];
+ by('readout').innerHTML=reveal?'Zero chose <strong>'+d.cut+'</strong> after scoring '+pct(d.cutScores[d.cut-16])+' in development.<br>Fresh score <b>'+pct(p.learned[h])+'</b> · unchanged RC1 '+pct(p.rc[h])+'<br>'+(p[name]?'Your choice scored '+pct(p[name][h])+'.':'Your cutoff was not tested separately on this panel.'):'Which cutoff would you trust on fresh openings? Ties favour the smallest change.';
+ by('show').textContent=reveal?'Hide result':'Reveal the learned choice';
+}
+function reset(){cut=16;reveal=false;by('test').selectedIndex=0;render()}
+by('prev').onclick=()=>{cut=Math.max(16,cut-1);render()};by('next').onclick=()=>{cut=Math.min(32,cut+1);render()};
+by('reset').onclick=reset;by('history').onchange=reset;by('test').onchange=render;
+by('show').onclick=()=>{reveal=!reveal;render()};
+document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;const name=({Enter:'show',r:'reset',R:'reset',ArrowRight:'next',ArrowLeft:'prev'})[e.key];if(name){e.preventDefault();by(name).click()}};
+render()
+</script></html>

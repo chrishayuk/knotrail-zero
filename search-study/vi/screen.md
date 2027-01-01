@@ -1,0 +1,3 @@
+# Robustness check on the existing comparison
+
+Reapply the unchanged G control from the lifetime test to the 36 competitive replication streams. No new design, selection, or claims of independent confirmation on these already observed openings. This checks how much of the two-block P advantage over A survives a better organised search with no previous knowledge. Use the same native operators to screen all 1,056 features on one sixteenth of new teaching positions, then fully fit 64 columns on each block. Measure CPU including screening, which requires extra work. All other settings identical. Compare UCT 100 against P, A and S on precisely their archived starts and RNG seeds. Freeze the computed G terms before play. Secondary historical comparison only.

@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>What did Zero see?</title>
+<style>
+*{box-sizing:border-box}body{background:#10191c;color:#edf6ee;margin:0;font:17px/1.45 system-ui}main{max-width:1120px;margin:auto;padding:4vh 4vw}small,code{color:#9edbc3;font:14px/1.6 monospace;letter-spacing:.08em}
+h1{font-size:clamp(31px,5vw,64px);line-height:1;margin:16px 0 32px;letter-spacing:-.05em}article{display:grid;grid-template-columns:1fr 1fr;gap:4vw}#board{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;aspect-ratio:1;background:#152825}
+#board div{position:relative;display:grid;place-items:center;background:#235348;font-size:clamp(12px,1.4vw,20px);font-weight:700}
+i{position:absolute;width:78%;height:78%;border-radius:100%;box-shadow:1px 3px 4px #132b27}i.B{background:#111619}i.W{background:#f0ebdb}#board .read{outline:2px dotted #8dcebc;outline-offset:-4px}#board .hit{outline:4px solid #ffc776;outline-offset:-4px}#board .move{background:#d2f7cc;color:#123}
+button{border:1px solid #729386;background:#19312e;border-radius:8px;min-height:44px;font:inherit;color:inherit;padding:8px 14px;cursor:pointer}button:hover,button:focus{border-color:#ffbd5a}button:disabled{opacity:.4}#show{background:#bcf1cf;color:#122}h2{font-size:28px;line-height:1.16;margin:10px 0}p{margin:12px 0}nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}aside,footer{color:#b3c6c1;font-size:15px}footer{margin-top:18px;border-top:1px solid #38504c;padding-top:12px}mark{background:#ffcd77;padding:0 2px}#effect{color:#ffc776}#record{font-size:16px}details{font-size:15px;margin-top:12px}summary{cursor:pointer}
+@media(max-width:740px){article{display:block}main{padding-top:18px}#board{max-width:410px}h1{margin:8px 0 16px}aside{margin:8px 0 14px}body{font-size:16px}}
+</style><main><small>ZERO   /   FOUNDATION 2   ·   OBSERVE</small>
+<h1>What did Zero see?</h1><article><section><div id=board aria-label="Othello position"></div><p id=seat></p><aside>Dots mark squares four steps from either move along a row or column. Gold marks a match for learned pattern 40. A1 is the upper left.</aside></section>
+<section><small id=count></small><h2 id=question></h2><p id=hits></p><code id=bits></code>
+<p id=gate></p><nav><button id=toggle></button><button id=show>Reveal outcomes</button></nav>
+<div aria-live=polite id=record></div>
+<nav><button id=prev>← Back</button><button id=next>Next →</button><button id=reset>Reset</button></nav>
+<details><summary>How the gate works</summary><p>Zero compared two moves using eight learned readings and four combinations. The highlighted bit is the exclusive OR of readings 6 and 8. Switching requires positive mean credit in both selected pairs of bits, 3 with 10 and 8 with 12. Disabling the combination forces bit 10 to zero and leaves the tables frozen.</p><p>For pattern 40, take offsets as (row, column). (0,+1), (+1,−1) and (+1,+1) must be empty. (−2,+3) and (+3,−3) must be occupied or off the board.</p></details></section></article>
+<footer>Three deliberately selected examples from the first examination. Recorded outcomes, live gate replay. A win scores 1, a draw ½. Each set compares four pairs of continuations with occasional random opponent moves. Sample differences give no perfect-play guarantee. Use ← → to step, R to reset, X to toggle and Space to reveal when no control has focus.</footer></main>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id), coord=i=>'ABCDEFGH'[i%8]+(1+(i>>3)), signed=v=>(v>0?'+':'')+v
+let j=0,on=true,shown=false
+function render(){
+ const r=data.sample[j],t=r.readings[7],bits=r.bits.slice(),[a,b]=r.actions.map(coord)
+ bits[9]=on?(bits[5]^bits[7]):0
+ const means=data.projections.map(p=>p.means[p.keys.map(k=>bits[k]).join('')]),allow=means.every(x=>x>0)
+ if(on&&+allow!==r.allowed)throw Error('gate parity')
+ el('count').textContent='CASE '+(j+1)+' / 3   ·   OPENING '+(1+r.opening)
+ el('question').textContent='Keep '+a+' or switch to '+b+'?'
+ el('board').innerHTML=[...r.board].map((v,k)=>{
+ const col=r.seat?(v==='B'?'W':'B'):v
+ return '<div title="'+coord(k)+'" class="'+(t.hits.flat().includes(k)?'hit':t.near.flat().includes(k)?'read':'')+(r.actions.includes(k)?' move':'')+'">'+(v!=='.'?'<i class="'+col+'"></i>':r.actions.includes(k)?coord(k):'')+'</div>'}).join('')
+ el('seat').textContent=(r.seat?'White':'Black')+' to play   ·   Original observations '+r.coarse.join('')
+ el('hits').textContent='Pattern 40 near '+a+' and '+b+' matches '+t.hits[0].length+' and '+t.hits[1].length+' times respectively.'
+ el('bits').innerHTML='Learned bits '+bits.slice(0,9).join('')+'<mark>'+bits[9]+'</mark>'+bits.slice(10).join('')
+ el('gate').textContent=(allow?'Switch to '+b:'Keep '+a)+'  ·  Evidence '+means.map(x=>signed(+x.toFixed(3))).join(' and ')
+ el('toggle').textContent=on?'Disable XOR':'Restore XOR'
+ el('show').textContent=shown?'Hide outcomes':'Reveal outcomes'
+ el('record').innerHTML=shown?'<b id=effect>Switch minus keep</b><br>First four '+signed(r.halves[0])+' · Next four '+signed(r.halves[1])+'<br>Frozen opponent '+signed(r.deltas[0])+'<p>'+['Here the switch helped. Would the original four observations be enough to tell?','The same original observations, but switching hurt. The new readings separate these two boards.','All twelve bits match case 1. The gate must give both boards the same answer, yet switching hurt here.'][j]+'</p>':''
+ el('prev').disabled=j===0;el('next').disabled=j===2
+}
+function go(k){j=Math.min(2,Math.max(0,k));on=true;shown=false;render()}
+el('next').onclick=()=>go(j+1);el('prev').onclick=()=>go(j-1);el('reset').onclick=()=>go(0)
+el('toggle').onclick=()=>{on=!on;render()};el('show').onclick=()=>{shown=!shown;render()}
+document.onkeydown=e=>{let id=({ArrowLeft:'prev',ArrowRight:'next',x:'toggle',r:'reset',' ':'show'})[e.key];if(id&&!(e.key===' '&&e.target!==document.body)){e.preventDefault();el(id).click()}}
+render()
+</script></html>

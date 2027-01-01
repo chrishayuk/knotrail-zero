@@ -7,7 +7,11 @@ publish = false
 [workspace]
 
 [dependencies]
-knotrail = { git = "https://github.com/chrishayuk/knotrail", tag = "v0.8.0", default-features = false, features = ["compute", "ordered2", "sqlite"] }
+knotrail = { version = "=0.10.2", default-features = false, features = ["compute", "ordered2", "sqlite"] }
+knotrail-learn = { git = "https://github.com/chrishayuk/knotrail", rev = "56ecf21478a6bd8b935a72377f8bb58ecd0be546" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
 libc = "0.2"
 
 [profile.release]

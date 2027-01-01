@@ -1,0 +1,111 @@
+{
+  "rechecks": {
+    "n": 311,
+    "unanimous": 261,
+    "guided": 230,
+    "recheck": 260,
+    "ten": 257,
+    "fixed": 56,
+    "lost": 26
+  },
+  "mean": {
+    "raw_correct": 5533.166666666667,
+    "guard_correct": 5534,
+    "final_correct": 5547.833333333333,
+    "n": 218,
+    "ranked_first": 65.5,
+    "runner_only": 99.83333333333333,
+    "neither": 52.666666666666664,
+    "guarded": 65.5,
+    "deferred_loss": 24.166666666666668,
+    "deferred_gain": 7.333333333333333,
+    "played": 48.666666666666664,
+    "same_teacher_move": 38
+  },
+  "histories": [
+    {
+      "raw_correct": 5541,
+      "guard_correct": 5542,
+      "final_correct": 5540,
+      "n": 218,
+      "ranked_first": 64,
+      "runner_only": 98,
+      "neither": 56,
+      "guarded": 64,
+      "deferred_loss": 31,
+      "deferred_gain": 8,
+      "played": 41,
+      "same_teacher_move": 30
+    },
+    {
+      "raw_correct": 5512,
+      "guard_correct": 5513,
+      "final_correct": 5540,
+      "n": 218,
+      "ranked_first": 66,
+      "runner_only": 100,
+      "neither": 52,
+      "guarded": 66,
+      "deferred_loss": 23,
+      "deferred_gain": 7,
+      "played": 50,
+      "same_teacher_move": 42
+    },
+    {
+      "raw_correct": 5525,
+      "guard_correct": 5527,
+      "final_correct": 5537,
+      "n": 218,
+      "ranked_first": 60,
+      "runner_only": 103,
+      "neither": 55,
+      "guarded": 60,
+      "deferred_loss": 26,
+      "deferred_gain": 9,
+      "played": 43,
+      "same_teacher_move": 37
+    },
+    {
+      "raw_correct": 5536,
+      "guard_correct": 5536,
+      "final_correct": 5562,
+      "n": 218,
+      "ranked_first": 61,
+      "runner_only": 103,
+      "neither": 54,
+      "guarded": 61,
+      "deferred_loss": 13,
+      "deferred_gain": 8,
+      "played": 56,
+      "same_teacher_move": 41
+    },
+    {
+      "raw_correct": 5546,
+      "guard_correct": 5547,
+      "final_correct": 5552,
+      "n": 218,
+      "ranked_first": 72,
+      "runner_only": 101,
+      "neither": 45,
+      "guarded": 72,
+      "deferred_loss": 25,
+      "deferred_gain": 6,
+      "played": 53,
+      "same_teacher_move": 39
+    },
+    {
+      "raw_correct": 5539,
+      "guard_correct": 5539,
+      "final_correct": 5556,
+      "n": 218,
+      "ranked_first": 70,
+      "runner_only": 94,
+      "neither": 54,
+      "guarded": 70,
+      "deferred_loss": 27,
+      "deferred_gain": 6,
+      "played": 49,
+      "same_teacher_move": 39
+    }
+  ]
+}

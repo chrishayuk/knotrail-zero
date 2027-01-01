@@ -1,0 +1,13 @@
+[workspace]
+[package]
+name="foundation-cup"
+version="0.1.0"
+edition="2021"
+publish=false
+[[bin]]
+name="cup-c4"
+path="c4.rs"
+[dependencies]
+zero-iii={path="../../championship2"}
+knotrail-zero={path="../.."}
+libc="0.2"

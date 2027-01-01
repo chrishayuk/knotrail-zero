@@ -4,6 +4,7 @@ pub mod arena;
 pub mod cycle;
 pub mod dump;
 pub mod exam;
+pub mod foundation;
 pub mod game;
 pub mod gate;
 pub mod knot;

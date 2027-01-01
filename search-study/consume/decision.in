@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One computation, two outcomes · Zero V</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#f0f5f3;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1030px;margin:0 auto;padding:26px 4vw}header,.flex,.bar{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #405159;padding-bottom:13px}
+header,small,.stat{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:#8bdfca}h1,h2{font:normal clamp(30px,4.5vw,52px)/1.06 Georgia,serif;letter-spacing:-.038em;margin:21px 0 10px}h2{font-size:29px}
+p{margin:7px 0 15px}.note,details{color:#bac8cc;font-size:14px}
+button{font:600 14px system-ui,sans-serif;color:inherit;background:#1a2730;border:1px solid #48606b;border-radius:7px;padding:.7rem .88rem;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#88e3c9;color:#0e2220;border-color:#88e3c9}button:disabled{opacity:.5;cursor:default}
+.layout{display:grid;grid-template-columns:46% 1fr;gap:5%;margin-top:20px}section{min-width:0}
+.board{display:grid;grid-template-columns:repeat(8,1fr);position:relative;background:#243843;border:3px solid #3b5764;border-radius:7px}
+.board>div{aspect-ratio:1;display:grid;place-items:center;border:.5px solid #101820;color:#92afba;font:600 clamp(11px,2vw,16px) ui-monospace,monospace}
+.board>div.selected{background:#f8bb76;color:#18212b}.board i{width:78%;height:78%;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 4px #071014a0,inset 0 2px 1px #fff3;font-style:normal}
+.x i{background:#050b11;color:#8bdfca}.o i{background:#f5f3eb;color:#00765a}.last{background:#37596c}
+.boardWrap{display:grid;grid-template-columns:19px 1fr;grid-template-rows:24px 1fr}
+#cols,#rows{display:grid;text-align:center;font:13px ui-monospace,monospace;color:#a3b3bb;align-items:center;grid-template-columns:repeat(8,1fr)}#rows{grid-template-columns:auto}
+.box{background:#192630;border:1px solid #364b57;border-radius:10px;padding:15px 17px;margin:12px 0}
+#scoring{display:grid;gap:5px}.bar{font:13px ui-monospace,monospace;display:grid;grid-template-columns:2.1rem 1fr 5.5rem;text-align:right}.bar>div{width:100%;border-radius:3px;background:#2e414b;display:flex;overflow:hidden}
+.bar i{height:12px;background:#829aa6}.bar em{background:#f8bb76}.top{color:#8bdfca}.top i{background:#65c3ad}
+#playback button{padding:.5rem .8rem}.stat{margin-top:6px}b{color:#f8bb76}summary{cursor:pointer;font-weight:600;font-size:16px;color:white}details{border-top:1px solid #384850;padding-top:12px;margin-top:18px}
+@media(max-width:750px){main{padding:18px}.layout{display:flex;flex-direction:column;gap:10px}button{padding:.62rem .64rem}header{font-size:10px}.boardWrap{max-width:405px;margin:auto}body{font-size:15px}}
+</style>
+<main>
+<header><span>Knotrail / Zero V</span><span>Othello · History 1</span></header>
+<h1>One computation, two outcomes.</h1>
+<p>Give Zero back a single adjustment. On one board it saves a win. On the other it costs a win.</p>
+<div class="flex" id="cases"></div>
+<div class="layout">
+<section>
+<div class="boardWrap"><div></div><div id="cols"></div><div id="rows"></div><div id="board" class="board" role="img"></div></div>
+<p class="note" id="legend"></p>
+<div class="box">
+<small>Try every defence</small>
+<p id="history"></p>
+<div class="flex" id="playback"></div>
+<p class="note" id="next"></p>
+</div>
+</section>
+<section>
+<div class="flex" id="versions"></div>
+<h2 id="result" aria-live="polite"></h2>
+<div class="stat" id="who"></div>
+<div class="box">
+<small>Starting decision · score</small>
+<div id="scoring"></div>
+<p class="note">Bars start at the lowest score on this board. Gold shows the adjustment under study.</p>
+</div>
+<p id="desc"></p>
+<div class="box" id="explain"></div>
+</section></div>
+<details><summary>What the experiment establishes</summary>
+<p>Both positions came from the first random six-empty examination. They were chosen after inspecting the effects of removing terms. They illustrate the mechanism. The test of its frequency came later.</p>
+<p>On 32,768 additional positions the adjustment acquired 168 guarantees and surrendered 115. Against UCT 100 on 2,048 fresh openings with colours reversed, it gained 0.76 percentage points. The result concerns this frozen history and intervention.</p>
+<p>Node 1014 responds to a boundary. Node 1024 reads a marked friendly diagonal neighbour and a boundary further along that diagonal, gated by 1014. All rotations and reflections contribute. Node 1044 measures the number of out-of-bounds orientations four cells away along an axis, gated by 1024.</p>
+<p>On an 8×8 board the last count is always four when active. Node 1024 gives either zero or two. Consequently 1044 always gives exactly twice the 1024 output. Its contribution can be folded into the weight of 1024. The observed gain establishes the effect of this adjustment, without establishing a need for extra depth.</p>
+<p>This is an offline replay. The boards, scores and branches were computed before display. Search on the evaluation side checks all opponent replies and never supplies a move to Zero. A loss means the opponent has a winning continuation against the displayed policy.</p>
+</details></main>
+<script>
+const evidence=__CASES__, el=id=>document.getElementById(id)
+let example=0,mode=0,path=[]
+const coord=i=>'ABCDEFGH'[i%8]+(1+Math.floor(i/8))
+function btn(box,title,action,on=false){const b=document.createElement('button');b.textContent=title;b.onclick=action;b.setAttribute('aria-pressed',on);box.append(b);return b}
+for (const [key,s] of [['cols','ABCDEFGH'],['rows','12345678']]) for(const c of s){const b=document.createElement('span');b.textContent=c;el(key).append(b)}
+function render(){
+ const r=evidence[example], root=r.roots[mode===1?1:0], node=path.reduce((v,k)=>v.children[k],root), legal=Object.keys(node.children)
+ const scores=mode===1?r.off:r.scores, max=Math.max(...scores), low=Math.min(...r.off)-18000, p=scores.indexOf(max), choice=coord(r.legal[p]), changed=r.off.findIndex((x,i)=>x!==r.scores[i])
+ el('cases').replaceChildren();el('versions').replaceChildren()
+ evidence.forEach((r,i)=>btn(el('cases'),(i?'B · Win lost':'A · Win saved')+'  /  '+r.root,()=>{example=i;path=[];render()},i===example))
+ ;['Learned','Mute 1044','Fold into 1024'].forEach((t,i)=>btn(el('versions'),t,()=>{mode=i;path=[];render()},mode===i))
+ el('result').textContent=choice+' · '+(root.result===1?'Guaranteed win':root.result===0?'Draw guaranteed':'Defeatable')
+ el('who').textContent=(root.side===1?'Black':'White')+' · Zero moves first'
+ const grid=el('board');grid.replaceChildren()
+ for(let i=0;i<64;i++){const d=document.createElement('div'),q=coord(i),v=node.board[i];d.className=v+(legal.includes(q)?' selected':'')+(q===path.at(-1)?' last':'')
+ if(v==='.')d.textContent=q;else d.innerHTML='<i>'+(!path.length&&r.marked.includes(i)?'✓':'')+'</i>';d.title=q;grid.append(d)}
+ grid.ariaLabel='Position '+r.root+' · '+(path.join(' ')||'Zero selects '+choice)
+ el('legend').textContent=path.length?'Gold · available replies or Zero’s chosen move':'✓ predicted permanent   /   Gold · Zero’s first choice'
+ el('scoring').replaceChildren()
+ scores.forEach((s,i)=>{const d=document.createElement('div');d.className='bar'+(p===i?' top':'');const scale=94/(Math.max(...r.scores)-low);d.innerHTML='<span>'+coord(r.legal[i])+'</span><div><i style="width:'+((r.off[i]-low)*scale)+'%"></i><em style="width:'+((s-r.off[i])*scale)+'%"></em></div><span>'+(s/1e6).toFixed(6)+'</span>';el('scoring').append(d)})
+ const affected=coord(r.legal[changed])
+ el('desc').innerHTML=['Node 1044 adds <b>0.111052</b> to '+affected+'. This changes the leading move.','With 1044 inactive, '+affected+' loses <b>0.111052</b>. All later computations remain available.','The adjusted weight on node 1024 restores <b>every score</b>. The scoring path can skip 1044.'][mode]
+ el('explain').innerHTML='<small>At '+affected+'</small><p>1014 → 1024 → 1044</p>'+['2 × 0.033656 + 4 × 0.027763','2 × 0.033656 + 0','2 × 0.089182'][mode]+' = '+(mode===1?'0.067312':'0.178364')
+ el('playback').replaceChildren()
+ el('history').textContent=path.join(' · ')||'Starting board'
+ const own=node.side===root.side
+ for(const m of legal)btn(el('playback'),(own?'Zero · ':'')+m,()=>{path.push(m);render()})
+ if(path.length){btn(el('playback'),'Back',()=>{path.pop();render()});btn(el('playback'),'Reset',()=>{path=[];render()})}
+ el('next').textContent=!legal.length?['You win','Draw','Zero wins'][node.result+1]:own?'Play Zero’s recorded choice.':'Choose a reply. Every legal option is shown.'
+}
+render()
+</script>
+</html>

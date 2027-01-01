@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning the board · Zero IV</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192e2b;--paper:#f7f5ed;--line:#d7dbce;--mint:#007768;--rust:#ac4925;--mono:ui-monospace,monospace}
+body{margin:0 auto;padding:28px clamp(16px,5vw,72px) 44px;background:var(--paper);color:var(--ink);max-width:1180px;font:16px/1.5 system-ui}
+header{display:flex;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--ink);font:600 12px var(--mono);letter-spacing:.09em;text-transform:uppercase}
+h1{font:500 clamp(36px,5.3vw,69px)/1.03 Georgia;margin:26px 0 12px;letter-spacing:-.04em}p{max-width:68ch;margin:0 0 18px}main{display:grid;grid-template-columns:1.22fr 1fr;gap:6%;align-items:start;margin:26px 0 34px}
+#map{display:grid;grid-template-columns:20px repeat(8,1fr);gap:3px;align-items:center;text-align:center;font:12px var(--mono)}
+button,select{cursor:pointer;color:inherit;font:inherit;border:1px solid var(--line);background:#fffef7;border-radius:6px}
+button{padding:8px 14px}button:hover{border-color:var(--ink)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ad8325;outline-offset:2px}
+#map button{padding:0;width:100%;aspect-ratio:1;position:relative;border:0;border-radius:4px;font:600 clamp(10px,1.28vw,17px) var(--mono);font-variant-numeric:tabular-nums}
+#map button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px;z-index:1}
+#map button:disabled{cursor:default;background:repeating-linear-gradient(135deg,#e2e1d7,#e2e1d7 4px,#eeede5 4px,#eeede5 8px)}
+.legend{display:flex;align-items:center;gap:10px;margin:15px 0 10px 23px;font:12px var(--mono)}.scale{flex:1;background:linear-gradient(90deg,#ac4925,#eceade,#007768);height:10px;border-radius:10px}
+label,.small,summary{display:block;font:600 12px var(--mono);letter-spacing:.05em}select{width:100%;padding:9px;margin:6px 0 16px}
+#gen{font:normal 31px Georgia}.line{display:flex;justify-content:space-between;align-items:center;gap:6px}.nav{display:flex;gap:8px}
+input{width:100%;accent-color:var(--mint);margin:12px 0 4px}
+#ticks button{flex:1;background:none;border:0;font:13px var(--mono);padding:4px}
+#ticks button[aria-pressed=true]{background:#d8e7dd;font-weight:bold}
+#detail{border-top:1px solid var(--line);margin-top:19px;padding-top:18px}#delta{font:500 34px Georgia}#description{margin:10px 0}
+#chart{display:grid;gap:5px}#chart div{display:grid;grid-template-columns:26px 1fr 58px;align-items:center;gap:6px;font:12px var(--mono);text-align:right}#chart i{display:block;height:12px;background:#e4e4d8;position:relative;border-radius:2px}
+#chart i:after{content:"";display:block;position:absolute;left:var(--left);width:var(--w);height:100%;background:var(--c);border-radius:2px}
+footer{border-top:1px solid var(--line);padding-top:15px;font-size:14px}summary{cursor:pointer;margin-bottom:12px}a{color:var(--mint)}
+@media(max-width:750px){main{display:block}aside{margin-top:25px}#map button{font-size:clamp(10px,2.9vw,18px)}header{font-size:10px}.legend{font-size:10px}}
+</style>
+<header><span>Knotrail Zero &nbsp; / &nbsp; IV</span><span>Othello &nbsp; · &nbsp; Research replay</span></header>
+<h1>Learning the board</h1>
+<p>How much more often does Zero pick a square than a uniform player would, given the same choices? Step through four rounds of learning. Select any square to see its history.</p>
+<main>
+<section>
+<div id="map" aria-label="Preference in percentage points by square"></div>
+<div class="legend"><span>−25 avoid</span><div class="scale"></div><span>+25 prefer</span></div>
+<div style="margin-left:23px;font-size:13px">Percentage points · Colours saturate at ±25. Stripes mark unavailable squares.</div>
+</section>
+<aside>
+<label for="source">TRAINING HISTORY</label>
+<select id="source"><option value="all">Six histories · mean</option><option value="dev">Development · first three</option><option value="test">Confirmation · last three</option></select>
+<label for="path">REVISION</label>
+<select id="path"><option value="default">Default training path</option><option value="learned">Learned selection · confirmation only</option></select>
+<div class="line"><span id="gen"></span><div class="nav"><button type="button" id="prev" aria-label="Previous generation">←</button><button type="button" id="next" aria-label="Next generation">→</button></div></div>
+<input type="range" id="step" min="0" max="4" value="4" aria-label="Generation">
+<div class="line" id="ticks"></div>
+<div id="info" style="font-size:14px;margin-top:8px"></div>
+<div id="detail" aria-live="polite"><div class="line"><b id="title"></b><span id="delta"></span></div><p id="description"></p><div id="chart"></div></div>
+</aside></main>
+<footer>
+<details open><summary>HOW TO READ THIS EXPERIMENT</summary>
+<p id="caption"></p>
+<p>Each round reveals 80 more games of rollout self-play. The separate 64-game validation set stays fixed. Each candidate starts from the preceding default player. The learned selector can also keep that parent. Its choices are independent comparisons at each round, so they do not form a separate training lineage.</p>
+<p>Colour measures behaviour. It cannot establish that a particular move wins. Generation zero treats every available action equally. No corner labels, positional scores or tactical advice entered the policy.</p>
+</details>
+</footer>
+<script>
+const data=/*payload*/;
+const el=id=>document.getElementById(id);
+const historyIds=Array.from(new Set(data.rows.map(r=>r[0]))),fmt=n=>n.toFixed(1),signed=n=>(n>0?'+':'')+fmt(n);
+let cell=7;
+const coord=k=>'ABCDEFGH'[k%8]+(1+Math.floor(k/8));
+for(const id of historyIds)el('source').add(new Option(String(id),String(id)));
+const grid=el('map');
+const boxes=[];
+for(const ch of ' ABCDEFGH'){let tick=document.createElement('span');tick.textContent=ch;grid.append(tick)}
+for(let k=0;k<64;k++){
+ if(k%8===0){let tick=document.createElement('span');tick.textContent=String(k/8+1);grid.append(tick)}
+ const b=document.createElement('button');b.disabled=!data.exposure[k];b.onclick=()=>{cell=k;render()};grid.append(b);boxes.push(b);
+}
+function cohort(){
+ const x=el('source').value;
+ return x==='all'?historyIds:x==='test'?historyIds.slice(3):x==='dev'?historyIds.slice(0,3):[Number(x)];
+}
+function rowsFor(g){
+ const learned=el('path').value==='learned';
+ return cohort().map(s=>data.rows.find(r=>r[0]===s&&r[1]===(learned?data.lock[s][g]:g?3*g-2:0)));
+}
+const mean=v=>v.reduce((a,b)=>a+b,0)/v.length;
+const diff=(rows,i)=>mean(rows.map(r=>r[3][i]));
+function tint(n){
+ const dark=n<0?[172,73,37]:[0,119,104],t=Math.min(Math.abs(n)/25,1);
+ return 'rgb('+[236,234,222].map((v,k)=>Math.round((1-t)*v+t*dark[k])).join(',')+')';
+}
+function go(n){el('step').value=Math.min(4,Math.max(0,n));render()}
+for(let i=0;i<=4;i++){
+ let b=document.createElement('button');b.textContent='G'+i;b.onclick=()=>go(i);el('ticks').append(b);
+}
+function render(){
+ const g=Number(el('step').value),rows=rowsFor(g);
+ el('gen').textContent='Generation '+g;
+ Array.from(el('ticks').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(g===i)));
+ el('prev').disabled=g===0;el('next').disabled=g===4;
+ el('info').textContent=(80*g)+' training games per history · '+fmt(mean(rows.map(r=>r[2])))+' mean terms';
+ boxes.forEach((b,i)=>{
+  const n=diff(rows,i);
+  b.setAttribute('aria-pressed',String(i===cell));
+  b.title=coord(i)+(b.disabled?' unavailable':' '+signed(n)+' pp');
+  b.setAttribute('aria-label',b.title);
+  if(b.disabled)return;
+  b.style.background=tint(n);b.style.color=Math.abs(n)>=20?'white':'#142821';
+  b.textContent=(Math.abs(n)<.5?'0':(n>0?'+':'')+Math.round(n));
+ });
+ const n=diff(rows,cell);
+ el('delta').textContent=signed(n)+' pp';el('title').textContent=coord(cell)+' · '+data.exposure[cell].toLocaleString('en')+' offers';
+ el('description').textContent='When available, Zero chose this square '+fmt(data.base[cell]+n)+'% of the time. Uniform choice would give '+fmt(data.base[cell])+'%.';
+ let curve=[0,1,2,3,4].map(j=>diff(rowsFor(j),cell));
+ const cap=Math.max(10,...curve.map(Math.abs));
+ el('chart').innerHTML=curve.map((x,j)=>'<div><span>G'+j+'</span><i style="--left:'+(50+Math.min(0,x)*50/cap)+'%;--w:'+Math.abs(x)*50/cap+'%;--c:'+(x<0?'#ac4925':'#007768')+'"></i><span>'+signed(x)+'</span></div>').join('');
+}
+el('source').onchange=()=>{if(cohort().some(s=>!data.lock[s]))el('path').value='default';render()};
+el('path').onchange=()=>{if(el('path').value==='learned'&&cohort().some(s=>!data.lock[s]))el('source').value='test';render()};
+el('step').oninput=render;el('prev').onclick=()=>go(+el('step').value-1);el('next').onclick=()=>go(+el('step').value+1);
+el('caption').textContent='All snapshots use the same '+data.n.toLocaleString('en')+' decisions from 512 independently generated random games. Forced turns are excluded. Each tied best move gets an equal share. For each square, the uniform benchmark averages one divided by the number of legal moves on boards offering that square.';
+render();
+</script>
+</html>

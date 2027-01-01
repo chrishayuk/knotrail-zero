@@ -1,0 +1,12 @@
+[package]
+name="search-study"
+version="0.1.0"
+edition="2021"
+publish=false
+
+[workspace]
+
+[dependencies]
+zero-iii={path="../championship2"}
+knotrail-zero={path=".."}
+libc="0.2"

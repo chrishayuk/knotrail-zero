@@ -1,0 +1,6 @@
+player,n,correct,pct,fixed,spoiled,delta_low,delta_high
+Direct,1024,903,88.18,0,0,0.0,0.0
+Guided,1024,1009,98.54,106,0,8.48,12.22
+Value,1024,1008,98.44,109,4,8.32,12.19
+Champion,1024,998,97.46,95,0,7.5,11.06
+Consolidated,1024,903,88.18,15,15,-1.05,1.05

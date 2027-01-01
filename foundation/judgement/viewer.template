@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Zero • Which corrections deserve a turn?</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1110px;padding:4vw 3vw;background:#f5f3ea;color:#143930;font:17px/1.45 system-ui}
+h1,h2{font:normal clamp(36px,5vw,64px)/1 Georgia;margin:18px 0;letter-spacing:-.04em}h2{font-size:30px}
+small,label{font:13px/1.5 ui-monospace,monospace}main{display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+select,button{font:inherit;border:1px solid #8b9e91;background:#fffefa;color:inherit;padding:7px;border-radius:5px;max-width:100%}
+button{cursor:pointer}button:hover{background:#dbeed7}nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}label{display:grid;gap:4px}
+#board,#replay{display:grid;grid-template-columns:repeat(8,1fr);width:min(42vh,100%);margin:16px auto;background:#15624f;border:4px solid #073d30;border-radius:6px}
+#board div,#replay div{aspect-ratio:1;border:1px solid #0c503b;display:grid;place-items:center;color:#143930;font-weight:bold}
+i{width:80%;height:80%;border-radius:50%;box-shadow:0 2px 2px #0006}
+#a{background:#bce6dc}#b{background:#ffbd64}strong{font-size:30px}
+#bars{height:20px;display:flex;border-radius:4px;overflow:hidden;margin:8px 0}#bars span{height:100%}
+#message{min-height:72px}hr{border:0;border-bottom:1px solid #acbcaf;margin:18px 0}
+@media(max-width:740px){main{grid-template-columns:1fr}body{padding:18px}select{font-size:15px}}
+</style>
+<small>ZERO / FOUNDATION 2 &nbsp; · &nbsp; OTHELLO / RECORDED EXPERIMENT</small>
+<h1>Which corrections deserve a turn?</h1>
+<p>Every method gets the same number of chances. Can it tell a repair from a mistake?</p>
+<main><section>
+<h2>Make a prediction</h2>
+<nav><button id="prev" aria-label="Previous">←</button><span id="case"></span><button id="next" aria-label="Next">→</button><button id="reset">Reset</button></nav>
+<div id="board"></div>
+<p id="facts"></p><nav><button id="a">A · Keep</button><button id="b">B · Correct</button></nav>
+<p id="message" aria-live="polite">Choose a move to reveal both outcomes.</p>
+<small>One new history, first replication panel. Four examples selected to illustrate the four kinds of judgement. The fixed opponent can make mistakes.</small>
+</section><section>
+<h2>Hold the budget steady</h2>
+<nav><label>Sample<select id="sample"><option value="replica">New fits and openings</option><option value="report">Initial examination</option><option value="new_openings">Original fits, new openings</option><option value="new_histories">New fits, original openings</option></select></label>
+<label>Later corrections<select id="suffix"><option value="full">Allow up to seven</option><option value="once">None</option></select></label>
+<label>Quota<select id="rate"><option>25</option><option>10</option><option>50</option></select></label></nav>
+<hr><label>Who chooses?<select id="method"></select></label>
+<p id="score"></p><div id="bars"></div><p id="counts"></p><p id="ref"></p>
+<small>Counts average across histories and ties. Quotas are percentages of available proposals rounded within each group of 16 openings and source. The score includes games without proposals. Hindsight knows the outcome of both paths. This is a batch test, outside live play.</small>
+</section></main>
+<hr><h2>Same correction, different future</h2>
+<main><section>
+<div id="replay" aria-label="Recorded Othello position"></div></section>
+<section><p>Opening 15, source 4, Black to play. Keeping B3 stops all corrections. Force E7 instead, then switch between frozen histories. The first move stays fixed under every correction path.</p>
+<label>Continuation<select id="history"><option value="None">Keep B3</option></select></label>
+<p id="live"></p>
+<nav><button id="first">Start</button><button id="back">−1</button><button id="step">+1</button><button id="last">Finish</button></nav>
+<input type="range" style="width:100%" id="scrub" aria-label="Replay ply" min="0" value="0">
+<p id="reveal"></p>
+<small>This example was chosen after assessment. The outcomes are actual games against one opponent. Board coordinates run A–H from left to right and 1–8 from top to bottom. A gold square marks the most recent placement.</small></section></main><script>
+const [cases,data,witness]=ARCHIVE_HERE
+const $=id=>document.getElementById(id), entries=Object.entries(cases), names={random:'Uniform random',confidence:'Closest score gap',oracle:'Perfect hindsight'}
+let idx=0
+function board(){
+ const z=entries[idx][1]
+ $('case').textContent='Example '+(idx+1)+' of 4'
+ $('board').innerHTML=Array.from(z.board,(c,j)=>'<div>'+(z.actions.includes(j)?'<span style="background:'+(j===z.actions[0]?'#bce6dc':'#ffbd64')+';padding:0 5px">'+(j===z.actions[0]?'A':'B')+'</span>':c==='.'?'':'<i style="background:'+((c==='B')===(z.seat===0)?'#161b1b':'#fffdf5')+'"></i>')+'</div>').join('')
+ $('facts').textContent=(z.seat?'White':'Black')+' to play. Opening '+(z.index+1)+', source '+z.source+', ply '+z.ply+'.'
+ $('message').textContent='Choose a move to reveal both outcomes.'
+}
+function reveal(b){
+ const [key,z]=entries[idx],res=z.results.map(x=>['loss','draw','win'][x+1])
+ $('message').textContent='You chose '+b+'. '+key+'. Rank '+z.rank+' of '+z.n+', quota '+z.k+'. A gives a '+res[0]+'. B alone gives a '+res[1]+'. B with the frozen continuation gives a '+res[2]+' ('+z.uses+' corrections).'
+}
+function refresh(){
+ const initial=$('sample').value==='report'
+ if(!initial)$('rate').value='25'
+ $('rate').disabled=!initial
+ const panel=data[$('sample').value][$('suffix').value+'-'+$('rate').value],last=$('method').value
+ $('method').innerHTML=''
+ for(const m of Object.keys(panel)){
+ const [k,v]=m.split('/')
+ $('method').add(new Option(names[m]||({reuse:'Reused',cross:'Cross-fitted',independent:'Independent',larger:'112 pairs'}[k]+' · '+{learn:'Learn value',coarse:'Four-bit rank',split:'Gain and damage',point:'Pointwise',rank:'Pairwise'}[v]),m))
+ }
+ $('method').value=panel[last]?last:'cross/rank'
+ const [s,k,g,h,n,r]=panel[$('method').value]
+ $('score').innerHTML='<strong>'+s.toFixed(2)+'%</strong> game score<br>'+(s-panel.random[0]).toFixed(2)+' points relative to random'
+ $('bars').innerHTML=[g,n,h].map((x,j)=>'<span style="background:'+['#258970','#c4c7bc','#cc623a'][j]+';width:'+100*x/k+'%"></span>').join('')
+ $('counts').textContent=k+' first grants. '+g.toFixed(1)+' helped, '+n.toFixed(1)+' were neutral and '+h.toFixed(1)+' harmed. '+r.toFixed(2)+'% of prior wins survived.'
+ $('ref').textContent='Random '+panel.random[0].toFixed(2)+'% · Hindsight '+panel.oracle[0].toFixed(2)+'%'
+}
+for(const id of ['sample','suffix','method','rate'])$(id).onchange=refresh
+$('a').onclick=()=>reveal('A');$('b').onclick=()=>reveal('B')
+$('next').onclick=()=>{idx=(idx+1)%4;board()};$('prev').onclick=()=>{idx=(idx+3)%4;board()}
+$('reset').onclick=()=>{idx=0;board();$('sample').value='replica';$('suffix').value='full';$('method').value='cross/rank';refresh()}
+document.onkeydown=e=>{if(!['SELECT','INPUT'].includes(e.target.tagName)&&['ArrowRight','ArrowLeft','a','b','r'].includes(e.key))$(({ArrowRight:'next',ArrowLeft:'prev',a:'a',b:'b',r:'reset'})[e.key]).click()}
+for(const h of witness.case.histories)$('history').add(new Option('Force E7 · history '+h,String(h)))
+function replay(){
+ const row=witness.lines[$('history').value],end=row.moves.length
+ $('scrub').max=end
+ const t=Number($('scrub').value),f=row.frames[t],move=row.moves[t-1]
+ $('replay').innerHTML=Array.from(f,(c,j)=>'<div style="background:'+(j===move?'#dda33b':'transparent')+'">'+(c==='.'?'':'<i style="background:'+(c==='B'?'#161b1b':'#fffdf5')+'"></i>')+'</div>').join('')
+ $('live').textContent='Ply '+(witness.ply+t)+' · Black '+(f.split('B').length-1)+' · White '+(f.split('W').length-1)+(move===64?' · Pass':'')
+ $('reveal').textContent=t===end?['Black lost','Draw','Black won'][1+row.result]+' · '+row.uses+' corrections. Across all 18 paths that forced E7, only history 23 won.':'Use +1 or drag to step through this recorded path.'
+}
+function seek(v){$('scrub').value=v; replay()}
+$('scrub').oninput=replay;$('history').onchange=()=>seek(0)
+$('first').onclick=()=>seek(0);$('last').onclick=()=>seek(100)
+$('step').onclick=()=>seek(Number($('scrub').value)+1);$('back').onclick=()=>seek(Number($('scrub').value)-1)
+replay();board();refresh()
+</script></html>

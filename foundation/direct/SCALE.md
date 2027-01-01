@@ -1,0 +1,7 @@
+## One bounded depth check after the screen
+
+The registered competitive nomination is final. No second nomination or retest on these openings. No further selection based on external games or diagnostic labels. Both confirmation panels stay closed.
+
+An independent reason for a last internal scale probe is the common 256-pair development test against F1. The 16,384-root ten-ply procedure scored 60.35% vs 56.74% for 24,576 eight-ply roots using the same 188 observations and 220 rules. Combining their training tapes reached 53.81%. The number of examples, teacher depth, position distribution and seed were confounded.
+
+Use the same 16,384 training positions of history zero. Relabel **only those positions** at depth 12 using the autonomous heuristic teacher, with no change to legal mask, features, tree fitting, seed, cap or inference. Measure decision agreement between training teachers, changed preferences and outcomes against Foundation 1 on the original development starts. Use a disjoint internal 256-pair check of the new and old scorers against one another and F1. Treat the existing training positions as fixed. A paired lower bound above zero for improvement against F1 and a lower bound above parity in the direct contrast would justify further scaling. Keep this comparison exploratory, one seed, no external opponent or solver and no promotion. The depth-12 run is a research control only.

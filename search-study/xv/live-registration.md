@@ -1,0 +1,9 @@
+# Follow-up after the first live test
+
+The calibrated additions produced no distinct simultaneous challenger moves in the live paired games. The two restoration histories did. In history 103 the unadapted XIII control met the controlled criterion on both original streams. Primary XV batch calibration is already complete. The following tests use entirely new positions for those same two sets of three restored terms. No claim of fresh players.
+
+Before examining the new samples, freeze the original decision functions and 32-observation offsets. Keep the same three proposals. For each history draw two new streams with 512 six-empty conflicts (at least two challenger moves distinct from each other and the incumbent), 8,192 ordinary six-empty roots and 4,096 paired starts. No change to frozen training. Reuse separate offsets A and B in the respective panels. No outcome filtering.
+
+* Distinguish permission to change from ranking positive alternatives. Keep the same accept/reject signs. On the conflict samples compare the chosen move's exact points to the expectation under choosing uniformly among positive term offers, keeping the original if none are positive. Count where the choice is genuinely contested after filtering. Require a positive lower 95% paired interval for the calibrated rule on both panels, pooled equally over the two histories. Compare uncalibrated XIV and XIII descriptively.
+* Replicate the XIII finding on 103. Require positive net guarantees, observed losses at most 0.5% of original guarantees and lower 95% score bound above 50% on both new panels against the incumbent. Keep 102 separate. No threshold selection. These confirmations condition on preliminary observations.
+* Estimate finite-evidence sensitivity separately through repeated nested subsamples of each existing teaching stream. This is descriptive resampling of existing evidence, not fresh calibration replicas.

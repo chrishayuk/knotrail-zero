@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zero IX · The next board</title>
+<style>
+*{box-sizing:border-box}body{background:#101b23;color:#f4f0e8;font:17px/1.5 system-ui;margin:0}
+main{max-width:970px;margin:auto;padding:clamp(12px,3vw,35px)}
+h1{font:normal clamp(30px,5vw,56px)/1.1 Georgia;margin:.32em 0}h2{font-size:clamp(14px,2vw,21px);font-weight:550;margin:0 0 10px}
+small,footer,p{color:#b4c8d1}small{font:bold 12px monospace;letter-spacing:2px;color:#8ae1be}
+button,select{font:inherit;color:inherit;background:#1d303e;border:1px solid #577582;border-radius:8px;padding:.44em .77em;cursor:pointer}
+button:disabled{opacity:.38}button:enabled:hover,button:focus-visible,select:focus-visible{border-color:#9cf9ca}
+nav,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:18px}
+#next{background:#a5e9c3;color:#0c221f;border-color:transparent}
+#meter{margin-left:auto;font-variant-numeric:tabular-nums}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,4vw,48px);max-width:800px;margin:20px auto;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);background:#193b39;border:3px solid #244c47;gap:2px;border-radius:7px;overflow:hidden}
+i{background:#32715d;aspect-ratio:1;display:grid;place-items:center}
+i:before{content:"";height:79%;aspect-ratio:1;border-radius:50%}
+.B:before{background:radial-gradient(circle at 32% 22%,#414855,#0a1218 70%);box-shadow:0 2px 3px #1228}
+.W:before{background:radial-gradient(circle at 32% 22%,#fff,#dadbcd);box-shadow:0 2px 3px #1228}
+.here{background:#997438}.here:before{height:50%;border:2px solid #ffedab}
+.caption{margin-top:10px;color:#ffdf99;font-variant-numeric:tabular-nums}
+footer{font-size:14px;margin-top:20px;border-top:1px solid #31424b;padding-top:14px}
+#plot{padding:20px;background:#142630;border-radius:10px;margin:20px auto}
+#plot svg{width:100%}#total{color:#a5e9c3;font-size:23px}
+[hidden]{display:none!important}
+@media(max-width:550px){body{font-size:14px}.grid{gap:1px;border-width:1px}button,select{padding:8px}#meter{margin:0}#plot{padding:10px}}
+</style>
+<main>
+<small>ZERO IX &nbsp; / &nbsp; OTHELLO &nbsp; / &nbsp; RECORDED REPLAY</small>
+<h1 id="title">Who chooses the next board?</h1>
+<p id="lead"></p>
+<div class="bar"><button id="tab">See the ten lessons</button><select aria-label="Recorded history" id="hist"></select><select aria-label="Curriculum" id="arm"></select></div>
+<section id="pair"></section>
+<section id="plot" hidden><div id="total"></div><div id="chart"></div><p>Every line starts with 2,048 guaranteed wins across twelve histories. Each player faces the same 512 six-empty boards. A guarantee requires a win against every legal response.</p></section>
+<nav><button id="reset">Reset</button><button id="prev">← Back</button><button id="next">Next →</button><span id="meter" aria-live="polite"></span></nav>
+<footer id="note"></footer>
+</main>
+<script>
+const data=EVIDENCE, get=id=>document.getElementById(id);
+let plot=false, step=0;
+const labels=['Current player','Random moves','Random path','Historical mix','Novelty','Panel disagreement','Challenge consensus','Archived evidence','Learned selection'];
+data.forks.forEach((_,i)=>get('hist').add(new Option('History '+i,i)));
+Object.keys(data.curves).forEach((k,i)=>get('arm').add(new Option(labels[i],k)));
+get('arm').value='learned';
+function render(){
+ get('title').textContent=plot?'Did better questions make a better player?':'Who chooses the next board?';
+ get('tab').textContent=plot?'See the first fork':'See the ten lessons';
+ get('hist').hidden=plot; get('arm').hidden=!plot; get('pair').hidden=plot; get('plot').hidden=!plot;
+ get('prev').disabled=step===0; get('next').disabled=step===10;
+ get('meter').textContent=(plot?'Lesson ':'Placements ')+step+' / 10';
+ if(!plot){
+ let pair=data.forks[+get('hist').value], same=pair[0][step][0]===pair[1][step][0];
+ get('lead').textContent=same?'Both branches see the same board. The gold rings mark the moves they play. Advance one placement to see what the teacher will be asked about.':'The branches now encounter different boards. Each asks the same search procedure for advice on its own experience.';
+ get('pair').innerHTML=pair.map((frames,j)=>{
+ const [b,c,m,v]=frames[step], moves=v.filter((_,i)=>!(i%2)), n=v[2*moves.indexOf(m)+1];
+ const caption=m===null?'End of this path':(c==='B'?'Black':'White')+' · '+String.fromCharCode(65+m%8)+(1+Math.floor(m/8))+' · '+n+' of 63 visits';
+ return '<div><h2>'+['Current player','Random legal moves'][j]+'</h2><div class="grid" role="img" aria-label="'+caption+'">'+[...b].map((a,i)=>'<i class="'+(i===m?'here':a)+'"></i>').join('')+'</div><div class="caption">'+caption+'</div></div>';
+ }).join('');
+ get('note').textContent='Lesson one, first opening. UCT 64 labels each selected board afterwards. Visit counts describe the recorded move and do not prove it correct. Each lesson has twelve paths. No single path explains the aggregate result. Use ← → to step and R to reset.';
+ }else{
+ const v=data.curves[get('arm').value], d=v[step]-v[0];
+ get('lead').textContent='Choose a curriculum and step through its recorded revisions. The dashed line marks the starting score. The vertical scale is enlarged.';
+ get('total').textContent=v[step].toLocaleString('en')+' guarantees · '+(d>0?'+':'')+d+' since entry';
+ let pts=v.slice(0,step+1).map((a,i)=>[58+58*i,30+(2060-a)*3]), svg='<svg viewBox="0 0 680 282" role="img" aria-label="Guaranteed wins by lesson">';
+ for(let n of [2060,2048,2020,1990]){let y=30+(2060-n)*3; svg+='<text x="2" y="'+(y+5)+'" fill="#b4c8d1">'+n+'</text><path d="M58 '+y+'h580" stroke="#77939e" stroke-dasharray="'+(n===2048?'6 4':'1 5')+'"/>'}
+ svg+='<polyline fill="none" stroke="#99ebc4" stroke-width="3" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>';
+ pts.forEach(([x,y],i)=>svg+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="#99ebc4"/><text x="'+x+'" y="270" text-anchor="middle" fill="#b4c8d1">'+i+'</text>');
+ get('chart').innerHTML=svg+'</svg>';
+ get('note').textContent='Recorded assessment only. Each board counts once per learner. The same board can be lost, recovered and lost again. The notebook tracks those identities. The chart does not measure playing strength.';
+ }
+}
+function show(n){step=Math.max(0,Math.min(10,n));render()}
+function reset(){plot=false;get('hist').value='0';get('arm').value='learned';show(0)}
+get('tab').onclick=()=>{plot=!plot;show(0)};get('prev').onclick=()=>show(step-1);get('next').onclick=()=>show(step+1);get('reset').onclick=reset;
+get('hist').onchange=()=>show(0);get('arm').onchange=render;
+document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')show(step+1);if(e.key==='ArrowLeft')show(step-1);if(e.key.toLowerCase()==='r')reset()};render()
+</script>
+</html>

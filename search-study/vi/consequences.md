@@ -1,0 +1,15 @@
+# Do successful continuations make useful qualifications?
+
+An exploratory extension using the 12 initial teaching streams. No further teaching. Keep the frozen 36-history replication and its examination entirely separate. Record this protocol before making new acquisitions. Reuse arm D's initial solutions, old proposal addresses, opportunity for gates and ten groups of eight proposals with three private step sizes. Retain all ten revisions including holds. This extension tests the gate. It is conditional on the original streams, so it cannot independently establish transfer over training histories.
+
+## Qualification evidence
+
+Each old qualification game supplies eight positions, at the eight mid-quantiles of that game's retained decision rows. Store their indices and the inherited target scorer inside the native graph. For each proposed player and each such position, run the new policy against the fixed starting IV scorer assigned to the target. Repeat with sides reversed. All moves deterministic and search-free. A pass swaps the side. Record loss, draw or win from the candidate's view. No exhaustive or UCT assessment, new teaching targets or downloaded opponent information is available to these continuations. New games are generated internally from saved boards, so this condition spends additional compute.
+
+- I reproduces the original D private cross-entropy gate with an equal-cost shadow continuation panel. Use exact proposal and decision agreement with D as a check.
+- W picks the highest-scoring continuation candidate that strictly improves on the current total of 256 game outcomes. Ties between revisions use smaller cross-entropy, then proposal order.
+- H requires improved private cross-entropy, nondecreasing continuation total and at least 95% retention of the initially won individual continuations. Among eligible proposals choose smallest cross-entropy. Count holds, including total rejection.
+
+**Primary extension question.** Does H retain a greater fraction of the original independent guarantees than I after ten cycles while acquiring additional wins? Require positive paired differences in retention with a 95% interval over histories and positive net gains over the initial D policy. Report lost, recovered and first-time wins separately, plus acceptance rates. Include comparison with I at the same number of accepted blocks for each history where possible. This control changes search opportunities and is descriptive. Also compute W's effect and check whether better internal scores transfer to fresh UCT 100 games. Early stopping can itself explain apparent protection.
+
+Use 1,024 new common six-empty boards (63001001) and 128 paired starts per history (63002001+k), UCT 100 seat seed 63010001+256k+2i+seat. Exclude teaching, private, previously sealed and earlier examination roots including symmetries. Freeze every fitted trajectory before opening these panels. Check restart with no policy or outcome files outside the graph, verify compiled scoring on private roots, and record costs. Report variation across the 12 histories and shared boards independently. No ranking for release.

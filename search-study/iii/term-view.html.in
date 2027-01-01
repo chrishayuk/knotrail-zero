@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One acquired distinction · Zero IV</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f2e9;color:#142f2a;max-width:960px;margin:auto;font:17px/1.5 system-ui;padding:5vw 4vw}h1{font:500 clamp(2.1rem,5vw,3.8rem)/1 Georgia;margin:.35em 0}
+header,small,code{font:600 .82rem/1.6 ui-monospace,monospace}header{letter-spacing:.1em}
+main{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:start;margin:2rem 0}
+#grid{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;background:#45695c;border:6px solid #16493e;border-radius:9px;overflow:hidden}
+#grid span{display:grid;place-items:center;aspect-ratio:1;background:#196051;color:white;font:600 14px system-ui}
+#grid .pick{background:#fcda73;color:#102c28}#grid i{width:75%;height:75%;border-radius:100%;background:#091c18;box-shadow:0 2px 3px #07372b}
+#grid i.light{background:#fff9ea}label{display:block;font-weight:650;cursor:pointer}input{accent-color:#176653;width:1.2rem;height:1.2rem;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}
+td,th{padding:.35em;border-bottom:1px solid #d3d5c7}th{font-size:.8rem}tr.best{background:#ffecad;font-weight:700}
+code{display:block;background:#e6e7da;padding:12px;border-radius:6px}footer{border-top:1px solid #becabd;padding-top:1rem}#answer{font-size:1.35rem;margin:.6em 0}
+@media(max-width:700px){main{display:block}section{margin-top:2rem}}
+</style>
+<header>ZERO IV &nbsp; / &nbsp; OTHELLO &nbsp; / &nbsp; HISTORY 421021</header>
+<h1>What made Zero choose H1?</h1>
+<p>One learned term changed a decision. Switch it off to compare the same legal moves and the same 31 remaining terms.</p>
+<main>
+<div><div id="grid" role="img"></div><p>Black to move. Letters run left to right, rows from top to bottom. Each label marks a legal move. Gold shows the highest score.</p><small id="info"></small></div>
+<section>
+<label><input type="checkbox" id="term" checked> Include term 2</label>
+<div id="answer" aria-live="polite"></div>
+<table><thead><tr><th>Square</th><th>Other terms</th><th>Term 2</th><th>Total</th></tr></thead><tbody id="scores"></tbody></table>
+<p>The square above must be outside the board. The square below must be empty or white. Two rows down and one column right must also be outside.</p>
+<code>If all three match, add 0.638</code>
+</section></main>
+<footer>This is the first unique-to-unique change from removing term 2 in the recorded probe. Both choices are search-free. The example shows why the move changed. It cannot tell us which move wins.</footer>
+<script>
+const data=/*record*/;
+const el=id=>document.getElementById(id);
+const square=a=>'ABCDEFGH'[a%8]+(1+Math.floor(a/8));
+function show(){
+ const on=el('term').checked;
+ const picks=data.actions.map((move,j)=>{
+  const v=data.contributions[j],term=on?v[1]:0;
+  const other=v.reduce((s,w,i)=>i===1?s:s+w,0);
+  return {move,other,term,total:v.reduce((s,w,i)=>s+(i===1?term:w),0)};
+ });
+ const best=picks.reduce((a,b)=>a.total>b.total?a:b).move;
+ if(best!==(on?data.chosen:data.removed))throw Error('Replay mismatch');
+ el('grid').innerHTML=data.board.map((v,i)=>'<span class="'+(i===best?'pick':'')+'">'+(v?'<i class="'+(v===1?'dark':'light')+'"></i>':data.actions.includes(i)?square(i):'')+'</span>').join('');
+ el('grid').setAttribute('aria-label','Selected '+square(best)+'. '+data.board.map((v,i)=>v?square(i)+(v===1?' black':' white'):'').filter(Boolean).join(', '));
+ el('answer').textContent='Zero selects '+square(best);
+ el('info').textContent='Probe game '+data.game+' · '+data.ply+' placements';
+ el('scores').innerHTML=picks.map(p=>'<tr class="'+(p.move===best?'best':'')+'"><td>'+square(p.move)+'</td>'+[p.other,p.term,p.total].map(n=>'<td>'+n.toFixed(3)+'</td>').join('')+'</tr>').join('');
+}
+el('term').addEventListener('change',show);
+show();
+</script>
+</html>

@@ -1,0 +1,27 @@
+{
+  "after": "4211acd7615a30a3bc851ffa82d48f16cc5ba187ece3c15710b025e5407a4a3e",
+  "before": "f6d05ab5cd2236a3a8607577069c0a7e05847ee33d10b2bc69a05b7b39264c42",
+  "change": {
+    "both_absent": 0,
+    "degraded": 43,
+    "equal": 2005,
+    "gained_coverage": 0,
+    "gross_gain": 0,
+    "gross_loss": 43,
+    "improved": 0,
+    "lost_coverage": 0,
+    "net": -43,
+    "scored_pairs": 2048
+  },
+  "remaining": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+  ],
+  "restored": "f6d05ab5cd2236a3a8607577069c0a7e05847ee33d10b2bc69a05b7b39264c42",
+  "wins": 721
+}

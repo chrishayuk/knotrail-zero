@@ -1,0 +1,31 @@
+<main><header><small>ZERO / TACTICAL PROOFS</small><button id="other"></button></header>
+<section><div><div id="grid" aria-label="Board before your reply"></div><div id="reply"></div></div>
+<article><small id="label"></small><h1></h1><div id="message" aria-live="polite"></div>
+<div class="buttons"><button id="start">Play the line</button><button id="reset">Reset</button><button id="switch"></button></div>
+<p id="story"></p></article></section>
+<footer>Offline replay · All replies were independently verified. The browser displays recorded graph decisions and performs no search. The first two examples were selected after assessment. Neither qualifies a competitive player.</footer></main>
+<script>
+const cards=ARCHIVE,$=s=>document.querySelector(s);
+let index=0, enabled=true, playing=false, p, card;
+DRAW_BOARD
+function reset(){
+ card=cards[index];p=card.p;playing=false;
+ $('#other').textContent='Next · '+cards[(index+1)%3].title;
+ $('#label').textContent=card.title.toUpperCase()+(card.edge?' / EDGE '+card.edge:' / TEACHER');
+ $('h1').textContent=index===2?'A quiet move':'Two arguments, one win';
+ $('#switch').hidden=index===2;
+ $('#switch').textContent=enabled?'Withdraw':'Restore';
+ $('#start').disabled=!enabled;
+ $('#story').textContent=index===2?'After the mistake in column 4, the teacher plays 5. It creates no immediate threat. The learned rules can only chain forced replies. Choose any defence as blue and see how the teacher wins.':'The learned graph combines two shorter patterns. To test the longest line, follow the even-numbered steps of this sequence. The last move sets up two finishes.\n'+card.plan;
+ $('#story').style.whiteSpace='pre-line';
+ paint(index===2?'The teacher has a reply to every defence.':enabled?'Zero plays '+(card.plays[p]+1)+' and wins all 19 lines. Can you stop it?':'With the application withdrawn, Zero chooses column '+card.old+'. The solver confirms a loss.')
+}
+function step(){
+ const who=p.length%2?'Blue':'Amber',a=card.plays[p];p+=a;
+ const end=!Array.from({length:7},(_,i)=>Object.hasOwn(card.plays,p+i)).some(Boolean);
+ paint(who+' plays '+(a+1)+(end?' and wins.':' · Choose your reply below the board.'))
+}
+$('#other').onclick=()=>{index=(index+1)%3;enabled=true;reset()};
+$('#start').onclick=()=>{playing=true;$('#start').disabled=true;step()};
+$('#reset').onclick=reset;$('#switch').onclick=()=>{enabled=!enabled;reset()};reset();
+</script></html>

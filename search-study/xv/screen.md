@@ -1,0 +1,1 @@
+Othello history 0 had no qualifying term (maximum 14 changes, required 16). Before any calibration outcomes, retain the five qualifying histories and use 160/960 interventions per Othello panel, keeping the same one-sixth rate. No substitution or threshold reduction. The initial screen run stopped at its size check. Its cost is outside the successful timing receipt.

@@ -1,0 +1,1425 @@
+{
+  "c": {
+    "ablations": [
+      {
+        "index": 2,
+        "without_scoring": {
+          "both_absent": 0,
+          "degraded": 0,
+          "equal": 768,
+          "gained_coverage": 0,
+          "gross_gain": 0,
+          "gross_loss": 0,
+          "improved": 0,
+          "lost_coverage": 0,
+          "net": 0,
+          "scored_pairs": 768
+        }
+      },
+      {
+        "index": 4,
+        "without_scoring": {
+          "both_absent": 0,
+          "degraded": 69,
+          "equal": 637,
+          "gained_coverage": 0,
+          "gross_gain": 292,
+          "gross_loss": 346,
+          "improved": 62,
+          "lost_coverage": 0,
+          "net": -54,
+          "scored_pairs": 768
+        }
+      }
+    ],
+    "final": {
+      "actions_sha256": "ae23d468dfac2c86c2c781a60a0ce6266647823e2bcd66fe807e58af0cd24dd1",
+      "pin": "e57a5106606bc7d54e0f8dfb20114a2c284a751121b538153087c516b1acedcc",
+      "program": {
+        "entries": [
+          {
+            "accepted": false,
+            "authority": {
+              "discovery": false,
+              "execution": false
+            },
+            "rule": {
+              "above": true,
+              "challenge": true,
+              "cut": 674287,
+              "feature": 13,
+              "parent": null
+            }
+          },
+          {
+            "accepted": false,
+            "authority": {
+              "discovery": false,
+              "execution": false
+            },
+            "rule": {
+              "above": true,
+              "challenge": true,
+              "cut": 908762,
+              "feature": 13,
+              "parent": null
+            }
+          },
+          {
+            "accepted": true,
+            "authority": {
+              "discovery": true,
+              "execution": true
+            },
+            "rule": {
+              "above": true,
+              "challenge": true,
+              "cut": 786192,
+              "feature": 13,
+              "parent": null
+            }
+          },
+          {
+            "accepted": false,
+            "authority": {
+              "discovery": false,
+              "execution": false
+            },
+            "rule": {
+              "above": false,
+              "challenge": true,
+              "cut": 1183300,
+              "feature": 10,
+              "parent": null
+            }
+          },
+          {
+            "accepted": true,
+            "authority": {
+              "discovery": true,
+              "execution": true
+            },
+            "rule": {
+              "above": true,
+              "challenge": false,
+              "cut": 24000000,
+              "feature": 0,
+              "parent": null
+            }
+          },
+          {
+            "accepted": false,
+            "authority": {
+              "discovery": false,
+              "execution": false
+            },
+            "rule": {
+              "above": false,
+              "challenge": true,
+              "cut": 1183300,
+              "feature": 10,
+              "parent": 4
+            }
+          },
+          {
+            "accepted": false,
+            "authority": {
+              "discovery": false,
+              "execution": false
+            },
+            "rule": {
+              "above": false,
+              "challenge": true,
+              "cut": 1303324,
+              "feature": 10,
+              "parent": 4
+            }
+          },
+          {
+            "accepted": false,
+            "authority": {
+              "discovery": false,
+              "execution": false
+            },
+            "rule": {
+              "above": false,
+              "challenge": true,
+              "cut": 1390788,
+              "feature": 10,
+              "parent": 4
+            }
+          },
+          {
+            "accepted": false,
+            "authority": {
+              "discovery": false,
+              "execution": false
+            },
+            "rule": {
+              "above": false,
+              "challenge": true,
+              "cut": 1557914,
+              "feature": 10,
+              "parent": 4
+            }
+          },
+          {
+            "accepted": false,
+            "authority": {
+              "discovery": false,
+              "execution": false
+            },
+            "rule": {
+              "above": false,
+              "challenge": true,
+              "cut": 1517173,
+              "feature": 10,
+              "parent": 4
+            }
+          }
+        ],
+        "game": "ConnectFour"
+      },
+      "qualification": {
+        "both_absent": 0,
+        "degraded": 63,
+        "equal": 648,
+        "gained_coverage": 0,
+        "gross_gain": 270,
+        "gross_loss": 313,
+        "improved": 57,
+        "lost_coverage": 0,
+        "net": -43,
+        "scored_pairs": 768
+      }
+    },
+    "initial": "574ebab491e7d4c0e029d741251030ba676d3851ac236a1c4bb8fa5d79b5296a",
+    "steps": [
+      {
+        "accepted": false,
+        "base": "574ebab491e7d4c0e029d741251030ba676d3851ac236a1c4bb8fa5d79b5296a",
+        "criterion": "net-positive-full-coverage-v1",
+        "discovery_gain": 74,
+        "evidence": [
+          "results/c-train0.gz@4b462721b495f82e72429c4695ea0ed957fd6a2d93a59ac387f1a07c75317f07",
+          "results/c-train1.gz@5adf123f6d332a8dd72d4f392fc6e7695385724a8c74b7fb2370f231ff675789"
+        ],
+        "examined": 1356,
+        "granted": {
+          "discovery": false,
+          "execution": false
+        },
+        "held_out": {
+          "both_absent": 0,
+          "degraded": 0,
+          "equal": 768,
+          "gained_coverage": 0,
+          "gross_gain": 0,
+          "gross_loss": 0,
+          "improved": 0,
+          "lost_coverage": 0,
+          "net": 0,
+          "scored_pairs": 768
+        },
+        "index": 0,
+        "qualification": {
+          "both_absent": 0,
+          "degraded": 72,
+          "equal": 619,
+          "gained_coverage": 0,
+          "gross_gain": 319,
+          "gross_loss": 348,
+          "improved": 77,
+          "lost_coverage": 0,
+          "net": -29,
+          "scored_pairs": 768
+        },
+        "revision": "c753039185b410843f8bf1df9bcaa564b5b723db2ded1c439731897376922f75",
+        "rule": {
+          "above": true,
+          "challenge": true,
+          "cut": 674287,
+          "feature": 13,
+          "parent": null
+        },
+        "trial": "7e863c00535161b1e36f3795992a2458eebab8eab38bb8efc23b97d64a642e42"
+      },
+      {
+        "accepted": false,
+        "base": "c753039185b410843f8bf1df9bcaa564b5b723db2ded1c439731897376922f75",
+        "criterion": "net-positive-full-coverage-v1",
+        "discovery_gain": 66,
+        "evidence": [
+          "results/c-train0.gz@4b462721b495f82e72429c4695ea0ed957fd6a2d93a59ac387f1a07c75317f07",
+          "results/c-train1.gz@5adf123f6d332a8dd72d4f392fc6e7695385724a8c74b7fb2370f231ff675789"
+        ],
+        "examined": 1355,
+        "granted": {
+          "discovery": false,
+          "execution": false
+        },
+        "held_out": {
+          "both_absent": 0,
+          "degraded": 0,
+          "equal": 768,
+          "gained_coverage": 0,
+          "gross_gain": 0,
+          "gross_loss": 0,
+          "improved": 0,
+          "lost_coverage": 0,
+          "net": 0,
+          "scored_pairs": 768
+        },
+        "index": 1,
+        "qualification": {
+          "both_absent": 0,
+          "degraded": 42,
+          "equal": 673,
+          "gained_coverage": 0,
+          "gross_gain": 205,
+          "gross_loss": 221,
+          "improved": 53,
+          "lost_coverage": 0,
+          "net": -16,
+          "scored_pairs": 768
+        },
+        "revision": "f0206f03b51e9e914c76e18f4c4fab21eabfb6fde05cdca6fc8647d2cccb7828",
+        "rule": {
+          "above": true,
+          "challenge": true,
+          "cut": 908762,
+          "feature": 13,
+          "parent": null
+        },
+        "trial": "535bbf2266b7025f768549fd2b08081bce381bbd3a1856838018351d2aae2bd2"
+      },
+      {
+        "accepted": true,
+        "base": "f0206f03b51e9e914c76e18f4c4fab21eabfb6fde05cdca6fc8647d2cccb7828",
+        "criterion": "net-positive-full-coverage-v1",
+        "discovery_gain": 60,
+        "evidence": [
+          "results/c-train0.gz@4b462721b495f82e72429c4695ea0ed957fd6a2d93a59ac387f1a07c75317f07",
+          "results/c-train1.gz@5adf123f6d332a8dd72d4f392fc6e7695385724a8c74b7fb2370f231ff675789"
+        ],
+        "examined": 1354,
+        "granted": {
+          "discovery": true,
+          "execution": true
+        },
+        "held_out": {
+          "both_absent": 0,
+          "degraded": 69,
+          "equal": 637,
+          "gained_coverage": 0,
+          "gross_gain": 292,
+          "gross_loss": 346,
+          "improved": 62,
+          "lost_coverage": 0,
+          "net": -54,
+          "scored_pairs": 768
+        },
+        "index": 2,
+        "qualification": {
+          "both_absent": 0,
+          "degraded": 55,
+          "equal": 652,
+          "gained_coverage": 0,
+          "gross_gain": 265,
+          "gross_loss": 261,
+          "improved": 61,
+          "lost_coverage": 0,
+          "net": 4,
+          "scored_pairs": 768
+        },
+        "revision": "96086eae7694760cc132d92b4d6e64d971e1705415e7a99a9ae5abde775697dc",
+        "rule": {
+          "above": true,
+          "challenge": true,
+          "cut": 786192,
+          "feature": 13,
+          "parent": null
+        },
+        "trial": "a9ec4f14ebc803046224bcc3b2148cd472a12d96e03cc8ae42a720e1dee7e510"
+      },
+      {
+        "accepted": false,
+        "base": "96086eae7694760cc132d92b4d6e64d971e1705415e7a99a9ae5abde775697dc",
+        "criterion": "net-positive-full-coverage-v1",
+        "discovery_gain": 42,
+        "evidence": [
+          "results/c-train0.gz@4b462721b495f82e72429c4695ea0ed957fd6a2d93a59ac387f1a07c75317f07",
+          "results/c-train1.gz@5adf123f6d332a8dd72d4f392fc6e7695385724a8c74b7fb2370f231ff675789"
+        ],
+        "examined": 2709,
+        "granted": {
+          "discovery": false,
+          "execution": false
+        },
+        "held_out": {
+          "both_absent": 0,
+          "degraded": 69,
+          "equal": 637,
+          "gained_coverage": 0,
+          "gross_gain": 292,
+          "gross_loss": 346,
+          "improved": 62,
+          "lost_coverage": 0,
+          "net": -54,
+          "scored_pairs": 768
+        },
+        "index": 3,
+        "qualification": {
+          "both_absent": 0,
+          "degraded": 43,
+          "equal": 701,
+          "gained_coverage": 0,
+          "gross_gain": 95,
+          "gross_loss": 272,
+          "improved": 24,
+          "lost_coverage": 0,
+          "net": -177,
+          "scored_pairs": 768
+        },
+        "revision": "58128609cfc8bf3c074bc99133fed3e3ecd85e9420a05ac905172277f9e22568",
+        "rule": {
+          "above": false,
+          "challenge": true,
+          "cut": 1183300,
+          "feature": 10,
+          "parent": null
+        },
+        "trial": "100af78d153dbe98551c4fce4e1106f8d4ac4e9dccc27edea778c217d739fba1"
+      },
+      {
+        "accepted": true,
+        "base": "58128609cfc8bf3c074bc99133fed3e3ecd85e9420a05ac905172277f9e22568",
+        "criterion": "net-positive-full-coverage-v1",
+        "discovery_gain": 38,
+        "evidence": [
+          "results/c-train0.gz@4b462721b495f82e72429c4695ea0ed957fd6a2d93a59ac387f1a07c75317f07",
+          "results/c-train1.gz@5adf123f6d332a8dd72d4f392fc6e7695385724a8c74b7fb2370f231ff675789"
+        ],
+        "examined": 2708,
+        "granted": {
+          "discovery": true,
+          "execution": true
+        },
+        "held_out": {
+          "both_absent": 0,
+          "degraded": 63,
+          "equal": 648,
+          "gained_coverage": 0,
+          "gross_gain": 270,
+          "gross_loss": 313,
+          "improved": 57,
+          "lost_coverage": 0,
+          "net": -43,
+          "scored_pairs": 768
+        },
+        "index": 4,
+        "qualification": {
+          "both_absent": 0,
+          "degraded": 3,
+          "equal": 756,
+          "gained_coverage": 0,
+          "gross_gain": 51,
+          "gross_loss": 20,
+          "improved": 9,
+          "lost_coverage": 0,
+          "net": 31,
+          "scored_pairs": 768
+        },
+        "revision": "93805bbbbe72e0ff02220d1ca6cf3d4f9d1320e211253d21695d11b84a2a7ac6",
+        "rule": {
+          "above": true,
+          "challenge": false,
+          "cut": 24000000,
+          "feature": 0,
+          "parent": null
+        },
+        "trial": "10d64d17b6d0b76d4d6f9f1791ed9eaa19ae0e50228d9c212999fb986d5be64e"
+      },
+      {
+        "accepted": false,
+        "base": "93805bbbbe72e0ff02220d1ca6cf3d4f9d1320e211253d21695d11b84a2a7ac6",
+        "criterion": "net-positive-full-coverage-v1",
+        "discovery_gain": 66,
+        "evidence": [
+          "results/c-train0.gz@4b462721b495f82e72429c4695ea0ed957fd6a2d93a59ac387f1a07c75317f07",
+          "results/c-train1.gz@5adf123f6d332a8dd72d4f392fc6e7695385724a8c74b7fb2370f231ff675789"
+        ],
+        "examined": 4063,
+        "granted": {
+          "discovery": false,
+          "execution": false
+        },
+        "held_out": {
+          "both_absent": 0,
+          "degraded": 63,
+          "equal": 648,
+          "gained_coverage": 0,
+          "gross_gain": 270,
+          "gross_loss": 313,
+          "improved": 57,
+          "lost_coverage": 0,
+          "net": -43,
+          "scored_pairs": 768
+        },
+        "index": 5,
+        "qualification": {
+          "both_absent": 0,
+          "degraded": 14,
+          "equal": 752,
+          "gained_coverage": 0,
+          "gross_gain": 8,
+          "gross_loss": 111,
+          "improved": 2,
+          "lost_coverage": 0,
+          "net": -103,
+          "scored_pairs": 768
+        },
+        "revision": "288ff56d0bc7242d4de1a030827f28e817422bb99eaa432ceb8526d4a40aea88",
+        "rule": {
+          "above": false,
+          "challenge": true,
+          "cut": 1183300,
+          "feature": 10,
+          "parent": 4
+        },
+        "trial": "5aef6e29daeda4a9419736a495f0b1a859e8e7ebb92bcf423abddfa249467bd2"
+      },
+      {
+        "accepted": false,
+        "base": "288ff56d0bc7242d4de1a030827f28e817422bb99eaa432ceb8526d4a40aea88",
+        "criterion": "net-positive-full-coverage-v1",
+        "discovery_gain": 66,
+        "evidence": [
+          "results/c-train0.gz@4b462721b495f82e72429c4695ea0ed957fd6a2d93a59ac387f1a07c75317f07",
+          "results/c-train1.gz@5adf123f6d332a8dd72d4f392fc6e7695385724a8c74b7fb2370f231ff675789"
+        ],
+        "examined": 4062,
+        "granted": {
+          "discovery": false,
+          "execution": false
+        },
+        "held_out": {
+          "both_absent": 0,
+          "degraded": 63,
+          "equal": 648,
+          "gained_coverage": 0,
+          "gross_gain": 270,
+          "gross_loss": 313,
+          "improved": 57,
+          "lost_coverage": 0,
+          "net": -43,
+          "scored_pairs": 768
+        },
+        "index": 6,
+        "qualification": {
+          "both_absent": 0,
+          "degraded": 17,
+          "equal": 747,
+          "gained_coverage": 0,
+          "gross_gain": 20,
+          "gross_loss": 121,
+          "improved": 4,
+          "lost_coverage": 0,
+          "net": -101,
+          "scored_pairs": 768
+        },
+        "revision": "2e851816c9836ac2519ca8931f6e9292ac8320469fb4d567d353d70d8a6640ff",
+        "rule": {
+          "above": false,
+          "challenge": true,
+          "cut": 1303324,
+          "feature": 10,
+          "parent": 4
+        },
+        "trial": "f7189cccdc3a3cdf3fc7ebb20e32dd5accd6950713aba840b364def2036f4f73"
+      },
+      {
+        "accepted": false,
+        "base": "2e851816c9836ac2519ca8931f6e9292ac8320469fb4d567d353d70d8a6640ff",
+        "criterion": "net-positive-full-coverage-v1",
+        "discovery_gain": 58,
+        "evidence": [
+          "results/c-train0.gz@4b462721b495f82e72429c4695ea0ed957fd6a2d93a59ac387f1a07c75317f07",
+          "results/c-train1.gz@5adf123f6d332a8dd72d4f392fc6e7695385724a8c74b7fb2370f231ff675789"
+        ],
+        "examined": 4061,
+        "granted": {
+          "discovery": false,
+          "execution": false
+        },
+        "held_out": {
+          "both_absent": 0,
+          "degraded": 63,
+          "equal": 648,
+          "gained_coverage": 0,
+          "gross_gain": 270,
+          "gross_loss": 313,
+          "improved": 57,
+          "lost_coverage": 0,
+          "net": -43,
+          "scored_pairs": 768
+        },
+        "index": 7,
+        "qualification": {
+          "both_absent": 0,
+          "degraded": 19,
+          "equal": 743,
+          "gained_coverage": 0,
+          "gross_gain": 30,
+          "gross_loss": 137,
+          "improved": 6,
+          "lost_coverage": 0,
+          "net": -107,
+          "scored_pairs": 768
+        },
+        "revision": "61984d9e6704c8a433b26500758a7e1ee5cd75c8a1f9d6fa587b9255ed037067",
+        "rule": {
+          "above": false,
+          "challenge": true,
+          "cut": 1390788,
+          "feature": 10,
+          "parent": 4
+        },
+        "trial": "03f51ff82e70a2df05a7f37c27127a1379a5f5de002a27a11e9beece3e7179a3"
+      },
+      {
+        "accepted": false,
+        "base": "61984d9e6704c8a433b26500758a7e1ee5cd75c8a1f9d6fa587b9255ed037067",
+        "criterion": "net-positive-full-coverage-v1",
+        "discovery_gain": 57,
+        "evidence": [
+          "results/c-train0.gz@4b462721b495f82e72429c4695ea0ed957fd6a2d93a59ac387f1a07c75317f07",
+          "results/c-train1.gz@5adf123f6d332a8dd72d4f392fc6e7695385724a8c74b7fb2370f231ff675789"
+        ],
+        "examined": 4060,
+        "granted": {
+          "discovery": false,
+          "execution": false
+        },
+        "held_out": {
+          "both_absent": 0,
+          "degraded": 63,
+          "equal": 648,
+          "gained_coverage": 0,
+          "gross_gain": 270,
+          "gross_loss": 313,
+          "improved": 57,
+          "lost_coverage": 0,
+          "net": -43,
+          "scored_pairs": 768
+        },
+        "index": 8,
+        "qualification": {
+          "both_absent": 0,
+          "degraded": 27,
+          "equal": 731,
+          "gained_coverage": 0,
+          "gross_gain": 42,
+          "gross_loss": 202,
+          "improved": 10,
+          "lost_coverage": 0,
+          "net": -160,
+          "scored_pairs": 768
+        },
+        "revision": "e71e029513004b330a9bd5fa1142bef2be72d15316fe5c712effdf5d34eb214c",
+        "rule": {
+          "above": false,
+          "challenge": true,
+          "cut": 1557914,
+          "feature": 10,
+          "parent": 4
+        },
+        "trial": "1a4dc9c6cd157f12293516402dbebdb66d44dea56834a0c5929ae28f0895a337"
+      },
+      {
+        "accepted": false,
+        "base": "e71e029513004b330a9bd5fa1142bef2be72d15316fe5c712effdf5d34eb214c",
+        "criterion": "net-positive-full-coverage-v1",
+        "discovery_gain": 55,
+        "evidence": [
+          "results/c-train0.gz@4b462721b495f82e72429c4695ea0ed957fd6a2d93a59ac387f1a07c75317f07",
+          "results/c-train1.gz@5adf123f6d332a8dd72d4f392fc6e7695385724a8c74b7fb2370f231ff675789"
+        ],
+        "examined": 4059,
+        "granted": {
+          "discovery": false,
+          "execution": false
+        },
+        "held_out": {
+          "both_absent": 0,
+          "degraded": 63,
+          "equal": 648,
+          "gained_coverage": 0,
+          "gross_gain": 270,
+          "gross_loss": 313,
+          "improved": 57,
+          "lost_coverage": 0,
+          "net": -43,
+          "scored_pairs": 768
+        },
+        "index": 9,
+        "qualification": {
+          "both_absent": 0,
+          "degraded": 25,
+          "equal": 735,
+          "gained_coverage": 0,
+          "gross_gain": 36,
+          "gross_loss": 190,
+          "improved": 8,
+          "lost_coverage": 0,
+          "net": -154,
+          "scored_pairs": 768
+        },
+        "revision": "e57a5106606bc7d54e0f8dfb20114a2c284a751121b538153087c516b1acedcc",
+        "rule": {
+          "above": false,
+          "challenge": true,
+          "cut": 1517173,
+          "feature": 10,
+          "parent": 4
+        },
+        "trial": "e6bba8d6879604150e8476c4a8b3f4c9d76524163ef3c7164ce0df8844eca144"
+      }
+    ],
+    "test": "results/c-train2.gz@98533ca6032548d2ca1a4a0371fed5fd6c49b807f9e3e44a8485e972ff460e31"
+  },
+  "o": {
+    "ablations": [
+      {
+        "index": 0,
+        "without_scoring": {
+          "both_absent": 0,
+          "degraded": 34,
+          "equal": 698,
+          "gained_coverage": 0,
+          "gross_gain": 141,
+          "gross_loss": 120,
+          "improved": 36,
+          "lost_coverage": 0,
+          "net": 21,
+          "scored_pairs": 768
+        }
+      },
+      {
+        "index": 1,
+        "without_scoring": {
+          "both_absent": 0,
+          "degraded": 200,
+          "equal": 329,
+          "gained_coverage": 0,
+          "gross_gain": 956,
+          "gross_loss": 733,
+          "improved": 239,
+          "lost_coverage": 0,
+          "net": 223,
+          "scored_pairs": 768
+        }
+      },
+      {
+        "index": 3,
+        "without_scoring": {
+          "both_absent": 0,
+          "degraded": 232,
+          "equal": 272,
+          "gained_coverage": 0,
+          "gross_gain": 1048,
+          "gross_loss": 850,
+          "improved": 264,
+          "lost_coverage": 0,
+          "net": 198,
+          "scored_pairs": 768
+        }
+      },
+      {
+        "index": 5,
+        "without_scoring": {
+          "both_absent": 0,
+          "degraded": 188,
+          "equal": 352,
+          "gained_coverage": 0,
+          "gross_gain": 921,
+          "gross_loss": 692,
+          "improved": 228,
+          "lost_coverage": 0,
+          "net": 229,
+          "scored_pairs": 768
+        }
+      },
+      {
+        "index": 9,
+        "without_scoring": {
+          "both_absent": 0,
+          "degraded": 220,
+          "equal": 294,
+          "gained_coverage": 0,
+          "gross_gain": 1022,
+          "gross_loss": 809,
+          "improved": 254,
+          "lost_coverage": 0,
+          "net": 213,
+          "scored_pairs": 768
+        }
+      }
+    ],
+    "final": {
+      "actions_sha256": "436e1540d855e78466a89ec6c89c56cd527b327edd9844893e1bb474d3ecab5e",
+      "pin": "06d4f15b3d60669a98b6b43a688a911fc8bb40bba1946859d444a7a1f8a9fab4",
+      "program": {
+        "entries": [
+          {
+            "accepted": true,
+            "authority": {
+              "discovery": true,
+              "execution": true
+            },
+            "rule": {
+              "above": false,
+              "challenge": true,
+              "cut": 30331,
+              "feature": 3,
+              "parent": null
+            }
+          },
+          {
+            "accepted": true,
+            "authority": {
+              "discovery": true,
+              "execution": true
+            },
+            "rule": {
+              "above": false,
+              "challenge": true,
+              "cut": -18976,
+              "feature": 7,
+              "parent": null
+            }
+          },
+          {
+            "accepted": false,
+            "authority": {
+              "discovery": false,
+              "execution": false
+            },
+            "rule": {
+              "above": false,
+              "challenge": false,
+              "cut": 60242,
+              "feature": 14,
+              "parent": 1
+            }
+          },
+          {
+            "accepted": true,
+            "authority": {
+              "discovery": true,
+              "execution": true
+            },
+            "rule": {
+              "above": false,
+              "challenge": false,
+              "cut": 10000000,
+              "feature": 0,
+              "parent": null
+            }
+          },
+          {
+            "accepted": false,
+            "authority": {
+              "discovery": false,
+              "execution": false
+            },
+            "rule": {
+              "above": true,
+              "challenge": true,
+              "cut": 135985,
+              "feature": 14,
+              "parent": 3
+            }
+          },
+          {
+            "accepted": true,
+            "authority": {
+              "discovery": true,
+              "execution": true
+            },
+            "rule": {
+              "above": true,
+              "challenge": true,
+              "cut": 142531,
+              "feature": 14,
+              "parent": 3
+            }
+          },
+          {
+            "accepted": false,
+            "authority": {
+              "discovery": false,
+              "execution": false
+            },
+            "rule": {
+              "above": true,
+              "challenge": false,
+              "cut": 7000000,
+              "feature": 2,
+              "parent": 1
+            }
+          },
+          {
+            "accepted": false,
+            "authority": {
+              "discovery": false,
+              "execution": false
+            },
+            "rule": {
+              "above": true,
+              "challenge": false,
+              "cut": 14000000,
+              "feature": 1,
+              "parent": null
+            }
+          },
+          {
+            "accepted": false,
+            "authority": {
+              "discovery": false,
+              "execution": false
+            },
+            "rule": {
+              "above": true,
+              "challenge": false,
+              "cut": 14000000,
+              "feature": 1,
+              "parent": 0
+            }
+          },
+          {
+            "accepted": true,
+            "authority": {
+              "discovery": true,
+              "execution": true
+            },
+            "rule": {
+              "above": true,
+              "challenge": false,
+              "cut": 11000000,
+              "feature": 1,
+              "parent": 1
+            }
+          }
+        ],
+        "game": "Othello"
+      },
+      "qualification": {
+        "both_absent": 0,
+        "degraded": 201,
+        "equal": 328,
+        "gained_coverage": 0,
+        "gross_gain": 956,
+        "gross_loss": 735,
+        "improved": 239,
+        "lost_coverage": 0,
+        "net": 221,
+        "scored_pairs": 768
+      }
+    },
+    "initial": "f2384d52bf053227641809cacd5c6f94151614cb448e7bc956d513fe14396216",
+    "steps": [
+      {
+        "accepted": true,
+        "base": "f2384d52bf053227641809cacd5c6f94151614cb448e7bc956d513fe14396216",
+        "criterion": "net-positive-full-coverage-v1",
+        "discovery_gain": 318,
+        "evidence": [
+          "results/o-train0.gz@4d106a825acac4eef60be3eeb704660f548b6c1421be59feca726e403782ca22",
+          "results/o-train1.gz@32effe6b9a08940da2098ce9dd6df429ab9fb9fa735befc8f5d04b1dd67d4ddc"
+        ],
+        "examined": 1324,
+        "granted": {
+          "discovery": true,
+          "execution": true
+        },
+        "held_out": {
+          "both_absent": 0,
+          "degraded": 246,
+          "equal": 246,
+          "gained_coverage": 0,
+          "gross_gain": 1104,
+          "gross_loss": 910,
+          "improved": 276,
+          "lost_coverage": 0,
+          "net": 194,
+          "scored_pairs": 768
+        },
+        "index": 0,
+        "qualification": {
+          "both_absent": 0,
+          "degraded": 244,
+          "equal": 251,
+          "gained_coverage": 0,
+          "gross_gain": 1079,
+          "gross_loss": 944,
+          "improved": 273,
+          "lost_coverage": 0,
+          "net": 135,
+          "scored_pairs": 768
+        },
+        "revision": "b8fe93e863f1bfa0b45155bc7370e7fa60c98482613295c98cad8b78d98b2ab8",
+        "rule": {
+          "above": false,
+          "challenge": true,
+          "cut": 30331,
+          "feature": 3,
+          "parent": null
+        },
+        "trial": "c0bdee7a7d979e9668a1a3f7812e58353f60d88ab832cdca127432fd370c9d0d"
+      },
+      {
+        "accepted": true,
+        "base": "b8fe93e863f1bfa0b45155bc7370e7fa60c98482613295c98cad8b78d98b2ab8",
+        "criterion": "net-positive-full-coverage-v1",
+        "discovery_gain": 27,
+        "evidence": [
+          "results/o-train0.gz@4d106a825acac4eef60be3eeb704660f548b6c1421be59feca726e403782ca22",
+          "results/o-train1.gz@32effe6b9a08940da2098ce9dd6df429ab9fb9fa735befc8f5d04b1dd67d4ddc"
+        ],
+        "examined": 2647,
+        "granted": {
+          "discovery": true,
+          "execution": true
+        },
+        "held_out": {
+          "both_absent": 0,
+          "degraded": 247,
+          "equal": 245,
+          "gained_coverage": 0,
+          "gross_gain": 1104,
+          "gross_loss": 912,
+          "improved": 276,
+          "lost_coverage": 0,
+          "net": 192,
+          "scored_pairs": 768
+        },
+        "index": 1,
+        "qualification": {
+          "both_absent": 0,
+          "degraded": 0,
+          "equal": 766,
+          "gained_coverage": 0,
+          "gross_gain": 18,
+          "gross_loss": 0,
+          "improved": 2,
+          "lost_coverage": 0,
+          "net": 18,
+          "scored_pairs": 768
+        },
+        "revision": "e18645cd29fdc4b931d935e7dd2108f77bfab7a6228926c11ffbc62934d3eeac",
+        "rule": {
+          "above": false,
+          "challenge": true,
+          "cut": -18976,
+          "feature": 7,
+          "parent": null
+        },
+        "trial": "960d4a42d11a8524330141e2f53daa204c900e75410358022f740a00c08a3c2c"
+      },
+      {
+        "accepted": false,
+        "base": "e18645cd29fdc4b931d935e7dd2108f77bfab7a6228926c11ffbc62934d3eeac",
+        "criterion": "net-positive-full-coverage-v1",
+        "discovery_gain": 27,
+        "evidence": [
+          "results/o-train0.gz@4d106a825acac4eef60be3eeb704660f548b6c1421be59feca726e403782ca22",
+          "results/o-train1.gz@32effe6b9a08940da2098ce9dd6df429ab9fb9fa735befc8f5d04b1dd67d4ddc"
+        ],
+        "examined": 3970,
+        "granted": {
+          "discovery": false,
+          "execution": false
+        },
+        "held_out": {
+          "both_absent": 0,
+          "degraded": 247,
+          "equal": 245,
+          "gained_coverage": 0,
+          "gross_gain": 1104,
+          "gross_loss": 912,
+          "improved": 276,
+          "lost_coverage": 0,
+          "net": 192,
+          "scored_pairs": 768
+        },
+        "index": 2,
+        "qualification": {
+          "both_absent": 0,
+          "degraded": 13,
+          "equal": 745,
+          "gained_coverage": 0,
+          "gross_gain": 36,
+          "gross_loss": 54,
+          "improved": 10,
+          "lost_coverage": 0,
+          "net": -18,
+          "scored_pairs": 768
+        },
+        "revision": "b46a15bc97182ee7cb962ab85f251d921eca52569d9959b3e930f008af5ac30a",
+        "rule": {
+          "above": false,
+          "challenge": false,
+          "cut": 60242,
+          "feature": 14,
+          "parent": 1
+        },
+        "trial": "b9ac3efbed0650518cf61af9aab5ba6c76ae2e2bfe911bc63d83453dacbe03f9"
+      },
+      {
+        "accepted": true,
+        "base": "b46a15bc97182ee7cb962ab85f251d921eca52569d9959b3e930f008af5ac30a",
+        "criterion": "net-positive-full-coverage-v1",
+        "discovery_gain": 25,
+        "evidence": [
+          "results/o-train0.gz@4d106a825acac4eef60be3eeb704660f548b6c1421be59feca726e403782ca22",
+          "results/o-train1.gz@32effe6b9a08940da2098ce9dd6df429ab9fb9fa735befc8f5d04b1dd67d4ddc"
+        ],
+        "examined": 3969,
+        "granted": {
+          "discovery": true,
+          "execution": true
+        },
+        "held_out": {
+          "both_absent": 0,
+          "degraded": 207,
+          "equal": 318,
+          "gained_coverage": 0,
+          "gross_gain": 987,
+          "gross_loss": 766,
+          "improved": 243,
+          "lost_coverage": 0,
+          "net": 221,
+          "scored_pairs": 768
+        },
+        "index": 3,
+        "qualification": {
+          "both_absent": 0,
+          "degraded": 27,
+          "equal": 708,
+          "gained_coverage": 0,
+          "gross_gain": 139,
+          "gross_loss": 125,
+          "improved": 33,
+          "lost_coverage": 0,
+          "net": 14,
+          "scored_pairs": 768
+        },
+        "revision": "1a3979bcc8eece744b2754243fd7ac5fa610738a62715ac00714069f99f90b21",
+        "rule": {
+          "above": false,
+          "challenge": false,
+          "cut": 10000000,
+          "feature": 0,
+          "parent": null
+        },
+        "trial": "cba6254f1cbc4299c3994f6ffd23931c1040b5ed5107f8accf6a8fbd68173258"
+      },
+      {
+        "accepted": false,
+        "base": "1a3979bcc8eece744b2754243fd7ac5fa610738a62715ac00714069f99f90b21",
+        "criterion": "net-positive-full-coverage-v1",
+        "discovery_gain": 37,
+        "evidence": [
+          "results/o-train0.gz@4d106a825acac4eef60be3eeb704660f548b6c1421be59feca726e403782ca22",
+          "results/o-train1.gz@32effe6b9a08940da2098ce9dd6df429ab9fb9fa735befc8f5d04b1dd67d4ddc"
+        ],
+        "examined": 5292,
+        "granted": {
+          "discovery": false,
+          "execution": false
+        },
+        "held_out": {
+          "both_absent": 0,
+          "degraded": 207,
+          "equal": 318,
+          "gained_coverage": 0,
+          "gross_gain": 987,
+          "gross_loss": 766,
+          "improved": 243,
+          "lost_coverage": 0,
+          "net": 221,
+          "scored_pairs": 768
+        },
+        "index": 4,
+        "qualification": {
+          "both_absent": 0,
+          "degraded": 13,
+          "equal": 743,
+          "gained_coverage": 0,
+          "gross_gain": 51,
+          "gross_loss": 55,
+          "improved": 12,
+          "lost_coverage": 0,
+          "net": -4,
+          "scored_pairs": 768
+        },
+        "revision": "abdcdc16efb56aa3fec84815f177e593aa25c363c535d18511f1185890fe5cf7",
+        "rule": {
+          "above": true,
+          "challenge": true,
+          "cut": 135985,
+          "feature": 14,
+          "parent": 3
+        },
+        "trial": "2ee36c0b99c5dea56908f36c0d42c55fc90625dccdfdf59ca3c4d9e21b081dc6"
+      },
+      {
+        "accepted": true,
+        "base": "abdcdc16efb56aa3fec84815f177e593aa25c363c535d18511f1185890fe5cf7",
+        "criterion": "net-positive-full-coverage-v1",
+        "discovery_gain": 37,
+        "evidence": [
+          "results/o-train0.gz@4d106a825acac4eef60be3eeb704660f548b6c1421be59feca726e403782ca22",
+          "results/o-train1.gz@32effe6b9a08940da2098ce9dd6df429ab9fb9fa735befc8f5d04b1dd67d4ddc"
+        ],
+        "examined": 5291,
+        "granted": {
+          "discovery": true,
+          "execution": true
+        },
+        "held_out": {
+          "both_absent": 0,
+          "degraded": 220,
+          "equal": 294,
+          "gained_coverage": 0,
+          "gross_gain": 1022,
+          "gross_loss": 809,
+          "improved": 254,
+          "lost_coverage": 0,
+          "net": 213,
+          "scored_pairs": 768
+        },
+        "index": 5,
+        "qualification": {
+          "both_absent": 0,
+          "degraded": 11,
+          "equal": 747,
+          "gained_coverage": 0,
+          "gross_gain": 45,
+          "gross_loss": 41,
+          "improved": 10,
+          "lost_coverage": 0,
+          "net": 4,
+          "scored_pairs": 768
+        },
+        "revision": "5e7601f34741888956e2b411d9f04226ce7179fb01717c2b0b76668d3380ff44",
+        "rule": {
+          "above": true,
+          "challenge": true,
+          "cut": 142531,
+          "feature": 14,
+          "parent": 3
+        },
+        "trial": "14e187d64e78364abf15c46fa4aa77fda7d23393ef0e90a0ccda6e31595abe42"
+      },
+      {
+        "accepted": false,
+        "base": "5e7601f34741888956e2b411d9f04226ce7179fb01717c2b0b76668d3380ff44",
+        "criterion": "net-positive-full-coverage-v1",
+        "discovery_gain": 25,
+        "evidence": [
+          "results/o-train0.gz@4d106a825acac4eef60be3eeb704660f548b6c1421be59feca726e403782ca22",
+          "results/o-train1.gz@32effe6b9a08940da2098ce9dd6df429ab9fb9fa735befc8f5d04b1dd67d4ddc"
+        ],
+        "examined": 6614,
+        "granted": {
+          "discovery": false,
+          "execution": false
+        },
+        "held_out": {
+          "both_absent": 0,
+          "degraded": 220,
+          "equal": 294,
+          "gained_coverage": 0,
+          "gross_gain": 1022,
+          "gross_loss": 809,
+          "improved": 254,
+          "lost_coverage": 0,
+          "net": 213,
+          "scored_pairs": 768
+        },
+        "index": 6,
+        "qualification": {
+          "both_absent": 0,
+          "degraded": 15,
+          "equal": 739,
+          "gained_coverage": 0,
+          "gross_gain": 60,
+          "gross_loss": 75,
+          "improved": 14,
+          "lost_coverage": 0,
+          "net": -15,
+          "scored_pairs": 768
+        },
+        "revision": "188e9949cf48e7bc34c6aa4deae45425d1696cd4f27d572881d93e5bc043053b",
+        "rule": {
+          "above": true,
+          "challenge": false,
+          "cut": 7000000,
+          "feature": 2,
+          "parent": 1
+        },
+        "trial": "2a6ceeafcea479ccc2a1d6e2040005a1f5d4348638257fb97fddcfed27b57016"
+      },
+      {
+        "accepted": false,
+        "base": "188e9949cf48e7bc34c6aa4deae45425d1696cd4f27d572881d93e5bc043053b",
+        "criterion": "net-positive-full-coverage-v1",
+        "discovery_gain": 23,
+        "evidence": [
+          "results/o-train0.gz@4d106a825acac4eef60be3eeb704660f548b6c1421be59feca726e403782ca22",
+          "results/o-train1.gz@32effe6b9a08940da2098ce9dd6df429ab9fb9fa735befc8f5d04b1dd67d4ddc"
+        ],
+        "examined": 6613,
+        "granted": {
+          "discovery": false,
+          "execution": false
+        },
+        "held_out": {
+          "both_absent": 0,
+          "degraded": 220,
+          "equal": 294,
+          "gained_coverage": 0,
+          "gross_gain": 1022,
+          "gross_loss": 809,
+          "improved": 254,
+          "lost_coverage": 0,
+          "net": 213,
+          "scored_pairs": 768
+        },
+        "index": 7,
+        "qualification": {
+          "both_absent": 0,
+          "degraded": 16,
+          "equal": 735,
+          "gained_coverage": 0,
+          "gross_gain": 59,
+          "gross_loss": 85,
+          "improved": 17,
+          "lost_coverage": 0,
+          "net": -26,
+          "scored_pairs": 768
+        },
+        "revision": "1b9bad36706ac3fdf1dae5ed142d9075e1d982c78a39416c17e19698d009cdc7",
+        "rule": {
+          "above": true,
+          "challenge": false,
+          "cut": 14000000,
+          "feature": 1,
+          "parent": null
+        },
+        "trial": "7a258085e5ccfd2afd79d161e14e256579f91f9685240d7b42f8c4a58a37a037"
+      },
+      {
+        "accepted": false,
+        "base": "1b9bad36706ac3fdf1dae5ed142d9075e1d982c78a39416c17e19698d009cdc7",
+        "criterion": "net-positive-full-coverage-v1",
+        "discovery_gain": 23,
+        "evidence": [
+          "results/o-train0.gz@4d106a825acac4eef60be3eeb704660f548b6c1421be59feca726e403782ca22",
+          "results/o-train1.gz@32effe6b9a08940da2098ce9dd6df429ab9fb9fa735befc8f5d04b1dd67d4ddc"
+        ],
+        "examined": 6612,
+        "granted": {
+          "discovery": false,
+          "execution": false
+        },
+        "held_out": {
+          "both_absent": 0,
+          "degraded": 220,
+          "equal": 294,
+          "gained_coverage": 0,
+          "gross_gain": 1022,
+          "gross_loss": 809,
+          "improved": 254,
+          "lost_coverage": 0,
+          "net": 213,
+          "scored_pairs": 768
+        },
+        "index": 8,
+        "qualification": {
+          "both_absent": 0,
+          "degraded": 16,
+          "equal": 735,
+          "gained_coverage": 0,
+          "gross_gain": 59,
+          "gross_loss": 85,
+          "improved": 17,
+          "lost_coverage": 0,
+          "net": -26,
+          "scored_pairs": 768
+        },
+        "revision": "92c76f0199ec48b957bbdfbdd2e34b5d24950f07b7fca6c792e7eb068f8dc16a",
+        "rule": {
+          "above": true,
+          "challenge": false,
+          "cut": 14000000,
+          "feature": 1,
+          "parent": 0
+        },
+        "trial": "e8ca30c3c69be78c6a84f5626ce04810b63399264f66461bf23a318536adcbc3"
+      },
+      {
+        "accepted": true,
+        "base": "92c76f0199ec48b957bbdfbdd2e34b5d24950f07b7fca6c792e7eb068f8dc16a",
+        "criterion": "net-positive-full-coverage-v1",
+        "discovery_gain": 23,
+        "evidence": [
+          "results/o-train0.gz@4d106a825acac4eef60be3eeb704660f548b6c1421be59feca726e403782ca22",
+          "results/o-train1.gz@32effe6b9a08940da2098ce9dd6df429ab9fb9fa735befc8f5d04b1dd67d4ddc"
+        ],
+        "examined": 6611,
+        "granted": {
+          "discovery": true,
+          "execution": true
+        },
+        "held_out": {
+          "both_absent": 0,
+          "degraded": 201,
+          "equal": 328,
+          "gained_coverage": 0,
+          "gross_gain": 956,
+          "gross_loss": 735,
+          "improved": 239,
+          "lost_coverage": 0,
+          "net": 221,
+          "scored_pairs": 768
+        },
+        "index": 9,
+        "qualification": {
+          "both_absent": 0,
+          "degraded": 16,
+          "equal": 734,
+          "gained_coverage": 0,
+          "gross_gain": 82,
+          "gross_loss": 73,
+          "improved": 18,
+          "lost_coverage": 0,
+          "net": 9,
+          "scored_pairs": 768
+        },
+        "revision": "06d4f15b3d60669a98b6b43a688a911fc8bb40bba1946859d444a7a1f8a9fab4",
+        "rule": {
+          "above": true,
+          "challenge": false,
+          "cut": 11000000,
+          "feature": 1,
+          "parent": 1
+        },
+        "trial": "089e5b61b111f2e72dedfbbba11cf75991109b6e3ab668bd4246c0c4361c71f2"
+      }
+    ],
+    "test": "results/o-train2.gz@73a638c0c957928304daf2d1027a1c777205aa5d5e7a363afaf7760e72591e30"
+  }
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight legal boards · Zero V</title>
+<style>
+__STYLE__
+section{grid-template-columns:1fr 1fr;gap:38px}.board div{position:relative}.board b{height:72%;width:72%}
+.board div.opt{background:#86dfcc;color:#101c22;font-weight:700}
+.board div[data-group]{box-shadow:inset 0 -4px var(--c)}.board b:after{content:attr(data-mark);display:flex;height:100%;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#99edda}.board b.w:after{color:#144942}
+#moves{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:14px 0}
+#moves div{display:flex;border-bottom:3px solid var(--c);gap:4px;padding-bottom:4px}
+#moves button{padding:8px 4px;flex:1}.selected{color:#101c22;background:#86dfcc}#features{font-size:16px;color:#ffce87;font-weight:600}
+#margin{font-size:24px}table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}th{text-align:right;font-size:12px;color:#cad9da}th:first-child,td:first-child{text-align:left}td{border-bottom:1px solid #354855;padding:4px 3px;text-align:right;font-size:14px}td button{padding:4px 10px;font:600 13px ui-monospace,monospace}.on{background:#284348}article{margin:14px 0}.sum{color:#8ae4d6;font-weight:700}.sum td{padding:9px 2px;border:0}summary{font-weight:600}#explain{font-size:15px}#path{word-break:break-word;font:13px/1.6 ui-monospace,monospace}#term{color:#ffce87}.mono{font-family:ui-monospace,monospace}.metrics b{font-size:23px}
+@media(max-width:780px){section{grid-template-columns:1fr;gap:18px}#moves button{font-size:14px}td{font-size:13px}td button{padding:4px}th{font-size:11px}.board b:after{font-size:13px}}
+</style>
+<main>
+<header><span>Knotrail / Zero V</span><span>Learning · interaction</span></header>
+<h1>Three choices. Eight legal boards.</h1>
+<p class="lead">Start from the same Othello game. Change any of the next three moves. The old scoring terms can see at most two changes at once. Can a new computation see all three?</p>
+<section>
+<div>
+<h2>Change the next three moves</h2>
+<div id="moves"></div>
+<div id="board" class="board" style="--n:8" role="img"></div>
+<p><small id="note"></small></p>
+<div class="legend"><span style="--swatch:#86dfcc">Compared moves</span>✓ Predicted permanent</div>
+<p><small>The coloured bars show which choice affects each cell’s observation. No cell depends on two choices in these examples.</small></p>
+</div>
+<div>
+<h2><label for="case">Choose a learned computation</label></h2>
+<select id="case"></select>
+<article>
+<div id="features" class="mono"></div>
+<div class="metrics"><div><small>Term contribution</small><b id="term"></b></div><div><small>Full adjustment</small><b id="margin"></b></div></div>
+<p id="explain"></p>
+</article>
+<h2>Compare every combination</h2>
+<table><thead><tr><th>Moves</th><th>Sign</th><th>Term</th><th>All terms</th></tr></thead><tbody id="scores"></tbody></table>
+<p><small>Multiply each row by its sign and add. A nonzero sum reveals a three-way interaction. Units are millionths of a score point.</small></p>
+</div>
+</section>
+<details open><summary>Why the original 1,056 features cannot match this adjustment</summary>
+<p>Each feature is a count over orientations of a single observation or a pair. Each observed square, including its predicted permanence, depends on at most one of the three choices in this set. Every contribution therefore ignores at least one choice. Switching that choice reverses the sign in the table while leaving the contribution unchanged. The two entries cancel.</p>
+<p>Any fixed weighted sum of those features must give a signed total of zero. The learned adjustment gives a different total on these actual legal boards. An independent rules replay checks all eight positions, both candidate moves and every original feature. The base player’s score is held outside the comparison.</p>
+<p>This establishes a difference in what scores can be expressed. A simpler player might still choose the same move, and a more expressive player can still lose.</p></details>
+<details><summary>Replay the source game</summary><p id="path"></p></details>
+</main>
+<script>
+const samples=__DATA__;
+const el=id=>document.getElementById(id),menu=el('case'),board=el('board'),fmt=p=>p===64?'pass':'ABCDEFGH'[p%8]+(1+Math.floor(p/8));
+const num=v=>v.toLocaleString('en-GB'),colours=['#efae6e','#b69eff','#7dbfff'];
+samples.forEach((s,i)=>menu.add(new Option('Term '+s.term+' · '+(s.fit<3?'initial':'replication')+' '+(s.fit%3),i)));
+function paint(j){
+ const s=samples[+menu.value],m=s.options,a=s.pair[0],b=s.pair[1],side=((s.path.length+3)%2===0?'Black':'White');
+ const series=i=>[0,1,2].map(k=>fmt(m[2*k+((i>>k)&1)])).join(' ');
+ const maker=(tag,text)=>{const z=document.createElement(tag);z.textContent=text;return z};
+ el('moves').replaceChildren();
+ for(let t=0;t<3;t++){
+  const item=document.createElement('div');item.style.setProperty('--c',colours[t]);
+  for(let f=0;f<2;f++){
+   const z=maker('button',fmt(m[2*t+f]));z.dataset.index=2*t+f;
+   z.setAttribute('aria-label','Move '+(t+1)+', '+z.textContent);
+   const on=((j>>t)&1)===f;z.setAttribute('aria-pressed',on);if(on)z.className='selected';
+   z.onclick=()=>{paint((j&~(1<<t))|(f<<t));el('moves').querySelector('[data-index="'+(2*t+f)+'"]').focus({preventScroll:true})};item.append(z)
+  }el('moves').append(item)
+ }
+ board.replaceChildren();
+ s.states[j].forEach((v,p)=>{
+   const cell=maker('div',''),tag=s.groups.findIndex(group=>group.includes(p));
+   if(tag>=0){cell.dataset.group=tag;cell.style.setProperty('--c',colours[tag])}
+   if(v){const d=maker('b','');if((v%2===1)===(side==='White'))d.className='w';if(v>2)d.dataset.mark='✓';cell.append(d)}
+   if(a===p||b===p){cell.classList.add('opt');cell.textContent=fmt(p)}
+   cell.title=fmt(p)+(tag<0?' · constant':' · choice '+(tag+1));board.append(cell)
+ });
+ el('note').textContent=side+' to play after '+series(j)+'. Both '+fmt(a)+' and '+fmt(b)+' are legal.';
+ board.setAttribute('aria-label',el('note').textContent);
+ el('features').textContent=s.chain.join(' → ');
+ const term=s.termValues.map(v=>v*s.termWeight||0);
+ el('term').textContent=num(term[j]);el('margin').textContent=num(s.values[j]);
+ el('explain').textContent='Adjustment to '+fmt(b)+' minus '+fmt(a)+'. Term '+s.term+' contributes '+num(term[j])+' of the total '+num(s.values[j])+'.';
+ const rows=el('scores');rows.replaceChildren();
+ for(let i=0;i<8;i++){
+   const tr=document.createElement('tr'),td=document.createElement('td'),btn=maker('button',series(i));
+   if(i===j)tr.className='on';btn.onclick=()=>{paint(i);el('scores').querySelector('.on button').focus({preventScroll:true})};td.append(btn);
+   tr.append(td,maker('td',[0,3,5,6].includes(i)?'+':'−'),maker('td',num(term[i])),maker('td',num(s.values[i])));rows.append(tr)
+ }
+ const sum=document.createElement('tr');sum.className='sum';
+ const mix=v=>v.reduce((t,x,i)=>t+([0,3,5,6].includes(i)?x:-x),0);
+ sum.append(maker('td','Signed sum'),maker('td',''),maker('td',num(mix(term))),maker('td',num(mix(s.values))));rows.append(sum);
+ el('path').textContent='Start from the standard opening with Black to play. '+s.path.map(fmt).join(' ')+' · '+series(j)+'.';
+}
+menu.value=samples.findIndex(s=>s.fit===4);
+menu.onchange=()=>paint(0);paint(0)
+</script>
+</html>

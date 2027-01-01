@@ -1,0 +1,7 @@
+# Additional diagnostic tests fixed before generating the examination
+
+All primary stages passed immediately. As an explicit stress control, withdraw the four-empty level at deployment from each fitted primary player. Its child remains unchanged. Allow one attempt to return on positive paired score versus A over the reserved final 96 four-empty roots. These were not used to fit the scorer. This control can also be compared with unconditional restoration. The check cannot certify future safety.
+
+Count a stricter form of novelty after freezing. At a learner turn allow a hypothetical oracle to choose any move offered by either A or B at that state. At the opposing turn require a win under every legal reply. Recurse through passes. A win outside this ceiling cannot be attributed to even perfect contextual switching between those two policies. Also compute this ceiling including VALUE 2. These are mathematical limits on the output set of these policies at the tested roots. They do not establish novelty beyond every possible weighting of the underlying features. No such values influence acquisition.
+
+A second diagnostic tests developmental contribution. Qualify the main player, latest layer alone, earlier layers alone and the complete programme substituting a final layer learned using only A in its own subsequent teaching turns. Keep the actual earlier layers at execution. Report intersecting sets and additional losses as well as single examples. One example supports necessity under that intervention only.

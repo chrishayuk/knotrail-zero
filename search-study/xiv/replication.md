@@ -1,0 +1,7 @@
+# Secondary test · can the single-term XIII judge repeat its ranking lead?
+
+The old judge, used as a comparator, had higher mean equal-count ranking gains on both panels for both tasks. Its original training player shared history 101 with a third of those trials. The three new ensembles are already frozen. No changes to the original result or judges.
+
+Before qualification, freeze a fresh comparison on six still untested later additions. Use only 102 and 103. Select the next three most frequently displacing terms per history from the existing unlabelled screen (minimum 32 displacements, observed available counts 137/72/57 and 59/47/35 before duplicate checks). Exclude all six step-100 reference vocabularies and every earlier intervention, under reflection. Use distinct new roots across tasks. For each term draw 512 disagreements, 4,096 ordinary roots and 2,048 paired starts, same generation as before.
+
+Primary secondary contrast is XIII minus XIV at exactly half accepted per term. Same tie order, same paired resampled roots, rerank both models. Require a positive difference within both history means and a positive lower 95% conditional bound on the combined equal-weight estimate. Descriptive controls include the XIV local judge and the 22 nonlocal inputs. Report policy effects for both at frozen zero. The comparison is conditional on these two players, with different teaching sources, amounts and computational relationships. A win would not isolate the effect of training on one term rather than many.

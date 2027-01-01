@@ -1,0 +1,10 @@
+choices_10_30_100,direct_vs_100,n,move_change,corrected,spoiled,direct_rescue,direct_damage
+all,all,6705,639,209,82,91,247
+all,different,782,225,67,30,91,247
+all,same,5923,414,142,52,0,0
+changed,all,732,241,75,32,71,178
+changed,different,515,176,52,25,71,178
+changed,same,217,65,23,7,0,0
+same,all,5973,398,134,50,20,69
+same,different,267,49,15,5,20,69
+same,same,5706,349,119,45,0,0

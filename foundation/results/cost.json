@@ -1,0 +1,43 @@
+{
+  "c4_native_bytes": [
+    982688,
+    984688
+  ],
+  "champion": {
+    "c4_cpu_us_old_new": [
+      625.158203125,
+      618.9609375
+    ],
+    "o_match_cpu_s": 1.4569,
+    "o_replay_cpu_s": [
+      1.4094,
+      1.4116
+    ]
+  },
+  "direct": {
+    "c4_cpu_us_old_new": [
+      24.0078125,
+      24.181640625
+    ],
+    "o_match_cpu_s": 0.8138,
+    "o_replay_cpu_s": [
+      0.7873,
+      0.7881
+    ]
+  },
+  "guided": {
+    "c4_cpu_us_old_new": [
+      629.904296875,
+      606.546875
+    ],
+    "o_match_cpu_s": 1.4337,
+    "o_replay_cpu_s": [
+      1.4067,
+      1.4098
+    ]
+  },
+  "o_native_bytes": [
+    492784,
+    492784
+  ]
+}

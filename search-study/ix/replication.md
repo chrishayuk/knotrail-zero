@@ -1,0 +1,7 @@
+# Replication · Does the choice belong to this history?
+
+After the exploratory selection result, repeat the private 16-pair selection and 32-pair evaluation with disjoint starts and new UCT random streams. Same frozen histories and procedures. This is independent game sampling conditional on the same learners, not independent training. No further selection on the earlier test populations. No third solver examination.
+
+Primary contrast is the repeated private winner versus the mean across the nine curricula on new UCT 100 games. Also require improvement over entry for any claim of competitive advancement. Secondary control for the frequency of each selected strategy uses the mean on the recipient of choices made by the other eleven histories. Report that contrast descriptively, since histories share selectors. Quantify alignment by permuting the twelve choices within each of the three inherited base groups, enumerating all 24^3 assignments. This is an exchangeability diagnostic conditional on the menus, with a one-sided upper tail including ties. Also evaluate the originally frozen choices here and count how often selection repeats. Paired Student intervals over history means.
+
+Seeds 94001000+h for private starts and 94002000+h for fresh starts. UCT streams 94010000+32h and 94020000+64h. Tie seed 94030000+h. Reuse prior exclusion logic. Score all ten players including the entry. Freeze before assessment.

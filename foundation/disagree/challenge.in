@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can you stop the fork? · Zero</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101917;color:#f3f2e9;font:17px/1.5 system-ui}main{max-width:1080px;margin:5vh auto;padding:20px}section{display:grid;grid-template-columns:1fr .9fr;gap:5%;align-items:center}header,.buttons,#reply{display:flex;gap:8px;flex-wrap:wrap}header{justify-content:space-between;align-items:center;border-bottom:1px solid #3c4b44;padding-bottom:16px;margin-bottom:4vh}small{font:600 13px ui-monospace,monospace;letter-spacing:.1em;color:#98dfbc}h1{font:500 clamp(32px,4.2vw,60px)/1.06 Georgia;margin:.4em 0}p{color:#c9d6cf}button{font:inherit;padding:.6em .85em;cursor:pointer;background:#23352f;border:1px solid #537166;border-radius:8px;color:inherit}button:hover,button:focus-visible{border-color:#f7bc64}button:disabled{opacity:.28;cursor:default}#start{background:#afeac5;color:#0e3022;font-weight:600}#grid,#reply{display:grid;grid-template-columns:repeat(7,1fr);gap:2%;padding:3%}#grid{background:#29443e;border-radius:16px;aspect-ratio:7/6}i{aspect-ratio:1;border-radius:50%;background:#142622}i.a{background:#f2ae5e}i.b{background:#a1dfe4}.last{box-shadow:inset 0 0 0 5px #fff}#reply button{padding:.4em 0}#message{min-height:3.4em;color:#f6c584;font-weight:550}footer{margin-top:4vh;color:#99ada5;font-size:.9em}#story{min-height:6.8em}@media(max-width:740px){main{margin:0 auto;padding:15px;max-width:530px}header{margin-bottom:12px}section{display:flex;flex-direction:column;align-items:stretch}article{display:contents}h1{order:-2}small#label{order:-3}#message{margin:5px 0}.buttons{order:1}#story{order:2}footer{margin:10px 0}body{font-size:15px}}
+</style>
+<main><header><small>ZERO / DIRECT &nbsp;·&nbsp; PRIVATE REPLAY</small><button id="other">Inspect position 401</button></header>
+<section><div><div id="grid" aria-label="Recorded board, viewed from above the column labels"></div><div id="reply"></div></div>
+<article><small id="label"></small><h1></h1><div id="message" aria-live="polite"></div>
+<div class="buttons"><button id="start">Play the line</button><button id="reset">Reset</button><button id="switch">Withdraw binding</button></div><p id="story"></p></article></section>
+<footer>Every response comes from an archived decision. The browser performs no search. These selected examples demonstrate specific strategies. The complete supplied pattern also finds the winning move on board 10,909.</footer></main>
+<script>
+const data=ARCHIVE;
+const $=s=>document.querySelector(s);
+let failure=false,enabled=true,p,root,playing=false;
+function paint(msg){
+ const b=Array.from({length:7},()=>[]);[...p].forEach((c,i)=>b[c].push(i));
+ $('#grid').innerHTML=Array.from({length:42},(_,j)=>{let i=b[j%7][5-Math.floor(j/7)];
+ return '<i class="'+(i===undefined?'':(i%2?'b':'a')+(i===p.length-1&&playing?' last':''))+'"></i>'}).join('');
+ $('#message').textContent=msg;
+ $('#reply').replaceChildren();
+ b.forEach((col,j)=>{let n=document.createElement('button');n.textContent=j+1;n.disabled=!playing||col.length>=6||!Object.hasOwn(failure?data.refute:data.active,p+j);n.onclick=()=>{p+=j;step()};$('#reply').append(n)});
+}
+function reset(){
+ root=failure?'154005545443333':data.root;p=root;playing=false;
+ $('#other').textContent=failure?'Back to the fork':'Inspect position 401';
+ $('#label').textContent=failure?'401 / TEACHER REFUTATION':'10,909 / BUILD 1 / EDGE 10025620';
+ $('h1').textContent=failure?'Why column four fails':'Can you stop the fork?';
+ $('#switch').hidden=failure;$('#switch').textContent=enabled?'Withdraw binding':'Restore binding';
+ $('#start').disabled=!failure&&!enabled;
+ $('#story').textContent=failure?'Each student chose column 4. Column 5 is the only winning move. Starting at depth 10, the teacher detects a forced loss after 4. Try any defence as blue. The recorded opponent wins in at most 11 more moves.':'Zero plays blue. The learned binding links a threat with its block one column away and a counter on the other side. Try blocking in column 6. Zero can then threaten two wins at once.';
+ paint(failure?'Play the student’s mistake and see the opponent’s reply.':enabled?'With the binding, Zero plays column 5 and wins against all 13 reply lines.':'With this binding removed, Zero chooses column 3. Independent solver grade — loss.');
+}
+function step(){
+ const a=(failure?data.refute:data.active)[p];p+=a;
+ const end=!Array.from({length:7},(_,i)=>Object.hasOwn(failure?data.refute:data.active,p+i)).some(Boolean);
+ const who=failure?'Amber':'Blue';
+ paint(who+' plays '+(a+1)+(end?' and wins.':' · Your turn. Choose a column below the board.'));
+}
+$('#reset').onclick=reset;$('#other').onclick=()=>{failure=!failure;reset()};
+$('#switch').onclick=()=>{enabled=!enabled;reset()};
+$('#start').onclick=()=>{playing=true;$('#start').disabled=true;if(failure)p+='3';step()};
+reset();
+</script></html>

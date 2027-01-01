@@ -1,0 +1,9 @@
+shift,ref,outcome,delta,lower,upper
+0,persist,correct,-0.1406,-0.1785,-0.1028
+0,persist,refuted,-0.0091,-0.0138,-0.0044
+0,repeated,correct,1.082,1.0134,1.1506
+0,repeated,refuted,0.0,0.0,0.0
+1,persist,correct,-0.1217,-0.1598,-0.0837
+1,persist,refuted,-0.0137,-0.0194,-0.0079
+1,repeated,correct,1.1895,1.1177,1.2612
+1,repeated,refuted,0.0,0.0,0.0

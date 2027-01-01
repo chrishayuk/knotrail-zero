@@ -1,0 +1,95 @@
+{
+  "harm": {
+    "history": 1,
+    "row": 2130,
+    "slot": 4,
+    "move": "H8",
+    "observed": "H2",
+    "training_mode": "H7",
+    "alternative_row": 163,
+    "choice": "G7",
+    "frozen_destination_choice": "H8",
+    "wdl": {
+      "G7": -1,
+      "G8": -1,
+      "H8": 1
+    },
+    "original_scores": [
+      -0.021297637968784575,
+      -0.341097644250355,
+      -0.1114573613532399
+    ],
+    "one_changed": [
+      -0.021297637968784575,
+      -0.341097644250355,
+      0.06426326380027507
+    ],
+    "path": "13222a1421120b313204092939110d002d38331d16343c06351f1526173a0525073d03201e2c0c2b2f3b270a1a0f0e1930280201181008372e40",
+    "board": [
+      "OOXXXXXX",
+      "XXXXXXXO",
+      "OXOXXXXO",
+      "OOXXXOXO",
+      "OOOOOXXO",
+      "OOOOOOXO",
+      "OOOOOO.O",
+      "OOOOOO.."
+    ],
+    "probe_at_actual": false,
+    "probe_at_mode": true,
+    "perfect_margin": {
+      "G7": -6,
+      "G8": -2,
+      "H8": 14
+    },
+    "policy_margin": {
+      "G7": -6,
+      "G8": -2,
+      "H8": 6
+    }
+  },
+  "help": {
+    "history": 1,
+    "row": 1724,
+    "slot": 4,
+    "move": "H8",
+    "observed": "H1",
+    "training_mode": "H7",
+    "alternative_row": 163,
+    "choice": "G8",
+    "frozen_destination_choice": "H8",
+    "wdl": {
+      "G8": 1,
+      "H8": -1
+    },
+    "original_scores": [
+      -0.1673860412135843,
+      -0.2482039760342175
+    ],
+    "one_changed": [
+      -0.1673860412135843,
+      -0.07248335088070254
+    ],
+    "path": "13222c0b1215140d0e0900112a340632351d29283a3b2d2b3d161f262e073c01022f270f253703172004051e0c1a0a1808393821333619103031",
+    "board": [
+      "XXXXXXXO",
+      "XXXXXXOO",
+      "XOOOOOOO",
+      "XOXXOOOO",
+      "XOOOXOOO",
+      "XOOOOXOO",
+      "XOOOOOOO",
+      "XXXXXX.."
+    ],
+    "probe_at_actual": false,
+    "probe_at_mode": true,
+    "perfect_margin": {
+      "G8": 4,
+      "H8": -6
+    },
+    "policy_margin": {
+      "G8": 4,
+      "H8": -6
+    }
+  }
+}

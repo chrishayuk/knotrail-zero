@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zero XIV · Would you switch?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ec;color:#1b3437;font:17px/1.5 system-ui,sans-serif}main{width:min(94%,1020px);margin:5vh auto}h1{font:normal clamp(2.3rem,6vw,4.5rem)/1 Georgia;letter-spacing:-.045em;margin:.4em 0}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{font:600 14px monospace;letter-spacing:.07em}.grid{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5%;margin:30px 0}#board{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;background:#15383d;padding:3%;border-radius:18px;color:white;text-align:center}.cell{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:#ffffff13;font-weight:700}.x{background:#f6bc53}.o{background:#85c6d6}.choice{border:2px solid #ffda90;color:#ffda90}button{font:inherit;color:inherit;border:1px solid #becbc7;padding:10px 17px;border-radius:24px;cursor:pointer;background:#fffdf7}button:hover,.chosen{background:#15383d;color:white}section{padding:8px 0}h2{margin:0 0 .5em;letter-spacing:-.04em}small,footer,p{color:#4c6567}#note{margin-top:22px;border-top:1px solid #bfcecb;padding-top:12px;min-height:135px}footer{font-size:14px;border-top:1px solid #bfcecb;padding-top:15px}.row{justify-content:start}#info{margin:0 0 14px}#note b{color:#173a40}#note p{margin:6px 0}#board strong{font-size:13px}button:focus-visible{outline:3px solid #158979}@media(max-width:740px){.grid{display:block;margin:12px 0}main{margin:18px auto}#board{margin-bottom:16px}button{padding:8px 13px}}
+details{border-top:1px solid #b4c6bf;padding:16px 0}summary{cursor:pointer;font-weight:700}select{font:inherit;color:inherit;background:white;padding:6px;border:1px solid #a3bab6;border-radius:8px}.bar{display:grid;grid-template-columns:126px 1fr 32px;gap:10px;align-items:center;margin:7px 0;font:14px monospace}.bar i{display:block;background:#167364;border-radius:5px;height:10px}#total{font-size:24px;font-weight:bold}
+</style><main>
+<header><span>ZERO XIV　 /　 CONNECT FOUR</span><button id="reset">Reset</button></header>
+<h1>Would you switch?</h1>
+<p>Zero already prefers move A. A newly added computation proposes move B. Two learned judges disagree. Which move would you authorise?</p>
+<div class="grid"><div id="board" aria-label="Connect Four board"></div><section>
+<small id="info"></small><h2>Gold to move</h2><div class="row"><button id="a"></button><button id="b"></button></div>
+<div id="note" aria-live="polite"></div>
+<div class="row"><button id="prev" aria-label="Previous case">←</button><button id="next">Next case →</button><span id="number"></span></div>
+</section></div>
+<details><summary>Run a second experiment · Which proposals get the 256 switches?</summary>
+<p>These are two separate panels of 1,536 fresh disagreements. One judge divides 256 switches between six terms. The other chooses the positions for each term. Try keeping XIV as the chooser while changing the allocation.</p>
+<div class="row"><label>Panel <select id="study"><option>A</option><option>B</option></select></label><label>Allocate <select id="divide"><option>XIII</option><option selected>XIV</option></select></label><label>Choose <select id="pick"><option>XIII</option><option selected>XIV</option></select></label></div>
+<div id="terms"></div><div id="total" aria-live="polite"></div><small>Net game points against keeping every original decision. Win 1, draw ½, loss 0 under perfect subsequent play. This replay uses recorded rankings across a batch of positions. No live search runs here.</small></details>
+<footer>Recorded evidence from six unfamiliar additions. This deck includes every case in the follow-up where the judges chose different moves with unequal exact outcomes. It deliberately excludes agreements and ties. All 3,072 follow-up challenges contribute to the research comparison. Press A or B to reveal, ← or → to navigate, R to reset.</footer>
+</main><script>
+const allocation=@@QUOTAS@@;
+function allocate(){
+ const by=id=>document.getElementById(id),sample=allocation[by('study').selectedIndex],a=by('divide').selectedIndex,b=by('pick').selectedIndex;
+ by('terms').innerHTML=sample.quotas[a].map((n,j)=>'<div class="bar"><span>'+sample.keys[j]+'</span><i style="width:'+100*n/120+'%"></i><b>'+n+'</b></div>').join('');
+ const points=sample.points[2*a+b];by('total').textContent=(points>0?'+':'')+points+' points from 256 switches';
+}
+for(const id of ['study','divide','pick'])document.getElementById(id).onchange=allocate;
+allocate();
+const cases=@@ROWS@@, $=id=>document.getElementById(id);
+let i=0;
+function render(step=0){
+ i=(i+step+cases.length)%cases.length;
+ const [key,id,s,a,b]=cases[i];
+ $('info').textContent=key+'  ·  row '+id;$('number').textContent=(i+1)+' / '+cases.length;
+ $('board').replaceChildren();
+ for(let c=1;c<=7;c++){const el=document.createElement('strong');el.textContent=c;$('board').append(el)}
+ for(let y=5;y>=0;y--)for(let c=0;c<7;c++){
+  const el=document.createElement('div'),j=7*y+c,cell=s[j];
+  el.className='cell '+(cell=='.'?'empty':cell);
+  if(cell=='.'&&(!y||s[j-7]!='.')&&(c==a[0]||c==b[0])){el.textContent=c==a[0]?'A':'B';el.classList.add('choice')}
+  el.setAttribute('aria-label','Column '+(c+1)+' row '+(y+1)+' '+(cell=='x'?'gold':cell=='o'?'blue':el.textContent||'empty'));
+  $('board').append(el)
+ }
+ $('a').textContent='Keep A · '+(a[0]+1);$('b').textContent='Switch to B · '+(b[0]+1);
+ $('a').className=$('b').className='';
+ $('note').textContent='Choose a move to reveal both judgements and the exact consequences under perfect continuation.';
+}
+function show(choice){
+ const [,,,a,b,x,y]=cases[i],wl=z=>['loss','draw','win'][z+1],pick=z=>z>0?'switches to B':'keeps A';
+ $('a').className=choice=='a'?'chosen':'';$('b').className=choice=='b'?'chosen':'';
+ $('note').innerHTML='<b>A leads to a '+wl(a[1])+'. B leads to a '+wl(b[1])+'.</b><p>Zero XIII, taught on one term, '+pick(y)+'.</p><p>Zero XIV, taught on 18 terms, '+pick(x)+'.</p><small>Exact outcomes were used only to check the moves.</small>'
+}
+for(const k of ['a','b'])$(k).onclick=()=>show(k);
+$('next').onclick=()=>render(1);$('prev').onclick=()=>render(-1);$('reset').onclick=()=>{i=0;render();$('study').selectedIndex=0;$('divide').selectedIndex=$('pick').selectedIndex=1;allocate()};
+document.onkeydown=e=>{const key={a:'a',b:'b',arrowright:'next',arrowleft:'prev',r:'reset'}[e.key.toLowerCase()];if(key)$(key).click()};render()
+</script></html>

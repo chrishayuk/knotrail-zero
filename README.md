@@ -44,6 +44,8 @@ It is not DeepMind's AlphaZero. **How much of that is learning, and how much is 
 - [REPRODUCE.md](REPRODUCE.md): one command for each claim, what reproduces exactly, what failed, and the earlier work this stands on
 - [STUDIES.md](STUDIES.md): every experiment
 - [REPORT.md](REPORT.md): the full report
+- [foundation](foundation/README.md): the later work on Knotrail Core 0.10.2 and Knotrail Learn 0.1.0. Read its migration guide before opening older repositories
+- [RESEARCH.md](RESEARCH.md): the later studies, and how to reproduce them
 - [knotrail.org/zero](https://knotrail.org/zero): play against it, and look inside
 
 This is an experiment, not a library. It is built on [Knotrail](https://github.com/chrishayuk/knotrail), an engine for versioned computation, and uses only its public interface. The learning loop of the original player keeps its state there. The three patterns and the tactic are a graph in [tactic](tactic/src/lib.rs), where you can take out a pattern and see the tactic fall. The search that found them, and the fast player, are ordinary Rust.

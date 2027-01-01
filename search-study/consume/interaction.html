@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight legal boards · Zero V</title>
+<style>
+
+*{box-sizing:border-box}body{background:#0f181f;color:#f2f6f5;margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1100px;margin:auto;padding:26px 32px}header,.line,.legend,.choices{display:flex;align-items:center;justify-content:space-between;gap:12px}header,h2,.k{font:700 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px;color:#82ded0}header{border-bottom:1px solid #46585e;padding-bottom:12px}h1{font:600 clamp(37px,5vw,58px)/1 Georgia,serif;letter-spacing:-2px;margin:24px 0 14px}p{margin:9px 0;color:#d2dfe0}.lead{font-size:18px;max-width:830px;margin-bottom:25px}section{display:grid;grid-template-columns:1.32fr 1fr;gap:32px}.board{display:grid;background:#344e54;border:1px solid #344e54;grid-template-columns:repeat(var(--n),1fr);gap:1px;border-radius:8px;overflow:hidden}.board div{display:grid;place-items:center;aspect-ratio:1;background:#172831}.board b{display:block;width:75%;height:75%;border-radius:50%;background:#0b1116;box-shadow:0 0 0 1px #597077}.board b.w{background:#faf4e5;box-shadow:none}.board div.past{background:#316e6a}.board div.just{background:#ffc070}.board div.here{background:#fff}.board div.here b{box-shadow:0 0 0 2px #ff7f24,0 0 0 4px #fff}.board div.wrong{background:#995d6b}.board div.missed{background:#575484}.legend{font-size:12px;justify-content:start;flex-wrap:wrap;color:#d6e6e8;margin:10px 0}.legend span:before{content:"";display:inline-block;background:var(--swatch);height:10px;width:10px;margin-right:6px}button,select{color:inherit;border:1px solid #506673;background:#1c303d;border-radius:7px;font-size:14px;line-height:1.4;padding:10px;cursor:pointer;font-family:inherit;font-weight:600}select{width:100%;font-size:15px}button:disabled{opacity:.4;cursor:default}button:hover:enabled,select:hover{border-color:#85dfcb}input{accent-color:#83dec7;cursor:pointer}h2{margin:0 0 8px}.number{font:600 34px Georgia,serif;color:#f7f7f7}#count{color:#ffc070}article{padding:16px;background:#182832;border:1px solid #354855;border-radius:10px;margin:16px 0}article p{font-size:15px}input[type=range]{display:block;width:100%;margin:10px 0 14px}#next{background:#86dfcc;color:#122428}summary{cursor:pointer;color:#9adccc}details{margin-top:20px;padding:15px 0;border-top:1px solid #41545b;font-size:15px}small{color:#bdcfd1}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:16px}.metrics div{border-top:1px solid #40545a;padding-top:9px}.metrics b{display:block;font:600 23px Georgia,serif}#chain{color:#ffce87;font:600 13px/1.7 ui-monospace,monospace}.line{flex-wrap:wrap}label{font-size:14px}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f4c679;outline-offset:3px}
+@media(max-width:780px){main{padding:18px 16px}header{font-size:10px}section{grid-template-columns:1fr;gap:6px}h1{margin-top:20px}.lead{font-size:16px;margin-bottom:15px}.choices{gap:4px}button{padding:9px;font-size:12px}.legend{gap:8px;font-size:11px}}
+
+section{grid-template-columns:1fr 1fr;gap:38px}.board div{position:relative}.board b{height:72%;width:72%}
+.board div.opt{background:#86dfcc;color:#101c22;font-weight:700}
+.board div[data-group]{box-shadow:inset 0 -4px var(--c)}.board b:after{content:attr(data-mark);display:flex;height:100%;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#99edda}.board b.w:after{color:#144942}
+#moves{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:14px 0}
+#moves div{display:flex;border-bottom:3px solid var(--c);gap:4px;padding-bottom:4px}
+#moves button{padding:8px 4px;flex:1}.selected{color:#101c22;background:#86dfcc}#features{font-size:16px;color:#ffce87;font-weight:600}
+#margin{font-size:24px}table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}th{text-align:right;font-size:12px;color:#cad9da}th:first-child,td:first-child{text-align:left}td{border-bottom:1px solid #354855;padding:4px 3px;text-align:right;font-size:14px}td button{padding:4px 10px;font:600 13px ui-monospace,monospace}.on{background:#284348}article{margin:14px 0}.sum{color:#8ae4d6;font-weight:700}.sum td{padding:9px 2px;border:0}summary{font-weight:600}#explain{font-size:15px}#path{word-break:break-word;font:13px/1.6 ui-monospace,monospace}#term{color:#ffce87}.mono{font-family:ui-monospace,monospace}.metrics b{font-size:23px}
+@media(max-width:780px){section{grid-template-columns:1fr;gap:18px}#moves button{font-size:14px}td{font-size:13px}td button{padding:4px}th{font-size:11px}.board b:after{font-size:13px}}
+</style>
+<main>
+<header><span>Knotrail / Zero V</span><span>Learning · interaction</span></header>
+<h1>Three choices. Eight legal boards.</h1>
+<p class="lead">Start from the same Othello game. Change any of the next three moves. The old scoring terms can see at most two changes at once. Can a new computation see all three?</p>
+<section>
+<div>
+<h2>Change the next three moves</h2>
+<div id="moves"></div>
+<div id="board" class="board" style="--n:8" role="img"></div>
+<p><small id="note"></small></p>
+<div class="legend"><span style="--swatch:#86dfcc">Compared moves</span>✓ Predicted permanent</div>
+<p><small>The coloured bars show which choice affects each cell’s observation. No cell depends on two choices in these examples.</small></p>
+</div>
+<div>
+<h2><label for="case">Choose a learned computation</label></h2>
+<select id="case"></select>
+<article>
+<div id="features" class="mono"></div>
+<div class="metrics"><div><small>Term contribution</small><b id="term"></b></div><div><small>Full adjustment</small><b id="margin"></b></div></div>
+<p id="explain"></p>
+</article>
+<h2>Compare every combination</h2>
+<table><thead><tr><th>Moves</th><th>Sign</th><th>Term</th><th>All terms</th></tr></thead><tbody id="scores"></tbody></table>
+<p><small>Multiply each row by its sign and add. A nonzero sum reveals a three-way interaction. Units are millionths of a score point.</small></p>
+</div>
+</section>
+<details open><summary>Why the original 1,056 features cannot match this adjustment</summary>
+<p>Each feature is a count over orientations of a single observation or a pair. Each observed square, including its predicted permanence, depends on at most one of the three choices in this set. Every contribution therefore ignores at least one choice. Switching that choice reverses the sign in the table while leaving the contribution unchanged. The two entries cancel.</p>
+<p>Any fixed weighted sum of those features must give a signed total of zero. The learned adjustment gives a different total on these actual legal boards. An independent rules replay checks all eight positions, both candidate moves and every original feature. The base player’s score is held outside the comparison.</p>
+<p>This establishes a difference in what scores can be expressed. A simpler player might still choose the same move, and a more expressive player can still lose.</p></details>
+<details><summary>Replay the source game</summary><p id="path"></p></details>
+</main>
+<script>
+const samples=[{"fit":2,"source":0,"path":[37,45,19,20,29,38,30,21,46,18,44,53,10,52,17,26,33,47,55,23,14,11,39,9,62,24,1,5,51,43,12,4,8,31,15,61,59,0,54,40,22,60],"options":[7,6,3,16,25,50],"pair":[2,13],"term":1324,"margin":-15512,"later":-15512,"states":[[3,2,0,1,1,1,0,4,2,2,1,1,1,0,2,4,0,2,1,1,1,2,2,4,1,2,2,2,2,2,2,4,0,1,0,1,1,1,2,4,1,0,0,1,1,2,2,4,0,0,0,2,1,2,2,4,0,0,0,2,1,1,2,0],[3,2,0,1,1,1,2,0,2,2,1,1,1,0,2,2,0,2,1,1,1,2,2,2,1,2,2,2,2,2,2,2,0,1,0,1,1,1,2,2,1,0,0,1,1,2,2,2,0,0,0,2,1,2,2,2,0,0,0,2,1,1,2,0],[3,2,0,0,1,1,0,4,3,2,2,1,1,0,2,4,3,2,1,1,1,2,2,4,3,2,2,2,2,2,2,4,0,1,0,1,1,1,2,4,1,0,0,1,1,2,2,4,0,0,0,2,1,2,2,4,0,0,0,2,1,1,2,0],[3,2,0,0,1,1,2,0,3,2,2,1,1,0,2,2,3,2,1,1,1,2,2,2,3,2,2,2,2,2,2,2,0,1,0,1,1,1,2,2,1,0,0,1,1,2,2,2,0,0,0,2,1,2,2,2,0,0,0,2,1,1,2,0],[3,2,0,1,1,1,0,4,2,1,1,1,1,0,2,4,0,1,1,1,1,2,2,4,1,0,1,1,1,2,2,4,0,1,0,1,2,1,2,4,1,0,0,2,1,2,2,4,0,0,2,2,1,2,2,4,0,0,0,2,1,1,2,0],[3,2,0,1,1,1,2,0,2,1,1,1,1,0,2,2,0,1,1,1,1,2,2,2,1,0,1,1,1,2,2,2,0,1,0,1,2,1,2,2,1,0,0,2,1,2,2,2,0,0,2,2,1,2,2,2,0,0,0,2,1,1,2,0],[3,2,0,0,1,1,0,4,3,1,2,1,1,0,2,4,3,1,1,1,1,2,2,4,3,0,1,1,1,2,2,4,0,1,0,1,2,1,2,4,1,0,0,2,1,2,2,4,0,0,2,2,1,2,2,4,0,0,0,2,1,1,2,0],[3,2,0,0,1,1,2,0,3,1,2,1,1,0,2,2,3,1,1,1,1,2,2,2,3,0,1,1,1,2,2,2,0,1,0,1,2,1,2,2,1,0,0,2,1,2,2,2,0,0,2,2,1,2,2,2,0,0,0,2,1,1,2,0]],"groups":[[6,7,15,23,31,39,47,55],[3,8,10,16,24],[9,17,25,26,27,28,36,43,50]],"values":[-492370,-349736,-439402,-265850,-546576,-403942,-413979,-224915],"values2":[0,0,0,0,0,0,-15512,0],"termValues":[0,0,0,0,0,0,2,0],"termWeight":-7756,"chain":[1182,1272,1324],"abstract":{"start":[3,2,0,0,1,1,0,4,3,2,1,1,1,0,2,4,0,2,1,1,1,2,2,4,1,2,2,2,2,2,2,4,0,1,0,1,1,1,2,4,1,0,0,1,1,2,2,4,0,0,0,2,1,2,2,4,0,0,0,2,1,1,2,0],"end":[3,2,0,0,1,1,2,4,3,1,2,1,1,0,2,4,0,2,1,1,1,2,2,4,1,2,2,2,2,2,2,4,0,1,0,1,1,1,2,4,1,0,0,1,1,2,2,4,0,0,0,2,1,2,2,4,0,0,0,2,1,1,2,0],"positions":[[6],[10],[9]],"y":[0,0,0,0,0,0,2,0],"delta":2,"action":13}},{"fit":1,"source":1,"path":[26,18,37,34,25,16,24,32,41,45,20,38,39,29,17,10,8,9,54,43,33,13,30,19,1,0,52,63,42,59,11,4],"options":[6,61,44,49,53,12],"pair":[2,3],"term":1354,"margin":3741,"later":3741,"states":[[3,2,0,0,1,0,2,0,3,1,2,1,0,2,0,0,3,1,1,2,2,0,0,0,3,1,1,1,2,2,2,0,3,2,2,1,1,2,2,2,0,2,2,2,1,2,0,0,0,0,0,0,1,2,1,0,0,0,0,1,0,0,0,3],[3,2,0,0,1,0,0,0,3,1,2,1,0,1,0,0,3,1,1,2,2,0,0,0,3,1,1,1,2,2,2,0,3,2,2,1,1,2,2,2,0,2,2,2,1,2,0,0,0,0,0,0,2,2,1,0,0,0,0,1,0,2,0,3],[3,2,0,0,1,0,2,0,3,1,2,1,0,2,0,0,3,2,1,2,2,0,0,0,3,1,2,1,2,2,2,0,3,1,2,2,1,2,2,2,0,1,2,2,0,2,0,0,0,1,0,0,1,2,1,0,0,0,0,1,0,0,0,3],[3,2,0,0,1,0,0,0,3,1,2,1,0,1,0,0,3,2,1,2,2,0,0,0,3,1,2,1,2,2,2,0,3,1,2,2,1,2,2,2,0,1,2,2,0,2,0,0,0,1,0,0,2,2,1,0,0,0,0,1,0,2,0,3],[3,2,0,0,1,0,2,0,3,1,2,2,2,2,0,0,3,1,1,2,2,0,0,0,3,1,1,1,2,2,2,0,3,2,2,1,1,2,2,2,0,2,2,2,1,1,0,0,0,0,0,0,1,0,1,0,0,0,0,1,0,0,0,3],[3,2,0,0,1,0,0,0,3,1,2,2,2,1,0,0,3,1,1,2,2,0,0,0,3,1,1,1,2,2,2,0,3,2,2,1,1,2,2,2,0,2,2,2,1,1,0,0,0,0,0,0,2,0,1,0,0,0,0,1,0,2,0,3],[3,2,0,0,1,0,2,0,3,1,2,2,2,2,0,0,3,2,1,2,2,0,0,0,3,1,2,1,2,2,2,0,3,1,2,2,1,2,2,2,0,1,2,2,0,1,0,0,0,1,0,0,1,0,1,0,0,0,0,1,0,0,0,3],[3,2,0,0,1,0,0,0,3,1,2,2,2,1,0,0,3,2,1,2,2,0,0,0,3,1,2,1,2,2,2,0,3,1,2,2,1,2,2,2,0,1,2,2,0,1,0,0,0,1,0,0,2,0,1,0,0,0,0,1,0,2,0,3]],"groups":[[6,13,52,61],[17,26,33,35,41,44,49],[11,12,45,53]],"values":[-230687,-172337,-208841,-150491,-200224,-158016,-149489,-111022],"values2":[0,0,0,0,3741,0,7482,0],"termValues":[0,0,0,0,1,0,2,0],"termWeight":3741,"chain":[1082,1334,1354],"abstract":{"start":[3,2,0,0,1,0,2,0,3,1,2,2,0,2,0,0,3,2,1,2,2,0,0,0,3,1,1,1,2,2,2,0,3,2,2,1,1,2,2,2,0,2,2,2,1,2,0,0,0,0,0,0,1,2,1,0,0,0,0,1,0,0,0,3],"end":[3,2,0,0,1,0,0,0,3,1,2,2,2,2,0,0,3,2,1,2,2,0,0,0,3,1,2,1,2,2,2,0,3,2,2,1,1,2,2,2,0,2,2,2,1,2,0,0,0,0,0,0,1,2,1,0,0,0,0,1,0,0,0,3],"positions":[[6],[26],[12]],"y":[0,0,0,0,1,0,2,0],"delta":1,"action":3}},{"fit":0,"source":3,"path":[26,20,37,42,19,17,13,38,49,18,46,34,10,9,30,33,32,41,8,29,48,11,2,1,21,4,12,22,25,40,23,44],"options":[53,5,15,57,24,45],"pair":[3,39],"term":1284,"margin":-8632,"later":-8632,"states":[[0,1,2,0,1,0,0,0,2,2,2,2,1,1,0,1,0,2,2,2,1,2,1,2,2,2,2,2,1,1,2,0,2,2,2,2,1,2,2,0,1,2,2,0,2,0,2,0,2,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0],[0,1,2,0,1,2,0,0,2,2,2,2,2,2,0,1,0,2,2,2,1,2,1,2,2,2,1,2,1,1,2,0,2,2,2,1,1,2,2,0,1,2,2,0,1,0,2,0,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,1,2,0,1,0,0,0,2,2,2,2,1,1,0,0,0,2,2,2,1,2,2,2,2,2,2,2,1,2,2,0,2,2,2,2,1,2,2,0,1,1,2,0,2,0,2,0,2,1,0,0,0,2,0,0,0,1,0,0,0,0,0,0],[0,1,2,0,1,2,0,0,2,2,2,2,2,2,0,0,0,2,2,2,1,2,2,2,2,2,1,2,1,2,2,0,2,2,2,1,1,2,2,0,1,1,2,0,1,0,2,0,2,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0],[0,1,2,0,1,0,0,0,2,2,2,2,1,1,0,1,0,2,2,2,1,2,1,2,0,2,2,2,1,1,2,0,2,1,2,2,2,2,2,0,1,2,2,0,2,2,2,0,2,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0],[0,1,2,0,1,2,0,0,2,2,2,2,2,2,0,1,0,2,2,2,1,2,1,2,0,2,1,2,1,1,2,0,2,1,2,1,2,2,2,0,1,2,2,0,1,2,2,0,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,1,2,0,1,0,0,0,2,2,2,2,1,1,0,0,0,2,2,2,1,2,2,2,0,2,2,2,1,2,2,0,2,1,2,2,2,2,2,0,1,1,2,0,2,2,2,0,2,1,0,0,0,2,0,0,0,1,0,0,0,0,0,0],[0,1,2,0,1,2,0,0,2,2,2,2,2,2,0,0,0,2,2,2,1,2,2,2,0,2,1,2,1,2,2,0,2,1,2,1,2,2,2,0,1,1,2,0,1,2,2,0,2,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0]],"groups":[[5,12,13,26,35,44,53],[15,22,29,41,49,57],[24,33,36,45]],"values":[83152,55665,88446,69591,106733,46041,112027,68599],"values2":[8888,8888,8888,17520,0,0,0,17264],"termValues":[0,0,0,1,0,0,0,2],"termWeight":8632,"chain":[1162,1264,1284],"abstract":{"start":[0,1,2,0,1,2,0,0,2,2,2,2,2,2,0,0,0,2,2,2,1,2,1,2,0,2,1,2,1,1,2,0,2,1,2,2,2,2,2,0,1,2,2,0,2,0,2,0,2,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0],"end":[0,1,2,0,1,2,0,0,2,2,2,2,2,2,0,0,0,2,2,2,1,2,2,2,0,2,1,2,1,1,2,0,2,1,2,1,2,2,2,0,1,2,2,0,2,2,2,0,2,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0],"positions":[[35],[22],[45]],"y":[0,0,0,0,0,0,0,1],"delta":-1,"action":39}},{"fit":4,"source":95,"path":[26,20,21,18,44,45,19,52,37,22,14,46,30,17,42,43,54,23,38,7,6,47,34,50,33,39,60,24,9,53,51,63,13,59,32,1,62,41,29,25,57,58,8,16,48,11],"options":[0,4,56,15,49,12],"pair":[2,5],"term":1426,"margin":28488,"later":28488,"states":[[4,1,0,0,0,0,2,3,4,2,0,1,0,2,2,0,1,1,2,1,1,2,2,1,1,1,2,2,2,1,1,0,2,1,2,2,2,2,1,1,0,2,2,2,2,1,2,1,2,2,2,2,2,2,2,0,3,3,3,3,2,0,2,3],[0,1,0,0,2,0,2,3,2,1,0,2,0,2,2,0,1,1,2,1,1,2,2,1,1,2,2,2,2,1,1,0,2,1,2,2,2,2,1,1,0,2,2,2,2,1,2,1,2,2,2,2,2,2,2,0,3,3,3,3,2,0,2,3],[4,1,0,0,0,0,2,3,4,2,0,1,0,2,2,3,1,1,2,1,1,2,1,3,1,1,2,2,2,1,1,0,2,1,2,2,2,2,1,1,0,2,2,2,2,1,2,1,2,2,2,2,2,2,2,0,0,2,1,1,2,0,2,3],[0,1,0,0,2,0,2,3,2,1,0,2,0,2,2,3,1,1,2,1,1,2,1,3,1,2,2,2,2,1,1,0,2,1,2,2,2,2,1,1,0,2,2,2,2,1,2,1,2,2,2,2,2,2,2,0,0,2,1,1,2,0,2,3],[4,1,0,0,0,0,2,3,4,2,0,1,2,2,2,0,1,1,2,2,2,2,2,1,1,1,2,2,2,1,1,0,2,1,2,2,2,2,1,1,0,2,1,2,2,1,2,1,2,0,1,1,1,2,2,0,3,3,3,3,2,0,2,3],[0,1,0,0,2,0,2,3,2,1,0,2,2,2,2,0,1,1,2,2,2,2,2,1,1,2,2,2,2,1,1,0,2,1,2,2,2,2,1,1,0,2,1,2,2,1,2,1,2,0,1,1,1,2,2,0,3,3,3,3,2,0,2,3],[4,1,0,0,0,0,2,3,4,2,0,1,2,2,2,3,1,1,2,2,2,2,1,3,1,1,2,2,2,1,1,0,2,1,2,2,2,2,1,1,0,2,1,2,2,1,2,1,2,0,1,1,1,2,2,0,0,2,1,1,2,0,2,3],[0,1,0,0,2,0,2,3,2,1,0,2,2,2,2,3,1,1,2,2,2,2,1,3,1,2,2,2,2,1,1,0,2,1,2,2,2,2,1,1,0,2,1,2,2,1,2,1,2,0,1,1,1,2,2,0,0,2,1,1,2,0,2,3]],"groups":[[0,4,8,9,11,25],[15,22,23,56,57,58,59],[12,19,20,42,49,50,51,52]],"values":[352022,341581,359020,384497,293733,285516,329219,328432],"values2":[28488,0,0,0,0,0,0,0],"termValues":[1,0,0,0,0,0,0,0],"termWeight":28488,"chain":[1060,1354,1426],"abstract":{"start":[0,1,0,0,0,0,2,3,4,2,0,1,0,2,2,0,1,1,2,1,1,2,2,1,1,1,2,2,2,1,1,0,2,1,2,2,2,2,1,1,0,2,2,2,2,1,2,1,2,2,2,2,2,2,2,0,3,3,3,3,2,0,2,3],"end":[0,1,0,0,2,0,2,3,4,2,0,1,2,2,2,3,1,1,2,1,1,2,2,1,1,1,2,2,2,1,1,0,2,1,2,2,2,2,1,1,0,2,2,2,2,1,2,1,2,2,2,2,2,2,2,0,3,3,3,3,2,0,2,3],"positions":[[4],[15],[12]],"y":[1,0,0,0,0,0,0,0],"delta":1,"action":5}},{"fit":5,"source":148,"path":[26,20,29,22,37,25,18,10,15,42,24,17,13,33,3,45,51,38,19,9,44,53,54,6,46,58,4,62,34,11,43,32],"options":[8,59,21,49,40,61],"pair":[50,52],"term":1262,"margin":-9326,"later":-6012,"states":[[0,0,0,2,2,0,1,0,2,1,1,1,0,2,0,2,0,2,1,2,1,1,2,0,2,1,2,2,1,1,0,0,2,2,1,1,1,1,1,0,2,0,2,2,2,2,1,0,0,0,0,1,0,1,1,0,0,0,1,0,0,0,1,0],[0,0,0,2,2,0,1,0,0,1,1,1,0,2,0,2,0,1,1,2,1,1,2,0,2,1,2,2,1,1,0,0,2,2,1,1,1,1,1,0,2,0,2,2,2,2,1,0,0,0,0,2,0,1,1,0,0,0,1,2,0,0,1,0],[0,0,0,2,2,0,1,0,2,1,1,1,0,2,0,2,0,2,1,2,1,0,2,0,2,1,2,2,2,1,0,0,2,2,1,1,1,1,1,0,2,0,1,2,2,2,1,0,0,1,0,1,0,1,1,0,0,0,1,0,0,0,1,0],[0,0,0,2,2,0,1,0,0,1,1,1,0,2,0,2,0,1,1,2,1,0,2,0,2,1,2,2,2,1,0,0,2,2,1,1,1,1,1,0,2,0,1,2,2,2,1,0,0,1,0,2,0,1,1,0,0,0,1,2,0,0,1,0],[0,0,0,2,2,0,1,0,2,1,1,1,0,2,0,2,0,2,1,2,1,1,2,0,2,1,2,2,1,1,0,0,1,1,1,1,1,1,1,0,0,0,2,2,2,2,1,0,0,0,0,1,0,2,1,0,0,0,1,0,0,2,1,0],[0,0,0,2,2,0,1,0,0,1,1,1,0,2,0,2,0,1,1,2,1,1,2,0,2,1,2,2,1,1,0,0,1,1,1,1,1,1,1,0,0,0,2,2,2,2,1,0,0,0,0,2,0,2,1,0,0,0,1,2,0,2,1,0],[0,0,0,2,2,0,1,0,2,1,1,1,0,2,0,2,0,2,1,2,1,0,2,0,2,1,2,2,2,1,0,0,1,1,1,1,1,1,1,0,0,0,1,2,2,2,1,0,0,1,0,1,0,2,1,0,0,0,1,0,0,2,1,0],[0,0,0,2,2,0,1,0,0,1,1,1,0,2,0,2,0,1,1,2,1,0,2,0,2,1,2,2,2,1,0,0,1,1,1,1,1,1,1,0,0,0,1,2,2,2,1,0,0,1,0,2,0,2,1,0,0,0,1,2,0,2,1,0]],"groups":[[8,17,51,59],[21,28,42,49],[32,33,40,53,61]],"values":[-105051,-101776,-45599,-45687,-101558,-135509,-51432,-79420],"values2":[6012,6012,6012,6012,6012,0,0,0],"termValues":[2,2,2,2,2,0,0,0],"termWeight":3006,"chain":[1128,1200,1262],"abstract":{"start":[0,0,0,2,2,0,1,0,0,1,1,1,0,2,0,2,0,1,1,2,1,0,2,0,2,1,2,2,2,1,0,0,1,1,1,1,1,1,1,0,0,0,1,2,2,2,1,0,0,0,0,2,0,2,1,0,0,0,1,0,0,0,1,0],"end":[0,0,0,2,2,0,1,0,0,1,1,1,0,2,0,2,0,1,1,2,1,0,2,0,2,1,2,2,2,1,0,0,1,1,1,1,1,1,1,0,0,0,1,2,2,2,1,0,0,1,0,2,0,2,1,0,0,0,1,2,0,2,1,0],"positions":[[59],[49],[61]],"y":[2,2,2,2,2,0,0,0],"delta":-2,"action":52}}];
+const el=id=>document.getElementById(id),menu=el('case'),board=el('board'),fmt=p=>p===64?'pass':'ABCDEFGH'[p%8]+(1+Math.floor(p/8));
+const num=v=>v.toLocaleString('en-GB'),colours=['#efae6e','#b69eff','#7dbfff'];
+samples.forEach((s,i)=>menu.add(new Option('Term '+s.term+' · '+(s.fit<3?'initial':'replication')+' '+(s.fit%3),i)));
+function paint(j){
+ const s=samples[+menu.value],m=s.options,a=s.pair[0],b=s.pair[1],side=((s.path.length+3)%2===0?'Black':'White');
+ const series=i=>[0,1,2].map(k=>fmt(m[2*k+((i>>k)&1)])).join(' ');
+ const maker=(tag,text)=>{const z=document.createElement(tag);z.textContent=text;return z};
+ el('moves').replaceChildren();
+ for(let t=0;t<3;t++){
+  const item=document.createElement('div');item.style.setProperty('--c',colours[t]);
+  for(let f=0;f<2;f++){
+   const z=maker('button',fmt(m[2*t+f]));z.dataset.index=2*t+f;
+   z.setAttribute('aria-label','Move '+(t+1)+', '+z.textContent);
+   const on=((j>>t)&1)===f;z.setAttribute('aria-pressed',on);if(on)z.className='selected';
+   z.onclick=()=>{paint((j&~(1<<t))|(f<<t));el('moves').querySelector('[data-index="'+(2*t+f)+'"]').focus({preventScroll:true})};item.append(z)
+  }el('moves').append(item)
+ }
+ board.replaceChildren();
+ s.states[j].forEach((v,p)=>{
+   const cell=maker('div',''),tag=s.groups.findIndex(group=>group.includes(p));
+   if(tag>=0){cell.dataset.group=tag;cell.style.setProperty('--c',colours[tag])}
+   if(v){const d=maker('b','');if((v%2===1)===(side==='White'))d.className='w';if(v>2)d.dataset.mark='✓';cell.append(d)}
+   if(a===p||b===p){cell.classList.add('opt');cell.textContent=fmt(p)}
+   cell.title=fmt(p)+(tag<0?' · constant':' · choice '+(tag+1));board.append(cell)
+ });
+ el('note').textContent=side+' to play after '+series(j)+'. Both '+fmt(a)+' and '+fmt(b)+' are legal.';
+ board.setAttribute('aria-label',el('note').textContent);
+ el('features').textContent=s.chain.join(' → ');
+ const term=s.termValues.map(v=>v*s.termWeight||0);
+ el('term').textContent=num(term[j]);el('margin').textContent=num(s.values[j]);
+ el('explain').textContent='Adjustment to '+fmt(b)+' minus '+fmt(a)+'. Term '+s.term+' contributes '+num(term[j])+' of the total '+num(s.values[j])+'.';
+ const rows=el('scores');rows.replaceChildren();
+ for(let i=0;i<8;i++){
+   const tr=document.createElement('tr'),td=document.createElement('td'),btn=maker('button',series(i));
+   if(i===j)tr.className='on';btn.onclick=()=>{paint(i);el('scores').querySelector('.on button').focus({preventScroll:true})};td.append(btn);
+   tr.append(td,maker('td',[0,3,5,6].includes(i)?'+':'−'),maker('td',num(term[i])),maker('td',num(s.values[i])));rows.append(tr)
+ }
+ const sum=document.createElement('tr');sum.className='sum';
+ const mix=v=>v.reduce((t,x,i)=>t+([0,3,5,6].includes(i)?x:-x),0);
+ sum.append(maker('td','Signed sum'),maker('td',''),maker('td',num(mix(term))),maker('td',num(mix(s.values))));rows.append(sum);
+ el('path').textContent='Start from the standard opening with Black to play. '+s.path.map(fmt).join(' ')+' · '+series(j)+'.';
+}
+menu.value=samples.findIndex(s=>s.fit===4);
+menu.onchange=()=>paint(0);paint(0)
+</script>
+</html>

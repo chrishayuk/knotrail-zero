@@ -1,0 +1,6 @@
+mechanism,n,late,full_suboptimal,one_suboptimal,better,worse,rescued
+outside,3724,1636,113,113,0,0,0
+constant,0,0,0,0,0,0,0
+below_margin,848,360,18,18,0,0,0
+tie_only,65,29,0,0,0,0,0
+switch,221,78,5,5,2,2,2

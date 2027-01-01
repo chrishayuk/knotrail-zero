@@ -1,0 +1,185 @@
+[
+ {
+  "seed": 672001,
+  "sites": [
+   0,
+   7,
+   56,
+   63
+  ],
+  "links": false,
+  "rules": [],
+  "train": [
+   0,
+   0
+  ],
+  "games": 2046
+ },
+ {
+  "seed": 672001,
+  "sites": [
+   0,
+   7,
+   56,
+   63
+  ],
+  "links": true,
+  "rules": [
+   [
+    [
+     0,
+     -1,
+     "linked-same"
+    ]
+   ],
+   [
+    [
+     0,
+     1,
+     "linked-same"
+    ]
+   ],
+   [
+    [
+     1,
+     0,
+     "linked-same"
+    ]
+   ],
+   [
+    [
+     -1,
+     0,
+     "linked-same"
+    ]
+   ]
+  ],
+  "train": [
+   748,
+   0
+  ],
+  "games": 2046
+ },
+ {
+  "seed": 672002,
+  "sites": [
+   0,
+   7,
+   56,
+   63
+  ],
+  "links": false,
+  "rules": [],
+  "train": [
+   0,
+   0
+  ],
+  "games": 2046
+ },
+ {
+  "seed": 672002,
+  "sites": [
+   0,
+   7,
+   56,
+   63
+  ],
+  "links": true,
+  "rules": [
+   [
+    [
+     -1,
+     0,
+     "linked-same"
+    ]
+   ],
+   [
+    [
+     0,
+     -1,
+     "linked-same"
+    ]
+   ],
+   [
+    [
+     0,
+     1,
+     "linked-same"
+    ]
+   ],
+   [
+    [
+     1,
+     0,
+     "linked-same"
+    ]
+   ]
+  ],
+  "train": [
+   739,
+   0
+  ],
+  "games": 2046
+ },
+ {
+  "seed": 672003,
+  "sites": [
+   0,
+   7,
+   56,
+   63
+  ],
+  "links": false,
+  "rules": [],
+  "train": [
+   0,
+   0
+  ],
+  "games": 2048
+ },
+ {
+  "seed": 672003,
+  "sites": [
+   0,
+   7,
+   56,
+   63
+  ],
+  "links": true,
+  "rules": [
+   [
+    [
+     0,
+     1,
+     "linked-same"
+    ]
+   ],
+   [
+    [
+     0,
+     -1,
+     "linked-same"
+    ]
+   ],
+   [
+    [
+     1,
+     0,
+     "linked-same"
+    ]
+   ],
+   [
+    [
+     -1,
+     0,
+     "linked-same"
+    ]
+   ]
+  ],
+  "train": [
+   801,
+   0
+  ],
+  "games": 2048
+ }
+]

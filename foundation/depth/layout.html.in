@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero · Eight empty squares</title>
+<style>
+*{box-sizing:border-box}body{background:#101923;color:#f8f4e7;font:clamp(16px,1.2vw,26px)/1.44 system-ui;margin:0;min-height:100svh;display:grid;place-items:center}main{width:min(92vw,1500px);display:grid;grid-template-columns:min(49vw,76vh,760px) 1fr;gap:5vw;align-items:center;padding:4vh 0}
+#board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;gap:2px;background:#122d29;box-shadow:0 18px 60px #0005}
+button,select{font:inherit;border:none;background:#273743;color:inherit;padding:.5em .75em;border-radius:.4em;cursor:pointer}button:disabled{cursor:default;opacity:.52}button:focus-visible,button:hover:enabled,select:focus{outline:3px solid #ffda74;z-index:2}#board button{position:relative;display:grid;place-items:center;background:#236458;color:#fbe08a;font-weight:bold;border-radius:0;padding:0;opacity:1}#board i{width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(at 31% 18%,#39434a,#070b0e 73%);box-shadow:0 3px 5px #041b15b0}#board i.O{background:radial-gradient(at 31% 18%,white,#e1dfd4 80%)}#board button.mark{box-shadow:inset 0 0 0 4px #ffdb76}#board button:enabled{background:#34534b}#board button.best,#next{background:#ffdb76;color:#15231f}
+small{letter-spacing:.15em;color:#75dbbd;font-weight:700}h1{font-size:clamp(32px,3.4vw,65px);letter-spacing:-.045em;line-height:1.08;margin:.4em 0}p{color:#cad5d5;margin:.9em 0}#info{min-height:5.5em}nav,section{display:flex;gap:.45em;flex-wrap:wrap;margin:1em 0}section{font-size:.86em}footer{font-size:.75em;color:#a5b7bd}strong{color:#ffdb76}#trace{min-height:1.6em;font-variant-numeric:tabular-nums}
+@media(max-width:760px){main{grid-template-columns:1fr;width:min(90vw,470px);gap:1.3em}#board{width:100%}h1{font-size:30px}#info{min-height:0}}
+</style>
+<main><div id="board" aria-label="Othello board"></div><article>
+<small>ZERO / OTHELLO &nbsp; 152</small><h1 id="title"></h1><div id="info" aria-live="polite"></div>
+<section id="settings"><select aria-label="Execution" id="policy"><option value="inherit">Inherited teacher</option><option value="6">Original six</option><option value="equal">A teacher · equal evidence</option><option value="priced">A teacher · extra evidence</option></select><select id="fit" aria-label="Training history"></select></section>
+<div id="trace"></div>
+<nav><button id="back">← Back</button><button id="next">Next →</button><button id="reset">Reset</button></nav>
+<footer>← → step · R reset · Black is Zero. White may choose any legal reply. This is one selected position from the second cohort. The solver checks the frozen player after training.</footer>
+</article></main>
+<script>
+const [nodes,paths,values]=/*DATA*/;
+const el=id=>document.getElementById(id),label=m=>m==64?'pass':'ABCDEFGH'[m%8]+(1+Math.floor(m/8)),signed=x=>x>0?'+'+x:x;
+for(let i=0;i<6;i++)el('fit').add(new Option('Fit '+(i+1),i));
+let stage=0,trail=[],move;
+function render(){
+ let id=paths[el('fit').selectedIndex][el('policy').value];for(let m of trail)id=nodes[id][2][m];
+ const [s,ours,links,worst]=nodes[id],ms=Object.keys(links),done=!ms.length;
+ move=ms.sort((a,b)=>nodes[links[a]][3]-nodes[links[b]][3])[0];
+ const choices=stage<3?Object.keys(values):ms;
+ el('board').replaceChildren();
+ for(let i=0;i<64;i++){
+ const b=document.createElement('button'),disc=s[i],legal=choices.includes(String(i));
+ b.disabled=true;b.setAttribute('aria-label',label(i)+' '+({X:'black',O:'white','.':'empty'})[disc]);
+ if(disc!=='.')b.innerHTML='<i class="'+disc+'"></i>';else if(legal)b.textContent=label(i);
+ if((stage===1&&[58,60].includes(i))||(stage===2&&i===23)||stage===3&&trail.at(-1)==i)b.className='mark';
+ if(stage===3&&legal&&(!ours||move==i)){b.disabled=false;b.onclick=()=>forward(i);if(move==i)b.className='best'}
+ el('board').append(b)}
+ const heading=['Which move wins?','Three players. Two moves.','The move nobody offered.',done?'Final score':ours?'Zero plays '+label(move):'Try to refute Zero.'];
+ const count=c=>s.split(c).length-1;
+ el('title').textContent=heading[stage];
+ el('info').innerHTML=['Black has five legal moves. Only one can force a win. Make your prediction before revealing the earlier players’ choices.',
+ 'The three VALUE players propose <strong>C8, E8 and C8</strong>. Even perfect play after either move leaves Black eight discs behind.',
+ '<strong>H3</strong> is the only winning move. With perfect play it wins by 22 discs. All six inherited fits chose it. Can their actual continuation hold up?',
+ (done?'Black '+count('X')+' · White '+count('O'):ours?'Follow the frozen policy one decision at a time.':'Choose a white move or use Next for a strongest reply against this policy.')+'<p>Worst final margin for Black from here <strong>'+signed(worst)+'</strong></p>'][stage];
+ el('settings').style.display=stage===3?'flex':'none';
+ el('trace').textContent=stage===3?trail.map(label).join('  '):'';
+ el('next').disabled=stage===3&&done;el('back').disabled=!stage;
+ el('next').textContent=stage===2?'Test the strategy →':stage===3&&move==64?'Pass →':'Next →'
+}
+function forward(m){if(stage<3)stage++;else if(m!=null)trail.push(m);render()}
+el('next').onclick=()=>forward(move);
+el('back').onclick=()=>{if(trail.length)trail.pop();else if(stage)stage--;render()};
+el('reset').onclick=()=>{stage=0;trail=[];el('policy').selectedIndex=el('fit').selectedIndex=0;render()};
+el('fit').onchange=el('policy').onchange=()=>{trail=[];render()};
+document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;const id=({ArrowLeft:'back',ArrowRight:'next',r:'reset',R:'reset'})[e.key];if(id){e.preventDefault();el(id).click()}};
+render()
+</script></html>

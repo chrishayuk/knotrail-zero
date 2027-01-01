@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The win that was already there · Zero</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111b23;color:#f4f0de;font:18px/1.5 system-ui,sans-serif}
+main{max-width:1120px;width:92%;margin:auto;padding:3vh 0}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{color:#add5d1;font:600 13px/1.6 ui-monospace,monospace;letter-spacing:.1em}
+h1{font-size:clamp(32px,4vw,60px);letter-spacing:-.05em;line-height:1.04;margin:22px 0 26px}
+article{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:6%}
+#board{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:7px;padding:18px;background:#203947;border-radius:18px;color:#afc8cd}
+i{display:block;min-width:0;aspect-ratio:1;border-radius:50%;background:#111b23}i.x{background:#ffbd55}i.o{background:#64b9c0}
+i.mark{box-shadow:inset 0 0 0 5px #fff}i.route{outline:2px solid #ffbd55;outline-offset:2px}
+button,select{background:transparent;color:inherit;border:1px solid #69818c;border-radius:9px;font:inherit;font-size:15px;padding:11px;cursor:pointer}
+button[aria-pressed=true]{background:#ffbd55;color:#111b23;border-color:#ffbd55}
+button:hover,select:hover{border-color:#fff}nav{justify-content:flex-start;gap:6px}
+h2{font-size:clamp(24px,2.5vw,36px);letter-spacing:-.03em;margin:20px 0 0}
+p{color:#c0ccd1;margin:12px 0 24px}small{display:block;color:#9dbecc;margin:14px 0}footer{margin-top:26px;border-top:1px solid #425662;padding-top:16px;letter-spacing:0}
+@media(max-width:850px){article{display:block}#board{padding:10px;gap:5px}main{max-width:560px;padding:22px 0}h1{margin:20px 0}nav{margin-top:18px}button{font-size:14px;padding:9px}body{font-size:16px}}
+</style>
+<main><header><span>KNOTRAIL ZERO / INVENT</span><select aria-label="Recovered position" id="which"></select></header>
+<h1>The win that was already there</h1>
+<article><section><div id="board" role="img"></div><small>Amber to play · White ring marks the recorded move</small></section>
+<section><nav><button>Position</button><button>Before</button><button>After</button><button>Direct A</button></nav>
+<div aria-live="polite"><h2 id="headline"></h2><p id="detail"></p></div>
+<p>One frozen Connect Four fit went from 173 to 212 guaranteed wins on 256 fresh endgames. All 39 recoveries were immediate wins that Direct A already knew. Twelve new fits recovered none through exhaustive editing.</p>
+<small>Selected examples from a separate replication. Each position starts with six empty squares. Outcomes come from verified reply trees.</small>
+</section></article>
+<footer><span>← → step · ↑ ↓ position · R reset</span><span id="status"></span></footer></main>
+<script>
+const data=[{"index":8,"root":[3,2,5,3,3,6,3,4,1,4,0,5,4,0,4,5,4,3,1,1,0,1,6,6,3,4,5,5,5,1,0,0,1,6,0,6],"old":6,"new":2},{"index":16,"root":[3,0,3,1,4,4,3,3,1,3,0,4,5,4,1,3,5,0,0,6,0,5,6,2,0,6,1,1,5,6,1,2,4,5,6,5],"old":4,"new":2},{"index":26,"root":[6,3,6,6,2,5,0,2,6,2,2,4,4,6,2,5,6,5,2,4,0,1,4,4,3,0,5,0,4,1,0,0,3,5,1,1],"old":5,"new":3},{"index":27,"root":[1,2,3,5,3,1,4,0,5,0,4,3,3,1,3,0,3,2,1,6,0,6,6,4,4,4,0,4,6,5,0,5,1,5,6,6],"old":5,"new":2},{"index":34,"root":[3,3,0,2,4,0,0,1,4,2,6,2,4,5,0,3,0,3,5,0,6,5,2,2,1,6,5,6,5,1,2,6,6,5,1,1],"old":3,"new":4},{"index":46,"root":[1,1,0,2,2,2,4,1,3,6,2,2,2,5,1,3,4,6,5,4,4,1,6,0,0,5,0,0,5,4,0,1,6,5,6,6],"old":4,"new":3},{"index":68,"root":[5,0,5,6,3,5,1,0,2,5,0,4,6,1,0,2,0,1,4,2,5,4,1,6,1,0,2,5,2,1,6,4,2,6,4,4],"old":6,"new":3},{"index":69,"root":[0,0,2,0,4,5,2,0,3,1,6,1,5,5,0,4,4,4,6,6,4,0,6,2,2,6,2,3,5,3,1,2,6,4,1,5],"old":5,"new":3},{"index":70,"root":[1,1,5,3,2,1,5,6,4,2,4,3,3,4,1,6,5,6,3,5,3,0,4,2,1,3,0,2,2,1,6,5,5,0,6,2],"old":6,"new":4},{"index":90,"root":[5,2,6,5,3,6,5,3,1,4,4,6,3,1,2,1,4,1,0,6,1,1,5,4,0,4,3,3,4,5,3,5,0,0,0,0],"old":6,"new":2},{"index":94,"root":[2,2,4,5,6,1,0,3,4,4,3,3,1,0,0,2,3,5,5,6,4,3,6,0,3,6,6,0,6,0,2,4,1,1,4,2],"old":2,"new":5},{"index":106,"root":[1,4,2,3,4,1,1,6,2,4,2,6,4,1,6,3,1,2,6,6,4,6,1,4,0,3,0,0,2,2,5,5,0,5,3,3],"old":3,"new":5},{"index":109,"root":[2,3,0,2,6,0,0,6,4,5,3,5,1,0,5,4,4,2,6,4,1,3,3,5,2,4,2,2,1,4,6,0,0,1,1,6],"old":5,"new":1},{"index":110,"root":[4,2,6,5,0,6,3,4,1,3,6,4,4,2,2,3,0,3,1,1,6,1,2,0,4,2,4,2,6,1,5,6,3,5,3,0],"old":1,"new":5},{"index":114,"root":[3,0,2,0,4,3,4,2,4,4,3,1,4,2,0,4,0,0,6,0,1,3,6,2,6,1,3,6,6,3,6,5,1,1,2,5],"old":1,"new":5},{"index":119,"root":[1,4,4,4,5,5,2,4,5,5,0,0,4,6,6,2,6,5,6,3,0,4,2,0,2,1,0,0,2,2,3,5,1,1,1,6],"old":6,"new":3},{"index":129,"root":[0,4,3,1,1,6,0,5,5,1,1,3,1,1,3,0,3,0,3,5,2,3,2,5,0,4,5,6,5,2,4,6,0,4,6,2],"old":4,"new":2},{"index":130,"root":[6,2,1,2,5,6,4,3,5,1,0,5,4,6,1,1,6,2,2,2,5,2,4,5,0,0,3,0,5,1,0,1,0,4,4,6],"old":6,"new":3},{"index":134,"root":[5,4,4,3,1,4,4,0,1,2,5,1,1,2,3,6,1,6,5,1,2,5,4,4,3,2,6,2,0,5,2,0,6,6,0,6],"old":5,"new":3},{"index":139,"root":[0,0,3,4,5,1,6,5,1,0,6,2,5,6,6,3,2,3,2,1,2,4,1,2,5,6,1,1,2,0,4,4,6,5,4,4],"old":0,"new":3},{"index":140,"root":[1,6,5,0,4,2,3,4,4,4,5,5,1,0,1,2,3,4,6,2,5,1,5,6,4,6,0,5,3,1,1,0,0,0,2,6],"old":6,"new":3},{"index":149,"root":[6,0,4,6,4,6,6,6,5,6,5,3,5,3,4,0,1,1,2,1,0,5,2,5,0,1,2,2,0,2,5,4,4,0,4,2],"old":1,"new":3},{"index":152,"root":[4,4,1,3,5,1,1,1,5,2,5,4,1,4,6,3,2,6,2,3,1,0,3,6,6,3,6,3,0,6,4,0,2,0,4,0],"old":0,"new":2},{"index":154,"root":[1,2,1,6,4,5,4,1,6,6,1,3,6,0,3,2,1,2,0,1,2,4,4,0,6,2,2,4,0,0,6,4,0,5,5,5],"old":5,"new":3},{"index":158,"root":[4,2,5,6,2,0,6,2,4,5,6,4,2,4,3,0,6,2,2,6,4,0,0,0,6,4,1,5,1,5,0,1,5,5,1,1],"old":1,"new":3},{"index":172,"root":[1,2,4,3,3,2,6,2,6,5,5,0,2,6,2,5,3,6,5,5,0,0,1,3,2,0,1,3,5,1,0,1,0,6,3,1],"old":6,"new":4},{"index":176,"root":[6,5,4,4,5,0,4,1,2,1,2,6,5,6,3,4,0,6,0,0,1,0,4,4,0,1,5,2,1,5,1,2,6,5,6,2],"old":2,"new":3},{"index":184,"root":[0,5,2,4,4,0,2,1,0,2,4,0,4,6,1,1,2,0,6,4,1,1,5,5,5,6,6,1,4,5,3,5,0,3,3,2],"old":2,"new":3},{"index":192,"root":[5,1,5,0,0,2,6,4,4,6,0,1,5,1,3,2,1,0,0,0,1,1,6,2,3,3,3,5,2,5,3,3,5,6,6,2],"old":2,"new":4},{"index":195,"root":[2,1,6,2,2,6,5,6,0,0,6,0,2,3,4,1,5,5,6,6,3,5,1,1,4,4,4,2,1,0,1,4,2,4,0,0],"old":5,"new":3},{"index":199,"root":[0,5,5,3,2,6,4,4,0,6,0,1,2,3,3,1,4,4,4,6,1,2,6,4,2,6,5,2,1,5,3,0,1,1,0,3],"old":2,"new":0},{"index":202,"root":[6,5,6,2,6,6,1,2,2,5,1,4,4,4,6,0,5,1,1,4,1,0,1,4,4,0,5,5,0,2,6,5,0,0,3,2],"old":2,"new":3},{"index":217,"root":[6,4,0,4,5,2,5,6,4,0,2,5,4,4,6,0,4,1,6,0,0,2,0,1,3,5,1,3,2,6,1,5,2,3,2,6],"old":5,"new":3},{"index":232,"root":[1,6,4,2,3,0,6,4,2,4,6,6,1,5,4,1,4,6,5,6,1,1,1,4,3,0,0,3,3,3,0,0,0,5,3,5],"old":5,"new":2},{"index":237,"root":[1,3,1,0,5,5,3,3,6,0,0,6,1,6,3,2,5,1,4,4,0,2,4,5,2,3,1,0,6,4,0,6,2,2,2,1],"old":3,"new":4},{"index":241,"root":[0,6,2,1,1,1,4,3,4,0,2,1,1,2,5,0,4,4,6,6,6,1,6,6,0,0,2,4,2,4,2,5,0,5,5,5],"old":5,"new":3},{"index":248,"root":[6,4,0,4,2,4,5,3,1,5,0,5,5,2,3,5,3,0,3,0,6,5,1,2,4,3,1,6,4,1,4,3,1,0,1,2],"old":0,"new":6},{"index":249,"root":[3,0,2,5,1,1,0,1,0,1,3,5,3,3,3,4,2,5,2,6,1,3,0,6,5,0,4,1,5,6,5,0,6,6,6,2],"old":2,"new":4},{"index":254,"root":[1,3,4,6,0,3,0,1,1,1,3,2,1,5,4,3,2,0,0,5,2,5,5,0,6,6,1,5,0,3,3,5,6,6,6,2],"old":2,"new":4}], el=id=>document.getElementById(id), select=el("which"), buttons=[...document.querySelectorAll("button")];
+let step=0;
+data.forEach((r,i)=>select.add(new Option("Board "+r.index+" · "+(i+1)+" / "+data.length,i)));
+function render(n){
+ step=Math.min(3,Math.max(0,n));let r=data[select.selectedIndex], move=step===1?r.old:r.new, grid=Array.from({length:7},()=>[]);
+ r.root.forEach((x,j)=>grid[x].push(j%2?"o":"x"));const y=grid[move].length,route=new Set();
+ if(step)grid[move].push("x");
+ if(step>1)for(let [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]])for(let a=-3;a<=0;a++){
+ let seq=[0,1,2,3].map(i=>[move+(i+a)*dx,y+(i+a)*dy]);
+ if(seq.every(([c,j])=>grid[c]?.[j]==="x"))seq.forEach(([c,j])=>route.add(7*j+c))}
+ let b=el("board");b.replaceChildren();
+ for(let x=1;x<=7;x++){let label=document.createElement("span");label.textContent=x;b.append(label)}
+ for(let j=5;j>=0;j--)for(let c=0;c<7;c++){let t=document.createElement("i");t.className=(grid[c][j]||"")+(step&&c===move&&j===y?" mark":"")+(route.has(7*j+c)?" route":"");b.append(t)}
+ const col=move+1;
+ el("headline").textContent=["Can you spot the win?","Column "+col+" gives it away","Column "+col+" wins immediately","Direct A chose column "+col][step];
+ el("detail").textContent=["Two earlier players disagree. A learned rule gives one of them the final say. Pick a column in your head before revealing the move.","The guard is false. The original fallback gives B the move because its disc lands above row four. An opponent can prevent a win.","The edit swaps the two branches. The new fallback picks A after move seven. With six spaces left the guard cannot fire.","Direct A makes the same move. The edit stopped an override. It restored a winning decision the player already had."][step];
+ b.setAttribute("aria-label",el("headline").textContent+" · columns from bottom, X amber, O teal. "+grid.map(x=>x.join("").toUpperCase()).join(", "));
+ buttons.forEach((btn,j)=>btn.setAttribute("aria-pressed",step===j));el("status").textContent="STEP "+(step+1)+" / 4";
+}
+buttons.forEach((b,j)=>b.onclick=()=>render(j));select.onchange=()=>render(0);
+document.onkeydown=e=>{if(e.target===select||e.ctrlKey||e.metaKey||e.altKey)return;
+if(e.key==="ArrowRight")render(step+1);else if(e.key==="ArrowLeft")render(step-1);
+else if(e.key.toLowerCase()==="r"){select.selectedIndex=0;render(0)}
+else if(["ArrowDown","ArrowUp"].includes(e.key)){select.selectedIndex=(select.selectedIndex+(e.key==="ArrowDown"?1:-1)+data.length)%data.length;render(0)}
+else return;e.preventDefault()};
+render(0);
+</script></html>

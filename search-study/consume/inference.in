@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow the inference · Zero V</title>
+<style>
+*{box-sizing:border-box}body{background:#0f181f;color:#f2f6f5;margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1100px;margin:auto;padding:26px 32px}header,.line,.legend,.choices{display:flex;align-items:center;justify-content:space-between;gap:12px}header,h2,.k{font:700 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px;color:#82ded0}header{border-bottom:1px solid #46585e;padding-bottom:12px}h1{font:600 clamp(37px,5vw,58px)/1 Georgia,serif;letter-spacing:-2px;margin:24px 0 14px}p{margin:9px 0;color:#d2dfe0}.lead{font-size:18px;max-width:830px;margin-bottom:25px}section{display:grid;grid-template-columns:1.32fr 1fr;gap:32px}.board{display:grid;background:#344e54;border:1px solid #344e54;grid-template-columns:repeat(var(--n),1fr);gap:1px;border-radius:8px;overflow:hidden}.board div{display:grid;place-items:center;aspect-ratio:1;background:#172831}.board b{display:block;width:75%;height:75%;border-radius:50%;background:#0b1116;box-shadow:0 0 0 1px #597077}.board b.w{background:#faf4e5;box-shadow:none}.board div.past{background:#316e6a}.board div.just{background:#ffc070}.board div.here{background:#fff}.board div.here b{box-shadow:0 0 0 2px #ff7f24,0 0 0 4px #fff}.board div.wrong{background:#995d6b}.board div.missed{background:#575484}.legend{font-size:12px;justify-content:start;flex-wrap:wrap;color:#d6e6e8;margin:10px 0}.legend span:before{content:"";display:inline-block;background:var(--swatch);height:10px;width:10px;margin-right:6px}button,select{color:inherit;border:1px solid #506673;background:#1c303d;border-radius:7px;font-size:14px;line-height:1.4;padding:10px;cursor:pointer;font-family:inherit;font-weight:600}select{width:100%;font-size:15px}button:disabled{opacity:.4;cursor:default}button:hover:enabled,select:hover{border-color:#85dfcb}input{accent-color:#83dec7;cursor:pointer}h2{margin:0 0 8px}.number{font:600 34px Georgia,serif;color:#f7f7f7}#count{color:#ffc070}article{padding:16px;background:#182832;border:1px solid #354855;border-radius:10px;margin:16px 0}article p{font-size:15px}input[type=range]{display:block;width:100%;margin:10px 0 14px}#next{background:#86dfcc;color:#122428}summary{cursor:pointer;color:#9adccc}details{margin-top:20px;padding:15px 0;border-top:1px solid #41545b;font-size:15px}small{color:#bdcfd1}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:16px}.metrics div{border-top:1px solid #40545a;padding-top:9px}.metrics b{display:block;font:600 23px Georgia,serif}#chain{color:#ffce87;font:600 13px/1.7 ui-monospace,monospace}.line{flex-wrap:wrap}label{font-size:14px}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f4c679;outline-offset:3px}
+@media(max-width:780px){main{padding:18px 16px}header{font-size:10px}section{grid-template-columns:1fr;gap:6px}h1{margin-top:20px}.lead{font-size:16px;margin-bottom:15px}.choices{gap:4px}button{padding:9px;font-size:12px}.legend{gap:8px;font-size:11px}}
+</style>
+<main>
+<header><span>Knotrail / Zero V</span><span>Othello · persistence</span></header>
+<h1>Follow the inference.</h1>
+<p class="lead">Zero learned a rule on 8×8 boards. Watch it apply the same rule to a larger board. The pieces stay put. Each round can use every conclusion from the one before.</p>
+<section>
+<div><div id="board" class="board" role="img"></div>
+<div class="legend"><span style="--swatch:#316e6a">Earlier marks</span><span style="--swatch:#ffc070">New this round</span><span style="--swatch:white">Tracked disc</span></div>
+<label><input type="checkbox" id="truth"> Show every disc that stays fixed through all legal endings</label>
+<div class="legend" id="key" hidden><span style="--swatch:#575484">Permanent, still unmarked</span><span style="--swatch:#995d6b">Refuted</span></div>
+</div>
+<div>
+<h2><label for="case">Test board</label></h2><select id="case"></select>
+<article>
+<div class="line"><label class="k" for="step">Inference round</label><div id="count" class="number"></div></div>
+<input type="range" id="step" min="0" value="1">
+<div class="choices"><button id="first">Start</button><button id="prev">−1</button><button id="next">Next round</button><button id="last">Converge</button></div>
+<div class="metrics"><div><small>New marks</small><b id="new"></b></div><div><small>Total marked</small><b id="total"></b></div></div>
+</article>
+<div aria-live="polite"><div id="chain"></div><p id="why"></p></div>
+<div class="metrics"><div><small>Permanent discs</small><b id="safe"></b></div><div><small>Legal endings checked</small><b id="leaves"></b></div></div>
+<p><small id="detail"></small></p>
+</div>
+</section>
+<details><summary>How to read the evidence</summary>
+<p>These are deliberately long examples, one from each set of 256 legal positions with four empty cells. Each board comes from a random or edge-biased game. The tracked path follows one dependency backwards from the final round. Selecting a disc in this path need not identify all the information a prediction uses.</p>
+<p>Zero received an observation language and an operator that repeats a calculation until the set of marks stops growing. Its learned table describes neighbourhoods in which a later change of ownership might still be possible. When all such explanations fail, the programme marks that disc. A mark can eliminate an explanation at another disc. Each round uses the previous set of marks, beginning with none.</p>
+<p>The learner saw 8×8 Othello. A separate interpreter applied its frozen table at each size. An independent replay checked every nonempty round. A second traversal checked all legal endings, including passes, for any change of colour. It never supplied information to the learner. The final unchanged round is omitted. Blank squares contain no disc.</p>
+<p>This illustrates the generalisation of a persistence calculation. The larger boards have no playing-strength result.</p>
+</details>
+</main>
+<script>
+const samples=__DATA__;
+const el=id=>document.getElementById(id), menu=el('case'),slider=el('step'),board=el('board');
+function label(i,n){const x=i%n;return (x>=26?'A':'')+String.fromCharCode(65+x%26)+(1+Math.floor(i/n))}
+samples.forEach((v,i)=>menu.add(new Option(v.n+' × '+v.n+' · '+(v.biased?'edge-biased':'random')+' · '+v.path.length+' rounds',i)));
+function paint(){
+ const s=samples[+menu.value],d=+slider.value,n=s.n,marked=s.layers.filter(y=>y>0&&y<=d).length,last=s.path.length,here=s.path[d-1],truth=el('truth').checked;
+ const safe=new Set(s.permanent);
+ el('key').style.display=truth?'flex':'none';
+ [...board.children].forEach((box,i)=>{
+   const l=s.layers[i],on=l>0&&l<=d;
+   box.className=on?(i===here?'here':l===d?'just':'past'):'';
+   if(truth&&on&&!safe.has(i))box.className='wrong';
+   if(truth&&!on&&safe.has(i))box.className='missed';
+ });
+ const fmt=i=>label(i,n);
+ el('count').textContent=d+' / '+last;
+ el('new').textContent=d?s.layers.filter(x=>x===d).length:0;
+ el('total').textContent=marked;
+ el('chain').textContent=d?s.path.slice(Math.max(0,d-6),d).map(fmt).join(' → '):'Before inference';
+ el('why').textContent=!d?'The learner begins with no marks. All four empty cells remain empty throughout the calculation.':d===1?'No earlier predictions are available. The table already rules out a later change at '+fmt(here)+'.':s.single[d-2]?'Hide just the previous mark at '+fmt(s.path[d-2])+'. An explanation for a change at '+fmt(here)+' survives, so this round can no longer mark it.':'Several neighbours changed in the previous round. Hiding that group delays the mark at '+fmt(here)+'.';
+ el('safe').textContent=s.permanent.length; el('leaves').textContent=s.leaves;
+ el('detail').textContent='At convergence the rule identifies '+s.layers.filter(y=>y>0).length+' of '+s.permanent.length+' permanent discs. None of its marks is refuted on this board.';
+ el('prev').disabled=el('first').disabled=d===0; el('next').disabled=el('last').disabled=d===last;
+ board.setAttribute('aria-label',n+' by '+n+' board, '+marked+' discs marked after '+d+' rounds'+(d?', tracked disc '+fmt(here):''));
+}
+function go(v){slider.value=v;paint()}
+function load(){
+ const s=samples[+menu.value];board.replaceChildren();board.style.setProperty('--n',s.n);
+ s.board.forEach((v,i)=>{const box=document.createElement('div');if(v){const p=document.createElement('b');if(v<0)p.className='w';box.append(p)}
+ box.title=label(i,s.n)+' · '+(v?(v>0?'Black':'White')+(s.layers[i]?' · round '+s.layers[i]:' · unmarked'):'Empty');board.append(box)});
+ slider.max=s.path.length;go(s.path.length);
+}
+menu.value=samples.findIndex(s=>s.n===32&&!s.biased);menu.onchange=load;slider.oninput=paint;el('truth').onchange=paint;
+el('first').onclick=()=>go(0);el('prev').onclick=()=>go(+slider.value-1);el('next').onclick=()=>go(+slider.value+1);el('last').onclick=()=>go(+slider.max);load();
+</script>
+</html>

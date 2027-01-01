@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Should Zero change its mind?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#182e2b;font:16px/1.45 system-ui,sans-serif}main{width:min(1140px,94%);margin:32px auto}header,.line,.tabs{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2,p{margin:0 0 12px}h1{font:normal clamp(32px,4.6vw,61px)/1.1 Georgia;letter-spacing:-.04em}h2{font-size:19px}small,label,footer{color:#48605b;font-size:14px}header b{letter-spacing:.16em;font:600 13px monospace;color:#207360}button,select{font:inherit;border:1px solid #aabbb4;color:inherit;background:#fffefa;border-radius:8px;padding:8px 12px;cursor:pointer}button:hover,button.on{background:#183f37;color:#fff}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin:18px 0}section{background:#fffefa;border:1px solid #d5ddd2;border-radius:17px;padding:clamp(14px,2vw,26px);min-width:0}input{width:100%;accent-color:#176c54;height:22px;cursor:pointer}.value{font:600 24px/1.6 system-ui}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.stat{border-top:1px solid #ccdad3;padding-top:10px}.bar{background:#d8e0d7;height:6px;border-radius:9px;margin-top:8px}.bar i{display:block;height:100%;background:#168469;border-radius:inherit}#board{display:grid;gap:4px;padding:8px;border-radius:10px;background:#196051;margin:16px auto;max-width:315px}.cell{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;font-weight:bold;background:#ffffff1a;color:white}.d1{background:#142326}.d2{background:#fffbea}.pick{background:#ffcc68;color:#18342d}.alt{border:2px solid #f6f5e9}#chart{width:100%;display:block;margin-top:8px}.tabs{justify-content:flex-start;font-size:14px;gap:6px}.tabs button{padding:7px 9px}#result{padding:12px;background:#eaf2ec;border-radius:7px;margin:10px 0}.key{display:inline-block;margin-right:7px;width:12px;height:4px;vertical-align:middle}footer{max-width:960px}summary{cursor:pointer}
+@media(max-width:800px){.grid{grid-template-columns:1fr}main{margin:16px auto}header{margin-bottom:16px}.value{font-size:20px}}
+</style>
+<main><header><b>ZERO XIII　 /　 DECISION LAB</b><div class="line"><select id="panel" aria-label="Evaluation panel"><option value="c2">Connect Four · confirmation</option><option value="c0">Connect Four · A</option><option value="c1">Connect Four · B</option><option value="o0">Othello · A</option><option value="o1">Othello · B</option></select><button id="reset">Reset</button></div></header>
+<h1>Should Zero change its mind?</h1><p>One computation challenges the move Zero already prefers. How many challenges should it accept?</p>
+<div class="grid"><section><div class="line"><h2>Accept the highest ranked proposals</h2><strong id="count"></strong></div>
+<input id="k" type="range" aria-label="Proposals accepted" min="0" step="1"><div class="tabs" id="modes"><button>None</button><button>Judge above zero</button><button>Top half</button><button>All</button></div>
+<div class="stats"><div class="stat">Benefits kept<div class="value" id="kept"></div><div class="bar"><i id="keepBar"></i></div></div><div class="stat">Harms prevented<div class="value" id="saved"></div><div class="bar"><i id="saveBar"></i></div></div></div>
+<small>Net change in points per 100 disagreements</small>
+<svg id="chart" viewBox="0 0 510 200" role="img" aria-label="Measured value of accepting proposals compared with random and perfect hindsight at the same quota"></svg>
+<div class="line"><small><i class="key" style="background:#08765f"></i>Judge <b id="v"></b></small><small><i class="key" style="background:#af4a39"></i>Random <b id="r"></b></small><small><i class="key" style="background:#666999"></i>Hindsight <b id="o"></b></small></div>
+<p id="result" aria-live="polite"></p><small>The judge learned from game continuations. The slider orders proposals across this sample. In live play the judge accepts when its own estimate is positive.</small></section>
+<section><div class="line"><h2>Inspect a disagreement</h2><small id="id"></small></div>
+<div class="tabs" id="filter"><button>Helped</button><button>Hurt</button><button>Missed benefit</button><button>Avoided harm</button></div>
+<div id="board"></div><div class="line"><button id="prev" aria-label="Previous case">←</button><small id="rank"></small><button id="next" aria-label="Next case">→</button></div>
+<div id="case"></div><small>Dark to move, shown from Zero’s perspective. Gold marks the selected move. A is the incumbent and B the challenger. The outcomes assume perfect play after that move.</small></section></div>
+<footer>Recorded six-empty disagreements only. Each outcome is worth 1 for a win, ½ for a draw and 0 for a loss. Equal outcomes affect neither count. The chart compares changes against keeping A every time. Hindsight uses exact answers solely for assessment. These are different from complete strategy guarantees and head-to-head scores. Use the arrow keys on the slider, or R to reset.</footer></main>
+<script>
+const data=@@DATA@@, $=id=>document.getElementById(id), fmt=x=>(x>0?'+':'')+x.toFixed(2);
+let rows,n,quota,group,index,curves,lists;
+function setup(){
+ rows=data[$('panel').value];n=rows.length;
+ const dz=rows.map(x=>(x[3]-x[2])/2),sum=a=>{let v=0;return [0,...a.map(x=>(v+=x))]};
+ const actual=sum(dz);
+ curves=[actual,actual.map((_,i)=>actual[n]*i/n),sum([...dz].sort((a,b)=>b-a))].map(a=>a.map(x=>100*x/n));
+ quota=[0,rows.filter(r=>r[1]>0).length,n/2,n];$('k').max=n;$('k').value=quota[1];group=0;draw();
+}
+function draw(){
+ const k=+$('k').value;
+ $('count').textContent=k+' / '+n;
+ Array.from($('modes').children).forEach((e,i)=>e.classList.toggle('on',quota[i]==k));
+ lists=[[],[],[],[]];rows.forEach((r,i)=>{if(r[2]!=r[3])lists[(i<k?0:2)+(r[3]<r[2]?1:0)].push(i)});
+ const [good,bad,miss,stop]=lists.map(a=>a.length);
+ for(const [id,bar,m,total] of [['kept','keepBar',good,good+miss],['saved','saveBar',stop,stop+bad]]){
+  $(id).textContent=m+' / '+total+' · '+(100*m/total).toFixed(1)+'%';$(bar).style.width=100*m/total+'%'}
+ const a=Math.ceil(Math.max(...curves.flat())+1),b=Math.floor(Math.min(...curves.flat())-1);
+ const X=i=>44+456*i/n,Y=v=>12+155*(a-v)/(a-b);
+ let s=[a,0,b].map(y=>'<text x="33" y="'+(Y(y)+4)+'" text-anchor="end" fill="#496560" font-size="12">'+y+'</text><path d="M44 '+Y(y)+'H500" stroke="#c5d3ca"/>').join('');
+ s+='<path d="M'+X(k)+' 10V170" stroke="#354844" stroke-dasharray="4 3"/><g fill="#496560" font-size="12"><text x="44" y="190">None</text><text x="500" y="190" text-anchor="end">All</text></g>';
+ for(const j of [2,1,0]){
+  const col=['#08765f','#af4a39','#666999'][j],f=curves[j];
+  s+='<polyline fill="none" stroke="'+col+'" stroke-width="'+(j?1.8:2.7)+'" points="'+f.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/><circle cx="'+X(k)+'" cy="'+Y(f[k])+'" r="4" fill="'+col+'"/>';
+  $(['v','r','o'][j]).textContent=fmt(f[k]);
+ }
+ $('chart').innerHTML=s;
+ $('result').textContent=bad+' harmful changes accepted. '+miss+' beneficial changes passed over. '+fmt(curves[0][k]-curves[1][k])+' points per 100 versus uniform selection.';
+ if(!lists[group].length)group=lists.findIndex(x=>x.length);index=0;show()
+}
+function show(){
+ Array.from($('filter').children).forEach((e,i)=>{e.classList.toggle('on',i===group);e.disabled=!lists[i].length});
+ const rank=lists[group][index], [id,score,u,v,x,y,s]=rows[rank], c=$('panel').value[0]=='c',w=c?7:8, pick=rank<+$('k').value;
+ $('board').style.gridTemplateColumns='repeat('+w+',1fr)';$('board').replaceChildren();
+ for(let r=0;r<(c?6:8);r++)for(let col=0;col<w;col++){
+  const j=8*(c?5-r:r)+col,e=document.createElement('div');
+  e.className='cell d'+s[j];if(j===x||j===y){e.textContent=j===x?'A':'B';e.classList.add(j===(pick?y:x)?'pick':'alt')}$('board').append(e)
+ }
+ const addr=m=>c?'column '+(1+m%8):'ABCDEFGH'[m%8]+(1+Math.floor(m/8)),wdl=z=>['loss','draw','win'][1+z];
+ $('id').textContent='Row '+id+' · rank '+(rank+1);$('rank').textContent=(index+1)+' of '+lists[group].length;
+ $('case').innerHTML='<p><b>A</b> '+addr(x)+' · '+wdl(u)+'　 <b>B</b> '+addr(y)+' · '+wdl(v)+'</p><p>Judge estimate '+score.toFixed(3)+' · '+(pick?'Accept B':'Keep A')+'</p>'
+}
+$('panel').onchange=setup;$('k').oninput=draw;
+Array.from($('modes').children).forEach((e,i)=>e.onclick=()=>{$('k').value=quota[i];draw()});
+Array.from($('filter').children).forEach((e,i)=>e.onclick=()=>{index=0;group=i;show()});
+for(const [key,dir] of [['prev',-1],['next',1]])$(key).onclick=()=>{const l=lists[group].length;index=(index+l+dir)%l;show()};
+$('reset').onclick=()=>{$('panel').value='c2';setup()};onkeydown=e=>{if(e.key==='r')$('reset').click()};setup()
+</script></html>

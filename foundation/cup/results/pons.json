@@ -1,0 +1,44 @@
+{
+  "direct": {
+    "right": 5973,
+    "cases": 6705,
+    "same_decisions": 6705,
+    "actions_sha256": "e70ca4ead10b249f1aa9c1daa4ea5c93ad48a9d141037ee452ce7cbc17e3eb93"
+  },
+  "guided": {
+    "right": 6129,
+    "cases": 6705,
+    "same_decisions": 6705,
+    "actions_sha256": "689aaa09098a762e19764753898ca7c747f2478ed43f6b9964606476aad8cf3c"
+  },
+  "champion": {
+    "right": 6048,
+    "cases": 6705,
+    "same_decisions": 6705,
+    "actions_sha256": "86fd1123e17212ba544c825f52ae3fbafd970432d36c8dc185657edd6c8bdef6"
+  },
+  "old-direct": {
+    "right": 4924,
+    "cases": 6705,
+    "same_decisions": 6705,
+    "actions_sha256": "17acae0ff6153bc1c5dc75d5ecb38b7d1e872f55ce15ad58edf56324ec8538a1"
+  },
+  "old-guided": {
+    "right": 6081,
+    "cases": 6705,
+    "same_decisions": 6705,
+    "actions_sha256": "73bf2ccee3767a797a7b8941773115e7d878a31895234746e86cdbd9f8eb6acc"
+  },
+  "old-champion": {
+    "right": 5999,
+    "cases": 6705,
+    "same_decisions": 6705,
+    "actions_sha256": "d23a64a8445f4577d719fba88e6efb6e3902a0314f7ac7a41a5afa76bb3ad7a9"
+  },
+  "arena": {
+    "right": 6026,
+    "cases": 6705,
+    "same_decisions": 6705,
+    "actions_sha256": "f00fc589c829c07f1cf1e66408e122707e7c0fd631192eb2b8df1318d652520c"
+  }
+}

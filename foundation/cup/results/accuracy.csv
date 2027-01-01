@@ -1,0 +1,11 @@
+game,player,correct,tested
+c,direct,5973,6705
+c,guided,6129,6705
+c,champion,6048,6705
+c,old-direct,4924,6705
+c,old-guided,6081,6705
+c,old-champion,5999,6705
+c,arena,6026,6705
+o,direct,883,1024
+o,guided,1001,1024
+o,champion,994,1024

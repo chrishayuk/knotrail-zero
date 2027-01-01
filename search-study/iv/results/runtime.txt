@@ -1,0 +1,4 @@
+7df0850490a557673f14a369fff3b65d564c40a7c2a7f4e5b1afa7317cbb90d2  work/iii/external.bin
+b07f6d71ba253c5a2853c0cad371491f23ee554bd86436d766e50f7613019aef  search-study/iii/opponent/arena.cpp
+c46989e3fc34b746cac0751f50a4b52a88b6974e6b08e8c07313f16b76667ba1  neural/player.py
+306346c30c2bb75ec6affde33f84263bf3f1b62dc4f823cfe7e1ad9c1f54618a  neural/external.py
