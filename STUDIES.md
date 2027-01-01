@@ -1,6 +1,6 @@
 # The studies
 
-The experiments of Knotrail Zero up to Championship II, with what failed as well as what worked. Later ones are in [RESEARCH.md](RESEARCH.md) and [foundation](foundation/README.md). [REPORT.md](REPORT.md) is the full report, and [REPRODUCE.md](REPRODUCE.md) has one command for each published claim.
+The experiments of Knotrail Zero up to Championship II, with what failed as well as what worked. Later ones are in [RESEARCH.md](RESEARCH.md) and [foundation](foundation/README.md). [REPORT.md](REPORT.md) is the full report, and [REPRODUCE.md](REPRODUCE.md) has commands that check the main claims, and says what cannot be rebuilt yet.
 
 **What did Zero learn to do without search?** Across every four-move opening played in both colours, the three mixed-start policies averaged 64.60% against 30 simulations per move and 40.46% against 100. One earlier checkpoint scored 52.14% against 100 across five fresh match seeds. The [search-free study](results/composition/README.md) also tests recursive composition, tactical retention and what happens when the teacher gets more search.
 

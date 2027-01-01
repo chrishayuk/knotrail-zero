@@ -39,7 +39,7 @@ Championship II, where the network ran in our Python search:
 | 100 ms | 50.05% |
 | 1 second | 58.45% |
 
-It is not DeepMind's AlphaZero. **A faster opponent made it closer.** We then ran the same network in faster native code. At one second Zero III scored 53.91% and ordinary search with nothing learned 44.68%, over 1,024 games each on the same openings. At 100 ms Zero III scored 47.07%, and lost. So at one second what Zero learned is worth about nine points against this opponent, on this machine. [The rematch](foundation/native-clock/RESULTS.md). [An earlier, smaller test](search-study/iii/controls.md) could not separate the two. More objections, and what we can answer: [Why you might not be impressed](https://knotrail.org/zero/doubts).
+It is not DeepMind's AlphaZero. **A faster opponent made it closer.** We then ran the same network in faster native code. At one second Zero III scored 53.91% and ordinary search with nothing learned 44.68%, over 1,024 games each on the same openings. At 100 ms Zero III scored 47.07%, and lost. So at one second the whole player is about nine points ahead of plain search against this opponent, on this machine. Zero III also searches differently, so that gap cannot be credited to learning alone. [The rematch](foundation/native-clock/RESULTS.md). [An earlier, smaller test](search-study/iii/controls.md) could not separate the two. More objections, and what we can answer: [Why you might not be impressed](https://knotrail.org/zero/doubts).
 
 ## One learner, two games
 
@@ -49,7 +49,7 @@ It then practised against itself without search, and two such players were joine
 
 ## Read on
 
-- [REPRODUCE.md](REPRODUCE.md): one command for each claim, what reproduces exactly, what failed, and the earlier work this stands on
+- [REPRODUCE.md](REPRODUCE.md): commands that check the main claims, what reproduces exactly, what cannot be rebuilt yet, what failed, and the earlier work this stands on
 - [STUDIES.md](STUDIES.md): the experiments up to Championship II
 - [REPORT.md](REPORT.md): the full report
 - [foundation](foundation/README.md): the later work. What was tried to make the players better, what helped and what did not
