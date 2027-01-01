@@ -1,0 +1,17 @@
+loop 1 | generation 1: 193037 lessons, 3 shapes, 0 rules of what stays, 5588 patterns, error on other games 0.4354 0.4287 0.4266 votes times 0.209, without search 99.9% against the holder in 1992 games, ACCEPTED 65dcc7a890af | 102 s
+loop 1 | generation 2: 412539 lessons, 3 shapes, 0 rules of what stays, 11128 patterns, error on other games 0.4091 0.4075 0.4058 votes times 0.186, without search 57.1% against the holder in 1982 games, ACCEPTED c8ca1b9fe33d | 430 s
+loop 1 | generation 3: 638209 lessons, 3 shapes, 0 rules of what stays, 16596 patterns, error on other games 0.3918 0.3909 0.3898 votes times 0.172, without search 54.5% against the holder in 1986 games, ACCEPTED eb6dc0882099 | 1006 s
+loop 1 | generation 4: practice, 6144000 games, 16596 patterns, 58.1% against the holder in 1988 games, ACCEPTED 4e54c1d2275c | 1799 s
+loop 1 | generation 5: practice, 6144000 games, 16596 patterns, 59.0% against the holder in 1980 games, ACCEPTED 7a29fb9600b2 | 2580 s
+loop 1 | generation 6: practice, 6144000 games, 16596 patterns, 57.6% against the holder in 1980 games, ACCEPTED 253095e639d5 | 3416 s
+loop 1 | generation 7: practice, 6144000 games, 16596 patterns, 54.0% against the holder in 1978 games, ACCEPTED e2e0853435a0 | 4652 s
+loop 2 | generation 1: 195793 lessons, 3 shapes, 0 rules of what stays, 5589 patterns, error on other games 0.4325 0.4251 0.4219 votes times 0.207, without search 99.8% against the holder in 1990 games, ACCEPTED ebf4534cf31d | 4810 s
+loop 2 | generation 2: 418091 lessons, 3 shapes, 0 rules of what stays, 11065 patterns, error on other games 0.4069 0.4051 0.4031 votes times 0.188, without search 58.5% against the holder in 1982 games, ACCEPTED 6555314122b7 | 5280 s
+loop 2 | generation 3: 642826 lessons, 3 shapes, 0 rules of what stays, 16505 patterns, error on other games 0.3891 0.3880 0.3871 votes times 0.184, without search 51.5% against the holder in 1992 games, ACCEPTED adc9075b5ccc | 5995 s
+loop 2 | generation 4: practice, 6144000 games, 16505 patterns, 54.7% against the holder in 1980 games, ACCEPTED ebcad3d97ce5 | 6981 s
+loop 2 | generation 5: practice, 6144000 games, 16505 patterns, 59.9% against the holder in 1984 games, ACCEPTED cb7ec7356f80 | 7778 s
+loop 2 | generation 6: practice, 6144000 games, 16505 patterns, 56.7% against the holder in 1994 games, ACCEPTED 18b5aa3d2a02 | 8539 s
+loop 2 | generation 7: practice, 6144000 games, 16505 patterns, 53.4% against the holder in 1990 games, ACCEPTED e11ca9233b46 | 9287 s
+joined | 32953 patterns from e2e0853435a0 and e11ca9233b46, 1e71e6da8ae6 | 9288 s
+joined | generation 2: practice, 3686400 games, 32953 patterns, 54.6% against the holder in 1988 games, ACCEPTED 13ef4b52fcda | 10513 s
+joined | generation 3: practice, 3686400 games, 32953 patterns, 55.4% against the holder in 1994 games, ACCEPTED 761829ccc50a | 11504 s
