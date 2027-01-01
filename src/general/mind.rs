@@ -4,6 +4,7 @@
 //! counts for a move if its whole chain of questions is answered yes. The move
 //! with the greatest sum is played, and nothing is played ahead.
 use super::discover::{placements, Shape};
+use super::steady::{Rule, Watch};
 use super::{Cell, Move, Rules};
 
 /// What a question can be about.
@@ -13,8 +14,18 @@ pub const CONTENT: u8 = 0;
 pub const MARK: u8 = 1;
 /// Whether an even number of cells is filled. It has no place.
 pub const PARITY: u8 = 2;
-const LAYERS: usize = 3;
+/// How full the fullest shape through a cell is that I can still complete, and
+/// then the same of the other player. 0 is that there is none, 1 an empty one.
+pub const FULL: u8 = 3;
+/// In how many shapes through the cell only two cells are missing, or fewer.
+pub const MANY: u8 = 5;
+/// Whose piece a cell holds that will never change hands again: nobody's that is
+/// known, mine or theirs.
+pub const STEADY: u8 = 7;
+const LAYERS: usize = 8;
 const MARKS: usize = 4;
+/// Counts stop here.
+const MOST: usize = 3;
 
 /// One question: what a layer says at an offset from the cell of the move.
 /// Bit i of the mask accepts answer i, and the last answer is off the board.
@@ -36,6 +47,8 @@ pub struct Pattern {
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Mind {
     pub shapes: Vec<Shape>,
+    /// What it knows of pieces that stay.
+    pub steady: Vec<Rule>,
     pub patterns: Vec<Pattern>,
 }
 impl Mind {
@@ -52,6 +65,11 @@ impl Mind {
         for s in &self.shapes {
             let cells: Vec<String> = s.iter().map(|c| format!("{},{}", c.0, c.1)).collect();
             out += &format!("shape {}\n", cells.join(" "));
+        }
+        for r in &self.steady {
+            let ask = |a: &Ask| format!("{},{},{},{}", a.layer, a.dy, a.dx, a.mask);
+            let asks: Vec<String> = r.iter().map(ask).collect();
+            out += &format!("steady {}\n", asks.join(" "));
         }
         for p in &self.patterns {
             let parent = p.parent.map_or("-".into(), |i| i.to_string());
@@ -71,6 +89,18 @@ impl Mind {
                         Some((y.parse().ok()?, x.parse().ok()?))
                     };
                     out.shapes.push(w[1..].iter().map(cell).collect::<Option<_>>()?);
+                }
+                ("steady", 2..) => {
+                    let ask = |a: &&str| {
+                        let mut n = a.split(',');
+                        Some(Ask {
+                            layer: n.next()?.parse().ok()?,
+                            dy: n.next()?.parse().ok()?,
+                            dx: n.next()?.parse().ok()?,
+                            mask: n.next()?.parse().ok()?,
+                        })
+                    };
+                    out.steady.push(w[1..].iter().map(ask).collect::<Option<_>>()?);
                 }
                 ("pattern", 8) => {
                     let parent = match w[1] {
@@ -104,8 +134,23 @@ impl Mind {
         let mut words: Vec<&str> = match p.ask.layer {
             CONTENT => g.contents().to_vec(),
             MARK => vec!["no shape", "my shape", "their shape", "shape of both"],
-            _ => vec!["even", "odd"],
+            PARITY => vec!["even", "odd"],
+            STEADY => vec!["not known to stay", "mine for good", "theirs for good"],
+            _ => vec![],
         };
+        // The numbers of a count, with whose shapes they are of.
+        let whose = ["my", "their"][(p.ask.layer as usize + 1) % 2];
+        let counts: Vec<String> = (0..31)
+            .map(|i| match (p.ask.layer, i) {
+                (MANY.., _) => format!("{i} near {whose} shapes"),
+                (_, 0) => format!("no {whose} shape open"),
+                _ => format!("{whose} shape has {}", i - 1),
+            })
+            .collect();
+        if (FULL..STEADY).contains(&p.ask.layer) {
+            let eye = Eye::new(g, self);
+            words.extend(counts[..eye.answers(p.ask.layer) - 1].iter().map(|s| s.as_str()));
+        }
         words.push("off");
         let said: Vec<&str> = (words.iter().enumerate())
             .filter(|(i, _)| p.ask.mask >> i & 1 == 1)
@@ -128,11 +173,17 @@ pub struct Eye {
     cells: usize,
     contents: usize,
     lines: Vec<Vec<Cell>>,
+    longest: usize,
+    watch: Option<Watch>,
     pub images: Vec<Vec<Cell>>,
 }
 impl Eye {
-    pub fn new<R: Rules>(g: &R, shapes: &[Shape]) -> Eye {
+    pub fn new<R: Rules>(g: &R, mind: &Mind) -> Eye {
+        let shapes = &mind.shapes;
+        assert!(shapes.iter().all(|s| s.len() < 28), "a shape too large to count");
         Eye {
+            watch: (!mind.steady.is_empty()).then(|| Watch::new(g, &mind.steady)),
+            longest: shapes.iter().map(Vec::len).max().unwrap_or(0),
             w: g.size().0 as i32,
             h: g.size().1 as i32,
             cells: g.cells(),
@@ -141,15 +192,29 @@ impl Eye {
             images: g.symmetries(),
         }
     }
-    pub fn layers(&self) -> std::ops::Range<u8> {
-        CONTENT..if self.lines.is_empty() { MARK } else { PARITY }
+    /// The layers that have a place, with the counts or without them.
+    pub fn layers(&self, counts: bool) -> Vec<u8> {
+        let mut out = vec![CONTENT];
+        if !self.lines.is_empty() {
+            out.push(MARK);
+            if counts {
+                out.extend(FULL..STEADY);
+            }
+        }
+        if self.watch.is_some() {
+            out.push(STEADY);
+        }
+        out
     }
     /// How many answers a layer has, with that of being off the board.
     pub fn answers(&self, layer: u8) -> usize {
         1 + match layer {
             CONTENT => self.contents,
             MARK => MARKS,
-            _ => 2,
+            PARITY => 2,
+            FULL..MANY => self.longest + 2,
+            STEADY => 3,
+            _ => MOST + 1,
         }
     }
     pub fn see<R: Rules>(&self, g: &R, s: &R::State, out: &mut View) {
@@ -158,31 +223,43 @@ impl Eye {
         v.resize(LAYERS * (n + 1), 0);
         g.look(s, &mut v[..n]);
         v[n] = self.contents as u8;
-        let (content, marks) = v.split_at_mut(n + 1);
+        let (content, rest) = v.split_at_mut(n + 1);
+        let layer = |l: u8| (l as usize - 1) * (n + 1);
         for line in &self.lines {
-            // A line with one empty cell and all others of one player.
-            let (mut hole, mut who, mut ok) = (None, 0, true);
+            let mut held = [0usize; 2];
             for &c in line {
                 match content[c as usize] {
-                    0 if hole.is_none() => hole = Some(c),
-                    0 => ok = false,
-                    x => {
-                        let x = 2 - x % 2;
-                        ok &= who == 0 || who == x;
-                        who = x;
+                    0 => (),
+                    x => held[(x as usize + 1) % 2] += 1,
+                }
+            }
+            for who in 0..2 {
+                if held[1 - who] > 0 {
+                    continue;
+                }
+                let missing = line.len() - held[who];
+                for &c in line {
+                    let c = c as usize;
+                    let full = &mut rest[layer(FULL + who as u8) + c];
+                    *full = (*full).max(1 + held[who] as u8);
+                    if missing <= 2 {
+                        let many = &mut rest[layer(MANY + who as u8) + c];
+                        *many = (*many + 1).min(MOST as u8);
+                    }
+                    if missing == 1 && content[c] == 0 {
+                        rest[layer(MARK) + c] |= 1 << who;
                     }
                 }
-                if !ok {
-                    break;
-                }
-            }
-            if let (true, Some(c)) = (ok, hole) {
-                marks[c as usize] |= who;
             }
         }
-        marks[n] = MARKS as u8;
+        if let Some(w) = &self.watch {
+            w.mark(content, &mut rest[layer(STEADY)..][..n]);
+        }
+        for l in MARK..LAYERS as u8 {
+            rest[layer(l) + n] = self.answers(l) as u8 - 1;
+        }
         let filled = content[..n].iter().filter(|c| **c != 0).count();
-        marks[n + 1..].fill((filled % 2) as u8);
+        rest[layer(PARITY)..layer(PARITY) + n + 1].fill((filled % 2) as u8);
     }
     /// The same board after a symmetry.
     pub fn turn(&self, v: &View, image: usize, out: &mut View) {
@@ -221,7 +298,7 @@ pub struct Ready {
 }
 impl Ready {
     pub fn new<R: Rules>(g: &R, mind: &Mind) -> Ready {
-        let eye = Eye::new(g, &mind.shapes);
+        let eye = Eye::new(g, mind);
         let n = mind.patterns.len();
         let mut children = vec![vec![]; n + 1];
         for (i, p) in mind.patterns.iter().enumerate() {
@@ -317,9 +394,12 @@ mod tests {
     /// A mind of chance, with shapes that need not mean anything.
     fn any<R: Rules>(g: &R, rng: &mut Rng) -> Mind {
         let shapes = vec![vec![(0, 0), (0, 1), (0, 2)], vec![(0, 0), (1, 1)]];
-        let (eye, mut patterns) = (Eye::new(g, &shapes), vec![]);
+        let corner = |layer| Ask { layer, dy: -1, dx: 0, mask: 8 };
+        let steady = vec![vec![corner(CONTENT), Ask { dy: 0, dx: -1, ..corner(CONTENT) }]];
+        let mut mind = Mind { shapes, steady, patterns: vec![] };
+        let (eye, mut patterns) = (Eye::new(g, &mind), vec![]);
         for i in 0..200 {
-            let layer = rng.below(3) as u8;
+            let layer = rng.below(LAYERS) as u8;
             let all = (1u32 << eye.answers(layer)) - 1;
             patterns.push(Pattern {
                 parent: (i > 0 && rng.below(4) > 0).then(|| rng.below(i) as u32),
@@ -333,7 +413,8 @@ mod tests {
                 born: 1,
             });
         }
-        Mind { shapes, patterns }
+        mind.patterns = patterns;
+        mind
     }
     fn agrees<R: Rules>(g: &R, seed: u64) {
         let mut rng = Rng::new(seed);
@@ -375,7 +456,7 @@ mod tests {
     #[test]
     fn a_mark_is_where_a_shape_would_be_completed() {
         let shape = vec![vec![(0, 0), (0, 1), (0, 2), (0, 3)]];
-        let eye = Eye::new(&C4, &shape);
+        let eye = Eye::new(&C4, &Mind { shapes: shape, ..Mind::default() });
         // Three of the first player in a row, and it is the other one's turn.
         let s = [0, 0, 1, 1, 2].iter().fold(Rules::start(&C4), |s, &m| Rules::play(&C4, &s, m));
         let mut v = View::default();
@@ -383,5 +464,11 @@ mod tests {
         let marks: Vec<u8> = (0..42).map(|c| v.0[eye.index(MARK, 0, 0, c)]).collect();
         assert_eq!(marks[3], 2);
         assert_eq!(marks.iter().filter(|m| **m != 0).count(), 1);
+        // The other player has three of one line through the same cell, and I
+        // have none left there along the lowest row.
+        let at = |layer, cell| v.0[eye.index(layer, 0, 0, cell)];
+        assert_eq!((at(FULL, 3), at(FULL + 1, 3)), (1, 4));
+        assert_eq!((at(MANY, 3), at(MANY + 1, 3)), (0, 2));
+        assert_eq!((at(FULL, 0), at(FULL + 1, 0)), (0, 4));
     }
 }

@@ -32,6 +32,8 @@ pub struct Cfg {
     pub caution: f64,
     /// Rounds between two looks at the other games.
     pub block: usize,
+    /// Whether a question can be about how full the shapes are.
+    pub counts: bool,
     pub threads: usize,
 }
 impl Cfg {
@@ -45,6 +47,7 @@ impl Cfg {
             rate: 0.7,
             caution: 3.0,
             block: 40,
+            counts: true,
             threads,
         }
     }
@@ -136,7 +139,7 @@ fn questions(
 ) -> Vec<(f64, Ask, f64)> {
     let mut out = vec![];
     let mut places: Vec<(u8, i8, i8)> = vec![];
-    for layer in eye.layers() {
+    for layer in eye.layers(cfg.counts) {
         places.extend(eye.offsets().into_iter().map(|(dy, dx)| (layer, dy, dx)));
     }
     places.push((PARITY, 0, 0));
@@ -202,7 +205,7 @@ pub fn revise<R: Rules>(
     seed: u64,
     mut tell: impl FnMut(&Progress, &Mind),
 ) -> Mind {
-    let eye = Eye::new(g, &mind.shapes);
+    let eye = Eye::new(g, mind);
     let (d, o) = (
         Seen::new(g, &eye, lessons, seed, cfg.threads),
         Seen::new(g, &eye, others, seed + 1, cfg.threads),

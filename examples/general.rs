@@ -1,5 +1,5 @@
 //! A check of the general learner on lessons from examples/vote_lessons.rs.
-//! general LESSONS MAX ROUNDS shapes|plain THREADS [OUT]
+//! general LESSONS MAX ROUNDS counts|shapes|plain THREADS [OUT]
 //! general play FILE      one line in, BUDGET MOVES; one line out, MOVE 0 CPU_US 1 0
 use knotrail_zero::{game::{State, C4}, general::{discover, grow::{self, Lesson}, mind::{Mind, Ready}, Rules}};
 use std::{env, fs, time::Instant};
@@ -40,11 +40,11 @@ fn main() {
     }
     let others = all.split_off(all.len() * 19 / 20);
     let mut mind = Mind::default();
-    if a[4] == "shapes" {
+    if a[4] != "plain" {
         let cfg = discover::Cfg::default();
         mind.shapes = discover::never(&C4, &discover::boards(&C4, cfg.games, 1), &cfg);
     }
-    let cfg = grow::Cfg { rounds: a[3].parse().unwrap(), ..grow::Cfg::new(a[5].parse().unwrap()) };
+    let cfg = grow::Cfg { rounds: a[3].parse().unwrap(), counts: a[4] == "counts", ..grow::Cfg::new(a[5].parse().unwrap()) };
     let t = Instant::now();
     let m = grow::revise(&C4, &mind, &all, &others, &cfg, 1, 1, |p, m| {
         println!("{:6} patterns {:5} error {:.4}, on other games {:.4}, keeps the value {:.2}% after {:.0} s", a[4], p.patterns, p.known, p.other, exam(m), t.elapsed().as_secs_f32());
