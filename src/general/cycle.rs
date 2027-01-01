@@ -4,7 +4,7 @@
 use super::grow::{self, Lesson};
 use super::mind::{Mind, Ready};
 use super::store::{name, Book};
-use super::{discover, play, steady, Rules};
+use super::{discover, play, practise, steady, Rules};
 use std::collections::{BTreeMap, HashSet};
 use std::path::Path;
 
@@ -15,6 +15,8 @@ pub struct Cfg {
     pub seed: u64,
     pub play: play::Cfg,
     pub grow: grow::Cfg,
+    /// Games without search after every revision.
+    pub practise: Option<practise::Cfg>,
     /// Generations of games that a revision learns from.
     pub window: u32,
     pub pairs: usize,
@@ -38,6 +40,12 @@ impl Cfg {
                 rounds: 120,
                 ..grow::Cfg::new(threads)
             },
+            practise: Some(practise::Cfg {
+                steps: 300,
+                games: 4096,
+                rate: 0.003,
+                ..practise::Cfg::new(threads)
+            }),
             window: 3,
             pairs: 1000,
             opening: 4,
@@ -53,8 +61,11 @@ impl Cfg {
         let mark: String = kept.iter().take(8).map(|b| format!("{b:02x}")).collect();
         let mut cfg = *self;
         (cfg.play.threads, cfg.grow.threads) = (0, 0);
+        if let Some(p) = &mut cfg.practise {
+            p.threads = 0;
+        }
         format!(
-            "general 1\ngame {}\nreserve {} {mark}\n{cfg:?}\n",
+            "general 2\ngame {}\nreserve {} {mark}\n{cfg:?}\n",
             g.name(),
             all.len()
         )
@@ -135,6 +146,10 @@ impl<'a, R: Rules> Cycle<'a, R> {
         let next = grow::revise(g, &base, &known, &others, &cfg.grow, now, seed, |p, _| {
             error.push(format!("{:.4}", p.other))
         });
+        let next = match &cfg.practise {
+            Some(p) => practise::practise(g, &next, p, &self.reserve, seed, |_, _, _| ()),
+            None => next,
+        };
         let (a, b) = (Ready::new(g, &next), Ready::new(g, &self.mind));
         let (pairs, opening) = (cfg.pairs, cfg.opening);
         let (points, played) = play::duel(
@@ -173,6 +188,8 @@ mod tests {
         let mut c = Cfg::new(seed, threads);
         (c.play.games, c.play.sims, c.pairs, c.look) = (60, 30, 40, 200);
         (c.grow.rounds, c.grow.block, c.opening) = (12, 4, 2);
+        let p = c.practise.as_mut().unwrap();
+        (p.steps, p.games, p.every, p.opening) = (4, 64, 2, 2);
         c
     }
     /// A loop that is opened again for every step makes the same commits, and

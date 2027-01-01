@@ -384,6 +384,115 @@ pub fn revise<R: Rules>(
     best.1
 }
 
+/// A decision that was made in a game: the board in an image, and for each move
+/// its cell, what happened above what was expected, and how uncertain it was.
+pub(super) struct Decided {
+    pub view: View,
+    pub moves: Vec<(Cell, f32, f32)>,
+}
+/// Patterns that grow from those of `mind`, where results show what the votes do
+/// not explain. They have no vote yet. `sure` is how clear it must be, as the
+/// square of the distance from nothing in standard deviations.
+pub(super) fn sprout<R: Rules>(
+    g: &R,
+    mind: &Mind,
+    all: Vec<Decided>,
+    parents: usize,
+    sure: f64,
+    cfg: &Cfg,
+    seed: u64,
+) -> Vec<Pattern> {
+    let ready = Ready::new(g, mind);
+    let (mut d, mut miss, mut spread) = (
+        Seen {
+            views: vec![],
+            starts: vec![0],
+            lesson: vec![],
+            cell: vec![],
+            share: vec![],
+        },
+        vec![],
+        vec![],
+    );
+    for c in all {
+        for (cell, m, s) in c.moves {
+            d.lesson.push(d.views.len() as u32);
+            d.cell.push(cell);
+            miss.push(m);
+            spread.push(s);
+        }
+        d.views.push(c.view);
+        d.starts.push(d.cell.len() as u32);
+    }
+    let ids: Vec<u32> = (0..d.lessons() as u32).collect();
+    let pieces: Vec<&[u32]> = ids.chunks(ids.len().div_ceil(PIECES).max(1)).collect();
+    let visit = |part: &[u32], f: &mut dyn FnMut(usize, usize)| {
+        for &i in part {
+            for m in d.moves(i as usize) {
+                ready.each(&d.views[i as usize], d.cell[m], |k| f(k, m));
+            }
+        }
+    };
+    let heat = par::map(&pieces, cfg.threads, |_, part| {
+        let mut heat = vec![0f64; mind.patterns.len()];
+        visit(part, &mut |k, m| heat[k] += spread[m] as f64);
+        heat
+    });
+    let mut rng = Rng::of(seed, 24, 0);
+    let mut pick: Vec<(f64, Option<u32>)> = vec![(f64::INFINITY, None)];
+    for (k, &id) in ready.order.iter().enumerate() {
+        let e: f64 = heat.iter().map(|h| h[k]).sum();
+        // Too little to be sure of anything is not looked at.
+        if e > 4.0 * sure && mind.depth(id) < cfg.depth {
+            pick.push((rng.unit().max(1e-300).ln() / e.sqrt(), Some(id)));
+        }
+    }
+    pick.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
+    pick.truncate(parents);
+    let mut slot = vec![usize::MAX; mind.patterns.len()];
+    for (j, p) in pick.iter().enumerate() {
+        if let Some(id) = p.1 {
+            slot[id as usize] = j;
+        }
+    }
+    let fits = par::map(&pieces, cfg.threads, |_, part| {
+        let mut at = vec![vec![]; pick.len()];
+        at[0].extend(
+            part.iter()
+                .flat_map(|&i| d.moves(i as usize))
+                .map(|m| m as u32),
+        );
+        visit(part, &mut |k, m| {
+            let j = slot[ready.order[k] as usize];
+            if j != usize::MAX {
+                at[j].push(m as u32);
+            }
+        });
+        at
+    });
+    let ids: Vec<usize> = (0..pick.len()).collect();
+    let found = par::map(&ids, cfg.threads, |_, &j| {
+        let at: Vec<u32> = fits.iter().flat_map(|f| f[j].iter().copied()).collect();
+        let mut all = questions(&ready.eye, &d, &at, &miss, &spread, cfg);
+        all.retain(|q| q.0 > sure);
+        all.truncate(cfg.children);
+        all
+    });
+    let have: std::collections::HashSet<_> =
+        mind.patterns.iter().map(|p| (p.parent, p.ask)).collect();
+    let born = mind.patterns.iter().map(|p| p.born).max().unwrap_or(0);
+    (pick.iter().zip(found))
+        .flat_map(|(p, all)| all.into_iter().map(move |q| (p.1, q.1)))
+        .filter(|q| !have.contains(q))
+        .map(|(parent, ask)| Pattern {
+            parent,
+            ask,
+            weight: 0.0,
+            born,
+        })
+        .collect()
+}
+
 /// How all the votes are set again together.
 #[derive(Clone, Copy, Debug)]
 pub struct Tune {

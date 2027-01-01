@@ -1,6 +1,7 @@
 //! Practice without search. A player plays games against earlier versions of
 //! itself, each move drawn by its votes, and the votes of what led to a win
 //! grow. The patterns stay as they are. Nothing but the result teaches here.
+use super::grow::{self, Decided};
 use super::mind::{Mind, Ready, View};
 use super::{Cell, Rules};
 use crate::par;
@@ -18,6 +19,11 @@ pub struct Cfg {
     pub opening: usize,
     /// An opponent is added after so many steps.
     pub every: usize,
+    /// New patterns are looked for from so many others each time, in so many
+    /// games of practice. None, and only the votes change.
+    pub parents: usize,
+    pub look: usize,
+    pub sure: f64,
     pub threads: usize,
 }
 impl Cfg {
@@ -28,6 +34,9 @@ impl Cfg {
             rate: 0.002,
             opening: 12,
             every: 40,
+            parents: 0,
+            look: 40_000,
+            sure: 25.0,
             threads,
         }
     }
@@ -101,6 +110,59 @@ fn game<R: Rules>(
         (s, mine) = (g.play(&s, m), !mine);
     }
 }
+fn opening<R: Rules>(g: &R, most: usize, rng: &mut Rng) -> R::State {
+    let (mut s, mut moves) = (g.start(), vec![]);
+    for _ in 0..rng.below(most + 1) {
+        g.moves(&s, &mut moves);
+        let next = g.play(&s, moves[rng.below(moves.len())]);
+        if g.outcome(&next).is_some() {
+            break;
+        }
+        s = next;
+    }
+    s
+}
+/// The decisions of many games, as evidence for new patterns.
+fn evidence<R: Rules>(
+    g: &R,
+    me: &Ready,
+    others: &[Ready],
+    cfg: &Cfg,
+    reserve: &HashSet<R::State>,
+    seed: u64,
+) -> Vec<Decided> {
+    let ids: Vec<u64> = (0..cfg.look as u64).collect();
+    par::map(&ids, cfg.threads, |_, &i| {
+        let mut rng = Rng::of(seed, 52, i);
+        let other = &others[rng.below(others.len())];
+        let s = opening(g, cfg.opening, &mut rng);
+        let Some((all, v)) = game(g, me, other, s, i % 2 == 0, reserve, &mut rng) else {
+            return vec![];
+        };
+        all.into_iter()
+            .map(|c| {
+                let of = |(k, (cell, p)): (usize, (&Option<Cell>, &f64))| {
+                    let more = v * ((k == c.drawn) as u8 as f64 - p);
+                    cell.map(|cell| (cell, more as f32, (p * (1.0 - p)).max(1e-4) as f32))
+                };
+                let moves = c
+                    .cells
+                    .iter()
+                    .zip(&c.chance)
+                    .enumerate()
+                    .filter_map(of)
+                    .collect();
+                Decided {
+                    view: c.view,
+                    moves,
+                }
+            })
+            .collect::<Vec<_>>()
+    })
+    .into_iter()
+    .flatten()
+    .collect()
+}
 /// Into how many pieces the games of a step are split, whatever the threads.
 const PARTS: usize = 32;
 
@@ -115,28 +177,22 @@ pub fn practise<R: Rules>(
     mut tell: impl FnMut(usize, f64, &Mind),
 ) -> Mind {
     let mut me = Ready::new(g, mind);
-    let n = me.weights.len();
-    let (mut slope, mut power) = (vec![0f64; n], vec![0f64; n]);
+    let (mut slope, mut power) = (vec![], vec![]);
     let mut others = vec![Ready::new(g, mind)];
     let (mut out, mut points) = (mind.clone(), (0.0, 0.0));
     let ids: Vec<u64> = (0..cfg.games as u64 / 2).collect();
     for step in 1..=cfg.steps {
+        // By the number of a pattern, since the order changes with new ones.
+        let n = out.patterns.len();
+        slope.resize(n, 0f64);
+        power.resize(n, 0f64);
         let parts: Vec<&[u64]> = ids.chunks(ids.len().div_ceil(PARTS)).collect();
         let found = par::map(&parts, cfg.threads, |_, part| {
             let (mut up, mut sum, mut count) = (vec![0f64; n], 0.0, 0.0);
-            let mut moves = vec![];
             for &i in *part {
                 let mut rng = Rng::of(seed * 100_000 + step as u64, 51, i);
                 let other = &others[rng.below(others.len())];
-                let mut s = g.start();
-                for _ in 0..rng.below(cfg.opening + 1) {
-                    g.moves(&s, &mut moves);
-                    let next = g.play(&s, moves[rng.below(moves.len())]);
-                    if g.outcome(&next).is_some() {
-                        break;
-                    }
-                    s = next;
-                }
+                let s = opening(g, cfg.opening, &mut rng);
                 let both = [true, false]
                     .map(|first| game(g, &me, other, s.clone(), first, reserve, &mut rng));
                 let [Some(a), Some(b)] = both else { continue };
@@ -162,11 +218,12 @@ pub fn practise<R: Rules>(
             1.0 - 0.999f64.powi(step as i32),
         );
         let rate = cfg.rate * (1.0 - (step - 1) as f64 / cfg.steps as f64);
-        for k in 0..n {
+        for (k, &id) in me.order.iter().enumerate() {
+            let (slope, power) = (&mut slope[id as usize], &mut power[id as usize]);
             let e = found.iter().map(|f| f.0[k]).sum::<f64>() / cfg.games as f64;
-            slope[k] = 0.9 * slope[k] + 0.1 * e;
-            power[k] = 0.999 * power[k] + 0.001 * e * e;
-            me.weights[k] += rate * (slope[k] / a) / ((power[k] / b).sqrt() + 1e-8);
+            *slope = 0.9 * *slope + 0.1 * e;
+            *power = 0.999 * *power + 0.001 * e * e;
+            me.weights[k] += rate * (*slope / a) / ((*power / b).sqrt() + 1e-8);
         }
         if step % cfg.every == 0 || step == cfg.steps {
             for (k, &id) in me.order.iter().enumerate() {
@@ -175,6 +232,15 @@ pub fn practise<R: Rules>(
             tell(step, 0.5 + 0.5 * points.0 / f64::max(points.1, 1.0), &out);
             points = (0.0, 0.0);
             others.push(Ready::new(g, &out));
+            // New patterns need time to get their votes.
+            if cfg.parents > 0 && step * 5 <= cfg.steps * 4 {
+                let seed = seed * 100_000 + step as u64;
+                let all = evidence(g, &me, &others, cfg, reserve, seed);
+                let how = grow::Cfg::new(cfg.threads);
+                let new = grow::sprout(g, &out, all, cfg.parents, cfg.sure, &how, seed);
+                out.patterns.extend(new);
+                me = Ready::new(g, &out);
+            }
         }
     }
     out
@@ -217,6 +283,9 @@ mod tests {
             rate: 0.02,
             opening,
             every: 20,
+            parents: 30,
+            look: 1000,
+            sure: 25.0,
             threads,
         };
         let run = |t| practise(g, &first, &cfg(t), &HashSet::new(), 1, |_, _, _| ());
