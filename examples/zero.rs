@@ -1,4 +1,5 @@
 //! The general loop. zero learn GAME FILE GENERATIONS SEED THREADS GAMES SIMS [RESERVE]
+//! zero practise GAME FILE OUT THREADS STEPS GAMES RATE [RESERVE]    games without search; files are exports
 //! zero show GAME FILE           what it knows, for people
 //! zero export GAME FILE OUT     the player as text
 //! zero play GAME FILE           one line in, BUDGET MOVES; one line out, MOVE 0 CPU_US 1 0. FILE is an export
@@ -10,7 +11,7 @@ use knotrail_zero::{
         cycle::*,
         games::Othello,
         mind::{Mind, Ready},
-        play,
+        play, practise,
         store::Book,
         Rules,
     },
@@ -22,24 +23,40 @@ fn line<R: Rules>(g: &R, text: &str) -> R::State {
     text.bytes()
         .fold(g.start(), |s, c| g.play(&s, (c - b'0') as u16))
 }
+/// The reserved positions of a file, and what they are in a mirror. Connect Four only.
+fn reserved<R: Rules>(g: &R, file: &str) -> HashSet<R::State> {
+    let mut out = HashSet::new();
+    for l in fs::read_to_string(file).unwrap().lines() {
+        let other: String = l.bytes().map(|c| (b'6' - (c - b'0')) as char).collect();
+        out.extend([line(g, l), line(g, &other)]);
+    }
+    out
+}
 fn run<R: Rules>(g: &R, a: &[String]) {
     let n = |i: usize| a[i].parse::<usize>().unwrap();
     match a[1].as_str() {
         "learn" => {
             let mut cfg = Cfg::new(n(5) as u64, n(6));
             (cfg.play.games, cfg.play.sims) = (n(7), n(8) as u32);
-            let mut reserve = HashSet::new();
-            if let Some(f) = a.get(9) {
-                for l in fs::read_to_string(f).unwrap().lines() {
-                    let other: String = l.bytes().map(|c| (b'6' - (c - b'0')) as char).collect();
-                    reserve.extend([line(g, l), line(g, &other)]);
-                }
-            }
+            let reserve = a.get(9).map_or(HashSet::new(), |f| reserved(g, f));
             let mut c = Cycle::open(g, Path::new(&a[3]), cfg, reserve).unwrap();
             let t = Instant::now();
             while (c.generation as usize) < n(4) {
                 println!("{} | {:.0} s", c.step().unwrap(), t.elapsed().as_secs_f32())
             }
+        }
+        "practise" => {
+            let mind = Mind::from_text(&fs::read_to_string(&a[3]).unwrap()).unwrap();
+            let mut cfg = practise::Cfg::new(n(5));
+            (cfg.steps, cfg.games, cfg.rate) = (n(6), n(7), a[8].parse().unwrap());
+            let reserve = a.get(9).map_or(HashSet::new(), |f| reserved(g, f));
+            let (first, t) = (Ready::new(g, &mind), Instant::now());
+            practise::practise(g, &mind, &cfg, &reserve, 1, |step, points, m| {
+                fs::write(&a[4], m.to_text()).unwrap();
+                let now = Ready::new(g, m);
+                let (x, k) = play::duel(g, &now, &first, 1000, 6, &reserve, 9, cfg.threads);
+                println!("step {step}: {:.1}% against its opponents in practice; best moves only, {:.1}% against the player it began as in {} games | {:.0} s", 100. * points, 100. * x, 2 * k, t.elapsed().as_secs_f32());
+            });
         }
         "show" | "export" => {
             let b = Book::open(Path::new(&a[3]), &Book::read(Path::new(&a[3])).unwrap()).unwrap();

@@ -7,6 +7,7 @@ pub mod games;
 pub mod grow;
 pub mod mind;
 pub mod play;
+pub mod practise;
 pub mod steady;
 pub mod store;
 
