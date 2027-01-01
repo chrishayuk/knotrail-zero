@@ -177,3 +177,28 @@ fn another_history_takes_back_an_accepted_candidate() {
     let begun = book.fork("back", &step, true).unwrap();
     assert_eq!(begun.mind(begun.tip).unwrap(), taken.holder);
 }
+
+#[test]
+fn a_reserved_position_teaches_nothing() {
+    let plain = || Cycle::open(&at("plain"), setup(4)).unwrap();
+    let kept = TTT.play(&TTT.play(&TTT.start(), 4), 0);
+    let before = plain().experience(0).unwrap().to_vec();
+    let met: Vec<u32> = (before.iter().filter(|s| s.s == kept))
+        .map(|s| s.game)
+        .collect();
+    assert!(!met.is_empty());
+    let mut with = setup(4);
+    with.variant.reserve = Some(Box::leak(Box::new([kept])));
+    let mut cycle = Cycle::open(&at("reserve"), with.clone()).unwrap();
+    // Whole games are left out, and the others stay as they were.
+    let rest: Vec<_> = (before.iter().filter(|s| !met.contains(&s.game)))
+        .map(|s| (s.game, s.s, s.visits))
+        .collect();
+    let after: Vec<_> = (cycle.experience(0).unwrap().iter())
+        .map(|s| (s.game, s.s, s.visits))
+        .collect();
+    assert_eq!(after, rest);
+    // The list is a part of the stored setup.
+    assert!(with.text().contains("variant.reserve (1, "));
+    assert!(!setup(4).text().contains("reserve"));
+}

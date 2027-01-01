@@ -16,7 +16,7 @@ use crate::selfplay::{self_play, Past, Play, Sample, Side};
 use crate::setup::Setup;
 use crate::starts::starts;
 use crate::teach::{self, Lesson};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 use std::path::Path;
 use std::time::{Duration, Instant};
 
@@ -31,6 +31,16 @@ const POLICY_GATE_SEEDS: u64 = 78;
 
 fn is_held_out(s: &Sample) -> bool {
     s.game.is_multiple_of(HELD_OUT)
+}
+/// The samples of the games that reach none of these positions.
+fn without(mut samples: Vec<Sample>, reserve: &[State]) -> Vec<Sample> {
+    let reserve: HashSet<State> = reserve.iter().copied().collect();
+    let met: HashSet<u32> = (samples.iter())
+        .filter(|s| reserve.contains(&s.s))
+        .map(|s| s.game)
+        .collect();
+    samples.retain(|s| !met.contains(&s.game));
+    samples
 }
 /// What the evaluation should say: half the result, half what the search
 /// thought.
@@ -219,7 +229,7 @@ impl Cycle {
             prove: s.prove,
             noise: s.variant.noise,
         };
-        self_play(
+        let samples = self_play(
             &s.game,
             me.side(),
             past,
@@ -227,7 +237,11 @@ impl Cycle {
             &play,
             seed,
             generation * s.games as u32,
-        )
+        );
+        match s.variant.reserve {
+            Some(reserve) => without(samples, reserve),
+            None => samples,
+        }
     }
     /// The games of a finished generation, played again if they are not held.
     pub fn experience(&mut self, generation: u32) -> Result<&[Sample], String> {

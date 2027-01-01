@@ -3,7 +3,7 @@ use crate::args::*;
 use crate::truth::*;
 use knotrail_zero::arena::{play_match, Kind, Player};
 use knotrail_zero::cycle::{targets, Cycle};
-use knotrail_zero::game::{State, TTT};
+use knotrail_zero::game::{Game, State, C4, TTT};
 use knotrail_zero::knot::{hex, Evaluator, BRANCH};
 use knotrail_zero::learn::{self, Cfg};
 use knotrail_zero::mcts::Noise;
@@ -31,6 +31,7 @@ const NOISE_ALPHA: f64 = 1.4;
 pub fn setup_of(args: &[String]) -> Setup {
     let game = game_of(args);
     let has = |name: &str| args.iter().any(|a| a == name);
+    assert!(!has("--reserve") || game == C4, "--reserve is for connect-four");
     let mut s = Setup::usual(game, arg(args, "seed", 1), arg(args, "threads", 8));
     if has("--policy") {
         s = s.with_policy();
@@ -61,6 +62,11 @@ pub fn setup_of(args: &[String]) -> Setup {
     if has("--reseed") {
         s.variant.reseed = Some((arg(args, "reseed-from", 0), arg(args, "reseed", 0)));
     }
+    if has("--reserve") {
+        // With earlier players as opponents, their positions are not seen.
+        assert!(s.variant.past == 0.0, "--reserve does not go with --past");
+        s.variant.reserve = Some(reserve_of(&game, &arg(args, "reserve", String::new())));
+    }
     let v = &mut s.value;
     v.span = arg(args, "span", v.span);
     v.rounds = arg(args, "rounds", v.rounds);
@@ -72,8 +78,32 @@ pub fn setup_of(args: &[String]) -> Setup {
     v.cells = arg(args, "cells", v.cells);
     if let Some(p) = &mut s.policy {
         p.rounds = arg(args, "policy-rounds", p.rounds);
+        p.reach = arg(args, "policy-reach", p.reach);
+        p.cells = arg(args, "policy-cells", p.cells);
+        p.grow = arg(args, "policy-grow", p.grow);
+        p.passes = arg(args, "policy-passes", p.passes);
+        p.better = arg(args, "policy-better", p.better);
+        p.scored = arg(args, "policy-scored", p.scored);
     }
     s
+}
+/// The positions of a file with the moves of one in each line, and their
+/// mirror images.
+fn reserve_of(game: &Game, path: &str) -> &'static [State] {
+    let text = std::fs::read_to_string(path).expect("a file of reserved positions");
+    let mut out = vec![];
+    for line in text.lines() {
+        for flip in [false, true] {
+            out.push(line.bytes().fold(game.start(), |s, c| {
+                let m = c - b'0';
+                let m = if flip { game.w as u8 - 1 - m } else { m };
+                assert!(game.moves(&s).as_slice().contains(&m), "a move in {line}");
+                game.play(&s, m)
+            }));
+        }
+    }
+    assert!(!out.is_empty(), "no reserved positions");
+    Box::leak(out.into_boxed_slice())
 }
 /// The file of a loop: --file, or learning.knotrail in --out.
 pub fn cycle_of(args: &[String]) -> Cycle {
