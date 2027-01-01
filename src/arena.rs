@@ -14,7 +14,12 @@ pub fn cpu() -> f64 {
         tv_sec: 0,
         tv_nsec: 0,
     };
-    unsafe { libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID, &mut t) };
+    // WASI has no processor clock. In a browser this is the time on the wall.
+    #[cfg(target_os = "wasi")]
+    let clock = libc::CLOCK_MONOTONIC;
+    #[cfg(not(target_os = "wasi"))]
+    let clock = libc::CLOCK_THREAD_CPUTIME_ID;
+    unsafe { libc::clock_gettime(clock, &mut t) };
     t.tv_sec as f64 + t.tv_nsec as f64 * 1e-9
 }
 
