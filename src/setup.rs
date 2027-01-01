@@ -1,5 +1,5 @@
 //! Everything that decides how a learning loop goes, and how that is stored.
-use crate::game::{Game, State, TTT};
+use crate::game::{Game, TTT};
 use crate::mcts::Noise;
 use crate::starts::Kind;
 use crate::{learn, teach};
@@ -32,9 +32,6 @@ pub struct Variant {
     /// Games that do not begin at the empty board: where, and what share.
     pub starts: Option<(Kind, f64)>,
     pub noise: Option<Noise>,
-    /// Positions kept for a later examination. A game of self-play that
-    /// reaches one of them teaches nothing. Give mirror images too.
-    pub reserve: Option<&'static [State]>,
 }
 impl Default for Variant {
     fn default() -> Variant {
@@ -46,7 +43,6 @@ impl Default for Variant {
             reseed: None,
             starts: None,
             noise: None,
-            reserve: None,
         }
     }
 }
@@ -170,9 +166,6 @@ impl Setup {
         if let Some(reseed) = variant.reseed {
             put("variant.reseed", &reseed);
         }
-        if let Some(reserve) = variant.reserve {
-            put("variant.reserve", &(reserve.len(), mark(reserve)));
-        }
         out
     }
     /// The seed of a generation.
@@ -203,17 +196,6 @@ impl Setup {
     pub fn last_part(&self) -> u32 {
         self.policy.is_some() as u32
     }
-}
-
-/// Tells one list of positions from another, in whatever order they come.
-fn mark(list: &[State]) -> u64 {
-    let mut list = list.to_vec();
-    list.sort();
-    (list.iter().flat_map(|s| [s.mine, s.theirs]))
-        .flat_map(u64::to_le_bytes)
-        .fold(0xcbf29ce484222325, |h, b| {
-            (h ^ b as u64).wrapping_mul(0x100000001b3)
-        })
 }
 
 fn value_lines(cfg: &learn::Cfg, put: &mut dyn FnMut(&str, &dyn Debug)) {

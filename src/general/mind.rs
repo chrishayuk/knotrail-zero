@@ -1,0 +1,387 @@
+//! What a player has learned: the shapes that it found, and patterns that say
+//! how good a move is. A pattern is another pattern and one question more, so
+//! every pattern but the first ones depends on an earlier one. Its weight
+//! counts for a move if its whole chain of questions is answered yes. The move
+//! with the greatest sum is played, and nothing is played ahead.
+use super::discover::{placements, Shape};
+use super::{Cell, Move, Rules};
+
+/// What a question can be about.
+pub const CONTENT: u8 = 0;
+/// Who would complete a discovered shape by filling the cell: nobody, I, the
+/// other player, or both of us.
+pub const MARK: u8 = 1;
+/// Whether an even number of cells is filled. It has no place.
+pub const PARITY: u8 = 2;
+const LAYERS: usize = 3;
+const MARKS: usize = 4;
+
+/// One question: what a layer says at an offset from the cell of the move.
+/// Bit i of the mask accepts answer i, and the last answer is off the board.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub struct Ask {
+    pub layer: u8,
+    pub dy: i8,
+    pub dx: i8,
+    pub mask: u32,
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Pattern {
+    /// The pattern that this one adds a question to.
+    pub parent: Option<u32>,
+    pub ask: Ask,
+    pub weight: f64,
+    pub born: u32,
+}
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Mind {
+    pub shapes: Vec<Shape>,
+    pub patterns: Vec<Pattern>,
+}
+impl Mind {
+    pub fn depth(&self, mut i: u32) -> usize {
+        let mut n = 1;
+        while let Some(p) = self.patterns[i as usize].parent {
+            (i, n) = (p, n + 1);
+        }
+        n
+    }
+    /// One line for each shape and each pattern.
+    pub fn to_text(&self) -> String {
+        let mut out = String::new();
+        for s in &self.shapes {
+            let cells: Vec<String> = s.iter().map(|c| format!("{},{}", c.0, c.1)).collect();
+            out += &format!("shape {}\n", cells.join(" "));
+        }
+        for p in &self.patterns {
+            let parent = p.parent.map_or("-".into(), |i| i.to_string());
+            let Ask { layer, dy, dx, mask } = p.ask;
+            out += &format!("pattern {parent} {layer} {dy} {dx} {mask} {:?} {}\n", p.weight, p.born);
+        }
+        out
+    }
+    pub fn from_text(text: &str) -> Option<Mind> {
+        let mut out = Mind::default();
+        for line in text.lines() {
+            let w: Vec<&str> = line.split(' ').collect();
+            match (w[0], w.len()) {
+                ("shape", 2..) => {
+                    let cell = |c: &&str| {
+                        let (y, x) = c.split_once(',')?;
+                        Some((y.parse().ok()?, x.parse().ok()?))
+                    };
+                    out.shapes.push(w[1..].iter().map(cell).collect::<Option<_>>()?);
+                }
+                ("pattern", 8) => {
+                    let parent = match w[1] {
+                        "-" => None,
+                        i => Some(i.parse().ok()?),
+                    };
+                    // A pattern can only depend on an earlier one.
+                    if parent.is_some_and(|i: u32| i as usize >= out.patterns.len()) {
+                        return None;
+                    }
+                    out.patterns.push(Pattern {
+                        parent,
+                        ask: Ask {
+                            layer: w[2].parse().ok()?,
+                            dy: w[3].parse().ok()?,
+                            dx: w[4].parse().ok()?,
+                            mask: w[5].parse().ok()?,
+                        },
+                        weight: w[6].parse().ok()?,
+                        born: w[7].parse().ok()?,
+                    });
+                }
+                _ => return None,
+            }
+        }
+        Some(out)
+    }
+    /// For people.
+    pub fn show<R: Rules>(&self, g: &R, i: u32) -> String {
+        let p = &self.patterns[i as usize];
+        let mut words: Vec<&str> = match p.ask.layer {
+            CONTENT => g.contents().to_vec(),
+            MARK => vec!["no shape", "my shape", "their shape", "shape of both"],
+            _ => vec!["even", "odd"],
+        };
+        words.push("off");
+        let said: Vec<&str> = (words.iter().enumerate())
+            .filter(|(i, _)| p.ask.mask >> i & 1 == 1)
+            .map(|w| *w.1)
+            .collect();
+        let own = format!("{}@({:+},{:+})", said.join("|"), p.ask.dx, p.ask.dy);
+        p.parent.map_or(own.clone(), |q| self.show(g, q) + " & " + &own)
+    }
+}
+
+/// A board as the questions see it: every layer, each with a cell more that
+/// stands for all that is off the board.
+#[derive(Clone, Debug, Default)]
+pub struct View(pub Vec<u8>);
+
+/// What is needed to look at the boards of a game with some shapes.
+pub struct Eye {
+    w: i32,
+    h: i32,
+    cells: usize,
+    contents: usize,
+    lines: Vec<Vec<Cell>>,
+    pub images: Vec<Vec<Cell>>,
+}
+impl Eye {
+    pub fn new<R: Rules>(g: &R, shapes: &[Shape]) -> Eye {
+        Eye {
+            w: g.size().0 as i32,
+            h: g.size().1 as i32,
+            cells: g.cells(),
+            contents: g.contents().len(),
+            lines: shapes.iter().flat_map(|s| placements(g, s)).collect(),
+            images: g.symmetries(),
+        }
+    }
+    pub fn layers(&self) -> std::ops::Range<u8> {
+        CONTENT..if self.lines.is_empty() { MARK } else { PARITY }
+    }
+    /// How many answers a layer has, with that of being off the board.
+    pub fn answers(&self, layer: u8) -> usize {
+        1 + match layer {
+            CONTENT => self.contents,
+            MARK => MARKS,
+            _ => 2,
+        }
+    }
+    pub fn see<R: Rules>(&self, g: &R, s: &R::State, out: &mut View) {
+        let (n, v) = (self.cells, &mut out.0);
+        v.clear();
+        v.resize(LAYERS * (n + 1), 0);
+        g.look(s, &mut v[..n]);
+        v[n] = self.contents as u8;
+        let (content, marks) = v.split_at_mut(n + 1);
+        for line in &self.lines {
+            // A line with one empty cell and all others of one player.
+            let (mut hole, mut who, mut ok) = (None, 0, true);
+            for &c in line {
+                match content[c as usize] {
+                    0 if hole.is_none() => hole = Some(c),
+                    0 => ok = false,
+                    x => {
+                        let x = 2 - x % 2;
+                        ok &= who == 0 || who == x;
+                        who = x;
+                    }
+                }
+                if !ok {
+                    break;
+                }
+            }
+            if let (true, Some(c)) = (ok, hole) {
+                marks[c as usize] |= who;
+            }
+        }
+        marks[n] = MARKS as u8;
+        let filled = content[..n].iter().filter(|c| **c != 0).count();
+        marks[n + 1..].fill((filled % 2) as u8);
+    }
+    /// The same board after a symmetry.
+    pub fn turn(&self, v: &View, image: usize, out: &mut View) {
+        out.0.clone_from(&v.0);
+        for layer in 0..LAYERS {
+            let at = layer * (self.cells + 1);
+            for (i, &to) in self.images[image].iter().enumerate() {
+                out.0[at + to as usize] = v.0[at + i];
+            }
+        }
+    }
+    /// Where a view has the answer to a question about a move into a cell.
+    pub fn index(&self, layer: u8, dy: i8, dx: i8, cell: Cell) -> usize {
+        let (x, y) = (cell as i32 % self.w + dx as i32, cell as i32 / self.w + dy as i32);
+        let inside = x >= 0 && y >= 0 && x < self.w && y < self.h;
+        let at = if inside { (y * self.w + x) as usize } else { self.cells };
+        layer as usize * (self.cells + 1) + at
+    }
+    /// Every offset that two cells of the board can have.
+    pub fn offsets(&self) -> Vec<(i8, i8)> {
+        let (w, h) = (self.w as i8, self.h as i8);
+        (1 - h..h).flat_map(|y| (1 - w..w).map(move |x| (y, x))).collect()
+    }
+}
+
+/// A mind made ready for a game. Patterns are in the order of a walk through
+/// the tree of what depends on what, so that a no skips all that depends on it.
+pub struct Ready {
+    pub eye: Eye,
+    weights: Vec<f64>,
+    /// Where to go on after a no.
+    skip: Vec<u32>,
+    /// For each cell of a move: where each pattern looks, and what it accepts.
+    asks: Vec<Vec<(u16, u32)>>,
+    pub order: Vec<u32>,
+}
+impl Ready {
+    pub fn new<R: Rules>(g: &R, mind: &Mind) -> Ready {
+        let eye = Eye::new(g, &mind.shapes);
+        let n = mind.patterns.len();
+        let mut children = vec![vec![]; n + 1];
+        for (i, p) in mind.patterns.iter().enumerate() {
+            children[p.parent.map_or(n, |p| p as usize)].push(i as u32);
+        }
+        let (mut order, mut skip) = (vec![], vec![0; n]);
+        walk(n, &children, &mut order, &mut skip);
+        let asks = (0..g.cells() as Cell)
+            .map(|cell| {
+                (order.iter().map(|&i| mind.patterns[i as usize].ask))
+                    .map(|a| (eye.index(a.layer, a.dy, a.dx, cell) as u16, a.mask))
+                    .collect()
+            })
+            .collect();
+        Ready {
+            weights: order.iter().map(|&i| mind.patterns[i as usize].weight).collect(),
+            eye,
+            skip,
+            asks,
+            order,
+        }
+    }
+    /// Visit the patterns that fit, by their place in `order`.
+    #[inline]
+    pub fn each(&self, v: &View, cell: Cell, mut f: impl FnMut(usize)) {
+        let (asks, mut i) = (&self.asks[cell as usize], 0);
+        while i < asks.len() {
+            let (at, mask) = asks[i];
+            if mask >> v.0[at as usize] & 1 == 1 {
+                f(i);
+                i += 1;
+            } else {
+                i = self.skip[i] as usize;
+            }
+        }
+    }
+    pub fn score(&self, v: &View, cell: Cell) -> f64 {
+        let mut sum = 0.0;
+        self.each(v, cell, |i| sum += self.weights[i]);
+        sum
+    }
+    /// The score of every move, over so many images of the board.
+    pub fn scores<R: Rules>(&self, g: &R, s: &R::State, moves: &[Move], images: usize) -> Vec<f64> {
+        let (mut v, mut turned) = (View::default(), View::default());
+        self.eye.see(g, s, &mut v);
+        let mut out = vec![0.0; moves.len()];
+        let images = images.min(self.eye.images.len());
+        for (k, map) in self.eye.images[..images].iter().enumerate() {
+            let v = if k == 0 {
+                &v
+            } else {
+                self.eye.turn(&v, k, &mut turned);
+                &turned
+            };
+            for (x, &m) in out.iter_mut().zip(moves) {
+                if let Some(to) = g.place(s, m).to {
+                    *x += self.score(v, map[to as usize]) / images as f64;
+                }
+            }
+        }
+        out
+    }
+    /// The move that it plays without any search.
+    pub fn choose<R: Rules>(&self, g: &R, s: &R::State) -> Move {
+        let mut moves = vec![];
+        g.moves(s, &mut moves);
+        let scores = self.scores(g, s, &moves, usize::MAX);
+        let mut best = 0;
+        for i in 1..moves.len() {
+            if scores[i] > scores[best] {
+                best = i;
+            }
+        }
+        moves[best]
+    }
+}
+fn walk(at: usize, children: &[Vec<u32>], order: &mut Vec<u32>, skip: &mut [u32]) {
+    for &c in &children[at] {
+        let here = order.len();
+        order.push(c);
+        walk(c as usize, children, order, skip);
+        skip[here] = order.len() as u32;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::games::Othello;
+    use super::*;
+    use crate::game::C4;
+    use crate::rng::Rng;
+
+    /// A mind of chance, with shapes that need not mean anything.
+    fn any<R: Rules>(g: &R, rng: &mut Rng) -> Mind {
+        let shapes = vec![vec![(0, 0), (0, 1), (0, 2)], vec![(0, 0), (1, 1)]];
+        let (eye, mut patterns) = (Eye::new(g, &shapes), vec![]);
+        for i in 0..200 {
+            let layer = rng.below(3) as u8;
+            let all = (1u32 << eye.answers(layer)) - 1;
+            patterns.push(Pattern {
+                parent: (i > 0 && rng.below(4) > 0).then(|| rng.below(i) as u32),
+                ask: Ask {
+                    layer,
+                    dy: rng.below(5) as i8 - 2,
+                    dx: rng.below(5) as i8 - 2,
+                    mask: 1 + rng.below(all as usize) as u32,
+                },
+                weight: rng.unit() - 0.5,
+                born: 1,
+            });
+        }
+        Mind { shapes, patterns }
+    }
+    fn agrees<R: Rules>(g: &R, seed: u64) {
+        let mut rng = Rng::new(seed);
+        let mind = any(g, &mut rng);
+        assert_eq!(Mind::from_text(&mind.to_text()).as_ref(), Some(&mind));
+        let ready = Ready::new(g, &mind);
+        let (mut s, mut v, mut moves) = (g.start(), View::default(), vec![]);
+        while g.outcome(&s).is_none() {
+            g.moves(&s, &mut moves);
+            ready.eye.see(g, &s, &mut v);
+            for &m in &moves {
+                let Some(cell) = g.place(&s, m).to else { continue };
+                // The definition: every question of the chain is answered yes.
+                let fits = |mut i: u32| loop {
+                    let p = mind.patterns[i as usize];
+                    let at = ready.eye.index(p.ask.layer, p.ask.dy, p.ask.dx, cell);
+                    if p.ask.mask >> v.0[at] & 1 == 0 {
+                        return false;
+                    }
+                    match p.parent {
+                        Some(q) => i = q,
+                        None => return true,
+                    }
+                };
+                let sum: f64 = (0..200u32).filter(|&i| fits(i))
+                    .map(|i| mind.patterns[i as usize].weight).sum();
+                assert!((sum - ready.score(&v, cell)).abs() < 1e-9);
+            }
+            s = g.play(&s, moves[rng.below(moves.len())]);
+        }
+    }
+    #[test]
+    fn a_ready_mind_equals_the_definition_in_two_games() {
+        for seed in 1..6 {
+            agrees(&C4, seed);
+            agrees(&Othello, seed);
+        }
+    }
+    #[test]
+    fn a_mark_is_where_a_shape_would_be_completed() {
+        let shape = vec![vec![(0, 0), (0, 1), (0, 2), (0, 3)]];
+        let eye = Eye::new(&C4, &shape);
+        // Three of the first player in a row, and it is the other one's turn.
+        let s = [0, 0, 1, 1, 2].iter().fold(Rules::start(&C4), |s, &m| Rules::play(&C4, &s, m));
+        let mut v = View::default();
+        eye.see(&C4, &s, &mut v);
+        let marks: Vec<u8> = (0..42).map(|c| v.0[eye.index(MARK, 0, 0, c)]).collect();
+        assert_eq!(marks[3], 2);
+        assert_eq!(marks.iter().filter(|m| **m != 0).count(), 1);
+    }
+}

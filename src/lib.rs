@@ -7,6 +7,7 @@ pub mod exam;
 pub mod foundation;
 pub mod game;
 pub mod gate;
+pub mod general;
 pub mod knot;
 pub mod learn;
 pub mod mcts;
