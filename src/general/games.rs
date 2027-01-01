@@ -4,8 +4,10 @@ use crate::game::{Game, State};
 
 const STONES: [&str; 3] = ["empty", "mine", "theirs"];
 
+/// Where (x, y) goes, given the last column.
+type Turn = fn(usize, usize, usize) -> (usize, usize);
 /// The cell maps of a board, from functions of (x, y).
-fn maps(w: usize, h: usize, all: &[fn(usize, usize, usize) -> (usize, usize)]) -> Vec<Vec<Cell>> {
+fn maps(w: usize, h: usize, all: &[Turn]) -> Vec<Vec<Cell>> {
     let cells = || (0..h).flat_map(move |y| (0..w).map(move |x| (x, y)));
     (all.iter())
         .map(|f| {

@@ -14,13 +14,19 @@ pub type Rule = Vec<Ask>;
 fn other(code: u32) -> u32 {
     match code {
         0 => 0,
-        c => (c - 1 ^ 1) + 1,
+        c => ((c - 1) ^ 1) + 1,
     }
 }
 fn turned(mask: u32, answers: usize) -> u32 {
     (0..answers as u32)
         .filter(|&c| mask >> c & 1 == 1)
-        .map(|c| 1 << if c as usize == answers - 1 { c } else { other(c) })
+        .map(|c| {
+            1 << if c as usize == answers - 1 {
+                c
+            } else {
+                other(c)
+            }
+        })
         .sum()
 }
 /// A rule at one cell in one image: where it looks, and what it accepts if the
@@ -41,14 +47,20 @@ impl Around {
     pub(super) fn new<R: Rules>(g: &R) -> Around {
         let back = |map: &Vec<Cell>| {
             let mut out = vec![0; map.len()];
-            map.iter().enumerate().for_each(|(i, &c)| out[c as usize] = i as Cell);
+            map.iter()
+                .enumerate()
+                .for_each(|(i, &c)| out[c as usize] = i as Cell);
             out
         };
         Around {
             w: g.size().0 as i32,
             h: g.size().1 as i32,
             contents: g.contents().len(),
-            images: g.symmetries().iter().map(|m| (m.clone(), back(m))).collect(),
+            images: g
+                .symmetries()
+                .iter()
+                .map(|m| (m.clone(), back(m)))
+                .collect(),
         }
     }
     fn answers(&self, layer: u8) -> usize {
@@ -113,7 +125,11 @@ impl Watch {
                 let who = (content[cell] as usize + 1) % 2;
                 let fits = |p: &Placed| {
                     p.iter().all(|&(steady, c, mask)| {
-                        let v = if steady { out[c as usize] } else { content[c as usize] };
+                        let v = if steady {
+                            out[c as usize]
+                        } else {
+                            content[c as usize]
+                        };
                         mask[who] >> v & 1 == 1
                     })
                 };
@@ -208,7 +224,10 @@ pub fn learn<R: Rules>(g: &R, e: &Evidence, others: &Evidence, cfg: &Cfg) -> Vec
     let near = -cfg.reach..=cfg.reach;
     let places: Vec<(u8, i8, i8)> = [CONTENT, STEADY]
         .into_iter()
-        .flat_map(|l| near.clone().flat_map(move |y| (-cfg.reach..=cfg.reach).map(move |x| (l, y, x))))
+        .flat_map(|l| {
+            near.clone()
+                .flat_map(move |y| (-cfg.reach..=cfg.reach).map(move |x| (l, y, x)))
+        })
         .filter(|p| (p.1, p.2) != (0, 0))
         .collect();
     while rules.len() < cfg.rules {
@@ -234,14 +253,23 @@ pub fn learn<R: Rules>(g: &R, e: &Evidence, others: &Evidence, cfg: &Cfg) -> Vec
             let Some(at) = eye.look(p.2 as usize, c, (a.1, a.2)) else {
                 return eye.answers(a.0) - 1;
             };
-            let v = if a.0 == STEADY { marks[p.0 as usize][at as usize] } else { b[at as usize] };
-            if b[c] % 2 == 1 { v as usize } else { other(v as u32) as usize }
+            let v = if a.0 == STEADY {
+                marks[p.0 as usize][at as usize]
+            } else {
+                b[at as usize]
+            };
+            if b[c] % 2 == 1 {
+                v as usize
+            } else {
+                other(v as u32) as usize
+            }
         };
         // The best set of answers to one question, by how much more often the
         // pieces stay, for as many of them as possible.
         let best = |left: &[(u32, u16, u8)], a| -> (f64, u32) {
             let mut bins = [[0f64; 2]; 32];
-            left.iter().for_each(|p| bins[read(p, a)][bad(p) as usize] += 1.0);
+            left.iter()
+                .for_each(|p| bins[read(p, a)][bad(p) as usize] += 1.0);
             let sum = |k: usize| bins.iter().map(|b| b[k]).sum::<f64>();
             let before = (sum(0) / (sum(0) + sum(1))).ln();
             let n = eye.answers(a.0);
@@ -263,7 +291,12 @@ pub fn learn<R: Rules>(g: &R, e: &Evidence, others: &Evidence, cfg: &Cfg) -> Vec
             .flat_map(|&a| (0..eye.answers(a.0)).map(move |c| (a, 1 << c)))
             .collect();
         let grown = par::map(&firsts, cfg.threads, |_, &(a, mask)| {
-            let ask = |a: (u8, i8, i8), mask| Ask { layer: a.0, dy: a.1, dx: a.2, mask };
+            let ask = |a: (u8, i8, i8), mask| Ask {
+                layer: a.0,
+                dy: a.1,
+                dx: a.2,
+                mask,
+            };
             let mut rule = vec![ask(a, mask)];
             let mut left = left.clone();
             left.retain(|p| mask >> read(p, a) & 1 == 1);

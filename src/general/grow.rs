@@ -71,7 +71,13 @@ struct Seen {
     share: Vec<f32>,
 }
 impl Seen {
-    fn new<R: Rules>(g: &R, eye: &Eye, all: &[Lesson<R::State>], seed: u64, threads: usize) -> Seen {
+    fn new<R: Rules>(
+        g: &R,
+        eye: &Eye,
+        all: &[Lesson<R::State>],
+        seed: u64,
+        threads: usize,
+    ) -> Seen {
         let seen = par::map(all, threads, |i, l| {
             let image = Rng::of(seed, 21, i as u64).below(eye.images.len());
             let (mut v, mut out) = (View::default(), View::default());
@@ -193,7 +199,16 @@ fn questions(
         }
         if best.1 != 0 {
             let (gain, mask, weight) = best;
-            out.push((gain, Ask { layer, dy, dx, mask }, weight));
+            out.push((
+                gain,
+                Ask {
+                    layer,
+                    dy,
+                    dx,
+                    mask,
+                },
+                weight,
+            ));
         }
     }
     out.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
@@ -208,6 +223,7 @@ pub struct Progress {
     pub other: f64,
 }
 /// One revision of a mind.
+#[allow(clippy::too_many_arguments)]
 pub fn revise<R: Rules>(
     g: &R,
     mind: &Mind,

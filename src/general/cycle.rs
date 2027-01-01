@@ -34,7 +34,10 @@ impl Cfg {
         Cfg {
             seed,
             play,
-            grow: grow::Cfg { rounds: 120, ..grow::Cfg::new(threads) },
+            grow: grow::Cfg {
+                rounds: 120,
+                ..grow::Cfg::new(threads)
+            },
             window: 3,
             pairs: 1000,
             opening: 4,
@@ -50,7 +53,11 @@ impl Cfg {
         let mark: String = kept.iter().take(8).map(|b| format!("{b:02x}")).collect();
         let mut cfg = *self;
         (cfg.play.threads, cfg.grow.threads) = (0, 0);
-        format!("general 1\ngame {}\nreserve {} {mark}\n{cfg:?}\n", g.name(), all.len())
+        format!(
+            "general 1\ngame {}\nreserve {} {mark}\n{cfg:?}\n",
+            g.name(),
+            all.len()
+        )
     }
 }
 type Games<S> = Vec<Vec<Lesson<S>>>;
@@ -108,11 +115,20 @@ impl<'a, R: Rules> Cycle<'a, R> {
                 self.games.insert(k, all);
             }
         }
-        let base = if self.mind.patterns.is_empty() { self.discover() } else { self.mind.clone() };
+        let base = if self.mind.patterns.is_empty() {
+            self.discover()
+        } else {
+            self.mind.clone()
+        };
         let (mut known, mut others) = (vec![], vec![]);
         for all in self.games.values() {
             for (i, game) in all.iter().enumerate() {
-                if i % OTHERS == 0 { &mut others } else { &mut known }.extend(game.iter().cloned());
+                if i % OTHERS == 0 {
+                    &mut others
+                } else {
+                    &mut known
+                }
+                .extend(game.iter().cloned());
             }
         }
         let (mut error, seed) = (vec![], cfg.seed * 10_000 + now as u64);
@@ -121,8 +137,16 @@ impl<'a, R: Rules> Cycle<'a, R> {
         });
         let (a, b) = (Ready::new(g, &next), Ready::new(g, &self.mind));
         let (pairs, opening) = (cfg.pairs, cfg.opening);
-        let (points, played) =
-            play::duel(g, &a, &b, pairs, opening, &self.reserve, seed, cfg.play.threads);
+        let (points, played) = play::duel(
+            g,
+            &a,
+            &b,
+            pairs,
+            opening,
+            &self.reserve,
+            seed,
+            cfg.play.threads,
+        );
         let accepted = points > 0.5;
         // A base that was just discovered is not in the book yet.
         let pin = self.book.finish(now, &self.mind, &next, accepted)?;
@@ -155,7 +179,13 @@ mod tests {
     /// the graph gives back the very mind.
     fn goes_on<R: Rules>(g: &R) {
         let dir = std::env::temp_dir();
-        let at = |n| dir.join(format!("zero-general-{}-{}-{n}", std::process::id(), g.name()));
+        let at = |n| {
+            dir.join(format!(
+                "zero-general-{}-{}-{n}",
+                std::process::id(),
+                g.name()
+            ))
+        };
         let (one, two) = (at(1), at(2));
         let clean = || {
             for f in [&one, &two] {

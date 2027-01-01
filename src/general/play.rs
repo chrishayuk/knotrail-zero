@@ -146,7 +146,10 @@ impl<'a, R: Rules> Search<'a, R> {
     /// The moves from the root and how often each was tried.
     pub fn visits(&self) -> (Vec<Move>, Vec<u32>) {
         let e = &self.nodes[0].edges;
-        (e.iter().map(|e| e.mv).collect(), e.iter().map(|e| e.n).collect())
+        (
+            e.iter().map(|e| e.mv).collect(),
+            e.iter().map(|e| e.n).collect(),
+        )
     }
 }
 pub fn best(moves: &[Move], visits: &[u32]) -> Move {
@@ -208,6 +211,7 @@ pub fn lessons<R: Rules>(
 }
 /// The points of `a` against `b` from so many random openings, each with both
 /// sides, and how many openings were played. Neither player searches.
+#[allow(clippy::too_many_arguments)]
 pub fn duel<R: Rules>(
     g: &R,
     a: &Ready,
@@ -251,5 +255,8 @@ pub fn duel<R: Rules>(
         Some(points / 2.0)
     });
     let played: Vec<f64> = all.into_iter().flatten().collect();
-    (played.iter().sum::<f64>() / played.len().max(1) as f64, played.len())
+    (
+        played.iter().sum::<f64>() / played.len().max(1) as f64,
+        played.len(),
+    )
 }

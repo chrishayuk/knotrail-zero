@@ -55,7 +55,7 @@ fn pattern(p: &Pattern) -> Result<Body, String> {
         ],
     )
 }
-fn bytes<'a>(g: &'a Graph<'_>, id: Id, name: &str) -> Result<Vec<u8>, String> {
+fn bytes(g: &Graph<'_>, id: Id, name: &str) -> Result<Vec<u8>, String> {
     match g.get(id).map_err(say)?.record.get(name) {
         Some(Value::Bytes(b)) => Ok(b.to_vec()),
         _ => Err(format!("{id} has no {name}")),
@@ -87,7 +87,10 @@ impl Book {
         let tip = repo.head(MAIN).map_err(say)?.ok_or("no main")?;
         let book = Book { repo, store, tip };
         if book.setup()? != setup {
-            return Err(format!("this history has another setup:\n{}", book.setup()?));
+            return Err(format!(
+                "this history has another setup:\n{}",
+                book.setup()?
+            ));
         }
         Ok(book)
     }
@@ -111,7 +114,12 @@ impl Book {
     /// The commits of all generations, the beginning first.
     pub fn history(&self) -> Result<Vec<Pin>, String> {
         let mut out = vec![self.tip];
-        while let Some(&p) = self.graph(out[out.len() - 1])?.parents().map_err(say)?.first() {
+        while let Some(&p) = self
+            .graph(out[out.len() - 1])?
+            .parents()
+            .map_err(say)?
+            .first()
+        {
             out.push(p);
         }
         out.reverse();
@@ -126,7 +134,8 @@ impl Book {
             out.shapes.push(b.chunks(2).map(|c| (c[0], c[1])).collect());
         }
         for i in 0..number(&g, LOOP, "steady")? {
-            out.steady.push(asked(&bytes(&g, STEADY + i as Id, "asks")?)?);
+            out.steady
+                .push(asked(&bytes(&g, STEADY + i as Id, "asks")?)?);
         }
         for i in 0..number(&g, LOOP, "patterns")? {
             let id = PATTERNS + i as Id;
@@ -143,7 +152,12 @@ impl Book {
                 None => None,
             };
             let born = number(&g, id, "born")? as u32;
-            out.patterns.push(Pattern { parent, ask, weight, born });
+            out.patterns.push(Pattern {
+                parent,
+                ask,
+                weight,
+                born,
+            });
         }
         Ok(out)
     }
@@ -173,8 +187,12 @@ impl Book {
         if self.repo.head(&aside).map_err(say)? != Some(c.pin()) {
             self.repo.publish(&aside, &c, &[]).map_err(say)?;
         }
-        let c = commit(&self.store, &[self.tip], &[progress(&setup, generation, holder)?])
-            .map_err(say)?;
+        let c = commit(
+            &self.store,
+            &[self.tip],
+            &[progress(&setup, generation, holder)?],
+        )
+        .map_err(say)?;
         self.tip = self.repo.publish(MAIN, &c, &[]).map_err(say)?;
         c.admit(&mut self.store).map_err(say)?;
         Ok(self.tip)
@@ -192,7 +210,8 @@ fn progress(setup: &str, generation: u32, m: &Mind) -> Result<Edit, String> {
 }
 /// What turns one mind into the next. Patterns are only ever added at the end.
 fn edits(old: &Mind, new: &Mind) -> Result<Vec<Edit>, String> {
-    let same = |(a, b): (&Pattern, &Pattern)| (a.parent, a.ask, a.born) == (b.parent, b.ask, b.born);
+    let same =
+        |(a, b): (&Pattern, &Pattern)| (a.parent, a.ask, a.born) == (b.parent, b.ask, b.born);
     if new.patterns.len() < old.patterns.len()
         || !old.patterns.iter().zip(&new.patterns).all(same)
         || new.shapes.len() > (STEADY - SHAPES) as usize

@@ -1,0 +1,4 @@
+generation 1: 46439 lessons, 3 shapes, 0 rules of what stays, 1782 patterns, error on other games 0.4272 0.4324, without search 100.0% against the holder in 1996 games, ACCEPTED b307070bebb0 | 133 s
+generation 2: 98944 lessons, 3 shapes, 0 rules of what stays, 3582 patterns, error on other games 0.4184 0.4254, without search 56.2% against the holder in 1976 games, ACCEPTED 2cfabc97562e | 327 s
+generation 3: 152462 lessons, 3 shapes, 0 rules of what stays, 5367 patterns, error on other games 0.4111 0.4160, without search 54.4% against the holder in 1980 games, ACCEPTED e63dbae6ada6 | 658 s
+generation 4: 160362 lessons, 3 shapes, 0 rules of what stays, 9103 patterns, error on other games 0.3657 0.3653 0.3659, without search 57.3% against the holder in 1964 games, ACCEPTED 215a50daaddb | 1294 s

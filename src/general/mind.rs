@@ -78,8 +78,16 @@ impl Mind {
         }
         for p in &self.patterns {
             let parent = p.parent.map_or("-".into(), |i| i.to_string());
-            let Ask { layer, dy, dx, mask } = p.ask;
-            out += &format!("pattern {parent} {layer} {dy} {dx} {mask} {:?} {}\n", p.weight, p.born);
+            let Ask {
+                layer,
+                dy,
+                dx,
+                mask,
+            } = p.ask;
+            out += &format!(
+                "pattern {parent} {layer} {dy} {dx} {mask} {:?} {}\n",
+                p.weight, p.born
+            );
         }
         out
     }
@@ -93,7 +101,8 @@ impl Mind {
                         let (y, x) = c.split_once(',')?;
                         Some((y.parse().ok()?, x.parse().ok()?))
                     };
-                    out.shapes.push(w[1..].iter().map(cell).collect::<Option<_>>()?);
+                    out.shapes
+                        .push(w[1..].iter().map(cell).collect::<Option<_>>()?);
                 }
                 ("steady", 2..) => {
                     let ask = |a: &&str| {
@@ -105,7 +114,8 @@ impl Mind {
                             mask: n.next()?.parse().ok()?,
                         })
                     };
-                    out.steady.push(w[1..].iter().map(ask).collect::<Option<_>>()?);
+                    out.steady
+                        .push(w[1..].iter().map(ask).collect::<Option<_>>()?);
                 }
                 ("pattern", 8) => {
                     let parent = match w[1] {
@@ -140,8 +150,18 @@ impl Mind {
             CONTENT => g.contents().to_vec(),
             MARK => vec!["no shape", "my shape", "their shape", "shape of both"],
             PARITY => vec!["even", "odd"],
-            CAN => vec!["no move here", "I can move here", "they can move here", "both can move here"],
-            PLACE => vec!["even row and column", "even row, odd column", "odd row, even column", "odd row and column"],
+            CAN => vec![
+                "no move here",
+                "I can move here",
+                "they can move here",
+                "both can move here",
+            ],
+            PLACE => vec![
+                "even row and column",
+                "even row, odd column",
+                "odd row, even column",
+                "odd row and column",
+            ],
             STEADY => vec!["not known to stay", "mine for good", "theirs for good"],
             _ => vec![],
         };
@@ -156,7 +176,11 @@ impl Mind {
             .collect();
         if (FULL..STEADY).contains(&p.ask.layer) {
             let eye = Eye::new(g, self);
-            words.extend(counts[..eye.answers(p.ask.layer) - 1].iter().map(|s| s.as_str()));
+            words.extend(
+                counts[..eye.answers(p.ask.layer) - 1]
+                    .iter()
+                    .map(|s| s.as_str()),
+            );
         }
         words.push("off");
         let said: Vec<&str> = (words.iter().enumerate())
@@ -164,7 +188,8 @@ impl Mind {
             .map(|w| *w.1)
             .collect();
         let own = format!("{}@({:+},{:+})", said.join("|"), p.ask.dx, p.ask.dy);
-        p.parent.map_or(own.clone(), |q| self.show(g, q) + " & " + &own)
+        p.parent
+            .map_or(own.clone(), |q| self.show(g, q) + " & " + &own)
     }
 }
 
@@ -187,7 +212,10 @@ pub struct Eye {
 impl Eye {
     pub fn new<R: Rules>(g: &R, mind: &Mind) -> Eye {
         let shapes = &mind.shapes;
-        assert!(shapes.iter().all(|s| s.len() < 28), "a shape too large to count");
+        assert!(
+            shapes.iter().all(|s| s.len() < 28),
+            "a shape too large to count"
+        );
         Eye {
             watch: (!mind.steady.is_empty()).then(|| Watch::new(g, &mind.steady)),
             longest: shapes.iter().map(Vec::len).max().unwrap_or(0),
@@ -297,15 +325,24 @@ impl Eye {
     }
     /// Where a view has the answer to a question about a move into a cell.
     pub fn index(&self, layer: u8, dy: i8, dx: i8, cell: Cell) -> usize {
-        let (x, y) = (cell as i32 % self.w + dx as i32, cell as i32 / self.w + dy as i32);
+        let (x, y) = (
+            cell as i32 % self.w + dx as i32,
+            cell as i32 / self.w + dy as i32,
+        );
         let inside = x >= 0 && y >= 0 && x < self.w && y < self.h;
-        let at = if inside { (y * self.w + x) as usize } else { self.cells };
+        let at = if inside {
+            (y * self.w + x) as usize
+        } else {
+            self.cells
+        };
         layer as usize * (self.cells + 1) + at
     }
     /// Every offset that two cells of the board can have.
     pub fn offsets(&self) -> Vec<(i8, i8)> {
         let (w, h) = (self.w as i8, self.h as i8);
-        (1 - h..h).flat_map(|y| (1 - w..w).map(move |x| (y, x))).collect()
+        (1 - h..h)
+            .flat_map(|y| (1 - w..w).map(move |x| (y, x)))
+            .collect()
     }
 }
 
@@ -338,7 +375,10 @@ impl Ready {
             })
             .collect();
         Ready {
-            weights: order.iter().map(|&i| mind.patterns[i as usize].weight).collect(),
+            weights: order
+                .iter()
+                .map(|&i| mind.patterns[i as usize].weight)
+                .collect(),
             eye,
             skip,
             asks,
@@ -418,9 +458,25 @@ mod tests {
     /// A mind of chance, with shapes that need not mean anything.
     fn any<R: Rules>(g: &R, rng: &mut Rng) -> Mind {
         let shapes = vec![vec![(0, 0), (0, 1), (0, 2)], vec![(0, 0), (1, 1)]];
-        let corner = |layer| Ask { layer, dy: -1, dx: 0, mask: 8 };
-        let steady = vec![vec![corner(CONTENT), Ask { dy: 0, dx: -1, ..corner(CONTENT) }]];
-        let mut mind = Mind { shapes, steady, patterns: vec![] };
+        let corner = |layer| Ask {
+            layer,
+            dy: -1,
+            dx: 0,
+            mask: 8,
+        };
+        let steady = vec![vec![
+            corner(CONTENT),
+            Ask {
+                dy: 0,
+                dx: -1,
+                ..corner(CONTENT)
+            },
+        ]];
+        let mut mind = Mind {
+            shapes,
+            steady,
+            patterns: vec![],
+        };
         let (eye, mut patterns) = (Eye::new(g, &mind), vec![]);
         for i in 0..200 {
             let layer = rng.below(LAYERS) as u8;
@@ -458,7 +514,9 @@ mod tests {
         }
         let eye = Eye::new(&C4, &Mind::default());
         eye.see(&C4, &C4.start(), &mut v);
-        let open = (0..42).filter(|&c| v.0[eye.index(CAN, 0, 0, c)] == 1).count();
+        let open = (0..42)
+            .filter(|&c| v.0[eye.index(CAN, 0, 0, c)] == 1)
+            .count();
         assert_eq!(open, 7);
     }
 
@@ -472,7 +530,9 @@ mod tests {
             g.moves(&s, &mut moves);
             ready.eye.see(g, &s, &mut v);
             for &m in &moves {
-                let Some(cell) = g.place(&s, m).to else { continue };
+                let Some(cell) = g.place(&s, m).to else {
+                    continue;
+                };
                 // The definition: every question of the chain is answered yes.
                 let fits = |mut i: u32| loop {
                     let p = mind.patterns[i as usize];
@@ -485,8 +545,10 @@ mod tests {
                         None => return true,
                     }
                 };
-                let sum: f64 = (0..200u32).filter(|&i| fits(i))
-                    .map(|i| mind.patterns[i as usize].weight).sum();
+                let sum: f64 = (0..200u32)
+                    .filter(|&i| fits(i))
+                    .map(|i| mind.patterns[i as usize].weight)
+                    .sum();
                 assert!((sum - ready.score(&v, cell)).abs() < 1e-9);
             }
             s = g.play(&s, moves[rng.below(moves.len())]);
@@ -502,9 +564,17 @@ mod tests {
     #[test]
     fn a_mark_is_where_a_shape_would_be_completed() {
         let shape = vec![vec![(0, 0), (0, 1), (0, 2), (0, 3)]];
-        let eye = Eye::new(&C4, &Mind { shapes: shape, ..Mind::default() });
+        let eye = Eye::new(
+            &C4,
+            &Mind {
+                shapes: shape,
+                ..Mind::default()
+            },
+        );
         // Three of the first player in a row, and it is the other one's turn.
-        let s = [0, 0, 1, 1, 2].iter().fold(Rules::start(&C4), |s, &m| Rules::play(&C4, &s, m));
+        let s = [0, 0, 1, 1, 2]
+            .iter()
+            .fold(Rules::start(&C4), |s, &m| Rules::play(&C4, &s, m));
         let mut v = View::default();
         eye.see(&C4, &s, &mut v);
         let marks: Vec<u8> = (0..42).map(|c| v.0[eye.index(MARK, 0, 0, c)]).collect();

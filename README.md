@@ -41,6 +41,10 @@ Championship II, where the network ran in our Python search:
 
 It is not DeepMind's AlphaZero. **A faster opponent made it closer.** We then ran the same network in faster native code. At one second Zero III scored 53.91% and ordinary search with nothing learned 44.68%, over 1,024 games each on the same openings. At 100 ms Zero III scored 47.07%, and lost. So at one second what Zero learned is worth about nine points against this opponent, on this machine. [The rematch](foundation/native-clock/RESULTS.md). [An earlier, smaller test](search-study/iii/controls.md) could not separate the two. More objections, and what we can answer: [Why you might not be impressed](https://knotrail.org/zero/doubts).
 
+## One learner, two games
+
+The newer learner in `src/general/` learned Connect Four and Othello with the same code, from the rules and its own games. In Connect Four, after four generations from nothing, it scored 41.65% against the same network with no search on either side. Zero III scored 39.31% on those openings. These are development games and the network is still ahead. [What it does, and what did not help](results/general/README.md).
+
 ## Read on
 
 - [REPRODUCE.md](REPRODUCE.md): one command for each claim, what reproduces exactly, what failed, and the earlier work this stands on
@@ -78,6 +82,7 @@ This is an experiment, not a library. It is built on [Knotrail](https://github.c
 | `src/knot/` | The evaluation and a search as Knotrail graphs. `names.rs` holds every label and number of the format | No |
 | `src/bin/zero/` | The experiments, one file each | |
 | `src/bin/perf/` | ZERO-PERF, the benchmarks of the engine | |
+| `src/general/` | The newer learner: discovery, self-play, patterns that grow from patterns, all kept in Knotrail. [What it has reached](results/general/README.md) | Only `games.rs`, the rules of Connect Four and Othello |
 | `src/foundation.rs` | The acquisition path that both games share, on Knotrail Learn | The sizes of Connect Four and Othello |
 | `championship2/`, `tactic/` | Zero III as it played, and its tactic as a Knotrail graph | Connect Four |
 | `neural/` | The neural opponents, and the programs that play them | Connect Four |

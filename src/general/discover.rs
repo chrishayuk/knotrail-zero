@@ -172,7 +172,10 @@ mod tests {
         for seed in 1..4 {
             let all = found(&C4, seed);
             assert_eq!(all, [across.clone(), up.clone(), slant.clone()]);
-            assert_eq!(all.iter().map(|s| placements(&C4, s).len()).sum::<usize>(), 69);
+            assert_eq!(
+                all.iter().map(|s| placements(&C4, s).len()).sum::<usize>(),
+                69
+            );
         }
     }
     /// The lines come first. On so small a board some sets of four are never
@@ -180,7 +183,10 @@ mod tests {
     #[test]
     fn it_finds_the_lines_of_tic_tac_toe() {
         let all = found(&TTT, 1);
-        assert_eq!(all[..2], [vec![(0, 0), (0, 1), (0, 2)], vec![(0, 0), (1, 1), (2, 2)]]);
+        assert_eq!(
+            all[..2],
+            [vec![(0, 0), (0, 1), (0, 2)], vec![(0, 0), (1, 1), (2, 2)]]
+        );
         assert!(all[2..].iter().all(|s| s.len() == 4));
         let cells: usize = all[..2].iter().map(|s| placements(&TTT, s).len()).sum();
         assert_eq!(cells, 8);
