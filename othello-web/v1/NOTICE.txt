@@ -1,0 +1,9 @@
+Knotrail Zero · Othello web adapter v1.0.0
+Local review candidate. No publication or distribution approved by this package.
+Zero project licence reference included in LICENSE.txt. Othello-specific
+modifications include an in-memory API, frozen inference and instrumentation.
+The inference binary uses the Rust standard library. See rust-notices.txt
+for the toolchain notices, including third-party components. No external
+engine code, evaluation data, neural opponent weights, training database
+or Knotrail runtime is embedded. Edax and AlphaZero General are referenced
+as evaluation opponents only. See the review package for attribution.

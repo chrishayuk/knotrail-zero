@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game 6077 · Recorded Othello experiment</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f6ef;color:#142e2a;margin:auto;max-width:1070px;padding:4vw;font:16px/1.5 system-ui,sans-serif}header{display:flex;justify-content:space-between;font:12px monospace;letter-spacing:.08em;border-bottom:1px solid;padding-bottom:12px}h1{font:500 clamp(36px,6vw,62px)/1 Georgia;margin:30px 0 13px}h2{font:500 27px Georgia;margin:0 0 16px}main{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;margin:32px 0}#grid{display:grid;grid-template-columns:repeat(9,1fr);height:fit-content}#grid span{display:grid;aspect-ratio:1;place-items:center;font:14px ui-monospace,monospace}#grid .cell{background:#086452;border:1px solid #ffffff36;position:relative;color:white}#grid .dest{background:#b4512c}#grid .pick{background:#f7c558;color:#123d31;font-weight:bold}.disc:before{content:"";width:77%;height:77%;border-radius:50%;background:#14201f;box-shadow:0 2px 2px #0218}.white:before{background:#fffcf1}#grid .dest:after{content:"";position:absolute;inset:6%;border:3px solid #ffb180;border-radius:50%}button,select{padding:11px;font:inherit;border:1px solid #a4b3ab;border-radius:8px;background:white;color:inherit;cursor:pointer;margin:3px 3px 3px 0}button[aria-pressed=true]{background:#113b34;color:white}button:disabled{opacity:.45}p{max-width:68ch}output{display:block;background:#e5ede7;padding:13px;margin:14px 0;font-variant-numeric:tabular-nums}small{display:block;color:#40544f;margin:10px 0}table{width:100%;font:14px monospace}td{border-bottom:1px solid #c5cfc8;padding:5px}td:last-child{text-align:right}@media(max-width:650px){main{display:block;margin:15px 0}#grid{margin:0 auto 22px;max-width:390px}button{font-size:14px}}
+</style>
+<header><span>KNOTRAIL ZERO</span><span>RECORDED REPLAY / 8×8</span></header>
+<h1>Game 6077</h1><p id="context"></p>
+<main><div><div id="grid" aria-label="Recorded board"></div><small id="legend"></small></div>
+<section><h2 id="title"></h2><div id="controls"></div><output aria-live="polite" id="answer"></output><table id="scores"></table><div id="actions"></div><small id="note"></small></section></main>
+<script>
+const data={"paths":[{"states":["WBBBBBBWBBBBBBBWBBWBBBBWBBBWWWWWBBBBWBWWBBBBWBWW..BBBWWW..BBBBWW","WBBBBBBWWBBBBBBWWBWBBBBWWBBWWWWWWBWBWBWWWWBBWBWWW.BBBWWW..BBBBWW","WBBBBBBWWBBBBBBWWBWBBBBWWBBWWWWWWBWBWBWWWBBBWBWWWBBBBWWW..BBBBWW","WBBBBBBWWBBBBBBWWBWBBBBWWBBWWWWWWBWWWBWWWBWBWBWWWWBBBWWWW.BBBBWW","WBBBBBBWWBBBBBBWWBWBBBBWWBBWWWWWWBWWWBWWWBWBWBWWWBBBBWWWWBBBBBWW"],"moves":[48,49,56,57]},{"states":["WBBBBBBWBBBBBBBWBBWBBBBWBBBWWWWWBBBBWBWWBBBBWBWW..BBBWWW..BBBBWW","WBBBBBBWWBBBBBBWWBWBBBBWWBBWWWWWWBWBWBWWWWBBWBWWW.BBBWWW..BBBBWW","WBBBBBBWWBBBBBBWWBWBBBBWWBBWWWWWWBWBWBWWWBBBWBWWWBBBBWWW..BBBBWW","WBBBBBBWWBBBBBBWWBWBBBBWWBBWWWWWWBWBWBWWWBBWWBWWWBWBBWWW.WWWWWWW","WBBBBBBWWBBBBBBWWBWBBBBWWBBWWWWWWBWBWBWWWBBWWBWWWBWBBWWW.WWWWWWW","WBBBBBBWWBBBBBBWWBWBBBBWWBBWWWWWWBWWWBWWWBWWWBWWWWWBBWWWWWWWWWWW"],"moves":[48,49,57,64,56]}],"terms":[{"history":"1","source":"base","index":"22","A8":"0.3414078379717282","B8":"0.0","margin":"0.3414078379717282","without_term":"0.010509900308489917"},{"history":"1","source":"base","index":"23","A8":"0.1752996825828759","B8":"0.0","margin":"0.1752996825828759","without_term":"0.1766180556973422"}],"scores":[{"history":"1","stage":"1","action":"A8","wdl":"-1","keep":"1","base":"0.3651898257802182","mark_contribution":"0.10150703750000001","repetition":"0.10150703750000001","other1":"0.059427119559529576","other2":"0.7264701568781025","parent":"0.44038795078021814","board":"0.049579763983340394","carry":"0.05319504508151831","slow":"0.05319504508151831","gated":"0.05319504508151831","release":"0.05319504508151831"},{"history":"1","stage":"1","action":"B8","wdl":"1","keep":"1","base":"0.0","mark_contribution":"0.087733975","repetition":"0.06734555","other1":"-0.17804895358183812","other2":"-0.09066344910971734","parent":"0.0884702125","board":"-0.043297666647921645","carry":"-0.05130338868622905","slow":"-0.05786746809917304","gated":"-0.05786746809917304","release":"-0.05786746809917304"}]},el=i=>document.getElementById(i),cols='ABCDEFGH'
+const sq=i=>i===64?'pass':cols[i%8]+(1+Math.floor(i/8))
+function render(b,pick,dest){
+ const grid=el('grid');grid.replaceChildren()
+ for(let j=0;j<81;j++){
+ const x=j%9-1,y=Math.floor(j/9)-1,i=8*y+x,s=document.createElement('span')
+ if(x<0||y<0)s.textContent=x>=0?cols[x]:y>=0?y+1:''
+ else{
+ s.className='cell'+(b[i]==='.'?'':' disc')+('WO'.includes(b[i])?' white':'')+(sq(i)===pick?' pick':'')+(sq(i)===dest?' dest':'')
+ if(sq(i)===pick||sq(i)===dest&&b[i]==='.')s.textContent=sq(i)
+ s.title=sq(i)+' '+b[i]
+ }
+ grid.append(s)
+ }
+}
+function table(items){el('scores').innerHTML=items.map(([m,z])=>'<tr><td>'+m+'</td><td>'+z.toFixed(5)+'</td></tr>').join('')}
+if(data.paths){
+ let t=2
+ el('context').textContent='White found a winning move at A7. Black had just one reply, B7. At the next decision, two learned patterns helped pull White away from the win. Try silencing them.'
+ el('legend').textContent='Gold shows the next move. White is the historical USE player.'
+ el('controls').innerHTML=data.terms.map(x=>'<button aria-pressed="false">Mute '+x.index+'</button>').join('')
+ el('actions').innerHTML='<button id="start">Start</button><button id="prev">Back</button><button id="next">Next</button>'
+ const toggles=[...el('controls').children]
+ function draw(){
+ const off=toggles.map(b=>b.ariaPressed==='true')
+ const scores=data.scores.map(row=>[row.action,+row.parent-data.terms.reduce((v,q,i)=>v+(off[i]?+q[row.action]:0),0)])
+ const path=data.paths[Number(scores[1][1]>scores[0][1])],m=path.moves[t]
+ render(path.states[t],sq(m))
+ el('title').textContent=t===2?'Which move does White prefer?':'White’s choice after B7'
+ el('answer').textContent=m===undefined?'Final margin for White '+(path.moves[2]===56?'−2':'+14'):(t%2?'Black':'White')+' plays '+sq(m)+(t===2?' · '+(m===56?'loss':'win'):'')
+ el('note').textContent='The scores are always for the decision after B7. This is an archived intervention on history 1. The results apply to this position. Removing the same terms also caused errors elsewhere.'
+ table(scores);el('next').disabled=m===undefined;el('prev').disabled=t===0
+ }
+ for(const b of toggles)b.onclick=()=>{b.ariaPressed=String(b.ariaPressed!=='true');t=2;draw()}
+ el('start').onclick=()=>{t=0;draw()};el('next').onclick=()=>{t++;draw()};el('prev').onclick=()=>{t--;draw()};draw()
+}else{
+ el('context').textContent='A learned test chooses where to read another computation. Replace one destination with the most frequent one from training, keeping every weight fixed.'
+ el('controls').innerHTML='<select aria-label="Position"><option>Random · helps</option><option>League · helps</option><option>League · harms</option><option>Random · inconclusive</option></select><br><button aria-pressed="false">Change destination</button>'
+ const [select,swap]=el('controls').children.length?[el('controls').firstElementChild,el('controls').lastElementChild]:[]
+ function draw(){
+ const r=[data.random.help,data.league.help,data.league.harm,data.random.harm][select.selectedIndex],alt=swap.ariaPressed==='true'
+ const dest=alt?r.training_mode:r.observed,move=alt?r.frozen_destination_choice:r.choice
+ el('title').textContent='Slot '+r.slot+' reads '+dest+' for '+r.move
+ el('legend').textContent='Black represents the mover. Gold shows the choice. Copper shows the lookup.'
+ const margin=r.policy_margin[move]
+ el('answer').textContent='Choice '+move+' · worst final disc margin '+(margin>0?'+':'')+margin
+ el('note').textContent='Each margin follows the recorded player against every defence after the selected move. The same player makes the remaining decisions in both versions. Competitive gains across games remain unproven.'
+ swap.textContent=alt?'Restore learned lookup':'Change destination'
+ render(r.board.join(''),move,dest)
+ table(Object.keys(r.wdl).map((m,i)=>[m,(alt?r.one_changed:r.original_scores)[i]]))
+ }
+ select.onchange=()=>{swap.ariaPressed='false';draw()};swap.onclick=()=>{swap.ariaPressed=String(swap.ariaPressed!=='true');draw()};draw()
+}
+</script></html>

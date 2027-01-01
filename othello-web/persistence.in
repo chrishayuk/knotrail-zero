@@ -1,0 +1,37 @@
+<style>
+#grid .prior{box-shadow:inset 0 0 0 3px #5cb498}
+#grid .latest{outline:3px solid #ffb74d;outline-offset:-4px}
+</style>
+<script>
+const {trace,states}=@@DATA@@,el=id=>document.getElementById(id),label=m=>'ABCDEFGH'[m%8]+(1+Math.floor(m/8))
+el('context').textContent='All three training histories identified the same four locations. Watch one acquired programme extend its predictions, then try a simpler rule that fails.'
+el('controls').innerHTML='<button id="good">Follow the evidence</button><button id="bad">Try blind repetition</button>'
+el('actions').innerHTML='<button id="back">Back</button><button id="step">Next</button><button id="reset">Start again</button>'
+let i=0,blind=false
+function draw(){
+ const waves=trace.additions,end=blind?states.length-1:waves.length-1
+ const b=blind?states[i]:trace.board.flat().map(v=>v===1?'B':v===-1?'W':'.').join('')
+ const older=blind?[]:waves.slice(0,i).flat(), latest=blind?['G7']:waves[i]
+ el('title').textContent=blind?'Could G7 still change?':'What can never change?'
+ el('legend').textContent=blind?'Gold marks the disputed disc at G7.':'Gold marks the new conclusions. Green marks earlier ones.'
+ el('answer').textContent=blind?'Move '+i+' of '+end+' · G7 is '+(b[54]==='W'?'white':'black')+(i===end?' · Prediction refuted':''):(i===0?'Occupied starting sites':'Application '+i)+' · '+latest.join(', ')+(i===end?' · No further additions':'')
+ el('note').textContent=blind?'This control repeats the first rule indiscriminately. Advance the recorded legal continuation to test its prediction.':'Programme '+trace.program+' on observation '+trace.index+' from stream '+trace.seed+'. The iteration operator was supplied. The rules were learned. These are predictions.'
+ el('grid').replaceChildren()
+ for(let j=0;j<81;j++){
+  const x=j%9-1,y=Math.floor(j/9)-1,m=y*8+x,s=document.createElement('span')
+  if(x<0||y<0)s.textContent=x>=0?'ABCDEFGH'[x]:y>=0?y+1:''
+  else{
+   s.className='cell'+(b[m]==='.'?'':' disc')+(b[m]==='W'?' white':'')+(older.includes(label(m))?' prior':'')+(latest.includes(label(m))?' latest':'')
+   s.title=label(m)
+  }
+  el('grid').append(s)
+ }
+ el('step').disabled=i===end;el('back').disabled=!i
+ el('good').ariaPressed=String(!blind);el('bad').ariaPressed=String(blind)
+}
+el('good').onclick=()=>{blind=false;i=0;draw()}
+el('bad').onclick=()=>{blind=true;i=0;draw()}
+el('reset').onclick=()=>{i=0;draw()}
+el('step').onclick=()=>{i++;draw()};el('back').onclick=()=>{i--;draw()}
+draw()
+</script></html>

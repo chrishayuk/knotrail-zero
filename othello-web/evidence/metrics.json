@@ -1,0 +1,91 @@
+{
+  "wasmBytes": 200285,
+  "sha256": "45f08296c5beb11a4ad7c9d4d57cb1ccfaa1bcd25bc20b736d3f2150eae2e749",
+  "models": {
+    "direct0.json": 8646,
+    "direct1.json": 7501,
+    "direct2.json": 7063,
+    "early.json": 2222,
+    "graph.json": 3059,
+    "leaf.json": 983,
+    "persistence.json": 732
+  },
+  "modelJsonBytes": 30206,
+  "wasmImports": 0,
+  "host": "Apple silicon macOS, local low priority",
+  "method": "Single loopback fetch plus instantiate after adapter import. Median of 11 batch means of synchronous analyze, including serialization and response parsing. 64 calls per batch for 100-simulation search and 512 for other players. Plies 15\u201340 from first 256 fixtures. No worker startup, UI, or network transfer included in per-decision measurements.",
+  "parity": {
+    "seed": 93030051,
+    "unique": 3072,
+    "ordinary": 3003,
+    "passCount": 17,
+    "terminal": 52,
+    "players": 11,
+    "simulationCycle": [
+      1,
+      30,
+      100,
+      300
+    ],
+    "seedBase": 3193100,
+    "observables": [
+      "choice",
+      "visits",
+      "legality",
+      "board after reference action",
+      "counts",
+      "pass",
+      "terminal"
+    ]
+  },
+  "browsers": {
+    "chromium": {
+      "version": "159.0.8154.113",
+      "decisions": 33792,
+      "moduleLoadMs": 5.199999988079071,
+      "medianBatchUs": {
+        "random": 3.32,
+        "early": 20.51,
+        "persistence": 14.06,
+        "value": 49.41,
+        "guided": 489.06,
+        "champion": 551.56,
+        "graph": 81.45,
+        "uct": 582.81,
+        "direct0": 42.38,
+        "consensus": 102.54,
+        "leaf": 517.19
+      }
+    },
+    "webkit": {
+      "version": "18.4",
+      "decisions": 33792,
+      "moduleLoadMs": 9,
+      "medianBatchUs": {
+        "random": 3.91,
+        "early": 23.44,
+        "persistence": 17.58,
+        "value": 50.78,
+        "guided": 500,
+        "champion": 500,
+        "graph": 111.33,
+        "uct": 500,
+        "direct0": 50.78,
+        "consensus": 111.33,
+        "leaf": 500
+      }
+    }
+  },
+  "firefox": "Browser launch failed before testing",
+  "archive": {
+    "matches": 7200,
+    "checksIncluding5120ExamDecisions": 155505,
+    "choiceDifferences": 0
+  },
+  "calibration": {
+    "matches": 4224,
+    "checksExcludingExam": 141104,
+    "choiceDifferences": 0,
+    "examChecks": 11264
+  }
+}

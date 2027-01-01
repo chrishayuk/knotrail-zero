@@ -1,0 +1,151 @@
+{
+  "version": "1.0.0",
+  "status": "local review only",
+  "reference": "value",
+  "files": {
+    "LICENSE.txt": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "NOTICE.txt": {
+      "bytes": 641,
+      "sha256": "bef2e18f18ef2766ab9f598d0d4dec92d293269dcd2bcc88264be1391c69ab43"
+    },
+    "data/address.json": {
+      "bytes": 2939,
+      "sha256": "30eab64adf6b5c18a762c378606efaa72161a82e60a8400af2384fb62154f7ba"
+    },
+    "data/benchmarks.json": {
+      "bytes": 16642,
+      "sha256": "9b7a9f298e8803d37caf37195bef0e8533d184c3d8b574965365a3f3efc10a38"
+    },
+    "data/calibration.json": {
+      "bytes": 18339,
+      "sha256": "370b8c6656e3a54d1144bcebccf03ee3313e4b101b3b7b891c97049093e698e0"
+    },
+    "data/checks.json": {
+      "bytes": 9720,
+      "sha256": "5627e9447bab6b5bcf2c57f9efd08cfcd98a0c36f6b50de5bfc96ee908d58a13"
+    },
+    "data/decision.json": {
+      "bytes": 25498,
+      "sha256": "68b1f50032d9b46ffbe7fd39d10988496f48e8fa9c4ffb424042b23d548d6136"
+    },
+    "data/edit.json": {
+      "bytes": 467,
+      "sha256": "f5b6e95cac2edf3d85ca81ad964622adb42f189d3ef37042afa527b6e4af20ca"
+    },
+    "data/game6077.json": {
+      "bytes": 20203,
+      "sha256": "80b49f3821b5f11c704f1508734240d8147a1f43ed6c8f2e926c8bb78ae0ccf9"
+    },
+    "data/heatmap.json": {
+      "bytes": 43114,
+      "sha256": "f15745ff33e1607afe54cd4d05be1ff0da5a6fe4aed3faf1ab260f7d45a44e1c"
+    },
+    "data/inference.json": {
+      "bytes": 34026,
+      "sha256": "5729a8bc338e2c26d2b509efd7c8ccd57d664880b5cd5a1851614c56886915c4"
+    },
+    "data/interaction.json": {
+      "bytes": 9394,
+      "sha256": "1821d0bfbdd9fc532ddfb7cf4ca484f3b2412619df28fdc19374fa272304c2e4"
+    },
+    "data/node305.json": {
+      "bytes": 23060,
+      "sha256": "157417a45f289b76906a0006a8c4c04926d9677983804bc295403385ba817bb2"
+    },
+    "data/persistence.json": {
+      "bytes": 16240,
+      "sha256": "643ede2fa6873ea44348e794157dd4315d26f99a8d6742fc680035b22a18fb52"
+    },
+    "exhibits/address.html": {
+      "bytes": 9302,
+      "sha256": "dae0d41786ae10d42204c0255e818e2a0892f50c633b883938b4e2dff330d397"
+    },
+    "exhibits/decision.html": {
+      "bytes": 34273,
+      "sha256": "9cf16295959bef67001c9347517fe800e41d38d9833057be3bbe4749cc4bd14b"
+    },
+    "exhibits/game6077.html": {
+      "bytes": 8279,
+      "sha256": "55db0b81edb8096c0bec4c2c648e73a3cc2f482ad51c0eecea1f6fc4e656022c"
+    },
+    "exhibits/heatmap.html": {
+      "bytes": 52201,
+      "sha256": "d6bd90390fc1971d493b2b88f58a6ce2218d7c724e3bf4836b88ce766c3a114a"
+    },
+    "exhibits/inference.html": {
+      "bytes": 43059,
+      "sha256": "c33cff52d67c57797e9ecb8943eb696e5cd8b879dffb3facc743986cad6dd3b4"
+    },
+    "exhibits/interaction.html": {
+      "bytes": 19751,
+      "sha256": "ec145e45d39b9a9fdb2ec303504dcd0744ce535a8350efb6ead4a97ef523ad99"
+    },
+    "exhibits/node305.html": {
+      "bytes": 37445,
+      "sha256": "983b87e5cc785c0eb47d03c36fbc8d79a6c3c15d0fb9bef1ebd8d51b2b10d73e"
+    },
+    "exhibits/persistence.html": {
+      "bytes": 6099,
+      "sha256": "b3b4da263d1130502439ff18004474534b1eb5ee5f87aa49f6d637a950040ef6"
+    },
+    "index.html": {
+      "bytes": 7324,
+      "sha256": "5cea6367fec8e663b3796c8df89945e8319623ed5d61339f8b9b93ea1da2f879"
+    },
+    "models/direct0.json": {
+      "bytes": 8646,
+      "sha256": "ad249547f695f507accb9fb202f9d3e0275afd83732edd4c1c982316ab383ebf"
+    },
+    "models/direct1.json": {
+      "bytes": 7501,
+      "sha256": "f2909903a71e000f0e5750a5b218f6ad9a00039e178db0d6e2dab5210c8f8ddf"
+    },
+    "models/direct2.json": {
+      "bytes": 7063,
+      "sha256": "9b462055d0b2faa22878706bf41399f9efe2fa692918536696f65420e174382a"
+    },
+    "models/early.json": {
+      "bytes": 2222,
+      "sha256": "0a811ba9a504683c2f5a21ad09b148e2afb46948427659b1532517790d771eda"
+    },
+    "models/graph.json": {
+      "bytes": 3059,
+      "sha256": "ec03ab797add6fce6b5edc9c603d725525115a90652e63924530458c208b18d9"
+    },
+    "models/leaf.json": {
+      "bytes": 983,
+      "sha256": "5391b72e812fb55302f4fff055de3c1d88ce4a4d2d4894f25d98ab3d73b62ad8"
+    },
+    "models/persistence.json": {
+      "bytes": 732,
+      "sha256": "3e670b0437761d19bdd8247cd57c9aefa02cce44066e44e5a33dae7c1b57ddeb"
+    },
+    "othello.d.ts": {
+      "bytes": 1405,
+      "sha256": "4538adcdd43a07ad0ce73b6935d9b07bbe498e82d8d04453432fc61a70c0fdaa"
+    },
+    "othello.js": {
+      "bytes": 3837,
+      "sha256": "ad36f0108651df37e131a0eea5a962f55cdb2a7f1cef531b852167914d14842c"
+    },
+    "othello.wasm": {
+      "bytes": 200285,
+      "sha256": "45f08296c5beb11a4ad7c9d4d57cb1ccfaa1bcd25bc20b736d3f2150eae2e749"
+    },
+    "rust-notices.txt": {
+      "bytes": 1429213,
+      "sha256": "8463573a8a0e8520118a6aa7eb844f52a51099b100d4bf973a932c269815c22c"
+    },
+    "verify.js": {
+      "bytes": 2778,
+      "sha256": "fa207547d747bd0ea8cd626ec8fa7ebabcf02cfb9da05ecfa16dbbbf51b72e32"
+    },
+    "worker.js": {
+      "bytes": 274,
+      "sha256": "96e7eb5e69aa85a35e92314deddba755142d5bc657a492b814111ea94e47ba2c"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What stays put? · Recorded Othello experiment</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f6ef;color:#142e2a;margin:auto;max-width:1070px;padding:4vw;font:16px/1.5 system-ui,sans-serif}header{display:flex;justify-content:space-between;font:12px monospace;letter-spacing:.08em;border-bottom:1px solid;padding-bottom:12px}h1{font:500 clamp(36px,6vw,62px)/1 Georgia;margin:30px 0 13px}h2{font:500 27px Georgia;margin:0 0 16px}main{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;margin:32px 0}#grid{display:grid;grid-template-columns:repeat(9,1fr);height:fit-content}#grid span{display:grid;aspect-ratio:1;place-items:center;font:14px ui-monospace,monospace}#grid .cell{background:#086452;border:1px solid #ffffff36;position:relative;color:white}#grid .dest{background:#b4512c}#grid .pick{background:#f7c558;color:#123d31;font-weight:bold}.disc:before{content:"";width:77%;height:77%;border-radius:50%;background:#14201f;box-shadow:0 2px 2px #0218}.white:before{background:#fffcf1}#grid .dest:after{content:"";position:absolute;inset:6%;border:3px solid #ffb180;border-radius:50%}button,select{padding:11px;font:inherit;border:1px solid #a4b3ab;border-radius:8px;background:white;color:inherit;cursor:pointer;margin:3px 3px 3px 0}button[aria-pressed=true]{background:#113b34;color:white}button:disabled{opacity:.45}p{max-width:68ch}output{display:block;background:#e5ede7;padding:13px;margin:14px 0;font-variant-numeric:tabular-nums}small{display:block;color:#40544f;margin:10px 0}table{width:100%;font:14px monospace}td{border-bottom:1px solid #c5cfc8;padding:5px}td:last-child{text-align:right}@media(max-width:650px){main{display:block;margin:15px 0}#grid{margin:0 auto 22px;max-width:390px}button{font-size:14px}}
+</style>
+<header><span>KNOTRAIL ZERO</span><span>RECORDED REPLAY / 8×8</span></header>
+<h1>What stays put?</h1><p id="context"></p>
+<main><div><div id="grid" aria-label="Recorded board"></div><small id="legend"></small></div>
+<section><h2 id="title"></h2><div id="controls"></div><output aria-live="polite" id="answer"></output><table id="scores"></table><div id="actions"></div><small id="note"></small></section></main>
+<style>
+#grid .prior{box-shadow:inset 0 0 0 3px #5cb498}
+#grid .latest{outline:3px solid #ffb74d;outline-offset:-4px}
+</style>
+<script>
+const {trace,states}={"trace":{"seed":672006,"program":672003,"index":320,"snapshot":"1a120a1415092c34080e07221300110d3c10050301062b0419020b200c0f1835","board":[[-1,-1,-1,-1,-1,-1,-1,1],[-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,1,1,1,0,0],[1,1,-1,1,1,0,0,0],[-1,0,1,-1,1,0,0,0],[0,0,0,1,-1,0,0,0],[0,0,0,0,1,-1,0,0],[0,0,0,0,1,0,0,0]],"additions":[["A1","H1"],["B1","A2"],["C1","A3"],["D1"],["E1"],["F1"],["G1"]]},"states":[".B...BW..BB..W...BBBWWWW.BBBBBWWB.BWBWWW...B.B.W..W.B.WW.....W.W",".B...BBB.BB..W...BBBWWWW.BBBBBWWB.BWBWWW...B.B.W..W.B.WW.....W.W",".B...BBB.BB..W...BBBWWWWWWWWWWWWB.BWBWWW...B.B.W..W.B.WW.....W.W",".B...BBB.BB..W...BBBWWWWWWWWBWWWB.BWBBWW...B.BBW..W.B.WW.....W.W",".B.W.BBB.BW..W...WBBWWWWWWWWBWWWB.BWBBWW...B.BBW..W.B.WW.....W.W",".B.W.BBB.BBB.W...WBBWWWWWWWWBWWWB.BWBBWW...B.BBW..W.B.WW.....W.W",".B.W.BBB.BBB.W...WBBWWWWWWWWBWWWBWWWBBWW...B.BBW..W.B.WW.....W.W",".B.W.BBB.BBB.W...WBBWWWWWWBWBWWWBBWWBBWWB..B.BBW..W.B.WW.....W.W",".BWW.BBB.BWW.W...WWBWWWWWWWWBWWWBBWWBBWWB..B.BBW..W.B.WW.....W.W",".BWW.BBB.BWW.W...WWBWWWWWWWWBWWWBBWBBBWWB.BB.BBW..W.B.WW.....W.W","WWWW.BBB.WWW.W...WWBWWWWWWWWBWWWBBWBBBWWB.BB.BBW..W.B.WW.....W.W","WWWW.BBB.WWW.W.B.WWBWWBWWWWWBBWWBBWBBBWWB.BB.BBW..W.B.WW.....W.W","WWWW.BBB.WWW.W.B.WWBWWBWWWWWWBWWBBWWWWWWB.BBWWWW..W.B.WW.....W.W","WWWW.BBB.WWW.W.B.WWBWWBWWWWWWBBWBBWWWWBWB.BBWWBW..W.B.BW.....WBW"]},el=id=>document.getElementById(id),label=m=>'ABCDEFGH'[m%8]+(1+Math.floor(m/8))
+el('context').textContent='All three training histories identified the same four locations. Watch one acquired programme extend its predictions, then try a simpler rule that fails.'
+el('controls').innerHTML='<button id="good">Follow the evidence</button><button id="bad">Try blind repetition</button>'
+el('actions').innerHTML='<button id="back">Back</button><button id="step">Next</button><button id="reset">Start again</button>'
+let i=0,blind=false
+function draw(){
+ const waves=trace.additions,end=blind?states.length-1:waves.length-1
+ const b=blind?states[i]:trace.board.flat().map(v=>v===1?'B':v===-1?'W':'.').join('')
+ const older=blind?[]:waves.slice(0,i).flat(), latest=blind?['G7']:waves[i]
+ el('title').textContent=blind?'Could G7 still change?':'What can never change?'
+ el('legend').textContent=blind?'Gold marks the disputed disc at G7.':'Gold marks the new conclusions. Green marks earlier ones.'
+ el('answer').textContent=blind?'Move '+i+' of '+end+' · G7 is '+(b[54]==='W'?'white':'black')+(i===end?' · Prediction refuted':''):(i===0?'Occupied starting sites':'Application '+i)+' · '+latest.join(', ')+(i===end?' · No further additions':'')
+ el('note').textContent=blind?'This control repeats the first rule indiscriminately. Advance the recorded legal continuation to test its prediction.':'Programme '+trace.program+' on observation '+trace.index+' from stream '+trace.seed+'. The iteration operator was supplied. The rules were learned. These are predictions.'
+ el('grid').replaceChildren()
+ for(let j=0;j<81;j++){
+  const x=j%9-1,y=Math.floor(j/9)-1,m=y*8+x,s=document.createElement('span')
+  if(x<0||y<0)s.textContent=x>=0?'ABCDEFGH'[x]:y>=0?y+1:''
+  else{
+   s.className='cell'+(b[m]==='.'?'':' disc')+(b[m]==='W'?' white':'')+(older.includes(label(m))?' prior':'')+(latest.includes(label(m))?' latest':'')
+   s.title=label(m)
+  }
+  el('grid').append(s)
+ }
+ el('step').disabled=i===end;el('back').disabled=!i
+ el('good').ariaPressed=String(!blind);el('bad').ariaPressed=String(blind)
+}
+el('good').onclick=()=>{blind=false;i=0;draw()}
+el('bad').onclick=()=>{blind=true;i=0;draw()}
+el('reset').onclick=()=>{i=0;draw()}
+el('step').onclick=()=>{i++;draw()};el('back').onclick=()=>{i--;draw()}
+draw()
+</script></html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One changed address · Recorded Othello experiment</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f6ef;color:#142e2a;margin:auto;max-width:1070px;padding:4vw;font:16px/1.5 system-ui,sans-serif}header{display:flex;justify-content:space-between;font:12px monospace;letter-spacing:.08em;border-bottom:1px solid;padding-bottom:12px}h1{font:500 clamp(36px,6vw,62px)/1 Georgia;margin:30px 0 13px}h2{font:500 27px Georgia;margin:0 0 16px}main{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;margin:32px 0}#grid{display:grid;grid-template-columns:repeat(9,1fr);height:fit-content}#grid span{display:grid;aspect-ratio:1;place-items:center;font:14px ui-monospace,monospace}#grid .cell{background:#086452;border:1px solid #ffffff36;position:relative;color:white}#grid .dest{background:#b4512c}#grid .pick{background:#f7c558;color:#123d31;font-weight:bold}.disc:before{content:"";width:77%;height:77%;border-radius:50%;background:#14201f;box-shadow:0 2px 2px #0218}.white:before{background:#fffcf1}#grid .dest:after{content:"";position:absolute;inset:6%;border:3px solid #ffb180;border-radius:50%}button,select{padding:11px;font:inherit;border:1px solid #a4b3ab;border-radius:8px;background:white;color:inherit;cursor:pointer;margin:3px 3px 3px 0}button[aria-pressed=true]{background:#113b34;color:white}button:disabled{opacity:.45}p{max-width:68ch}output{display:block;background:#e5ede7;padding:13px;margin:14px 0;font-variant-numeric:tabular-nums}small{display:block;color:#40544f;margin:10px 0}table{width:100%;font:14px monospace}td{border-bottom:1px solid #c5cfc8;padding:5px}td:last-child{text-align:right}@media(max-width:650px){main{display:block;margin:15px 0}#grid{margin:0 auto 22px;max-width:390px}button{font-size:14px}}
+</style>
+<header><span>KNOTRAIL ZERO</span><span>RECORDED REPLAY / 8×8</span></header>
+<h1>One changed address</h1><p id="context"></p>
+<main><div><div id="grid" aria-label="Recorded board"></div><small id="legend"></small></div>
+<section><h2 id="title"></h2><div id="controls"></div><output aria-live="polite" id="answer"></output><table id="scores"></table><div id="actions"></div><small id="note"></small></section></main>
+<script>
+const data={"random":{"harm":{"history":1,"row":6102,"slot":4,"move":"H8","observed":"H1","training_mode":"H7","alternative_row":13,"choice":"F8","frozen_destination_choice":"H8","wdl":{"F8":-1,"G8":-1,"H8":1},"original_scores":[-0.00841064517072989,-0.31823583506554765,-0.09271525102069512],"one_changed":[-0.00841064517072989,-0.31823583506554765,0.08300537413281985],"path":"2c1d152b1e35322513140b1a2e262a0319120c293c0e33161139280d06271f173a3b0422382102310a37181036342d200930082f","board":["..XXX.X.","XXXXXXX.","XXXOOOXO","XXOXXOXO","XXOOXXOO","XOOOOOOO","XOOOXOOO","XXXXX..."],"probe_at_actual":false,"probe_at_mode":true,"perfect_margin":{"F8":-10,"G8":-14,"H8":2},"policy_margin":{"F8":-12,"G8":-14,"H8":-16}},"help":{"history":1,"row":3496,"slot":3,"move":"A1","observed":"G7","training_mode":"B2","alternative_row":12,"choice":"A1","frozen_destination_choice":"H3","wdl":{"A1":1,"H3":-1,"H5":-1,"H7":-1,"F8":-1,"G8":-1},"original_scores":[0.29785524235203004,0.1448481105142556,0.1398978578740273,0.010690534148826522,0.10422054106041674,-0.3114808057851313],"one_changed":[0.14298500013913507,0.1448481105142556,0.1398978578740273,0.010690534148826522,0.10422054106041674,-0.3114808057851313],"path":"13222d1415252a2b1a21180e1d202c261f10280b0d0c03313a110f1e19162e34090408120a07062f353c3b39323836290533300102","board":[".XOOOOOX","OOOOOOOO","OXOXOXO.","OXOOXOOO","OXOXOOO.","OXXXOOOX","OXOOOOO.","XXXXX..."],"probe_at_actual":true,"probe_at_mode":false,"perfect_margin":{"A1":18,"H3":-6,"H5":-2,"H7":-20,"F8":-6,"G8":-6},"policy_margin":{"A1":8,"H3":-8,"H5":-18,"H7":-20,"F8":-18,"G8":-20}}},"league":{"harm":{"history":1,"row":2130,"slot":4,"move":"H8","observed":"H2","training_mode":"H7","alternative_row":163,"choice":"G7","frozen_destination_choice":"H8","wdl":{"G7":-1,"G8":-1,"H8":1},"original_scores":[-0.021297637968784575,-0.341097644250355,-0.1114573613532399],"one_changed":[-0.021297637968784575,-0.341097644250355,0.06426326380027507],"path":"13222a1421120b313204092939110d002d38331d16343c06351f1526173a0525073d03201e2c0c2b2f3b270a1a0f0e1930280201181008372e40","board":["OOXXXXXX","XXXXXXXO","OXOXXXXO","OOXXXOXO","OOOOOXXO","OOOOOOXO","OOOOOO.O","OOOOOO.."],"probe_at_actual":false,"probe_at_mode":true,"perfect_margin":{"G7":-6,"G8":-2,"H8":14},"policy_margin":{"G7":-6,"G8":-2,"H8":6}},"help":{"history":1,"row":1724,"slot":4,"move":"H8","observed":"H1","training_mode":"H7","alternative_row":163,"choice":"G8","frozen_destination_choice":"H8","wdl":{"G8":1,"H8":-1},"original_scores":[-0.1673860412135843,-0.2482039760342175],"one_changed":[-0.1673860412135843,-0.07248335088070254],"path":"13222c0b1215140d0e0900112a340632351d29283a3b2d2b3d161f262e073c01022f270f253703172004051e0c1a0a1808393821333619103031","board":["XXXXXXXO","XXXXXXOO","XOOOOOOO","XOXXOOOO","XOOOXOOO","XOOOOXOO","XOOOOOOO","XXXXXX.."],"probe_at_actual":false,"probe_at_mode":true,"perfect_margin":{"G8":4,"H8":-6},"policy_margin":{"G8":4,"H8":-6}}}},el=i=>document.getElementById(i),cols='ABCDEFGH'
+const sq=i=>i===64?'pass':cols[i%8]+(1+Math.floor(i/8))
+function render(b,pick,dest){
+ const grid=el('grid');grid.replaceChildren()
+ for(let j=0;j<81;j++){
+ const x=j%9-1,y=Math.floor(j/9)-1,i=8*y+x,s=document.createElement('span')
+ if(x<0||y<0)s.textContent=x>=0?cols[x]:y>=0?y+1:''
+ else{
+ s.className='cell'+(b[i]==='.'?'':' disc')+('WO'.includes(b[i])?' white':'')+(sq(i)===pick?' pick':'')+(sq(i)===dest?' dest':'')
+ if(sq(i)===pick||sq(i)===dest&&b[i]==='.')s.textContent=sq(i)
+ s.title=sq(i)+' '+b[i]
+ }
+ grid.append(s)
+ }
+}
+function table(items){el('scores').innerHTML=items.map(([m,z])=>'<tr><td>'+m+'</td><td>'+z.toFixed(5)+'</td></tr>').join('')}
+if(data.paths){
+ let t=2
+ el('context').textContent='White found a winning move at A7. Black had just one reply, B7. At the next decision, two learned patterns helped pull White away from the win. Try silencing them.'
+ el('legend').textContent='Gold shows the next move. White is the historical USE player.'
+ el('controls').innerHTML=data.terms.map(x=>'<button aria-pressed="false">Mute '+x.index+'</button>').join('')
+ el('actions').innerHTML='<button id="start">Start</button><button id="prev">Back</button><button id="next">Next</button>'
+ const toggles=[...el('controls').children]
+ function draw(){
+ const off=toggles.map(b=>b.ariaPressed==='true')
+ const scores=data.scores.map(row=>[row.action,+row.parent-data.terms.reduce((v,q,i)=>v+(off[i]?+q[row.action]:0),0)])
+ const path=data.paths[Number(scores[1][1]>scores[0][1])],m=path.moves[t]
+ render(path.states[t],sq(m))
+ el('title').textContent=t===2?'Which move does White prefer?':'White’s choice after B7'
+ el('answer').textContent=m===undefined?'Final margin for White '+(path.moves[2]===56?'−2':'+14'):(t%2?'Black':'White')+' plays '+sq(m)+(t===2?' · '+(m===56?'loss':'win'):'')
+ el('note').textContent='The scores are always for the decision after B7. This is an archived intervention on history 1. The results apply to this position. Removing the same terms also caused errors elsewhere.'
+ table(scores);el('next').disabled=m===undefined;el('prev').disabled=t===0
+ }
+ for(const b of toggles)b.onclick=()=>{b.ariaPressed=String(b.ariaPressed!=='true');t=2;draw()}
+ el('start').onclick=()=>{t=0;draw()};el('next').onclick=()=>{t++;draw()};el('prev').onclick=()=>{t--;draw()};draw()
+}else{
+ el('context').textContent='A learned test chooses where to read another computation. Replace one destination with the most frequent one from training, keeping every weight fixed.'
+ el('controls').innerHTML='<select aria-label="Position"><option>Random · helps</option><option>League · helps</option><option>League · harms</option><option>Random · inconclusive</option></select><br><button aria-pressed="false">Change destination</button>'
+ const [select,swap]=el('controls').children.length?[el('controls').firstElementChild,el('controls').lastElementChild]:[]
+ function draw(){
+ const r=[data.random.help,data.league.help,data.league.harm,data.random.harm][select.selectedIndex],alt=swap.ariaPressed==='true'
+ const dest=alt?r.training_mode:r.observed,move=alt?r.frozen_destination_choice:r.choice
+ el('title').textContent='Slot '+r.slot+' reads '+dest+' for '+r.move
+ el('legend').textContent='Black represents the mover. Gold shows the choice. Copper shows the lookup.'
+ const margin=r.policy_margin[move]
+ el('answer').textContent='Choice '+move+' · worst final disc margin '+(margin>0?'+':'')+margin
+ el('note').textContent='Each margin follows the recorded player against every defence after the selected move. The same player makes the remaining decisions in both versions. Competitive gains across games remain unproven.'
+ swap.textContent=alt?'Restore learned lookup':'Change destination'
+ render(r.board.join(''),move,dest)
+ table(Object.keys(r.wdl).map((m,i)=>[m,(alt?r.one_changed:r.original_scores)[i]]))
+ }
+ select.onchange=()=>{swap.ariaPressed='false';draw()};swap.onclick=()=>{swap.ariaPressed=String(swap.ariaPressed!=='true');draw()};draw()
+}
+</script></html>

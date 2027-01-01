@@ -1,0 +1,83 @@
+{
+  "status": "local review, both match panels are exploratory",
+  "reference": "value",
+  "seeds": {
+    "base": [
+      671104,
+      671105,
+      671106
+    ],
+    "sites": [
+      672001,
+      672002,
+      672003
+    ],
+    "channel": 673101,
+    "table": [
+      674501,
+      674502,
+      674503
+    ],
+    "consumer": [
+      676101,
+      676102,
+      676103
+    ],
+    "stateless": [
+      677101,
+      677102,
+      677103
+    ],
+    "mixed": [
+      679101,
+      679102,
+      679103
+    ],
+    "shuffle": [
+      680010,
+      680011,
+      680012
+    ],
+    "graphConsumer": [
+      784006,
+      802031
+    ]
+  },
+  "exam": {
+    "population": 689524,
+    "actionBase": 698000,
+    "empties": 6,
+    "positions": 1024
+  },
+  "panels": {
+    "twin": {
+      "families": [
+        689500,
+        689501
+      ],
+      "searchBase": 689601,
+      "actionBase": 700000
+    },
+    "repeat": {
+      "opening": 675202,
+      "keyBase": 4000
+    },
+    "course": {
+      "blockBase": 880000,
+      "searchBase": 880100,
+      "actionBase": 883000
+    },
+    "calibration": {
+      "opening": 44177902,
+      "actionBase": 44178100,
+      "opponentOffset": 9000
+    }
+  },
+  "externalInputSHA256": {
+    "opponent.pt": "deef26a7099c02ad5addf496815ea66babdb0374f0ae4836047c0a4e8ddd9e56",
+    "edax.tar.gz": "fccb76cc1b09697fccb07cf50bcedf9566223e8ebb1916584e0af185d0d380de",
+    "eval.7z": "31a9fede7ae9a62bd3a78b2ba457d276d2421b15d3d85b6f8b9a9ba7beddf395",
+    "eval.dat": "f8b2299612d9fa4414157e70e932636e33111c2602d0c2fc382a7d90ef21b792"
+  },
+  "details": "PROVENANCE.md"
+}
