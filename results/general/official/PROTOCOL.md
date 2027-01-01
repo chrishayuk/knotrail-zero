@@ -21,3 +21,7 @@ All games are replayed by an independent referee.
 ## Added before the match, after the players were ready
 
 Two players had the same mean, 52.6611%, and the rule above did not say what to do then. They are the two best players joined into one, and the same after practice of its own. The second is taken, since it won 55.0% of the points against the first in 1,992 games. On 2,048 more games of development, which chose nothing, it scored 52.12% [50.43, 53.82] against the network. No game on the openings of the match had been played when this was written.
+
+Games of development that came after the draw met 28 of the 2,048 openings, by other orders of moves: [met.txt](met.txt). The openings stay as they were drawn. The result is also given without these 28, and the match is won only if the range is above 50% both ways.
+
+The player is generation 3 of its history in Knotrail, commit `7d045f4009f8eb17df0d7e8656dd582def197baf1026a9997de65c8d459a3dc8`.

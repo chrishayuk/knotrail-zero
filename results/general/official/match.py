@@ -43,7 +43,7 @@ def draw():
 
 
 def files():
-    return [HERE / "match.py", HERE / "PROTOCOL.md", HERE / "openings.txt", HERE / "player.mind", HERE / "before.mind",
+    return [HERE / "match.py", HERE / "PROTOCOL.md", HERE / "openings.txt", HERE / "met.txt", HERE / "player.mind", HERE / "before.mind",
             Path("results/general/match.py"), Path("work/general/official-zero"), Path("work/cup/check/work/iii/external"), Path("work/cup/check/work/iii/external.bin")]
 
 
@@ -96,6 +96,12 @@ def report():
     assert list(map(int, said)) == signs, "the independent referee disagrees"
     with open(HERE / "results.csv", "w") as f:
         w = csv.DictWriter(f, list(table[0]), lineterminator="\n"); w.writeheader(); w.writerows(table)
+    met = set((HERE / "met.txt").read_text().split())
+    rows = [x for j in range(PARTS) for x in json.loads((LAB / f"player.arena.{j}.json").read_text()) if x[1] not in met]
+    pts = [50 + 25 * (p[0][1] + p[1][1]) for *_, p in rows]
+    d = 1.96 * stdev(pts) / len(pts) ** .5
+    (HERE / "without-met.txt").write_text(f"{2 * len(pts)} games: {mean(pts):.2f}% [{mean(pts) - d:.2f}, {mean(pts) + d:.2f}]\n")
+    print((HERE / "without-met.txt").read_text())
     print((HERE / "results.csv").read_text(), len(lines), "games agreed with the independent referee")
 
 
