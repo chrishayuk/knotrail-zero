@@ -48,7 +48,7 @@ pub fn join<R: Rules>(g: &R, all: &[Mind]) -> Option<Mind> {
             let next = out.patterns.len() as u32;
             let id = *have.entry((parent, p.ask)).or_insert(next);
             if id == next {
-                let mut new = p.clone();
+                let mut new = *p;
                 (new.parent, new.weight) = (parent, 0.0);
                 out.patterns.push(new);
             }
