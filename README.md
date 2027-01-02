@@ -57,7 +57,7 @@ It then practised against itself without search, and two such players were joine
 - [RESEARCH.md](RESEARCH.md): the later studies, and how to reproduce them
 - [knotrail.org/zero](https://knotrail.org/zero): play against it, and look inside
 
-This is an experiment, not a library. It is built on [Knotrail](https://github.com/chrishayuk/knotrail), an engine for versioned computation, and uses only its public interface. The source uses Knotrail 0.10.2. The championships were played on 0.8.0. The learning loop of the original player keeps its state there. The three patterns and the tactic are a graph in [tactic](tactic/src/lib.rs), where you can take out a pattern and see the tactic fall. The search that found them, and the fast player, are ordinary Rust.
+This is an experiment, not a library. It is built on [Knotrail](https://github.com/chrishayuk/knotrail), an engine for versioned computation, and uses only its public interface. The source uses Knotrail 0.11.0. The championships were played on 0.8.0. The learning loop of the original player keeps its state there. The three patterns and the tactic are a graph in [tactic](tactic/src/lib.rs), where you can take out a pattern and see the tactic fall. The search that found them, and the fast player, are ordinary Rust.
 
 ## What is in it
 

@@ -10,6 +10,6 @@ publish = false
 crate-type = ["rlib"]
 
 [dependencies]
-knotrail = { version = "=0.10.2", default-features = false, features = ["compute", "ordered2", "sqlite"] }
+knotrail = { version = "=0.11.0", default-features = false, features = ["compute", "ordered2", "sqlite"] }
 knotrail-zero = { path = ".." }
 zero-iii = { path = "../championship2" }

@@ -16,7 +16,7 @@ You need Rust 1.98 or later, Python 3.12 and Git. The first build fetches [Knotr
 
 Each command stops with an error if a result differs from the record.
 
-The matches were played on Knotrail v0.8.0. The source has since moved to 0.10.2, so `records` takes the published revision out of Git and runs the audits there, on the records as they are now. It needs a full clone.
+The matches were played on Knotrail v0.8.0. The source has since moved to 0.11.0, so `records` takes the published revision out of Git and runs the audits there, on the records as they are now. It needs a full clone.
 
 ## What comes out the same, and what does not
 
