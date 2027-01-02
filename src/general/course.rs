@@ -3,8 +3,8 @@
 //! practice for that one. Every stage is a generation in Knotrail, and a course
 //! that was stopped goes on with the stage it was in.
 use super::cycle::{self, Cycle};
-use super::mind::{Mind, Ready};
-use super::store::{name, Book};
+use super::mind::Ready;
+use super::store::{name, Book, Source};
 use super::{join, play, practise, Rules};
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
@@ -52,7 +52,7 @@ impl Cfg {
         (c.long.threads, c.end.threads) = (0, 0);
         let first = c.first.text(g, reserve);
         format!(
-            "course 1\nloops {} generations {} stages {} last {}\nlong {:?}\nend {:?}\n{first}",
+            "course 2\nloops {} generations {} stages {} last {}\nlong {:?}\nend {:?}\n{first}",
             c.loops, c.generations, c.stages, c.last, c.long, c.end
         )
     }
@@ -149,14 +149,21 @@ impl<'a, R: Rules> Course<'a, R> {
             for i in 0..c.loops {
                 let b = self.cycle(i)?.book;
                 all.push(b.mind(b.tip)?);
-                from.push(name(&b.tip)[..12].to_string());
+                from.push(Source {
+                    history: format!("loop-{}", i + 1),
+                    generation: b.generation(b.tip)?,
+                    pin: b.tip,
+                });
             }
             let m = join::join(self.g, &all).ok_or("the loops have not found the same shapes")?;
-            let pin = self.book.finish(1, &Mind::default(), &m, true)?;
+            let pin = self.book.joined(1, &m, &from)?;
             return Ok(Some(format!(
                 "joined | {} patterns from {}, {}",
                 m.patterns.len(),
-                from.join(" and "),
+                (from.iter())
+                    .map(|s| name(&s.pin)[..12].to_string())
+                    .collect::<Vec<_>>()
+                    .join(" and "),
                 &name(&pin)[..12]
             )));
         }
@@ -212,6 +219,20 @@ mod tests {
         let mut again = Course::open(g, &two, small(2), HashSet::new()).unwrap();
         assert!(again.step().unwrap().is_none());
         assert_eq!(whole.book.tip, again.book.tip);
+        // Every generation after the joining says what it was joined from, and
+        // what it names is there.
+        let history = whole.book.history().unwrap();
+        assert!(whole.book.sources(history[0]).unwrap().is_empty());
+        for pin in &history[1..] {
+            let from = whole.book.sources(*pin).unwrap();
+            assert_eq!(from.len(), 2);
+            for (i, s) in from.iter().enumerate() {
+                let b = whole.cycle(i as u64).unwrap().book;
+                assert_eq!((s.pin, s.generation), (b.tip, 2));
+                assert_eq!(s.history, format!("loop-{}", i + 1));
+                assert!(!b.mind(s.pin).unwrap().patterns.is_empty());
+            }
+        }
         assert!(!whole.book.mind(whole.book.tip).unwrap().patterns.is_empty());
         let mut other = small(4);
         other.long.steps += 1;

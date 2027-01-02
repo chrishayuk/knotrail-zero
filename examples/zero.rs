@@ -129,6 +129,13 @@ fn run<R: Rules>(g: &R, a: &[String]) {
             if a[1] == "export" {
                 return fs::write(&a[4], m.to_text()).unwrap();
             }
+            for s in b.sources(pin).unwrap() {
+                let pin = knotrail_zero::general::store::name(&s.pin);
+                println!(
+                    "joined from {} generation {}, {pin}",
+                    s.history, s.generation
+                );
+            }
             let mut by: Vec<u32> = (0..m.patterns.len() as u32).collect();
             by.sort_by(|x, y| {
                 m.patterns[*y as usize]
