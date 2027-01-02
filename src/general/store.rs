@@ -9,12 +9,22 @@ use std::path::Path;
 
 const MAIN: &str = "main";
 const LOOP: Id = 1;
+/// The players that a joined one was made from.
+const SOURCES: Id = 10;
 const SHAPES: Id = 100;
 const STEADY: Id = 500;
 const PATTERNS: Id = 1000;
 
 fn say<E: std::fmt::Debug>(e: E) -> String {
     format!("{e:?}")
+}
+/// A player that went into a joined one: the history that it is in, its
+/// generation there, and its commit.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Source {
+    pub history: String,
+    pub generation: u32,
+    pub pin: Pin,
 }
 pub struct Book {
     repo: Repository,
@@ -157,6 +167,48 @@ impl Book {
                 ask,
                 weight,
                 born,
+            });
+        }
+        Ok(out)
+    }
+    /// Publish a player that was joined from others, and say which. They stay
+    /// in the graph of every generation after it.
+    pub fn joined(&mut self, generation: u32, mind: &Mind, from: &[Source]) -> Result<Pin, String> {
+        if from.len() > (SHAPES - SOURCES) as usize {
+            return Err("too many players to join".into());
+        }
+        let mut all = edits(&self.mind(self.tip)?, mind)?;
+        all.push(progress(&self.setup()?, generation, mind)?);
+        for (i, s) in from.iter().enumerate() {
+            let props = [
+                ("history", Value::Bytes(s.history.as_bytes())),
+                ("generation", Value::Uint(s.generation as u64)),
+                ("pin", Value::Bytes(s.pin.as_ref())),
+            ];
+            all.push(Edit::PutNode(
+                SOURCES + i as Id,
+                body("joined_from", &props)?,
+            ));
+        }
+        let c = commit(&self.store, &[self.tip], &all).map_err(say)?;
+        self.tip = self.repo.publish(MAIN, &c, &[]).map_err(say)?;
+        c.admit(&mut self.store).map_err(say)?;
+        Ok(self.tip)
+    }
+    /// The players that the one in a commit was joined from, in their order.
+    /// There are none if it was not, or if its history is older than this.
+    pub fn sources(&self, pin: Pin) -> Result<Vec<Source>, String> {
+        let (g, mut out) = (self.graph(pin)?, vec![]);
+        for id in SOURCES..SHAPES {
+            if g.occurrence(id).map_err(say)?.is_none() {
+                break;
+            }
+            let pin: [u8; 32] = (bytes(&g, id, "pin")?.try_into())
+                .map_err(|_| format!("{id} has a pin of a wrong length"))?;
+            out.push(Source {
+                history: String::from_utf8(bytes(&g, id, "history")?).map_err(say)?,
+                generation: number(&g, id, "generation")? as u32,
+                pin,
             });
         }
         Ok(out)
