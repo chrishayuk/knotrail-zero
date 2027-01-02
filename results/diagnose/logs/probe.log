@@ -1,0 +1,29 @@
+133662 open positions; the sums give the player's own move in 133662
+the player, all open positions: 118863 of 133662, 88.93%
+the player, fold 1: 23389 of 26164, 89.39%
+  How { passes: 3, rate: 0.0003, hold: 0.0 }: 23456 of 26164, 89.65%
+  How { passes: 3, rate: 0.0003, hold: 0.0003 }: 23457 of 26164, 89.65%
+  How { passes: 3, rate: 0.0003, hold: 0.003 }: 23456 of 26164, 89.65%
+  How { passes: 12, rate: 0.0003, hold: 0.0 }: 23524 of 26164, 89.91%
+  How { passes: 12, rate: 0.0003, hold: 0.0003 }: 23523 of 26164, 89.91%
+  How { passes: 12, rate: 0.0003, hold: 0.003 }: 23505 of 26164, 89.84%
+  How { passes: 3, rate: 0.003, hold: 0.0 }: 23613 of 26164, 90.25%
+  How { passes: 3, rate: 0.003, hold: 0.0003 }: 23608 of 26164, 90.23%
+  How { passes: 3, rate: 0.003, hold: 0.003 }: 23575 of 26164, 90.10%
+  How { passes: 12, rate: 0.003, hold: 0.0 }: 23745 of 26164, 90.75%
+  How { passes: 12, rate: 0.003, hold: 0.0003 }: 23749 of 26164, 90.77%
+  How { passes: 12, rate: 0.003, hold: 0.003 }: 23621 of 26164, 90.28%
+chosen: How { passes: 12, rate: 0.003, hold: 0.0003 }
+all open positions
+  the player: 118863 of 133662, 88.93%
+  held out: 121256 of 133662, 90.72%
+  included: 130491 of 133662, 97.63%
+  mixed answers, learned by heart: 79577 of 133662, 59.54%
+  a random move: 46.07%
+where Zero decided
+  the player: 38554 of 43503, 88.62%
+  held out: 39308 of 43503, 90.36%
+  included: 42372 of 43503, 97.40%
+  mixed answers, learned by heart: 25999 of 43503, 59.76%
+  a random move: 46.12%
+$B probe $P work/diagnose/ask.txt work/diagnose/probe.txt  514.56s user 13.34s system 429% cpu 2:02.87 total

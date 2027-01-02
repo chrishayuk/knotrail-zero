@@ -1,0 +1,4 @@
+a random move: 35.71%
+results/general/official/before.mind: 88.32% +- 0.77; with 2-8, 9-16, 17-24, 25-36 stones: 74.6%, 86.3%, 92.0%, 94.7%
+results/general/official/player.mind: 91.65% +- 0.66; with 2-8, 9-16, 17-24, 25-36 stones: 85.1%, 88.4%, 93.6%, 96.1%
+results/general/again/player.mind: 91.53% +- 0.67; with 2-8, 9-16, 17-24, 25-36 stones: 84.8%, 88.6%, 93.7%, 95.8%
