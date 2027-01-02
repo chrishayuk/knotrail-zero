@@ -153,9 +153,9 @@ dependencies = [
 
 [[package]]
 name = "knotrail"
-version = "0.10.2"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1b716e53f34f909eba8763a852f4f2ca3214d6116e794e456e36215e2d96139c"
+checksum = "efa3922760a296e774d0725a4f898e7260add21f1897d28a5fe8a56c0251c1d0"
 dependencies = [
  "rusqlite",
  "sha2",
@@ -163,8 +163,9 @@ dependencies = [
 
 [[package]]
 name = "knotrail-learn"
-version = "0.1.0"
-source = "git+https://github.com/chrishayuk/knotrail?rev=56ecf21478a6bd8b935a72377f8bb58ecd0be546#56ecf21478a6bd8b935a72377f8bb58ecd0be546"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2d9dfbfb94c755e953a6e94e0b8a0e6335dd7652f172718094ddb7166157fe96"
 dependencies = [
  "knotrail",
  "serde",
