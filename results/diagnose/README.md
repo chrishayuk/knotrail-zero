@@ -1,6 +1,6 @@
 # Where Zero goes wrong
 
-**Zero's mistakes are long-range ones, and new votes for the patterns it has would mend few of them.** With perfect teaching, the same patterns kept the value in 90.4% of its open decisions instead of 88.6%. Every one of its mistakes could be put right alone, but what puts it right does not carry over to other games. So the next gain has to come mostly from other patterns, and only a small part from better training of these.
+**Zero's mistakes are long-range ones, and new votes fitted to about 105,000 solved positions mend few of them.** Taught by a perfect solver, the same patterns kept the value in 90.4% of its open decisions instead of 88.6%. Votes that put most of its mistakes right exist, but at this number of positions what they learn mostly does not carry over to other games. Whether the next gain has to come from more solved positions, from other patterns, or from another way of combining them is **an open question**, and these results do not settle it.
 
 The [rules, groups and predictions](PROTOCOL.md) were committed before any of these games was solved. No games were played and no player was trained. Votes were fitted to the solver's answers as a test, and thrown away. What was added after the first results is marked *added*.
 
@@ -69,9 +69,18 @@ By the rules that were committed:
 - **Mending breaks other things.** At Zero's 43,503 open decisions the held-out votes put 1,937 mistakes right and made 1,183 new ones: 88.62% became 90.36%. That is about 15% fewer mistakes.
 - **It is not just learning by heart.** With the answers mixed up between moves, the same fit reached 60%, and a random move 46%. With the real answers it reached 98%.
 - **A longer fit does not help.** *Added:* ten times longer gave 90.40% on the held-out part, against 90.45%.
-- **More positions help a little.** *Added:* from 6,532 positions to 105,551, each doubling added 0.4 to 0.7 points, and the last one 0.46: 88.26, 88.63, 89.31, 89.99, 90.45%. Over the same steps the fit to its own positions fell from 100% to 93.5%. The two are closing in on each other somewhere between 90.5% and 93.5%, which is about what these patterns can hold.
+- **More positions help a little.** *Added:* from 6,532 positions to 105,551, each doubling added 0.4 to 0.7 points, and the last one 0.46: 88.26, 88.63, 89.31, 89.99, 90.45%. The curve had not flattened at the largest size, which is not many positions for 27,430 votes.
+- **Where it would level off is not known.** *Corrected:* an earlier version of this page said that these patterns can hold between 90.5% and 93.5%. That was wrong. The 93.5% is how well one fit kept its own 105,551 positions while its votes were held near the player's (`hold` 0.0003). With no hold and more steps, the same patterns keep 97.6% of all 133,662 positions that they were fitted to. Neither number says what they would reach on unseen positions.
 
-What this does not show: that no other way of fitting would do better, or which patterns are missing. An [earlier study](https://github.com/chrishayuk/knotrail-zero/tree/research/solver-taught/results/perfect) let Zero grow more patterns of the same kind from a solver. They fitted the lessons and did not carry over either. Together that speaks for another **kind** of question, and not for more of these.
+What this does not show: that no other way of fitting would do better, where more positions would lead, or which patterns are missing, if any are. *Corrected:* an earlier version said that it speaks for another kind of question. An [earlier study](https://github.com/chrishayuk/knotrail-zero/tree/research/solver-taught/results/perfect) is evidence against taking that for granted. It taught Zero from a solver and tried three additions, one run each:
+
+| Addition | What happened |
+|---|---|
+| Questions about odd and even rows, and who can move where | No change. The learner hardly chose them |
+| Patterns with large votes turned into ideas to ask about | No gain |
+| Six ideas written by hand about winning squares | A gain too small to call real |
+
+That study suspected that the limit may be that a move's score is a sum of votes, and named many more solved boards as the way to find out. The [protocol](PROTOCOL.md) says that a finding of "can be said, but does not carry over" speaks for other patterns. It is left as it was committed, but that reading was too strong: too few positions would give the same finding.
 
 ## The predictions
 
@@ -108,7 +117,8 @@ Zero was much better than predicted, and much better at tactics. The findings ex
 - The two Zeros that could not be told apart in 4,096 games cannot be told apart here either, and the one from before the long practice is clearly behind.
 - Differences under about one point are not to be trusted from it alone.
 - 100% would be perfect play on these positions. It would not prove perfect play everywhere.
-- **It must stay out of training, and out of choosing players.** Use it to report, and keep other solved positions for development.
+- **It is for reporting only.** It must never be used for training, for tuning or for choosing players. Keep other solved positions for development.
+- **It is not the whole story.** The solver-taught player of the earlier study scores a little lower on it, 91.11%, and yet gives the win away against a stubborn defender in 7.7% of games instead of 50.1%. That test shares boards with its lessons, so it is not a fair contest either.
 
 ## Check it
 
