@@ -56,6 +56,17 @@ For an arm, the **last step** is the gain from the last doubling, on the held-ou
 
 A climbing and B better can both be true, and then both are said. Even if A climbs, a small step may make lessons alone a hopeless way to perfect play. So the write-up also says what share of the mistakes the whole range of sizes removes.
 
+## What comes next, whatever the finding
+
+*Added in a second commit, while the positions were being made and before any votes were fitted.* The prediction below is "slowing", and the rules above call that not settled. So what to do next has a rule of its own:
+
+- Take the better of A and B at the largest size, on the held-out part.
+- If it still makes **more than half** of the player's mistakes, the next study is how patterns combine, using the same patterns.
+- If it makes **half or fewer**, the next study is how Zero can get answers that good from its own play, without the solver.
+- The same share is reported on the recorded games. If the two disagree, the write-up says so and stops for a decision.
+
+Two flat arms do not prove that the sum is the limit. The patterns could be. And if more lessons help, that is no reason to teach a player with the solver: its answers stay out of training.
+
 ## Predictions
 
 | | Prediction |
