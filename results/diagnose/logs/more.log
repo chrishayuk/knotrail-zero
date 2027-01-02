@@ -1,0 +1,15 @@
+133662 open positions; the sums give the player's own move in 133662
+the player, all open positions: 118863 of 133662, 88.93%
+the player, fold 0: 24998 of 28111, 88.93%
+How { passes: 12, rate: 0.003, hold: 0.0003 }: 105551 positions, kept there 93.47%, held out 90.45%, of the player's mistakes there 37.8%
+How { passes: 40, rate: 0.003, hold: 0.0003 }: 105551 positions, kept there 94.30%, held out 90.43%, of the player's mistakes there 38.9%
+How { passes: 40, rate: 0.01, hold: 0.0003 }: 105551 positions, kept there 94.52%, held out 90.40%, of the player's mistakes there 39.4%
+How { passes: 40, rate: 0.01, hold: 0.003 }: 105551 positions, kept there 91.20%, held out 89.93%, of the player's mistakes there 29.6%
+How { passes: 120, rate: 0.01, hold: 0.0003 }: 105551 positions, kept there 94.50%, held out 90.40%, of the player's mistakes there 39.6%
+How { passes: 120, rate: 0.01, hold: 0.001 }: 105551 positions, kept there 92.67%, held out 90.37%, of the player's mistakes there 35.5%
+one in 16: 6532 positions, kept there 100.00%, held out 88.26%, of the player's mistakes there 28.9%
+one in 8: 12910 positions, kept there 99.85%, held out 88.63%, of the player's mistakes there 32.3%
+one in 4: 26894 positions, kept there 97.84%, held out 89.31%, of the player's mistakes there 35.1%
+one in 2: 53224 positions, kept there 95.36%, held out 89.99%, of the player's mistakes there 36.9%
+one in 1: 105551 positions, kept there 93.47%, held out 90.45%, of the player's mistakes there 37.8%
+target/release/examples/diagnose more results/general/official/player.mind   734.39s user 18.07s system 414% cpu 3:01.42 total
